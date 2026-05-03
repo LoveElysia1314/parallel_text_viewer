@@ -2,6 +2,9 @@
 索引页面专用模板组件
 
 包含索引页面的专用CSS和JavaScript逻辑。
+
+⚠️ 已弃用：模板内容已迁移至 templates/html/ 目录下的独立文件。
+   保留此模块仅用于向后兼容引用。
 """
 
 from .common_template import COMMON_CSS, COMMON_JS
@@ -29,12 +32,11 @@ INDEX_CSS = """
 
 # 索引页面专用JavaScript
 INDEX_JS = """
-// 索引页面专用变量
+// 索引页面专用变量（searchInput, content 等公共元素已在 COMMON_JS 中声明）
 let currentLanguage = 'cn'; // 默认中文
 
 // 索引页面专用事件处理
 const toggleLanguage = document.getElementById('toggleLanguage');
-const searchInput = document.getElementById('search');
 
 if (toggleLanguage) {
   toggleLanguage.addEventListener('click', () => {
@@ -65,7 +67,7 @@ renderIndex();
 
 // 索引页面专用函数
 function renderIndex() {
-  const content = document.getElementById('content');
+  // content 已在 COMMON_JS 中声明为全局变量
   if (!content) return;
 
   // 这里应该从__INDEX_DATA__获取数据
