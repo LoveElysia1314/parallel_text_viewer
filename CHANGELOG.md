@@ -21,6 +21,7 @@
 - **demo bug**：修复 `demo/demo.py` 中的损坏 f-string
 - **包配置**：修复 `pyproject.toml` 中版本号与 `__init__.py` 不一致 (0.6.0→0.7.0)
 - **包数据**：确保 `html_templates/` 目录随包一起分发
+- **死代码清理**：移除 `CrawlerOutputGenerator` 和 `gen-config-crawler` CLI 命令
 
 ### 架构
 
