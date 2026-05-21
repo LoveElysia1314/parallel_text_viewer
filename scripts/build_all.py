@@ -99,14 +99,10 @@ def main():
         logger.error(f"在 {data_root} 中未发现任何作品！")
         return 1
 
-    logger.info("=" * 70)
-    logger.info(f"批量构建工具 — 发现 {len(book_ids)} 部作品")
-    logger.info("=" * 70)
+    logger.info(f"发现 {len(book_ids)} 部作品")
 
     for book_id in book_ids:
-        logger.info(f"\n{'─' * 50}")
-        logger.info(f"开始构建作品 {book_id}")
-        logger.info(f"{'─' * 50}")
+        logger.info(f"── {book_id} ──")
 
         try:
             from parallel_text_viewer.core import build_from_data, BuildOptions
@@ -136,9 +132,7 @@ def main():
 
             traceback.print_exc()
 
-    logger.info(f"\n{'=' * 70}")
     logger.info(f"批量构建完成！输出目录: {output_root}")
-    logger.info(f"{'=' * 70}")
 
     # 生成索引页面（列出所有作品）
     _generate_master_index(output_root, book_ids)

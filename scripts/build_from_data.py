@@ -66,9 +66,7 @@ def main():
     skip_images = args.no_images
     skip_validation = args.no_validate
 
-    logger.info("=" * 70)
     logger.info("parallel_text_viewer 构建工具")
-    logger.info("=" * 70)
 
     try:
         # 将相对路径解析到项目根，确保从任何工作目录运行脚本都能正确定位
@@ -95,19 +93,8 @@ def main():
 
         # 输出结果
         if result.success:
-            logger.info("\n" + "=" * 70)
-            logger.info("[OK] 构建成功！")
-            logger.info("=" * 70)
-            logger.info(f"工作目录: {result.working_dir}")
-            logger.info(f"输出位置: {result.output_dir}")
-            logger.info(f"配置文件: {result.config_file}")
-
             if not skip_images and result.images_copied > 0:
-                logger.info(
-                    f"复制图片: {result.images_copied} 张成功, {result.images_failed} 张失败"
-                )
-
-            logger.info("=" * 70)
+                logger.info(f"图片: {result.images_copied} 张成功, {result.images_failed} 张失败")
 
             # 启动本地服务器
             if args.serve or args.open:
@@ -115,10 +102,6 @@ def main():
 
             return 0
         else:
-            logger.error("\n" + "=" * 70)
-            logger.error("[ERROR] 构建失败！")
-            logger.error("=" * 70)
-
             for error in result.errors:
                 logger.error(f"  - {error}")
 

@@ -419,14 +419,11 @@ def validate_line_counts(
     if len(filtered_main) != len(filtered_side):
         m_id = main_identifier or "<main>"
         s_id = side_identifier or "<side>"
-        print(
-            f"Warning: different line counts: main={len(filtered_main)} side={len(filtered_side)} file_main={m_id} file_side={s_id}"
-        )
+        print(f"Warning: line count mismatch ({m_id}: {len(filtered_main)} vs {s_id}: {len(filtered_side)})")
         if len(filtered_main) < len(filtered_side):
             main_lines += [""] * (len(filtered_side) - len(filtered_main))
         else:
             side_lines += [""] * (len(filtered_main) - len(filtered_side))
-        print(f"Padded to {len(main_lines)} lines (identifiers: {m_id}, {s_id}).")
     return main_lines, side_lines
 
 
@@ -864,12 +861,6 @@ class BuildExecutor:
 
     def execute(self) -> BuildResult:
         result = BuildResult(success=False, output_dir=self.options.output_dir)
-        logger.info("=" * 70)
-        logger.info("开始构建流程")
-        logger.info("=" * 70)
-        logger.info(f"数据根目录: {self.options.data_root.absolute()}")
-        logger.info(f"输出目录: {self.options.output_dir.absolute()}")
-        logger.info(f"书籍 ID: {self.options.book_id}")
 
         if not self._step_find_working_dir(result):
             return result
@@ -882,22 +873,19 @@ class BuildExecutor:
             return result
         if self.options.copy_images:
             if not self._step_copy_images(result):
-                logger.warning("[WARN] 图片复制步骤出错，但继续处理")
+                logger.warning("图片复制步骤出错，但继续处理")
 
         result.success = True
-        logger.info("\n" + "=" * 70)
-        logger.info("[OK] 构建完成！")
-        logger.info("=" * 70)
+        logger.info(f"构建完成: {self.options.output_dir}")
         return result
 
     def _step_find_working_dir(self, result: BuildResult) -> bool:
-        logger.info("\n步骤 1: 发现工作目录")
         from .utils import find_working_directory
 
         try:
             if not self.options.data_root.exists():
                 msg = f"数据根目录不存在: {self.options.data_root}"
-                logger.error(f"[ERROR] {msg}")
+                logger.error(msg)
                 result.errors.append(msg)
                 return False
             working_dir = find_working_directory(
@@ -907,7 +895,7 @@ class BuildExecutor:
             )
             if not working_dir:
                 msg = f"无法找到工作目录（book_id={self.options.book_id}）"
-                logger.error(f"[ERROR] {msg}")
+                logger.error(msg)
                 result.errors.append(msg)
                 return False
             self.working_dir = working_dir
@@ -916,12 +904,11 @@ class BuildExecutor:
             return True
         except Exception as e:
             msg = f"发现工作目录时出错: {e}"
-            logger.error(f"[ERROR] {msg}")
+            logger.error(msg)
             result.errors.append(msg)
             return False
 
     def _step_generate_config(self, result: BuildResult) -> bool:
-        logger.info("\n步骤 2: 生成配置文件")
         try:
             working_dir_abs = self.working_dir.resolve()
             config_file = self.options.output_dir / "config.json"
@@ -938,11 +925,10 @@ class BuildExecutor:
             self.dispatcher.dispatch(config_dict)
             self.config = ConfigLoader.load_file(config_file)
             result.config_file = config_file
-            logger.info(f"[OK] Config 已生成: {config_file}")
             return True
         except Exception as e:
             msg = f"生成配置文件时出错: {e}"
-            logger.error(f"[ERROR] {msg}")
+            logger.error(msg)
             import traceback
 
             traceback.print_exc()
@@ -950,25 +936,21 @@ class BuildExecutor:
             return False
 
     def _step_validate_config(self, result: BuildResult) -> bool:
-        logger.info("\n步骤 3: 验证配置文件")
         try:
             is_valid, errors = ConfigLoader.validate(self.config, self.working_dir)
             if is_valid:
-                logger.info("[OK] Config 验证通过")
                 return True
-            logger.error("[ERROR] Config 验证失败:")
             for error in errors:
-                logger.error(f"  - {error}")
+                logger.error(error)
                 result.errors.append(error)
             return False
         except Exception as e:
             msg = f"验证配置文件时出错: {e}"
-            logger.error(f"[ERROR] {msg}")
+            logger.error(msg)
             result.errors.append(msg)
             return False
 
     def _step_generate_html(self, result: BuildResult) -> bool:
-        logger.info("\n步骤 4: 生成 HTML 输出")
         try:
             self.dispatcher.dispatch(
                 {
@@ -977,11 +959,10 @@ class BuildExecutor:
                     "output_dir": str(self.options.output_dir),
                 }
             )
-            logger.info(f"[OK] HTML 已生成: {self.options.output_dir}")
             return True
         except Exception as e:
             msg = f"生成 HTML 时出错: {e}"
-            logger.error(f"[ERROR] {msg}")
+            logger.error(msg)
             import traceback
 
             traceback.print_exc()
@@ -989,7 +970,6 @@ class BuildExecutor:
             return False
 
     def _step_copy_images(self, result: BuildResult) -> bool:
-        logger.info("\n步骤 5: 复制图片文件")
         from .utils import copy_images_from_config
 
         try:

@@ -138,7 +138,6 @@ class CommandDispatcher:
 
         generator = self.factory.create_book_index_generator(config["index"])
         generator.generate(config["output_dir"])
-        print(f"Book index generated in {config['output_dir']}")
 
     def _show_help(self) -> None:
         """显示帮助"""
@@ -178,13 +177,9 @@ class CommandDispatcher:
         self._add_output_structure_to_config(output_path, output_structure)
 
         print(f"[OK] Generated config v2.0: {output_path}")
-        print(f"  Book ID: {config_obj.meta.book_id}")
-        print(f"  Title: {config_obj.meta.title}")
-        print(f"  Works: {len(config_obj.works)}")
-        for work in config_obj.works:
-            print(
-                f"    - {work.title}: {len(work.volumes)} volumes, {sum(len(v.chapters) for v in work.volumes)} chapters"
-            )
+        total_vols = sum(len(w.volumes) for w in config_obj.works)
+        total_chs = sum(len(v.chapters) for w in config_obj.works for v in w.volumes)
+        print(f"  {config_obj.meta.title}: {total_vols} vols, {total_chs} chapters")
 
     def _handle_validate_config(self, config: Dict[str, Any]) -> None:
         """处理 validate-config 命令 - 验证 Config v2.0"""
