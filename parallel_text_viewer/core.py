@@ -742,39 +742,6 @@ class StandardConfigGenerator(ConfigGenerator):
             )
 
 
-class CrawlerOutputGenerator(ConfigGenerator):
-    """爬虫输出生成器 - 从爬虫 JSON 生成 config"""
-
-    def generate(self, options: GeneratorOptions, crawler_json: Path = None) -> ConfigV2:
-        if not crawler_json:
-            raise ValueError("crawler_json path is required")
-        return self.generate_from_crawler_json(options, crawler_json)
-
-    def generate_from_crawler_json(self, options: GeneratorOptions, crawler_json: Path) -> ConfigV2:
-        config = self._create_base_config(options)
-        with open(crawler_json, "r", encoding="utf-8") as f:
-            crawler_data = json.load(f)
-        config.meta.title = crawler_data.get("title", options.title)
-        work = self._add_work(title=crawler_data.get("title", options.title))
-        for vol_data in crawler_data.get("volumes", []):
-            vol_id = vol_data.get("id", "001").zfill(3)
-            volume = self._add_volume(
-                work, vol_id, vol_title=vol_data.get("title", f"Volume {vol_id}")
-            )
-            for ch_data in vol_data.get("chapters", []):
-                ch_id = ch_data.get("id", "").zfill(3)
-                chapter = self._add_chapter(
-                    volume,
-                    ch_id,
-                    ch_title=ch_data.get("title", f"Chapter {ch_id}"),
-                    main_file=ch_data.get("main_file"),
-                    side_file=ch_data.get("side_file"),
-                )
-                for idx, img_name in enumerate(ch_data.get("images", [])):
-                    chapter.images.files.append(ImageReference(filename=img_name))
-        return config
-
-
 # ═══════════════════════════════════════════════════════════════
 # 高层构建 API (build.py)
 # ═══════════════════════════════════════════════════════════════

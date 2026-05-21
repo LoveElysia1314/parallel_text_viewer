@@ -59,16 +59,6 @@ Examples:
             help="Image association strategy",
         )
 
-        # gen-config-crawler 命令
-        crawler_parser = subparsers.add_parser(
-            "gen-config-crawler", help="Generate Config v2.0 from crawler JSON output"
-        )
-        crawler_parser.add_argument("--book-id", required=True, help="Book ID")
-        crawler_parser.add_argument("crawler_json", type=Path, help="Crawler output JSON file")
-        crawler_parser.add_argument(
-            "-o", "--output", type=Path, required=True, help="Output config file path"
-        )
-
         # validate-config 命令
         validate_parser = subparsers.add_parser("validate-config", help="Validate Config v2.0 file")
         validate_parser.add_argument("config_file", type=Path, help="Config file to validate")
@@ -94,7 +84,7 @@ Examples:
         """解析参数并返回配置字典"""
         parsed = self.parser.parse_args(args)
 
-        if parsed.command in ["gen-config", "gen-config-crawler", "validate-config", "book_index"]:
+        if parsed.command in ["gen-config", "validate-config", "book_index"]:
             return {
                 "mode": parsed.command,
                 "book_id": getattr(parsed, "book_id", None),
@@ -131,8 +121,6 @@ class CommandDispatcher:
         try:
             if mode == "gen-config":
                 self._handle_gen_config(config)
-            elif mode == "gen-config-crawler":
-                self._handle_gen_config_crawler(config)
             elif mode == "validate-config":
                 self._handle_validate_config(config)
             elif mode == "book_index":
@@ -190,31 +178,6 @@ class CommandDispatcher:
         self._add_output_structure_to_config(output_path, output_structure)
 
         print(f"[OK] Generated config v2.0: {output_path}")
-        print(f"  Book ID: {config_obj.meta.book_id}")
-        print(f"  Title: {config_obj.meta.title}")
-        print(f"  Works: {len(config_obj.works)}")
-        for work in config_obj.works:
-            print(
-                f"    - {work.title}: {len(work.volumes)} volumes, {sum(len(v.chapters) for v in work.volumes)} chapters"
-            )
-
-    def _handle_gen_config_crawler(self, config: Dict[str, Any]) -> None:
-        """处理 gen-config-crawler 命令 - 从爬虫输出生成 Config v2.0"""
-        from .core import CrawlerOutputGenerator, GeneratorOptions
-
-        if not config["crawler_json"].exists():
-            raise FileNotFoundError(f"Crawler JSON not found: {config['crawler_json']}")
-
-        options = GeneratorOptions(
-            book_id=config["book_id"],
-            title=config["book_id"],
-        )
-
-        gen = CrawlerOutputGenerator()
-        config_obj = gen.generate(options, config["crawler_json"])
-        output_path = gen.save(config["output"])
-
-        print(f"[OK] Generated config v2.0 from crawler: {output_path}")
         print(f"  Book ID: {config_obj.meta.book_id}")
         print(f"  Title: {config_obj.meta.title}")
         print(f"  Works: {len(config_obj.works)}")
