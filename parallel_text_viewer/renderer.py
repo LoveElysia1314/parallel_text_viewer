@@ -60,10 +60,10 @@ class TemplateRenderer:
         common_js = common_js_raw.replace("__STATE_MANAGER_CODE__", state_manager_code)
 
         html = chapter_html
-        html = html.replace("{{COMMON_CSS}}", common_css)
-        html = html.replace("{{CHAPTER_CSS}}", chapter_css)
-        html = html.replace("{{COMMON_JS}}", common_js)
-        html = html.replace("{{CHAPTER_JS}}", chapter_js)
+        html = html.replace("<!--COMMON_CSS-->", common_css)
+        html = html.replace("<!--CHAPTER_CSS-->", chapter_css)
+        html = html.replace("<!--COMMON_JS-->", common_js)
+        html = html.replace("<!--CHAPTER_JS-->", chapter_js)
         return html
 
     def _assemble_index_html(self, state_manager_code: str) -> str:
@@ -77,10 +77,10 @@ class TemplateRenderer:
         common_js = common_js_raw.replace("__STATE_MANAGER_CODE__", state_manager_code)
 
         html = index_html
-        html = html.replace("{{COMMON_CSS}}", common_css)
-        html = html.replace("{{INDEX_CSS}}", index_css)
-        html = html.replace("{{COMMON_JS}}", common_js)
-        html = html.replace("{{INDEX_JS}}", index_js)
+        html = html.replace("<!--COMMON_CSS-->", common_css)
+        html = html.replace("<!--INDEX_CSS-->", index_css)
+        html = html.replace("<!--COMMON_JS-->", common_js)
+        html = html.replace("<!--INDEX_JS-->", index_js)
         return html
 
     def render_single_file(
