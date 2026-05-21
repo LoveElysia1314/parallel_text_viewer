@@ -1,0 +1,1524 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>第二话 揭开黑幕 - 第十一卷 - 不时轻声地以俄语遮羞的邻座艾莉同学(邻座的艾琳同学偶尔会用俄语悄悄撒娇)</title>
+    <style>
+      :root{--bg:#0f1724;--panel:#0b1220;--fg:#e6eef8;--muted:#94a3b8;--accent:#60a5fa;--line:#111827;--font-size:16px;--spacing:1;--container-width:75%;--control-bg:#071123;--control-text:var(--fg);--control-border:rgba(255,255,255,0.06)}
+:root.light-theme{--bg:#f5f5f5;--panel:#ffffff;--fg:#1a1a1a;--muted:#666666;--accent:#2563eb;--line:#eeeeee;--control-bg:#f5f5f5;--control-text:var(--fg);--control-border:rgba(0,0,0,0.06)}
+body{font-family:Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; margin:0; padding:0; background:var(--bg); color:var(--fg); transition:background 0.3s, color 0.3s;padding-bottom:80px}
+.container{max-width:var(--container-width);margin:24px auto;padding:8px}
+@media (aspect-ratio: 1 / 1.2){.container{margin:0;padding:0}}
+.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:12px}
+.controls{display:flex;gap:8px;align-items:center}
+.search{padding:8px;border-radius:6px;border:1px solid var(--control-border);background:var(--control-bg);color:var(--control-text)}
+.footer{margin-top:20px;text-align:center;color:var(--muted);font-size:13px}
+.hide{display:none}
+.title-heading{font-size:calc(var(--font-size) * 1.25);font-weight:600;margin:0;line-height:1.3;word-break:break-word;overflow-wrap:break-word}
+.scroll-top-btn{position:fixed;bottom:20px;right:calc(clamp(32px,5dvh,52px) + clamp(8px,1.2vw + 0.8dvh,24px) + 12px);background:var(--accent);color:#fff;border:none;width:40px;height:40px;border-radius:50%;cursor:pointer;display:none;z-index:999;font-size:18px;transition:opacity 0.3s}
+.scroll-top-btn.show{display:flex;align-items:center;justify-content:center}
+
+/* ===== 控制面板 (玻璃拟态) ===== */
+.ctrl-toggle{position:fixed;right:clamp(8px,1.2vw + 0.8dvh,24px);bottom:clamp(8px,1.2vw + 0.8dvh,24px);z-index:50;width:clamp(32px,5dvh,52px);height:clamp(32px,5dvh,52px);border-radius:50%;border:1px solid rgba(255,255,255,0.12);background:rgba(11,18,32,0.7);backdrop-filter:blur(8px);cursor:pointer;font-size:clamp(16px,2.5dvh,26px);color:var(--fg);display:flex;align-items:center;justify-content:center;transition:all 0.35s cubic-bezier(0.4,0,0.2,1);box-shadow:0 4px 16px rgba(3,7,18,0.5)}
+.ctrl-toggle:hover{border-color:var(--accent);transform:scale(1.08)}
+.ctrl-toggle.active{border-color:var(--accent);background:rgba(96,165,250,0.15)}
+
+.ctrl-panel{position:fixed;right:clamp(8px,1.2vw + 0.8dvh,24px);bottom:calc(clamp(32px,5dvh,52px) + clamp(8px,1.2vw + 0.8dvh,24px) + 8px);z-index:49;min-width:200px;max-width:min(300px,calc(100vw - 32px));padding:12px 14px;background:rgba(11,18,32,0.82);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,0.08);border-radius:14px;box-shadow:0 8px 32px rgba(3,7,18,0.6);opacity:0;transform:translateY(12px) scale(0.95);pointer-events:none;transition:all 0.3s cubic-bezier(0.4,0,0.2,1);max-height:calc(100vh - 80px);overflow-y:auto}
+.ctrl-panel.open{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+
+.ctrl-panel-title{font-size:13px;font-weight:600;color:var(--muted);margin-bottom:8px;letter-spacing:0.3px}
+.ctrl-search{width:100%;box-sizing:border-box;padding:7px 10px;border-radius:8px;border:1px solid rgba(255,255,255,0.08);background:rgba(0,0,0,0.2);color:var(--fg);font-size:13px;margin-bottom:6px;outline:none;transition:border-color 0.2s}
+.ctrl-search:focus{border-color:var(--accent)}
+.ctrl-search::placeholder{color:var(--muted);opacity:0.6}
+
+.ctrl-row{display:flex;align-items:center;gap:8px;padding:5px 0;min-height:28px}
+.ctrl-label{font-size:12px;color:var(--muted);flex-shrink:0;min-width:44px}
+
+.ctrl-divider{height:1px;background:rgba(255,255,255,0.06);margin:4px 0}
+
+/* 开关滑块 */
+.ctrl-switch{position:relative;flex-shrink:0;width:clamp(24px,3.6dvh,36px);height:clamp(13px,2dvh,20px);border-radius:calc(clamp(13px,2dvh,20px) / 2);background:rgba(255,255,255,0.1);border:none;cursor:pointer;transition:background 0.25s cubic-bezier(0.4,0,0.2,1);padding:0;margin-left:auto}
+.ctrl-switch::after{content:'';position:absolute;left:2px;top:2px;height:calc(100% - 4px);aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,0.3);transition:all 0.25s cubic-bezier(0.4,0,0.2,1)}
+.ctrl-switch.on{background:rgba(96,165,250,0.3)}
+.ctrl-switch.on::after{background:var(--accent);left:calc(100% - 2px);transform:translateX(-100%);box-shadow:0 0 8px rgba(96,165,250,0.4)}
+
+/* 滑块组 */
+.ctrl-slider-group{display:flex;align-items:center;gap:6px;flex:1;min-width:0}
+.ctrl-slider{flex:1;height:4px;cursor:pointer;accent-color:var(--accent);min-width:0}
+.ctrl-slider-input{width:44px;padding:3px 4px;border:1px solid rgba(255,255,255,0.06);background:rgba(0,0,0,0.2);color:var(--fg);border-radius:4px;text-align:center;font-size:11px;flex-shrink:0;outline:none;transition:border-color 0.2s}
+.ctrl-slider-input:focus{border-color:var(--accent)}
+
+/* 下拉选择 */
+.ctrl-select{padding:4px 6px;border-radius:6px;border:1px solid rgba(255,255,255,0.08);background:rgba(0,0,0,0.2);color:var(--fg);font-size:12px;cursor:pointer;outline:none;margin-left:auto}
+.ctrl-select:focus{border-color:var(--accent)}
+
+/* 操作按钮行 */
+.ctrl-row-actions{display:flex;gap:6px;justify-content:flex-end;padding:4px 0}
+.ctrl-btn{padding:5px 10px;border-radius:6px;border:1px solid rgba(255,255,255,0.08);background:rgba(0,0,0,0.15);color:var(--fg);font-size:12px;cursor:pointer;transition:all 0.2s}
+.ctrl-btn:hover{background:rgba(96,165,250,0.1);border-color:var(--accent)}
+
+/* light-theme 适配 */
+:root.light-theme .ctrl-toggle{background:rgba(245,245,245,0.8);border-color:rgba(0,0,0,0.1)}
+:root.light-theme .ctrl-panel{background:rgba(245,245,245,0.85);border-color:rgba(0,0,0,0.08)}
+:root.light-theme .ctrl-search,:root.light-theme .ctrl-slider-input,:root.light-theme .ctrl-select,:root.light-theme .ctrl-btn{background:rgba(0,0,0,0.04);border-color:rgba(0,0,0,0.08)}
+:root.light-theme .ctrl-switch{background:rgba(0,0,0,0.1)}
+:root.light-theme .ctrl-switch.on{background:rgba(37,99,235,0.25)}
+:root.light-theme .ctrl-switch.on::after{background:var(--accent)}
+
+@media (aspect-ratio: 1 / 1.2){.ctrl-panel{max-width:calc(100vw - 32px);right:8px}}
+@media (prefers-reduced-motion: reduce){*{transition:none!important} }
+
+      .view-panel{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--font-size) * var(--spacing) * 1.8)}
+@media (aspect-ratio: 1 / 1.2){.view-panel{gap:0;grid-template-columns:1fr}}
+.col{background:var(--panel);padding:calc(var(--font-size) * var(--spacing) * 0.4) 8px;border-radius:8px;box-shadow:0 1px 0 rgba(255,255,255,0.03) inset;display:flex;flex-direction:column;gap:0}
+@media (aspect-ratio: 1 / 1.2){.col{padding:calc(var(--font-size) * var(--spacing) * 0.4) 8px;border-radius:0;box-shadow:none}}
+.pair-wrapper{display:flex;flex-direction:column;gap:0;padding:0;border-radius:6px}
+.pair-wrapper.horizontal{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;align-items:start}
+.pair-wrapper.horizontal .block-main, .pair-wrapper.horizontal .block-side{margin-bottom:0}
+.pair-wrapper.horizontal .block-side.hidden{display:none}
+.pair-wrapper.horizontal .block-main{grid-column:auto}
+.pair-wrapper.horizontal .block-side{grid-column:auto}
+.pair-wrapper.horizontal:has(.block-side.hidden) .block-main{grid-column:1/-1;margin-bottom:0}
+.block-main, .block-side{display:block}
+.block-side.hidden{display:none}
+.row{padding:0;margin:0}
+.line{padding:0 8px;padding-top:calc(var(--font-size) * max(0, min(0.25, var(--spacing) - 0.75)));padding-bottom:calc(var(--font-size) * max(0.25, var(--spacing) - 0.75));margin-top:calc(var(--font-size) * min(0, var(--spacing) - 0.75));border-radius:6px;background:transparent;white-space:pre-wrap;font-size:var(--font-size);line-height:calc(var(--spacing) + 0.5);min-height:var(--font-size)}
+.line:hover{background:rgba(96,165,250,0.06);cursor:pointer}
+.line:focus-visible{outline:2px solid rgba(96,165,250,0.8);outline-offset:2px}
+.text{display:inline}
+.block-main, .block-side{margin-bottom:0}
+.pair-wrapper.highlight .line{background:rgba(96,165,250,0.08)}
+.pair-wrapper.swapped{background:rgba(96,165,250,0.04)}
+.pair-wrapper.expanded .block-side{display:block}
+.progress-bar{width:100%;height:4px;background:var(--line);border-radius:2px;margin-top:8px;overflow:hidden}
+.progress-fill{height:100%;background:var(--accent);transition:width 0.3s}
+
+/* 图片样式 */
+.line img {
+  display: block;
+  margin: 12px auto;
+  max-width: 100%;
+  max-height: 80vh;
+  height: auto;
+  width: auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.line img:hover {
+  transform: scale(1.02);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* 仅对包含图片的行应用居中对齐 */
+.line:has(img) {
+  text-align: center;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <div>
+          <h2 id="pageTitle" class="title-heading">第二话 揭开黑幕</h2>
+          <div style="color: var(--muted); font-size: 13px">
+            416 pairs
+          </div>
+        <!-- Breadcrumb navigation -->
+        <div class="breadcrumb">
+            <a href="../index.html">Index</a> &gt;
+            <span>不时轻声地以俄语遮羞的邻座艾莉同学(邻座的艾琳同学偶尔会用俄语悄悄撒娇)</span> &gt;
+            <span>第十一卷</span> &gt;
+            <span>第二话 揭开黑幕</span>
+        </div>
+        
+        </div>
+      </div>
+
+      <button class="ctrl-toggle" id="ctrlToggle">⚙</button>
+      <div class="ctrl-panel" id="ctrlPanel">
+        <div class="ctrl-panel-title">Settings</div>
+        <input id="search" class="ctrl-search" placeholder="Search…" />
+
+        <div class="ctrl-row">
+          <span class="ctrl-label">Sync</span>
+          <button class="ctrl-switch" id="toggleSync"></button>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label" id="primaryLabel">Primary A</span>
+          <button class="ctrl-switch on" id="togglePrimaryDoc"></button>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label" id="layoutLabel">Layout V</span>
+          <button class="ctrl-switch on" id="toggleOrientation"></button>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Dark</span>
+          <button class="ctrl-switch on" id="toggleTheme"></button>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Progress</span>
+          <button class="ctrl-switch on" id="toggleSaveProgress"></button>
+        </div>
+
+        <div class="ctrl-divider"></div>
+
+        <div class="ctrl-row">
+          <span class="ctrl-label">Font</span>
+          <div class="ctrl-slider-group">
+            <input
+              type="range"
+              id="fontSlider"
+              class="ctrl-slider"
+              min="12"
+              max="28"
+              value="16"
+            />
+            <input
+              type="number"
+              id="fontInput"
+              class="ctrl-slider-input"
+              min="12"
+              max="28"
+              value="16"
+            />
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Space</span>
+          <div class="ctrl-slider-group">
+            <input
+              type="range"
+              id="spaceSlider"
+              class="ctrl-slider"
+              min="0.5"
+              max="3"
+              step="0.1"
+              value="1"
+            />
+            <input
+              type="number"
+              id="spaceInput"
+              class="ctrl-slider-input"
+              min="0.5"
+              max="3"
+              step="0.1"
+              value="1"
+            />
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Width</span>
+          <div class="ctrl-slider-group">
+            <input
+              type="range"
+              id="widthSlider"
+              class="ctrl-slider"
+              min="50"
+              max="100"
+              step="1"
+              value="75"
+            />
+            <input
+              type="number"
+              id="widthInput"
+              class="ctrl-slider-input"
+              min="50"
+              max="100"
+              step="1"
+              value="75"
+            />
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Pos</span>
+          <div class="ctrl-slider-group">
+            <input
+              type="range"
+              id="positionSlider"
+              class="ctrl-slider"
+              min="0"
+              max="100"
+              step="0.1"
+              value="0"
+            />
+            <input
+              type="number"
+              id="posInput"
+              class="ctrl-slider-input"
+              min="0"
+              max="100"
+              step="0.01"
+              value="0"
+            />
+          </div>
+        </div>
+
+        <div class="ctrl-divider"></div>
+
+        <div class="ctrl-row">
+          <span class="ctrl-label">Click</span>
+          <select id="clickAction" class="ctrl-select">
+            <option value="swap">Swap</option>
+            <option value="expand">Expand</option>
+          </select>
+        </div>
+
+        <div class="ctrl-row ctrl-row-actions">
+          <button id="resetSettings" class="ctrl-btn">↻ Reset</button>
+          <button id="clearSwaps" class="ctrl-btn">✕ Swap</button>
+          <button id="clearProgress" class="ctrl-btn">🗑️ Clear</button>
+        </div>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div id="content" class="col" style="min-height: 400px"></div>
+
+      <div
+        class="chapter-nav"
+        id="chapterNav"
+        style="
+          margin-top: 12px;
+          display: flex;
+          gap: 8px;
+          justify-content: center;
+        "
+      >
+        <button
+          class="nav-btn"
+          id="prevVolumeBtn"
+          data-href="../vol_014/插图.html"
+        >
+          上一卷
+        </button>
+        <button
+          class="nav-btn"
+          id="prevChapterBtn"
+          data-href="第一话 群贤荟萃.html"
+        >
+          上一章
+        </button>
+        <button class="nav-btn" id="indexBtn" data-href="../index.html">
+          返回书目
+        </button>
+        <button
+          class="nav-btn"
+          id="nextChapterBtn"
+          data-href="第三话 先别管那么多了还得是女装啊.html"
+        >
+          下一章
+        </button>
+        <button
+          class="nav-btn"
+          id="nextVolumeBtn"
+          data-href="#"
+        >
+          下一卷
+        </button>
+      </div>
+
+      <div class="footer">
+        Tip: hover a line to highlight the pair. Double-click to mark the pair.
+      </div>
+    </div>
+
+    <button class="scroll-top-btn" id="scrollTopBtn">↑</button>
+
+    <script>
+      // ============= 状态管理器 =============
+// 这个模块专门负责管理所有状态的保存和加载
+
+class StateManager {
+  constructor(docId) {
+    this.docId = docId;
+    this.GLOBAL_STORAGE_KEY = 'bilingual-reader-global-settings';
+    this.DOC_STORAGE_KEY = `bilingual-reader-doc-settings-${docId}`;
+    this.isInitializing = true;
+    this.listeners = {};
+    
+    // 默认状态 - 分离全局和文档特定状态
+    this.globalState = {
+      // UI 设置
+      fontSize: 16,
+      spacing: 1,
+      containerWidth: 100,
+      
+      // 显示模式
+      syncMode: false,
+      primaryDocIdx: 0,
+      orientation: 'vertical',
+      // 标记用户是否显式切换过方向（若为 false 则可由章节默认覆盖）
+      userSetOrientation: false,
+      
+      // 外观
+      isDarkTheme: true,
+      ctrlPanelOpen: false,
+      
+      // 交互
+      clickAction: 'swap',
+      
+      // 内容过滤
+      searchQuery: '',
+      
+      // 每行对的展开/交换状态
+      perPairExpanded: {},
+      
+      // 阅读进度设置
+      saveReadingProgress: true
+    };
+    
+    this.docState = {
+      // 位置信息（文档特定）
+      scrollTop: 0,
+      panelScrollPercent: 0,
+      lastActivePair: null
+    };
+    
+    // 合并状态用于向后兼容
+    this.state = { ...this.globalState, ...this.docState };
+  }
+  
+  // 初始化：从 localStorage 加载状态
+  init() {
+    this.loadGlobal();
+    this.loadDoc();
+    this.isInitializing = false;
+  }
+  
+  // 保存状态到 localStorage
+  save() {
+    // 初始化时不保存（避免保存默认值）
+    if (this.isInitializing) return;
+    
+    this.saveGlobal();
+    this.saveDoc();
+    this.emit('save', this.state);
+  }
+  
+  // 保存全局状态
+  saveGlobal() {
+    try {
+      const data = JSON.stringify(this.globalState);
+      localStorage.setItem(this.GLOBAL_STORAGE_KEY, data);
+    } catch (e) {
+      console.warn('Failed to save global state:', e);
+      this.emit('error', { type: 'save', error: e });
+    }
+  }
+  
+  // 保存文档特定状态
+  saveDoc() {
+    try {
+      const data = JSON.stringify(this.docState);
+      localStorage.setItem(this.DOC_STORAGE_KEY, data);
+    } catch (e) {
+      console.warn('Failed to save doc state:', e);
+      this.emit('error', { type: 'save', error: e });
+    }
+  }
+  
+  // 从 localStorage 加载状态
+  load() {
+    this.loadGlobal();
+    this.loadDoc();
+  }
+  
+  // 加载全局状态
+  loadGlobal() {
+    try {
+      const saved = localStorage.getItem(this.GLOBAL_STORAGE_KEY);
+      if (!saved) {
+        // 首次加载：根据屏幕宽高比设置默认宽度
+        const isPortrait = window.innerHeight > window.innerWidth;
+        this.globalState.containerWidth = isPortrait ? 100 : 75;
+        this.emit('load', { fresh: true });
+        return;
+      }
+      
+      const data = JSON.parse(saved);
+      // 只覆盖已保存的属性，保留默认值
+      this.globalState = { ...this.globalState, ...data };
+      
+      // 兼容迁移: 旧版 panelCollapsed → ctrlPanelOpen
+      if ('panelCollapsed' in data && !('ctrlPanelOpen' in data)) {
+        this.globalState.ctrlPanelOpen = data.panelCollapsed;
+      }
+      this.emit('load', { fresh: false, data: data });
+    } catch (e) {
+      console.warn('Failed to load global state:', e);
+      this.emit('error', { type: 'load', error: e });
+    }
+  }
+  
+  // 加载文档特定状态
+  loadDoc() {
+    try {
+      const saved = localStorage.getItem(this.DOC_STORAGE_KEY);
+      if (saved) {
+        const data = JSON.parse(saved);
+        // 只覆盖已保存的属性，保留默认值
+        this.docState = { ...this.docState, ...data };
+      }
+      // 文档特定状态没有首次加载的特殊处理
+    } catch (e) {
+      console.warn('Failed to load doc state:', e);
+      this.emit('error', { type: 'load', error: e });
+    }
+    
+    // 更新合并状态
+    this.state = { ...this.globalState, ...this.docState };
+  }
+  
+  // 设置单个状态值
+  set(key, value) {
+    const old = this.state[key];
+    if (old === value) return; // 无变化则不保存
+    
+    this.state[key] = value;
+    
+    // 根据键的类型保存到对应状态对象
+    if (this.isDocSpecificKey(key)) {
+      this.docState[key] = value;
+      this.saveDoc();
+    } else {
+      this.globalState[key] = value;
+      this.saveGlobal();
+    }
+    
+    this.emit('change', { key, oldValue: old, newValue: value });
+  }
+  
+  // 判断是否为文档特定键
+  isDocSpecificKey(key) {
+    const docSpecificKeys = ['scrollTop', 'panelScrollPercent', 'lastActivePair'];
+    return docSpecificKeys.includes(key);
+  }
+  
+  // 获取状态值
+  get(key) {
+    return this.state[key];
+  }
+  
+  // 批量设置状态
+  setMany(updates) {
+    const changes = {};
+    let hasGlobalChanges = false;
+    let hasDocChanges = false;
+    
+    for (const [key, value] of Object.entries(updates)) {
+      if (this.state[key] !== value) {
+        changes[key] = { old: this.state[key], new: value };
+        this.state[key] = value;
+        
+        if (this.isDocSpecificKey(key)) {
+          this.docState[key] = value;
+          hasDocChanges = true;
+        } else {
+          this.globalState[key] = value;
+          hasGlobalChanges = true;
+        }
+      }
+    }
+    
+    if (Object.keys(changes).length > 0) {
+      this.emit('changeMany', changes);
+      if (hasGlobalChanges) this.saveGlobal();
+      if (hasDocChanges) this.saveDoc();
+    }
+  }
+  
+  // 获取所有状态
+  getAll() {
+    return { ...this.state };
+  }
+  
+  // 重置为默认值
+  reset() {
+    // 保存当前的阅读进度（文档特定状态）
+    const savedScrollTop = this.docState.scrollTop;
+    const savedPanelScrollPercent = this.docState.panelScrollPercent;
+    const savedLastActivePair = this.docState.lastActivePair;
+    
+    // 根据当前屏幕宽高比设置默认宽度
+    const isPortrait = window.innerHeight > window.innerWidth;
+    const defaultWidth = isPortrait ? 100 : 75;
+    
+    // 重置全局状态
+    this.globalState = {
+      fontSize: 16,
+      spacing: 1,
+      containerWidth: defaultWidth,
+      syncMode: false,
+      primaryDocIdx: 0,
+      orientation: 'vertical',
+      isDarkTheme: true,
+      ctrlPanelOpen: false,
+      clickAction: 'swap',
+      searchQuery: '',
+      perPairExpanded: {},
+      saveReadingProgress: true
+    };
+    
+    // 重置文档特定状态，但保留阅读进度
+    this.docState = {
+      scrollTop: savedScrollTop,
+      panelScrollPercent: savedPanelScrollPercent,
+      lastActivePair: savedLastActivePair
+    };
+    
+    // 更新合并状态
+    this.state = { ...this.globalState, ...this.docState };
+    
+    this.emit('reset');
+    this.saveGlobal(); // 只保存全局状态的重置
+  }
+  
+  // 清除 localStorage
+  clear() {
+    try {
+      localStorage.removeItem(this.GLOBAL_STORAGE_KEY);
+      localStorage.removeItem(this.DOC_STORAGE_KEY);
+      this.emit('clear');
+    } catch (e) {
+      console.warn('Failed to clear state:', e);
+    }
+  }
+  
+  // 订阅状态变化
+  on(event, callback) {
+    if (!this.listeners[event]) {
+      this.listeners[event] = [];
+    }
+    this.listeners[event].push(callback);
+  }
+  
+  // 触发事件
+  emit(event, data) {
+    if (this.listeners[event]) {
+      this.listeners[event].forEach(cb => cb(data));
+    }
+  }
+  
+  // 取消订阅
+  off(event, callback) {
+    if (this.listeners[event]) {
+      this.listeners[event] = this.listeners[event].filter(cb => cb !== callback);
+    }
+  }
+}
+
+// 创建全局状态管理器实例
+const stateManager = new StateManager('8fdd8914aa');
+
+
+// ========== 公共 DOM 元素查询 ==========
+const ctrlToggle = document.getElementById('ctrlToggle');
+const ctrlPanel = document.getElementById('ctrlPanel');
+const resetSettings = document.getElementById('resetSettings');
+const toggleTheme = document.getElementById('toggleTheme');
+const fontSlider = document.getElementById('fontSlider');
+const spaceSlider = document.getElementById('spaceSlider');
+const widthSlider = document.getElementById('widthSlider');
+const fontInput = document.getElementById('fontInput');
+const spaceInput = document.getElementById('spaceInput');
+const widthInput = document.getElementById('widthInput');
+const scrollTopBtn = document.getElementById('scrollTopBtn');
+const toggleSaveProgress = document.getElementById('toggleSaveProgress');
+const searchInput = document.getElementById('search');
+const content = document.getElementById('content');
+
+// 章节页面专属控件（在索引页面中为 null，所有引用处需判空）
+const toggleSync = document.getElementById('toggleSync');
+const togglePrimaryDoc = document.getElementById('togglePrimaryDoc');
+const toggleOrientation = document.getElementById('toggleOrientation');
+const positionSlider = document.getElementById('positionSlider');
+const posInput = document.getElementById('posInput');
+const clickActionSel = document.getElementById('clickAction');
+const progressFill = document.getElementById('progressFill');
+
+// 索引页面专属控件
+const toggleLanguage = document.getElementById('toggleLanguage');
+const langLabel = document.getElementById('langLabel');
+
+// 标签元素（用于同步开关状态）
+const primaryLabel = document.getElementById('primaryLabel');
+const layoutLabel = document.getElementById('layoutLabel');
+
+// ========== 公共变量和初始化 ==========
+let isDarkTheme = true;
+let ctrlPanelOpen = false;
+// 将保存进度状态集中在 window 对象上，避免在多个模板中重复声明
+window.saveReadingProgress = window.saveReadingProgress ?? true;
+let saveReadingProgress = window.saveReadingProgress;
+let scrollSaveTimer = null;
+
+// 初始化状态管理器
+stateManager.init();
+
+// 读取全局初始状态并应用
+const __globalInitialState = stateManager.getAll();
+isDarkTheme = __globalInitialState.isDarkTheme;
+ctrlPanelOpen = __globalInitialState.ctrlPanelOpen || false;
+window.saveReadingProgress = __globalInitialState.saveReadingProgress;
+saveReadingProgress = window.saveReadingProgress;
+
+// Apply initial settings
+document.documentElement.style.setProperty('--font-size', __globalInitialState.fontSize + 'px');
+document.documentElement.style.setProperty('--spacing', __globalInitialState.spacing);
+document.documentElement.style.setProperty('--container-width', __globalInitialState.containerWidth + '%');
+
+// ========== 事件处理 ==========
+if (toggleTheme) {
+  toggleTheme.addEventListener('click', () => {
+    isDarkTheme = !isDarkTheme;
+    stateManager.set('isDarkTheme', isDarkTheme);
+    syncStateToUI();
+  });
+}
+
+if (fontSlider) {
+  fontSlider.addEventListener('input', (e) => {
+    const size = e.target.value;
+    if (fontInput) fontInput.value = size;
+    document.documentElement.style.setProperty('--font-size', size + 'px');
+    stateManager.set('fontSize', parseInt(size));
+  });
+}
+
+if (spaceSlider) {
+  spaceSlider.addEventListener('input', (e) => {
+    const spacing = e.target.value;
+    if (spaceInput) spaceInput.value = spacing;
+    document.documentElement.style.setProperty('--spacing', spacing);
+    stateManager.set('spacing', parseFloat(spacing));
+  });
+}
+
+if (widthSlider) {
+  widthSlider.addEventListener('input', (e) => {
+    const width = e.target.value;
+    if (widthInput) widthInput.value = width;
+    document.documentElement.style.setProperty('--container-width', width + '%');
+    stateManager.set('containerWidth', parseInt(width));
+  });
+}
+
+// 数值输入框事件监听，确保与滑块同步
+if (fontInput) {
+  fontInput.addEventListener('input', (e) => {
+    const size = parseInt(e.target.value);
+    if (isNaN(size) || size < 12 || size > 28) return;
+    if (fontSlider) fontSlider.value = size;
+    document.documentElement.style.setProperty('--font-size', size + 'px');
+    stateManager.set('fontSize', size);
+  });
+}
+
+if (spaceInput) {
+  spaceInput.addEventListener('input', (e) => {
+    const spacing = parseFloat(e.target.value);
+    if (isNaN(spacing) || spacing < 0.5 || spacing > 3) return;
+    if (spaceSlider) spaceSlider.value = spacing;
+    document.documentElement.style.setProperty('--spacing', spacing);
+    stateManager.set('spacing', spacing);
+  });
+}
+
+if (widthInput) {
+  widthInput.addEventListener('input', (e) => {
+    const width = parseInt(e.target.value);
+    if (isNaN(width) || width < 50 || width > 100) return;
+    if (widthSlider) widthSlider.value = width;
+    document.documentElement.style.setProperty('--container-width', width + '%');
+    stateManager.set('containerWidth', width);
+  });
+}
+
+if (posInput) {
+  posInput.addEventListener('input', (e) => {
+    const percent = parseFloat(e.target.value);
+    if (isNaN(percent) || percent < 0 || percent > 100) return;
+    if (positionSlider) positionSlider.value = percent;
+    // goToPercent 由章节页面定义，使用 typeof 检查避免索引页面报错
+    if (typeof goToPercent === 'function') {
+      if (typeof isUpdatingPositionFromScroll !== 'undefined') {
+        isUpdatingPositionFromScroll = true;
+      }
+      goToPercent(percent);
+      if (typeof isUpdatingPositionFromScroll !== 'undefined') {
+        setTimeout(() => { isUpdatingPositionFromScroll = false; }, 150);
+      }
+    }
+    if (saveReadingProgress) {
+      stateManager.set('panelScrollPercent', percent);
+    }
+  });
+}
+
+if (ctrlToggle) {
+  ctrlToggle.addEventListener('click', (e) => {
+    e.stopPropagation();
+    ctrlPanelOpen = !ctrlPanelOpen;
+    stateManager.set('ctrlPanelOpen', ctrlPanelOpen);
+    syncStateToUI();
+  });
+}
+
+// 点击面板外自动关闭
+document.addEventListener('click', (e) => {
+  if (ctrlPanelOpen && ctrlPanel && !ctrlPanel.contains(e.target) && e.target !== ctrlToggle) {
+    ctrlPanelOpen = false;
+    stateManager.set('ctrlPanelOpen', false);
+    syncStateToUI();
+  }
+});
+
+if (resetSettings) {
+  resetSettings.addEventListener('click', () => {
+    if (confirm('Reset all settings to default?')) {
+      stateManager.reset();
+      location.reload();
+    }
+  });
+}
+
+if (toggleSaveProgress) {
+  toggleSaveProgress.addEventListener('click', () => {
+    saveReadingProgress = !saveReadingProgress;
+    stateManager.set('saveReadingProgress', saveReadingProgress);
+    syncStateToUI();
+  });
+}
+
+if (scrollTopBtn) {
+  scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+}
+
+window.addEventListener('scroll', () => {
+  if (scrollTopBtn) {
+    scrollTopBtn.classList.toggle('show', window.scrollY > 300);
+  }
+  if (saveReadingProgress) {
+    if (scrollSaveTimer) clearTimeout(scrollSaveTimer);
+    scrollSaveTimer = setTimeout(() => {
+      stateManager.set('scrollTop', Math.round(window.scrollY));
+    }, 200);
+  }
+});
+
+window.addEventListener('beforeunload', () => {
+  stateManager.save();
+});
+
+// ========== 唯一的 syncStateToUI 函数（覆盖所有控件，null-safe） ==========
+function syncStateToUI() {
+  const state = stateManager.getAll();
+
+  // 确保 saveReadingProgress 始终从 state 中同步到全局变量
+  window.saveReadingProgress = state.saveReadingProgress;
+  saveReadingProgress = window.saveReadingProgress;
+
+  // 同步面板展开状态
+  if (ctrlPanel) {
+    ctrlPanel.classList.toggle('open', state.ctrlPanelOpen);
+  }
+  if (ctrlToggle) {
+    ctrlToggle.classList.toggle('active', state.ctrlPanelOpen);
+  }
+
+  // 同步滑块和输入值
+  if (fontSlider) {
+    fontSlider.value = state.fontSize;
+    if (fontInput) fontInput.value = state.fontSize;
+    document.documentElement.style.setProperty('--font-size', state.fontSize + 'px');
+  }
+
+  if (spaceSlider) {
+    spaceSlider.value = state.spacing;
+    if (spaceInput) spaceInput.value = state.spacing;
+    document.documentElement.style.setProperty('--spacing', state.spacing);
+  }
+
+  if (widthSlider) {
+    widthSlider.value = state.containerWidth;
+    if (widthInput) widthInput.value = state.containerWidth;
+    document.documentElement.style.setProperty('--container-width', state.containerWidth + '%');
+  }
+
+  if (positionSlider) {
+    positionSlider.value = state.panelScrollPercent;
+    if (posInput) posInput.value = parseFloat(state.panelScrollPercent).toFixed(2);
+  }
+
+  // 同步开关滑块（使用 .on class）
+  if (toggleSync) {
+    toggleSync.classList.toggle('on', state.syncMode);
+  }
+
+  if (togglePrimaryDoc) {
+    togglePrimaryDoc.classList.toggle('on', state.primaryDocIdx === 0);
+    if (primaryLabel) primaryLabel.textContent = state.primaryDocIdx === 0 ? 'Primary A' : 'Primary B';
+  }
+
+  if (toggleOrientation) {
+    toggleOrientation.classList.toggle('on', state.orientation === 'vertical');
+    if (layoutLabel) layoutLabel.textContent = state.orientation === 'vertical' ? 'Layout V' : 'Layout H';
+  }
+
+  if (toggleLanguage) {
+    toggleLanguage.classList.toggle('on', state.currentLanguage === 'en');
+    if (langLabel) langLabel.textContent = state.currentLanguage === 'cn' ? 'Chinese' : 'English';
+  }
+
+  // 同步主题（用开关表示暗色/亮色）
+  if (state.isDarkTheme) {
+    document.documentElement.classList.remove('light-theme');
+  } else {
+    document.documentElement.classList.add('light-theme');
+  }
+  if (toggleTheme) {
+    toggleTheme.classList.toggle('on', state.isDarkTheme);
+  }
+
+  // 同步阅读进度保存设置
+  if (toggleSaveProgress) {
+    toggleSaveProgress.classList.toggle('on', state.saveReadingProgress);
+  }
+
+  // 同步搜索框
+  if (searchInput) {
+    searchInput.value = state.searchQuery || '';
+  }
+
+  // 同步点击行为选择器
+  if (clickActionSel) {
+    clickActionSel.value = state.clickAction || 'swap';
+  }
+}
+
+// 初始同步UI
+syncStateToUI();
+
+      // 从内联 JSON 加载章节数据
+const pairs = [["    “I’m terribly sorry to bother you so early, Senpai Akanemoto.”", ""], ["    “Oh, don’t worry about that… it’s just…”", ""], ["    The next morning, Aoi Akamoto, vice‑president of the piano club, was summoned to the student council room at first light. As she looked at Elisa, she shifted uneasily, her shoulders curling in on themselves.", ""], ["    Though she, too, had been used—by Nonoha, or rather, by her henchmen—she had nonetheless pinned the false accusation on Elisa and Ayano in order to protect the piano club. Now that the student council meeting was over and the club’s survival provisionally secured, all she could feel was guilt.", ""], ["    “Um… I’d like to apologize to you again, Kujō‑san. At the council meeting, I almost accused you of something you didn’t do.”", ""], ["    Gazing at Aoi as she bowed deeply in apology, Elisa held her gaze for a moment before replying.", ""], ["    “As for that matter, let’s consider it settled now that we’ve helped catch the person who instigated you. And I, though I meant to expose the plot, ended up pressuring you as well. I’m truly sorry.”", ""], ["    “Oh, no, it’s… really, I was the one who started all this…”", ""], ["    At Elisa’s apology, Aoi grew even more flustered. Seeing this, Masachika thought that if things went on like this, they’d end up in a cycle of mutual apologies, so he stepped in between them.", ""], ["    “Well then, time’s short—let’s get started. Could you take a look at this student roster and point out the girl who seems to have been behind Senpai Akanemoto?”", ""], ["    Faced with the thick volume of the high school division’s entire student register spread out on the table, Aoi hesitated, a hint of trepidation crossing her face. Then, she glanced up at Masachika, her voice small.", ""], ["    “Um… like I said yesterday, I only met that person once… I don’t remember their face very well. Besides, they told me that if I followed their instructions, I’d be allowed into the piano club, but as soon as I did, they just pretended it never happened…”", ""], ["    Thinking back to the mysterious girl who had vanished without a trace after that single encounter, Aoi managed a wry smile at how easily she’d been fooled.", ""], ["    “Even so, aside from the eight perpetrators, you’re the only one who’s had any contact with that girl… Even if you just think, ‘This person looks familiar?’—we’ll have to go through them one by one.”", ""], ["    “Ah, I see… Well, I’ll take a look… But don’t get your hopes up too much, okay?”", ""], ["    With that warning, Aoi picked up the roster and began carefully comparing the faces in the photos. Masachika caught her eye out of the corner of his eye, then turned to the person sitting across from her—Ayame, whose curly hair seemed more lively than usual, perhaps because she’d been called in so early.", ""], ["    “The Discipline Committee, under Senpai Moreka’s command, has already begun their investigation, hasn’t it, Murasaki‑senpai?”", ""], ["    “It’s Ayame!”", ""], ["    As always, she delivered her standard retort, then answered with a sigh.", ""], ["    “We identified the eight perpetrators yesterday, and based on their testimonies, we’ve narrowed down the suspects behind the scenes. Right now, we’re splitting up to check each of those candidates.”", ""], ["    “Quick work…”", ""], ["    Hikari and Ayano are also helping with that investigation. However, since the eight perpetrators belong to the radical faction supporting Hikari, Masachika and Elisa decided not to join them, opting instead to seek Aoi’s cooperation for an independent probe—a justification that was only half sincere.", ""], ["    In truth, Masachika and Elisa were acting on their own to track down the mysterious girl before anyone else. Their goal was to secure her promise, on condition of no prosecution, that she would never again assist Nonoha.", ""], ["    (If they pressed charges, they might follow the trail all the way to uncovering that Nonoha herself was the real mastermind… then again, it’s doubtful Nonoha would let someone who’s been her pawn hold onto such crucial evidence.)", ""], ["    Still, for Masachika, who had no interest in seeing Nonoha’s betrayal exposed, neither pressing charges against the girl nor letting her fall into someone else’s hands was an outcome he could welcome.", ""], ["    For the same reason, he’d hoped to keep outsiders out of this investigation as much as possible—but unable to reveal his true motives, when Ayame suggested, “Let’s cross‑check Akanemoto‑san’s information with the eight perpetrators’,” he couldn’t refuse. Of course, by the time he learned Ayame was coming, he’d already made some arrangements.", ""], ["    “By the way… why’s Yūshō‑kun here?”", ""], ["    Ayame tilted her head slightly as she looked at the “backup” Masachika had called in—Yūshō. He, in turn, swept his bangs aside with a flourish and replied,", ""], ["    “Why? As the president of the piano club, isn’t it only natural that I want to catch those who mean harm to the club, Ayame‑onee?”", ""], ["    “…When did you become so sensible, Yūshō‑kun?”", ""], ["    Indeed, whenever Ayame said she was coming, Yūshō would show up without fail. By bringing him along, they could naturally split up and proceed, with Ayame and Yūshō investigating together while Masachika and Elisa worked independently.", ""], ["    Thirty minutes later, having skimmed through all the photos, Aoi raised her head, clearly lacking confidence.", ""], ["    “All right, I’ve picked out the ones that seem even remotely similar…”", ""], ["    “Thank you. How many are there?”", ""], ["    “Twelve in total.”", ""], ["    Elisa snapped photos of each of Aoi’s selections with her phone, confirming the images as she answered Masachika’s question.", ""], ["    “Which ones are they?”", ""], ["    “Ah… these ones.”", ""], ["    Ayame leaned in to look at Elisa’s phone, resting a hand on her chin as if pondering.", ""], ["    “Hmm… nine of the names we’ve identified are among these.”", ""], ["    “Ah, so it really does seem unlikely that the mastermind is a single person after all.”", ""], ["    “Indeed. It’s rare for testimonies to line up so neatly.”", ""], ["    “For safety’s sake, could you tell me which nine they are?”", ""], ["    “Of course. Please.”", ""], ["    After exchanging information, Masachika suggested in as casual a tone as he could muster:", ""], ["    “Too many people going together might make our target wary, so let’s split into two teams.”", ""], ["    “That sounds good. Oh, will Kujō‑senpai be working with anyone from the Discipline Committee…?”", ""], ["    Elisa asked right away, and Ayame shook her head.", ""], ["    “No. We’ve already shared that info with Onee-sama and the other committee members, so there’s no need to meet up specifically.”", ""], ["    “Then could Kujō‑senpai team up with Kujō… Yūshō‑kun?”", ""], ["    “Sure, that works. Let’s go, Yūshō‑kun.”", ""], ["    Masachika gave himself a mental thumbs‑up at Ayame’s quick agreement. Yet at that moment, Yūshō did something unexpected. He let out a soft laugh, swept his bangs aside, and, for reasons unknown, reached out toward Aoi.", ""], ["    “So, will you help us with the investigation, Vice‑President?”", ""], ["    “Huh? No way.”", ""], ["    He was shot down instantly. Yūshō’s lips twitched, and he froze. Ayame shot him a look of exasperation, then turned on her heel without a word.", ""], ["    “All right, before homeroom starts, let’s go check out a few of them.”", ""], ["    “But… how are we supposed to tell who the culprit is without the vice‑president, who’s actually seen them?”", ""], ["    “You can probably tell who’s got something to hide just by watching their reaction.”", ""], ["    “Ayame‑onee might be able to, but unless they’re really obvious… ordinary people…”", ""], ["    “Stop stalling and let’s go.”", ""], ["    “Right.”", ""], ["    Watching Yūshō leave the student council room, hurried along by Ayame, Masachika muttered under his breath,", ""], ["    “What makes him think he can just ask her out like that?”", ""], ["    “Who knows? Probably thinks any girl will say yes as long as he asks.”", ""], ["    “…Akanemoto‑senpai sure put Kujō in his place.”", ""], ["    “Of course! He doesn’t have a single redeeming quality.”", ""], ["    “Haha…”", ""], ["    Considering what he’d heard about Aoi’s situation, it was hardly surprising, but still, to be told so bluntly left Masachika feeling a flicker of sympathy for Yūshō—though not exactly overwhelming.", ""], ["    “Well, anyway… twelve names. There might be students absent today too, so we won’t finish in a day.”", ""], ["    “We’ll have to spread it out over several days, going in order… For starters, should we tackle the second years, since they’re most likely?”", ""], ["    “Hmm, grades are easy enough to fake with a different tie, so they’re not very reliable… maybe we should start with the smaller grades?”", ""], ["    “True. Then let’s begin with the first years. Is that okay with you, Akanemoto‑senpai?”", ""], ["    “Sure, I’m fine…”", ""], ["    After this exchange, Masachika, Elisa, and Aoi decided to check the suspects one by one.", ""], ["    ◇", ""], ["    “Excuse me for interrupting, but could I have a quick word?”", ""], ["    “Hm? Are you looking for… oh, aren’t you Kujō‑san?”", ""], ["    “That’s right. Um… I was wondering, when it comes to people with great makeup skills, do you have anyone in mind?”", ""], ["    “People with great makeup skills…?”", ""], ["    First stop: a first year, Class A, who happened to be walking down the hallway. She looked puzzled by Elisa’s sudden question. Still, the question itself was meaningful.", ""], ["    According to Aoi’s testimony, the mysterious girl wore elaborate makeup—something rare in this school, where teachers generally prefer understated looks. That makeup was probably part of her disguise, but it’s hard to imagine her asking someone else to do it. So it’s safe to assume she’s skilled at applying her own makeup… Though they couldn’t exactly ask her, “We’re wondering if you’re the culprit,” they framed it as a casual inquiry.", ""], ["    (Even so, if she really is the culprit, she should react when she sees Akanemoto‑senpai…)", ""], ["    Masachika kept that in mind, peering closely at the girl’s response from behind Elisa. But even when she spotted Masachika and Aoi, she showed no suspicious signs. After a moment of serious thought in response to what was, for all practical purposes, a first meeting, she named three people.", ""], ["    “Understood. Thank you very much.”", ""], ["    “You’re welcome… Are you interested in makeup, Kujō‑san? You’re so beautiful already, you hardly need it.”", ""], ["    “Oh no, not me… Anyway, thank you.”", ""], ["    “My pleasure—glad I could help.”", ""], ["    She smiled, bowed politely, and walked away.", ""], ["    “…What a kind person she is.”", ""], ["    “That’s right. So… Aniki Hyakumoto, what do you think?”", ""], ["    At Elisa’s question, Hiyori slowly shook her head.", ""], ["    “…I don’t think so. Her way of speaking and her voice are completely different… And the female student I saw seemed generally much more slender.”", ""], ["    “So it seems she’s not the one… Still, when she saw us, she didn’t look away or glance around nervously—there was no unusual reaction at all.”", ""], ["    “Masachika-kun, what about those three people with great makeup skills we just found out about?”", ""], ["    “For now, let’s jot down their names and start checking by looking at their photos. After all, there were still eleven people left to screen…”", ""], ["    Masachika felt a touch of gloom at how long the investigation would take, but in the end, they wouldn’t have to check all eleven after all.", ""], ["    The reason was that though Hiyori had picked out candidates just from bust‑length photos, once they met the actual people, several stood out as having noticeably different builds or bearing little resemblance to their pictures. Some looked plumper than in their photos, others had acne that even makeup couldn’t easily hide… and so on. As a result, out of the twelve candidates, the three first‑year students were quickly ruled out. One of the remaining two was eliminated without even needing to speak to her, and fifteen minutes before morning homeroom began, the screening of the first‑year class was already over.", ""], ["    “It ended faster than I expected… Next, by numbers, it should be the third years, but…”", ""], ["    “Yeah. Shall we check during lunch break?”", ""], ["    “No, during lunch everyone leaves the classroom, and who knows where they’ll go… It’d be better to use the ten‑minute breaks between classes for the investigation too. Of course, not every single period…”", ""], ["    Masachika cautiously glanced at Elisa and Hiyori’s expressions; both nodded in agreement, and they decided to make use of the ten‑minute break between second and third periods as well.", ""], ["    “In that case, considering travel time, it might be better to head to the second year first. After all, the second year was our main suspect group to begin with.”", ""], ["    “That’s true, that works too.”", ""], ["    “I’m fine with it… But then, shall we go now? We’ve got about thirteen minutes left.”", ""], ["    Masachika and Elisa also agreed with Hiyori’s suggestion, and the three hurried to the floor where the second‑year classrooms were clustered. Just then—", ""], ["    “Oh my, oh my? Isn’t this little Elisa and little Hisase? What are you doing here~?”", ""], ["    They ran into Maria on the stairs.", ""], ["    “Good morning, Masha‑sister. Nothing much—about yesterday’s student council meeting, we’re looking for someone.”", ""], ["    With little time to spare, Masachika quickly explained that much and tried to slip away… but there was no escaping Maria.", ""], ["    “Looking for someone? Could it be someone from the second year?”", ""], ["    “Um, sort of…”", ""], ["    “Then I might be able to help~. Which one exactly?”", ""], ["    “Huh?”", ""], ["    Taken aback by this unexpected offer, Masachika fell silent for a moment and unconsciously looked at Elisa. Elisa, slightly puzzled herself, held up her phone for Maria to see. Maria glanced at the roster photo on the screen and nodded.", ""], ["    “Oh, Uto Ai‑san, is it? By chance, she’s a friend of mine. Should I introduce you?”", ""], ["    “Eh, really?”", ""], ["    Elisa’s eyes widened in surprise. Masachika felt the same way; if that was the case, there was no reason to refuse the assistance.", ""], ["    “No, no need to introduce us… Just let us watch from behind while you talk to her.”", ""], ["    “Hm? That’s it?”", ""], ["    “Yes, we just want to confirm her appearance and voice.”", ""], ["    “I see… I don’t quite get it, but okay. Then come along?”", ""], ["    After exchanging glances with Elisa and Hiyori, Masachika and the others followed Maria as she led the way. She walked straight into another class’s room and greeted the target girl, who was chatting with her classmates.", ""], ["    “Uto Ai‑san, good morning~♪”", ""], ["    “Huh? Eh~ It’s Masha! Morning~ morning~ Why are you here so early?”", ""], ["    The two naturally took each other’s hands and exchanged warm greetings. At that moment, the girl noticed the trio standing behind Maria and blinked.", ""], ["    “Huh, who are those three over there? Your sister and her partner…?”", ""], ["    “Oh, don’t mind them~ They’re just visiting.”", ""], ["    “Visiting what…?”", ""], ["    She chuckled, but perhaps she was used to Maria’s occasional odd remarks and didn’t think much of it, turning her attention back to Maria. After a few more casual words, Maria broke into a charming smile.", ""], ["    “Thanks for chatting with me~ It’s been ages since I last spoke to Uto Ai‑san—I’m so happy♪”", ""], ["    “Ah, is that so? Thanks.”", ""], ["    “Mm, bye then~”", ""], ["    Maria waved goodbye with both hands, and the girl smiled and waved back. Back in the hallway, Maria tilted her head and looked at Masachika.", ""], ["    “Is that enough?”", ""], ["    “Yeah, more than enough… Aniki Hyakumoto, what do you think?”", ""], ["    At Masachika’s confirmation, Hiyori shook her head, looking troubled.", ""], ["    “I don’t think so. Her hair was遮着 in the photo, so it was hard to tell, but the person I saw didn’t have cheeks as wide as this.”", ""], ["    “I see… Then let’s move on to the next one.”", ""], ["    “Another one~? Who is it?”", ""], ["    “Um, this one…”", ""], ["    Elisa handed over her phone again, and Maria nodded once more.", ""], ["    “Oh, she’s a friend of mine. This way.”", ""], ["    “Eh—eh—?!?”", ""], ["    “No way.”", ""], ["    Leaving the trio astonished, Maria breezed into the next classroom, scanned the room, asked someone nearby something, and came back almost immediately.", ""], ["    “Sorry~ She doesn’t seem to be here yet.”", ""], ["    “Oh, no, that’s perfectly fine…”", ""], ["    “I’ll introduce her later. So, anyone else?”", ""], ["    “Um, this one…”", ""], ["    Elisa passed the phone, and Maria nodded again.", ""], ["    “Mm, she’s a friend of mine~”", ""], ["    “Come on, Masha‑sister, do you have too many friends or what?!”", ""], ["    “Do I~? Well, I eat lunch in the cafeteria with strangers once a week, maybe that’s part of it too.”", ""], ["    “The embodiment of social skills…!!”", ""], ["    Hearing Maria casually mention her tale of being a social butterfly, Masachika felt a shiver run down his spine. Even Elisa, who apparently hadn’t known about this, stared at her sister in astonishment… but it was still too early to be surprised. Later, Maria looked at the fourth person’s photo and said, “Hmm, I don’t know this one~,” which actually relieved Masachika and the others: “So there are limits after all…” However, undaunted, Maria went straight up to the first‑time‑meeting girl and, after just two or three minutes of conversation, they were already on familiar terms.", ""], ["    “A social‑skills monster…”", ""], ["    “…”", ""], ["    “She’s really amazing, your sister.”", ""], ["    Just minutes earlier, the woman Maria had greeted as a “first‑time meeting” was now chattering happily with her. Watching from behind, Masachika and the others almost forgot their original purpose, overcome only by pure admiration.", ""], ["    And so, with Maria as an unexpectedly reliable ally, Masachika and the others managed to meet all five second‑year candidates during the morning and lunch break. The problem was that, by then, all eight people they’d checked turned out not to be the target.", ""], ["    “That leaves four third‑year students… At this pace, we should be able to finish up during the afternoon break.”", ""], ["    “What if we still haven’t found them by then?”", ""], ["    “Then… we’ll just have to call a temporary strategy meeting…”", ""], ["    And so, despite a vague sense of foreboding, the four decided to visit the third‑year classrooms during the afternoon break. There, Maria’s endless circle of acquaintances showed itself once again: of the four remaining candidates, they first sought out a girl said to be one of Maria’s friends, but—", ""], ["    “Wow~ Long time no see~♪ Takadoko‑senpai.”", ""], ["    “Huh? Maria‑kun? And your sister, and…”", ""], ["    The girl Maria greeted turned her gaze to the trio behind her… and let out a little gasp.", ""], ["    “So you’re looking for that幕后黑手?”", ""], ["    “!? ”", ""], ["    “Ah, so that’s it, huh.”", ""], ["    Seeing Elisa’s unmistakable reaction, the girl laughed. There was no pretending nothing was happening, so Masachika stepped forward and joined Maria.", ""], ["    “Sorry to interrupt. I’m Hisase, the student council’s administrative officer. Has some kind of rumor already spread about this?”", ""], ["    “Huh? Um, news of yesterday’s student council meeting got around ages ago, and there’s even talk that the disciplinary committee and the duo of Suo‑kun are tracking down the幕后黑手…”", ""], ["    “I see.”", ""], ["    It seemed the other team, acting on its own, had stopped—or perhaps could no longer—keeping its purpose secret.", ""], ["    (Then again, if you drag the 实行犯 around asking questions, someone’s bound to catch on… No, maybe…)", ""], ["    Perhaps Yuki had deliberately gone public with her investigation to prove her innocence. Thinking it over, that possibility seemed all the more likely.", ""], ["    “Huh? So does that mean I’m also under suspicion?”", ""], ["    Seeing the other party point to her own face with amused curiosity, without the slightest hint of displeasure, Masachika confessed:", ""], ["    “Sorry, for now we’re just逐一排查 students who resemble that幕后黑手…”", ""], ["    “Wow, no way. Eh~ What should I do? Should I start talking about alibis or something?”", ""], ["    Still showing not a trace of negativity, the girl scratched her head and laughed. Masachika looked at Hiyori and gave her a subtle signal. Hiyori hesitated for a moment, then shook her head very lightly.", ""], ["    (No… But if the culprit can really act so naturally, then they’re quite the actor.)", ""], ["    Thinking this, Masachika decided to take the opportunity to ask this cheerful senior a few more questions.", ""], ["    “May I ask, specifically, what kinds of rumors have been circulating about yesterday’s student council meeting?”", ""], ["    “Huh? Like… um, something about someone trying to discredit the student council members by tampering with the vote results? That the幕后黑手 behind those students is on the run, and they’re hunting for the culprit… things like that?”", ""], ["    “Could you tell me a bit more detail?”", ""], ["    “More detail? Hmm… Oh, right, right. I heard the students who got caught were targeting Kujō‑kun over there, and they did it to help Suo‑kun get elected? I think I’ve heard that too.”", ""], ["    “…What do you think of such rumors?”", ""], ["    “As for me? Well… sometimes狂热 supporters do lose control, you know?”", ""], ["    “But there are also rumors saying that the one inciting those supporters is actually Suo Yuki?”", ""], ["    “Huh? No, no, no—there’s no way that’s true, is there~? Is there really such a thing?”", ""], ["    The female student brushed off Masachika’s conspiracy‑like theory—still just a rumor in the making—with a laugh.", ""], ["    “I don’t know much about it either, but Suo‑san doesn’t seem like the type to pull something sneaky. If she really were the mastermind, why would she team up with the discipline committee to hunt down the culprit? Besides, as her former partner, aren’t you the one who’d know best?”", ""], ["    “…Well, I suppose that’s true.”", ""], ["    Masachika let out a light chuckle, and the girl turned her gaze to Elisa.", ""], ["    “Well, looks like you’ve got your work cut out for you… Do your best. Personally, I’m rooting for Kujou‑chan.”", ""], ["    “Eh? Ah, thank you… But why?”", ""], ["    “Hmm? Well… You just seem like you’re trying so hard. Being able to go head‑to‑head with that Suo‑chan is impressive enough on its own~ Even though I’ll be graduating next April, so I can’t even vote.”", ""], ["    “…No, thank you very much. That really gives me a boost.”", ""], ["    “Mm, do your best now~… Oh, did I just wrap things up on my own? Is that okay?”", ""], ["    She hadn’t been obliged to keep up the chat, yet she’d gone out of her way to consider their feelings. Masachika smiled and bowed his head in sincere gratitude.", ""], ["    “No, that’s more than enough. Thank you for the valuable information.”", ""], ["    “Sorry to have taken up your time. Thanks so much.”", ""], ["    “Thanks to you~ Takatsu‑senpai. Let’s talk again sometime~”", ""], ["    “Mm, bye‑bye.”", ""], ["    After bidding farewell to the cheerful senior who waved them off, Masachika and the others nodded politely and left the third‑year D class room.", ""], ["    “…What a wonderful senior. She even managed to dig up quite a bit of intel.”", ""], ["    “Yeah.”", ""], ["    “Right~? I really like Takatsu‑senpai too♡”", ""], ["    Maria said this without a hint of gloom, and even Masachika found himself relaxing his cheeks. Just then, Maria seemed to remember something, her expression growing uneasy as she shifted her gaze, then beckoned Masachika over with a gentle wave.", ""], ["    “What’s wrong?”", ""], ["    “Ah, come here for a sec…”", ""], ["    “?”", ""], ["    He stepped a little ways off, and Maria tiptoed slightly, striking a conspiratorial pose as she whispered in his ear:", ""], ["    “(Even if I say ‘like,’ it’s not the same kind of ‘like’ as when I like Sa‑kun, okay?)”", ""], ["    “!?”", ""], ["    “(My ‘like’ for Sa‑kun is a special, super‑duper ‘like.’ Right?)”", ""], ["    Caught off guard by those serious words—words that could melt his brain—Masachika couldn’t suppress the rush of blood to his face. He almost thought he was going to die right there.", ""], ["    “Hey, what are you two doing?”", ""], ["    At that moment, Elisa approached, frowning. She shot a suspicious glance at her sister, who had quickly put some distance between them, then locked her sharp eyes on Masachika, whose face was bright red.", ""], ["    “What? What were you just doing?”", ""], ["    “N-no, nothing…”", ""], ["    The shock was so great he couldn’t think of a clever excuse on the spot. But Maria, ever the picture of composure, stepped in with her usual smile.", ""], ["    “Oh, nothing important. I was just telling her that even if someone’s a nice senior, she shouldn’t get distracted, okay? Takatsu‑senpai has a boyfriend.”", ""], ["    “Is that all?… You didn’t need to whisper about that.”", ""], ["    “Eh~? I figure a guy’s romantic feelings are best kept pretty quiet, don’t you think~…”", ""], ["    “No, please don’t talk about ‘romantic feelings’… When I said ‘nice senior,’ I didn’t mean anything like that…”", ""], ["    “You too—why are you blushing so much…?”", ""], ["    Watching Masachika fan his face with his hand, Elisa gave him a look that was half exasperated, half skeptical. Maria, meanwhile, puffed out her chest triumphantly.", ""], ["    “See! For guys, talking about who they like is seriously embarrassing!”", ""], ["    “…Is that so?”", ""], ["    “…Well, yeah, it’s not exactly the kind of topic you want an opposite‑sex person bringing up.”", ""], ["    “Hmph~ Mm.”", ""], ["    After hearing Maria and Masachika’s explanations, Elisa reluctantly seemed to accept it. Behind her, Hiyori was watching them with an unreadable expression, as if she’d seen right through everything. Masachika cleared his throat and walked over to her.", ""], ["    “Sorry. So, what about that senior earlier? The one named Tsukamoto.”", ""], ["    Hiyori hesitated for a few seconds when Masachika asked, then closed her eyes, let out a little snort, and answered with a complicated look on her face:", ""], ["    “No… I don’t think so. The face shape and build are somewhat similar, but the vibe is totally different…”", ""], ["    “I see. Still, from how the conversation went, I don’t think it was her either.”", ""], ["    “Mm…”", ""], ["    Masachika turned to Elisa, a mischievous grin tugging at his lips.", ""], ["    “Not bad, Elisa. That senior just now was really rooting for you.”", ""], ["    Facing Masachika’s slightly teasing remark, Elisa, still wearing a trace of displeasure, looked upward and replied:", ""], ["    “Yeah, I guess… Somehow, even with someone I don’t know at all—no, especially because they’re a complete stranger—I feel even more motivated to do my best when I get their support.”", ""], ["    At Elisa’s candid reaction, Masachika’s eyes widened for a moment before his smile softened.", ""], ["    “…Yeah.”", ""], ["    Then he turned to Hiyori and continued:", ""], ["    “So now there are only three left… Tsukamoto‑senpai, we’ll count on you for the rest.”", ""], ["    “Ah, mm. Understood…”", ""], ["    Buoyed by the senior’s encouragement, the group rallied and resumed their investigation… and yet.", ""], ["    “…I never imagined we’d end up eliminating the last three without even needing to talk to them.”", ""], ["    Faced with such an anticlimactic conclusion, Masachika couldn’t help but mutter under his breath.", ""], ["    “Uh, sorry…”", ""], ["    “No, Tsukamoto‑senpai isn’t to blame.”", ""], ["    Indeed, the sense of letdown was all the sharper because they’d started out so full of energy. But with Hiyori declaring “That one’s definitely not it” the moment she laid eyes on them, there was really nothing to be done. And the reasons were easy enough for Masachika, standing right there, to imagine: one was toweringly tall, another had deeply tanned skin, and the third was… rather on the plump side overall.", ""], ["    In the end, after screening twelve candidates, not a single student had made Hiyori think, “This is the one!” nor had any raised Masachika’s suspicions. Fortunately, neither Sumire nor Hikari had reported catching the culprit either, suggesting their investigation had hit a dead end as well.", ""], ["    “Really, I’m sorry…”", ""], ["    “No, no, it can’t be helped. Relying on memory to find someone you’ve only seen once is never going to go smoothly—we knew that coming in.”", ""], ["    And it was the truth. In fact, Masachika had figured there was a seventy‑percent chance they’d come up empty.", ""], ["    “What should we do…? Should we go back to the student council room after school and check the photos one more time?”", ""], ["    “Mm… Before that, let’s pay a visit to the drama club, the one we mentioned when we were asking first‑years.”", ""], ["    It was the answer they’d gotten when they’d asked, “Do you know any students good at makeup?”—“Why not try the drama club?” Though they hadn’t specifically sought it out, the suggestion had been so convincing that it had stuck with Masachika.", ""], ["    “I know the drama club’s president. I’d like to ask her to spare a little time before practice starts…”", ""], ["    “…Understood. We’ll leave it to you.”", ""], ["    “Will Tsukamoto‑senpai be joining us too?”", ""], ["    “Ah, mm. Sure.”", ""], ["    “Thank you.”", ""], ["    “Am I going too~?”", ""], ["    “Ah, no, Marsha‑sister, you decide…”", ""], ["    “Hmph, shutting me out?”", ""], ["    “Eh!? No, that’s not what I meant… So, will you come along?”", ""], ["    “Mm!”", ""], ["    For some reason brimming with joy, Maria’s cheeks instantly transformed into a beaming smile. Masachika and Elisa exchanged a wry glance.", ""], ["    And so, after coordinating with the drama club president beforehand, the four of them headed to the auditorium—their meeting place—after school.", ""], ["    “All right, gather round!”", ""], ["    “““““Yes!!”””””", ""], ["    At the president’s command, about twenty club members quickly formed a circle, hands clasped behind their backs, standing at attention.", ""], ["    As Masachika watched from backstage—a scene far more sporty than he’d expected—the president turned to them and said:", ""], ["    “Before we start practice, we’ve got a few guests today.”", ""], ["    “““““?”””””", ""], ["    The members fell silent, but their expressions were all one of surprise. At the president’s nod, Masachika and the others stepped onto the stage.", ""], ["    ““““Excuse us””””", ""], ["    The quartet’s voices drew the members’ gazes…", ""], ["    (Hmm?!)", ""], ["    In that instant, Masachika saw it.", ""], ["    One of the female members, who had been looking this way, suddenly whipped her head away.", ""], ["    “Sorry to interrupt your practice, but we’ve got a quick question. Would it be possible to take just a few minutes of your time?”", ""], ["    “No problem. But only five minutes.”", ""], ["    “Thank you so much. That’ll be plenty.”", ""], ["    From the glance he exchanged with Elisa and Hiyori, Masachika knew they’d noticed too. Maria? She seemed completely oblivious, but let’s set her aside for now.", ""], ["    (To react like that the moment she saw us… Could it be she doesn’t want Tsukamoto‑senpai to see her face…? Either way, it’s way too suspicious.)", ""], ["    Masachika moved toward the girl who’d turned away, keeping his expression as neutral as possible. At the same time, he confirmed with Hiyori via eye contact, and she nodded gravely.", ""], ["    (So her build isn’t that far off… Could it really be her?)", ""], ["    Masachika stayed tight‑lipped, fully on alert. As he stared ahead, the girl’s eyes landed on Elisa—", ""], ["    “Ah—her face is amazing!”", ""], ["    she blurted out, then her legs went weak and she scuttled backward. Masachika and Elisa just stood there, stunned.", ""], ["    “Uh, um…”", ""], ["    “Mm—her voice is—so—so—lovely—! Oh no, oh no—too much power—!”", ""], ["    She babbled her thoughts at breakneck speed, all the while trying to use the other club members as shields. By this point, Masachika had already understood why she kept turning away. Once he did, his gaze grew… somewhat resigned. Glancing around, he saw that the other drama club members wore similar expressions, quietly watching how things unfolded.", ""], ["    “Um… you’re…?”", ""], ["    Confused, Elisa tried to ask her name. But faced with that question, the female club member’s eyes widened, her face crumpled, and she cried out:", ""], ["    “I’m a fan—ahhhhh!!”", ""], ["    “A… fan?”", ""], ["    “That’s right! I’m so sorry—ahhhhh! At yesterday’s student council meeting, you were so handsome—I was so moved—ahhhhh!!”", ""], ["    “Ah… t-thank you?”", ""], ["    “Ughhhh—your face is so—cute—so beautiful—ahhhhh!!”", ""], ["    Completely overcome, she poured out her overflowing emotions in a voice choked with tears. Elisa looked at Masachika, utterly at a loss. But even he was at a loss.", ""], ["    “Well… why don’t we start with a handshake?”", ""], ["    “What are you talking about? I’m not a celebrity—”", ""], ["    “Really? You’d really do that?”", ""], ["    “Ah, so you really wanted one…”", ""], ["    The female club member suddenly seemed to regain her strength, springing to her feet. Elisa hesitantly extended her right hand. The girl took it, almost cradling it in both hands, then lifted her head in a burst of emotion.", ""], ["    “Thank you so much! I’ll support you! I’ll definitely vote for you next year!!”", ""], ["    “Ah, t-thank you…”", ""], ["    While Elisa was still reeling, Masachika leaned over to whisper to Hiyori.", ""], ["    “(So? Any other suspicious girls?)”", ""], ["    “(Hmm…)”", ""], ["    Hiyori scanned the drama club members, frowning.", ""], ["    “(Sorry. I thought that one girl, if she put on some makeup… but once you start thinking like that, every girl starts looking the part…)”", ""], ["    “(Ah…)”", ""], ["    In the end, the only thing they learned from visiting the drama club was that Elisa had somehow acquired an ardent fan. And apparently, her treatment of this fan had even raised her standing within the club.", ""], ["    ◇", ""], ["    “Sigh… looks like we didn’t find a single clue after all.”", ""], ["    Having finished their investigation of the drama club, Masachika and the others parted ways with Hiyori for the day and headed to the student council room to catch their breath.", ""], ["    After yesterday’s student council meeting and today’s frantic search, Masachika slumped onto the sofa, stretching his arms as far as they would go.", ""], ["    “Mm-hmm… ah—…”", ""], ["    The pleasant stretch through his muscles left him momentarily limp as he checked his phone.", ""], ["    “The disciplinary committee hasn’t gotten in touch either… seems they haven’t caught anything over there yet.”", ""], ["    “Looks that way.”", ""], ["    “Still, no surprise… well then.”", ""], ["    With that, Masachika pushed himself up off the sofa.", ""], ["    “Maria-senpai, thank you so much today. You were a huge help…”", ""], ["    “Mm—hmm, not at all—no need to thank me. Oh, let me make some black tea.”", ""], ["    Despite being incredibly reliable in every sense, Maria smiled cheerfully as if it were nothing and began preparing the tea. Masachika couldn’t help but admire her composure… just as she picked up the tea canister and, as if struck by a sudden thought, said:", ""], ["    “Oh, by the way, what exactly were you guys investigating today?”", ""], ["    “Pfft!”", ""], ["    At such a belated question, Masachika burst out laughing. Along the way, his newfound respect evaporated.", ""], ["    “Maria… you were helping us without even knowing what we were after…?”", ""], ["    “Eh—well, no one told me—”", ""], ["    “Still, most people would’ve asked along the way…”", ""], ["    Elisa pressed her temples, her brow twitching. Then, with a weary sigh, she rose slowly.", ""], ["    “I’m going to grab some sweets. Masachika-kun, would you mind explaining it to Maria?”", ""], ["    “Eh—…”", ""], ["    “Oh, Elisa-chan. Get one for me too, will you? I’d like a pudding.”", ""], ["    “…Alright, alright.”", ""], ["    Handing Elisa off to Masachika, she left the student council room. Meanwhile, Maria, who was pouring the tea, turned to him.", ""], ["    “So, what were you guys investigating?”", ""], ["    “Oh, well… Maria-senpai, maybe it’s best if you just stay in the dark…”", ""], ["    “Is that so? If Kuse-kun says so, then I’ll leave it at that.”", ""], ["    For some reason, Masachika simply couldn’t bring himself to explain shadowy masterminds or conspiracies to this senior. Maria nodded without a word.", ""], ["    “Oh, I accidentally brewed Elisa-chan’s cup too. Hmm… should I just put a lid on it?”", ""], ["    “We can brew it again later, or you could just let me have two cups?”", ""], ["    “Is that okay? Then I’ll count on you.”", ""], ["    Maria set the teapot and three cups on a tray and brought them over.", ""], ["    “Please enjoy.”", ""], ["    “Thank you.”", ""], ["    Masachika took his cup, only now realizing it might have been a bit inappropriate to have Maria make tea for him.", ""], ["    “It feels kind of awkward… especially since I even asked you to help with the investigation.”", ""], ["    “Eh? Oh, don’t worry about it. I did it because I enjoyed it.”", ""], ["    “No, I’ll definitely repay this favor.”", ""], ["    Masachika said firmly, taking a sip of tea. Just then, Maria sat down beside him and leaned in.", ""], ["    (Huh? Is she getting a little too close?)", ""], ["    Before the thought could finish, Maria, lost in her own world, pressed herself even closer, leaning in as if to whisper and murmuring in his right ear:", ""], ["    “(How is it? Is it good?)”", ""], ["    “Uh, i-it’s fine… but why are you whispering?”", ""], ["    “(Hmm? I was wondering if Sa-kun’s ears are very sensitive?)”", ""], ["    “No, sensitive… anyone would be, wouldn’t they?”", ""], ["    As Maria’s breath brushed his ear, Masachika shivered and instinctively shifted to his left. But the more he moved, the more she followed, their bodies growing ever tighter.", ""], ["    “No, no, no—what is this? What kind of game is this?”", ""], ["    “(Hmm, a whispering game?)”", ""], ["    “What’s that?!”", ""], ["    Masachika forced his mind away from the weight pressing against his right arm and set his cup back on the table. All the while, Maria’s whispers never stopped.", ""], ["    “(Hehe, a whispering game… it really does feel a bit naughty, doesn’t it?)”", ""], ["    “No, I think this is already—way too naughty—ahhh!!”", ""], ["    “(Hehe, Sa-kun is so funny.)”", ""], ["    “Waaah!”", ""], ["    At the sound of her soft laugh and the warm breath brushing his ear, Masachika’s whole body jolted. He finally couldn’t stand it any longer and tried to get up—just as—", ""], ["    “Oh, Sa-kun, you’re just too cute♡”", ""], ["    “Wha—?!”", ""], ["    Maria pounced on him from the side, and Masachika lost his balance, toppling to the left.", ""], ["    “Yaa—!”", ""], ["    “Danger—?!”", ""], ["    For a fleeting moment, his heart skipped, but luckily he only ended up sprawled on the sofa. His head landed perfectly on the armrest, and he wasn’t hurt at all.", ""], ["    “Phew, that was close…”", ""], ["    “Hehe, sorry about that.”", ""], ["    Maria stuck out her tongue in apology, then, as if to cover him completely, raised her hand to her mouth and leaned in again.", ""], ["    “Hey, hey, hey—after all this, you’re still playing at whispering?!”", ""], ["    “(Because Sa-kun is so—cute?)”", ""], ["    “G-gu-gu-gu-gu—goosebumps!”", ""], ["    A shudder ran down his spine, and Masachika shook his head violently. Maria pouted in displeasure, then, as if struck by an idea, smiled.", ""], ["    “Oh—right. You said you’d repay my kindness, didn’t you?”", ""], ["    “Eh? Ah, yes… so you mean…”", ""], ["    A bad premonition sent another chill racing down Masachika’s back. Looking up, he saw Maria wearing a mischievous, yet strangely seductive smile.", ""], ["    “Then, as thanks, until Elisa-chan gets back… just bear with it, okay?”", ""], ["    “I’ll die—ahhh!!”", ""], ["    “O-oh, all right then—”", ""], ["    Maria’s smile, radiating an unprecedented feminine allure, slowly drew near… to his earlobe, where he felt her warm breath—", ""], ["    “(Shall we begin?)”", ""], ["    “Eeek—!”", ""], ["    Masachika craned his neck, curled into a ball, and desperately held on against the tingling sensation that felt like someone was licking his spinal cord.", ""], ["    “(Hehe, you’re shaking… so cute♡)”", ""], ["    (Oh—oh—oh—what kind of live ASMR is this—ahhhhh!!)", ""], ["    This was light-years beyond any ASMR audio he’d ever heard through headphones. After all, this was breathing you could feel in the flesh. And it didn’t stop there: the warmth, the touch, the scent emanating from Maria’s body pressed against his right side. The very essence of this woman assaulted him with almost violent intensity.", ""], ["    “(Say, when two people whisper like this, doesn’t it remind you of the old days?)”", ""], ["    (Oh—oh—oh—Elisa-chan, now is the time—ahhhhh!!)", ""], ["    Masachika longed for his partner’s return more than ever, clenching his eyes shut and gritting his teeth as he endured.", ""], ["    “Mm—hmm—ahhh—mm—hmm!”", ""], ["    That sweet, comforting voice, caressing his ear, vibrating his eardrum, tickling his brain, he fought it with all his might—", ""], ["    [Sa-kun, I—really—like—you♡]", ""], ["    …………………", ""], ["    …………………", ""], ["    A dozen minutes later.", ""], ["    “I’m… back…?”", ""], ["    “Oh, welcome back, Elisa-chan♪”", ""], ["    “…”", ""], ["    Returning to the student council room, Elisa found Masachika sprawled there, as if his soul had been sucked out of his ears, and Maria, paradoxically, glowing with an inexplicable energy.", ""]];
+const titles = {"a": "Volume 11, Chapter 2: Unveiling the Conspiracy", "b": "第二话 揭开黑幕"};
+
+// 页面标题（由后端渲染时填入，含完整层级：章节名 - 卷名 - 作品名）
+const pageTitle = "第二话 揭开黑幕 - 第十一卷 - 不时轻声地以俄语遮羞的邻座艾莉同学(邻座的艾琳同学偶尔会用俄语悄悄撒娇)";
+
+// 所有 DOM 元素已在 COMMON_JS 中声明，此处只定义章节专属状态变量
+// 引用 COMMON_JS 中声明的变量: content, searchInput, toggleSync, togglePrimaryDoc,
+//   toggleOrientation, positionSlider, posInput, clickActionSel, progressFill
+
+// 与状态管理器同步的变量
+let syncMode = false;
+let primaryDocIdx = 0;
+let orientation = "vertical";
+let filteredCount = pairs.length;
+let clickAction = "swap";
+let lastActivePair = null;
+const expandedPairs = {};
+const pairHeights = {};
+let pairObserver = null;
+let tempOverrideIdx = null;
+let tempOverridePrimary = null;
+let isUpdatingPositionFromScroll = false;
+let isDragging = false;
+
+// 移动端拖动检测，防止拖动时触发点击切换
+content.addEventListener("touchstart", () => {
+  isDragging = false;
+});
+
+content.addEventListener("touchmove", () => {
+  isDragging = true;
+});
+
+// 从状态管理器读取所有状态值
+const initialState = stateManager.getAll();
+syncMode = initialState.syncMode;
+primaryDocIdx = initialState.primaryDocIdx;
+// 如果用户未显式切换过方向，则使用章节模板传入的默认方向
+if (initialState.userSetOrientation) {
+  orientation = initialState.orientation;
+} else {
+  orientation = "vertical";
+}
+clickAction = initialState.clickAction;
+lastActivePair = initialState.lastActivePair;
+saveReadingProgress = initialState.saveReadingProgress;
+Object.assign(expandedPairs, initialState.perPairExpanded || {});
+
+// 应用搜索查询
+if (initialState.searchQuery) {
+  searchInput.value = initialState.searchQuery;
+  filter(initialState.searchQuery);
+}
+
+// 渲染内容
+render();
+
+// 更新页面标题
+updatePageTitle();
+
+// 恢复滚动位置
+requestAnimationFrame(() => {
+  if (initialState.panelScrollPercent > 0) {
+    goToPercent(initialState.panelScrollPercent);
+  } else if (initialState.scrollTop > 0) {
+    window.scrollTo(0, initialState.scrollTop);
+  }
+
+  // 高亮最后活跃的行
+  if (lastActivePair !== null) {
+    const p = content.querySelector(
+      `.pair-wrapper[data-pair='${lastActivePair}']`,
+    );
+    if (p) {
+      p.scrollIntoView({ behavior: "auto", block: "center" });
+      p.classList.add("highlight");
+    }
+  }
+});
+
+// ========== 章节页面专用事件处理 ==========
+if (toggleSync) {
+  toggleSync.addEventListener("click", () => {
+    syncMode = !syncMode;
+    stateManager.set("syncMode", syncMode);
+    syncStateToUI();
+    if (syncMode && tempOverrideIdx !== null) {
+      clearTempOverride();
+    }
+    render();
+  });
+}
+
+if (togglePrimaryDoc) {
+  togglePrimaryDoc.addEventListener("click", () => {
+    primaryDocIdx = 1 - primaryDocIdx;
+    stateManager.set("primaryDocIdx", primaryDocIdx);
+    syncStateToUI();
+    updatePageTitle();
+    render();
+  });
+}
+
+if (toggleOrientation) {
+  toggleOrientation.addEventListener("click", () => {
+    const currentIdx = findClosestVisibleIndexToCenter();
+    orientation = orientation === "vertical" ? "horizontal" : "vertical";
+    // 标记用户已显式切换方向，避免打开其它章节时被章节默认覆盖
+    stateManager.set("orientation", orientation);
+    stateManager.set("userSetOrientation", true);
+    Object.keys(pairHeights).forEach((k) => delete pairHeights[k]);
+    syncStateToUI();
+    render();
+
+    requestAnimationFrame(() => {
+      const targetWrapper = content.querySelector(
+        `.pair-wrapper[data-pair='${currentIdx}']`,
+      );
+      if (targetWrapper) {
+        targetWrapper.scrollIntoView({ behavior: "auto", block: "center" });
+      }
+    });
+  });
+}
+
+if (searchInput) {
+  searchInput.addEventListener("input", (e) => {
+    filter(e.target.value);
+    stateManager.set("searchQuery", e.target.value);
+  });
+}
+
+window.addEventListener("scroll", () => {
+  scrollTopBtn.classList.toggle("show", window.scrollY > 300);
+  updateProgress();
+  updatePositionFromCenter();
+  // scrollTop 的保存由 common.js 的 scroll 处理器负责
+  // 此处只需保存 panelScrollPercent（首次加载恢复位置用）
+  if (saveReadingProgress) {
+    if (window._posScrollTimer) clearTimeout(window._posScrollTimer);
+    window._posScrollTimer = setTimeout(() => {
+      const idx = findClosestVisibleIndexToCenter();
+      const pct = indexToPercent(idx);
+      stateManager.set("panelScrollPercent", pct);
+    }, 200);
+  }
+});
+
+// ========== 章节页面专用函数 ==========
+let _recomputeTimer = null;
+function scheduleRecomputeHeights() {
+  if (_recomputeTimer) clearTimeout(_recomputeTimer);
+  _recomputeTimer = setTimeout(() => {
+    Object.keys(pairHeights).forEach((k) => delete pairHeights[k]);
+    const visiblePairs = Array.from(content.querySelectorAll(".pair-wrapper"))
+      .filter((p) => p.style.display !== "none")
+      .map((p) => Number(p.dataset.pair));
+    if (visiblePairs.length) applyEqualHeightsForPairs(visiblePairs);
+  }, 150);
+}
+
+function createPair(pairIdx, textA, textB) {
+  const wrapper = document.createElement("div");
+  wrapper.className = "pair-wrapper";
+  wrapper.dataset.pair = pairIdx;
+
+  const mainBlock = document.createElement("div");
+  mainBlock.className = "block-main";
+  const mainRow = document.createElement("div");
+  mainRow.className = "row";
+  mainRow.tabIndex = 0;
+  mainRow.setAttribute("role", "button");
+  const mainLine = document.createElement("div");
+  mainLine.className = "line";
+  const mainText = document.createElement("span");
+  mainText.className = "text";
+  mainText.textContent = textA + "\n\n";
+  mainLine.appendChild(mainText);
+  mainRow.appendChild(mainLine);
+  mainBlock.appendChild(mainRow);
+
+  const sideBlock = document.createElement("div");
+  sideBlock.className = "block-side";
+  const sideRow = document.createElement("div");
+  sideRow.className = "row";
+  sideRow.tabIndex = 0;
+  sideRow.setAttribute("role", "button");
+  const sideLine = document.createElement("div");
+  sideLine.className = "line";
+  const sideText = document.createElement("span");
+  sideText.className = "text";
+  sideText.textContent = textB + "\n\n";
+  sideLine.appendChild(sideText);
+  sideRow.appendChild(sideLine);
+  sideBlock.appendChild(sideRow);
+
+  wrapper.appendChild(mainBlock);
+  wrapper.appendChild(sideBlock);
+  return wrapper;
+}
+
+function highlight(i, on) {
+  const mainBlock = content.querySelector(`[data-pair='${i}']`);
+  if (mainBlock) mainBlock.classList.toggle("highlight", on);
+}
+
+function render() {
+  content.innerHTML = "";
+  const frag = document.createDocumentFragment();
+  pairs.forEach((p, i) => {
+    const [textA, textB] = [p[0], p[1]];
+    const wrapper = createPair(i, textA, textB);
+
+    const mainBlock = wrapper.querySelector(".block-main");
+    const sideBlock = wrapper.querySelector(".block-side");
+
+    const localPrimary = getPairPrimaryIdx(i);
+    // Use innerHTML to render HTML content (like <img> tags), not just text
+    mainBlock.querySelector(".text").innerHTML =
+      pairs[i][localPrimary] + "\n\n";
+    sideBlock.querySelector(".text").innerHTML =
+      pairs[i][1 - localPrimary] + "\n\n";
+
+    wrapper.classList.toggle("horizontal", orientation === "horizontal");
+    const isExpanded = !!expandedPairs[i];
+    wrapper.classList.toggle("expanded", isExpanded);
+    if (syncMode) {
+      mainBlock.classList.remove("hidden");
+      sideBlock.classList.remove("hidden");
+      sideBlock.setAttribute("aria-hidden", "false");
+    } else {
+      mainBlock.classList.remove("hidden");
+      if (isExpanded) {
+        sideBlock.classList.remove("hidden");
+        sideBlock.setAttribute("aria-hidden", "false");
+      } else {
+        sideBlock.classList.add("hidden");
+        sideBlock.setAttribute("aria-hidden", "true");
+      }
+    }
+    wrapper.classList.toggle("swapped", localPrimary !== primaryDocIdx);
+
+    frag.appendChild(wrapper);
+  });
+  content.appendChild(frag);
+  updateProgress();
+  if (pairObserver) {
+    pairObserver.disconnect();
+    pairObserver = null;
+  }
+  if (typeof IntersectionObserver !== "undefined") {
+    pairObserver = new IntersectionObserver(
+      (entries) => {
+        const toMeasure = [];
+        entries.forEach((en) => {
+          if (en.isIntersecting) toMeasure.push(Number(en.target.dataset.pair));
+        });
+        if (toMeasure.length) applyEqualHeightsForPairs(toMeasure);
+      },
+      { root: null, rootMargin: "500px 0px" },
+    );
+    Array.from(content.querySelectorAll("[data-pair]")).forEach((n) =>
+      pairObserver.observe(n),
+    );
+  }
+  const visiblePairs = Array.from(content.querySelectorAll("[data-pair]"))
+    .filter((p) => p.style.display !== "none")
+    .map((p) => Number(p.dataset.pair));
+  if (visiblePairs.length) applyEqualHeightsForPairs(visiblePairs);
+}
+
+function filter(q) {
+  const s = q.trim().toLowerCase();
+  filteredCount = 0;
+  pairs.forEach((p, i) => {
+    const mainBlock = content.querySelector(`[data-pair='${i}']`);
+    if (!s) {
+      mainBlock.style.display = "block";
+      filteredCount++;
+      return;
+    }
+    const inA = p[0].toLowerCase().includes(s);
+    const inB = p[1].toLowerCase().includes(s);
+    const show = inA || inB;
+    mainBlock.style.display = show ? "block" : "none";
+    if (show) filteredCount++;
+  });
+  updateProgress();
+  updatePositionFromCenter(); // 更新位置滑块以反映过滤后的状态
+  scheduleRecomputeHeights();
+}
+
+function updateProgress() {
+  const visible = Array.from(document.querySelectorAll("[data-pair]")).filter(
+    (p) => p.style.display !== "none",
+  ).length;
+  const progress = visible > 0 ? (visible / filteredCount) * 100 : 0;
+  const progressFill = document.getElementById("progressFill");
+  if (progressFill) progressFill.style.width = progress + "%";
+}
+
+function getPairPrimaryIdx(i) {
+  if (
+    tempOverrideIdx === i &&
+    typeof tempOverridePrimary !== "undefined" &&
+    tempOverridePrimary !== null
+  )
+    return tempOverridePrimary;
+  return primaryDocIdx;
+}
+
+function updatePageTitle() {
+  const docLabels = ["a", "b"];
+  const displayDoc = docLabels[primaryDocIdx];
+  const langSuffix = displayDoc === "b" ? " [EN]" : "";
+  // h2 显示当前主要语言的标题，标签页显示完整层级
+  const displayTitle = titles[displayDoc] || "第二话 揭开黑幕";
+  const h2 = document.querySelector("h2");
+  if (h2) h2.textContent = displayTitle;
+  // 标签页使用完整页面标题（作品名 - 卷名 - 章节名）+ 语言指示
+  document.title = pageTitle + langSuffix;
+}
+
+function setTempOverride(i, primary) {
+  if (tempOverrideIdx !== null && tempOverrideIdx !== i) {
+    clearTempOverride();
+  }
+  tempOverrideIdx = i;
+  tempOverridePrimary = Number(primary);
+}
+
+function clearTempOverride() {
+  tempOverrideIdx = null;
+  tempOverridePrimary = null;
+}
+
+function renderPair(i) {
+  const wrapper = content.querySelector(`.pair-wrapper[data-pair='${i}']`);
+  if (!wrapper) return;
+  const mainBlock = wrapper.querySelector(".block-main");
+  const sideBlock = wrapper.querySelector(".block-side");
+  const localPrimary = getPairPrimaryIdx(i);
+  mainBlock.querySelector(".text").textContent =
+    pairs[i][localPrimary] + "\n\n";
+  sideBlock.querySelector(".text").textContent =
+    pairs[i][1 - localPrimary] + "\n\n";
+  wrapper.classList.toggle("horizontal", orientation === "horizontal");
+  const isExpanded = !!expandedPairs[i];
+  wrapper.classList.toggle("expanded", isExpanded);
+  if (syncMode) {
+    mainBlock.classList.remove("hidden");
+    sideBlock.classList.remove("hidden");
+    sideBlock.setAttribute("aria-hidden", "false");
+  } else {
+    mainBlock.classList.remove("hidden");
+    if (isExpanded) {
+      sideBlock.classList.remove("hidden");
+      sideBlock.setAttribute("aria-hidden", "false");
+    } else {
+      sideBlock.classList.add("hidden");
+      sideBlock.setAttribute("aria-hidden", "true");
+    }
+  }
+  wrapper.classList.toggle("swapped", localPrimary !== primaryDocIdx);
+  applyEqualHeightsForPairs([i]);
+}
+
+function applyEqualHeightsForPairs(indices) {
+  if (!Array.isArray(indices) || indices.length === 0) return;
+}
+
+function indexToPercent(idx) {
+  if (pairs.length <= 1) return 0;
+  // 当有搜索过滤时，基于可见pairs的数量进行计算
+  const visiblePairs = Array.from(
+    content.querySelectorAll(".pair-wrapper"),
+  ).filter((p) => p.style.display !== "none");
+  if (visiblePairs.length <= 1) return 0;
+  // 找到当前idx在可见pairs中的位置
+  const visibleIndices = visiblePairs
+    .map((p) => Number(p.dataset.pair))
+    .sort((a, b) => a - b);
+  const visibleIndex = visibleIndices.indexOf(idx);
+  if (visibleIndex === -1) return 0;
+  return (visibleIndex / (visibleIndices.length - 1)) * 100;
+}
+
+function percentToIndex(pct) {
+  const visiblePairs = Array.from(
+    content.querySelectorAll(".pair-wrapper"),
+  ).filter((p) => p.style.display !== "none");
+  if (visiblePairs.length === 0) return 0;
+  if (visiblePairs.length === 1) return Number(visiblePairs[0].dataset.pair);
+  // 获取可见pairs的索引数组
+  const visibleIndices = visiblePairs
+    .map((p) => Number(p.dataset.pair))
+    .sort((a, b) => a - b);
+  const v = Math.round((pct / 100) * (visibleIndices.length - 1));
+  const clampedIndex = Math.max(0, Math.min(v, visibleIndices.length - 1));
+  return visibleIndices[clampedIndex];
+}
+
+function findClosestVisibleIndexToCenter() {
+  const centerY = window.scrollY + window.innerHeight / 2;
+  let bestIdx = 0;
+  let bestDist = Infinity;
+  pairs.forEach((p, i) => {
+    const mainBlock = content.querySelector(`[data-pair='${i}']`);
+    if (!mainBlock || mainBlock.style.display === "none") return;
+    const mainRow = mainBlock.querySelector(".row");
+    if (!mainRow) return;
+    const rect = mainRow.getBoundingClientRect();
+    const top = rect.top + window.scrollY;
+    const mainCenter = top + rect.height / 2;
+    const dist = Math.abs(mainCenter - centerY);
+    if (dist < bestDist) {
+      bestDist = dist;
+      bestIdx = i;
+    }
+  });
+  return bestIdx;
+}
+
+function updatePositionFromCenter() {
+  if (!positionSlider) return;
+  if (isUpdatingPositionFromScroll) return;
+  const idx = findClosestVisibleIndexToCenter();
+  const pct = indexToPercent(idx);
+  positionSlider.value = Number(pct).toFixed(1);
+  if (posInput) posInput.value = Number(pct).toFixed(2);
+  // 同步到 stateManager，确保面板打开时 syncStateToUI 读到正确值
+  stateManager.set("panelScrollPercent", pct);
+}
+
+function goToPercent(pct) {
+  const idx = percentToIndex(pct);
+  const target = content.querySelector(`.pair-wrapper[data-pair='${idx}']`);
+  if (!target || target.style.display === "none") {
+    // 如果目标被隐藏，找到最近的可见pair
+    const visiblePairs = Array.from(
+      content.querySelectorAll(".pair-wrapper"),
+    ).filter((p) => p.style.display !== "none");
+    if (visiblePairs.length === 0) return;
+    const closestVisible = visiblePairs.reduce((closest, current) => {
+      const currentIdx = Number(current.dataset.pair);
+      const closestIdx = Number(closest.dataset.pair);
+      return Math.abs(currentIdx - idx) < Math.abs(closestIdx - idx)
+        ? current
+        : closest;
+    });
+    closestVisible.scrollIntoView({ behavior: "auto", block: "center" });
+    lastActivePair = Number(closestVisible.dataset.pair);
+  } else {
+    target.scrollIntoView({ behavior: "auto", block: "center" });
+    lastActivePair = idx;
+  }
+  if (saveReadingProgress) {
+    stateManager.set("lastActivePair", lastActivePair);
+  }
+}
+
+content.addEventListener("click", (e) => {
+  const row = e.target.closest(".row");
+  if (!row) return;
+  const pair = row.closest(".pair-wrapper");
+  if (!pair) return;
+  const idx = Number(pair.dataset.pair);
+  lastActivePair = idx;
+  if (saveReadingProgress) {
+    stateManager.set("lastActivePair", idx);
+  }
+
+  // 延迟执行切换逻辑，以检查是否有选中文本或拖动（避免在选词或拖动时触发）
+  setTimeout(() => {
+    if (isDragging) {
+      // 如果是拖动操作，则不执行切换
+      return;
+    }
+    const selection = window.getSelection();
+    if (selection.toString().trim() !== "") {
+      // 如果有选中文本（例如双击选词），则不执行切换
+      return;
+    }
+
+    if (clickAction === "swap" && !syncMode) {
+      const currPrimary = getPairPrimaryIdx(idx);
+      const newPrimary = 1 - currPrimary;
+      if (tempOverrideIdx === idx) {
+        clearTempOverride();
+      } else {
+        setTempOverride(idx, newPrimary);
+      }
+    } else if (clickAction === "expand") {
+      expandedPairs[idx] = !expandedPairs[idx];
+      stateManager.set("perPairExpanded", expandedPairs);
+    }
+    renderPair(idx);
+  }, 200); // 延迟200ms，以确保双击选词和拖动检测有足够时间
+});
+
+content.addEventListener("pointerover", (e) => {
+  const pair = e.target.closest(".pair-wrapper");
+  if (pair) {
+    highlight(pair.dataset.pair, true);
+  }
+});
+
+content.addEventListener("pointerout", (e) => {
+  const pair = e.target.closest(".pair-wrapper");
+  if (pair) {
+    highlight(pair.dataset.pair, false);
+  }
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "p" || e.key === "P") {
+    if (togglePrimaryDoc) togglePrimaryDoc.click();
+  }
+  if (e.key === "s" || e.key === "S") {
+    if (toggleSync) toggleSync.click();
+  }
+  if (e.key === "o" || e.key === "O") {
+    if (toggleOrientation) toggleOrientation.click();
+  }
+  if (e.key === "ArrowUp") {
+    e.preventDefault();
+    window.scrollBy(0, -100);
+  }
+});
+
+// clickActionSel 已在 COMMON_JS 中声明，此处直接使用
+if (clickActionSel) {
+  clickActionSel.addEventListener("change", (e) => {
+    clickAction = e.target.value;
+    stateManager.set("clickAction", clickAction);
+    clearTempOverride();
+    if (clickAction === "swap") {
+      Object.keys(expandedPairs).forEach((k) => delete expandedPairs[k]);
+    }
+    render();
+  });
+}
+
+const clearSwapsBtn = document.getElementById("clearSwaps");
+if (clearSwapsBtn) {
+  clearSwapsBtn.addEventListener("click", () => {
+    if (tempOverrideIdx !== null) {
+      const idx = tempOverrideIdx;
+      clearTempOverride();
+      renderPair(idx);
+    }
+  });
+}
+
+const clearProgressBtn = document.getElementById("clearProgress");
+if (clearProgressBtn) {
+  clearProgressBtn.addEventListener("click", () => {
+    if (confirm("Clear all reading progress for this document?")) {
+      // 清除文档特定的阅读进度状态
+      stateManager.set("scrollTop", 0);
+      stateManager.set("panelScrollPercent", 0);
+      stateManager.set("lastActivePair", null);
+      // 重新加载页面以应用更改
+      location.reload();
+    }
+  });
+}
+
+if (positionSlider) {
+  positionSlider.addEventListener("input", (e) => {
+    isUpdatingPositionFromScroll = true;
+    const p = parseFloat(e.target.value);
+    if (posInput) posInput.value = p.toFixed(2);
+    goToPercent(p);
+    if (saveReadingProgress) {
+      stateManager.set("panelScrollPercent", p);
+    }
+    setTimeout(() => {
+      isUpdatingPositionFromScroll = false;
+    }, 150);
+  });
+}
+
+// ========== 章节/卷 导航按钮逻辑（如模板提供 URL 占位符则启用）
+const prevChapterBtn = document.getElementById("prevChapterBtn");
+const nextChapterBtn = document.getElementById("nextChapterBtn");
+const prevVolumeBtn = document.getElementById("prevVolumeBtn");
+const nextVolumeBtn = document.getElementById("nextVolumeBtn");
+const indexBtn = document.getElementById("indexBtn");
+
+function setupNavBtn(btn) {
+  if (!btn) return;
+  const href = btn.dataset.href;
+  if (!href || href === "#" || href.indexOf("__") !== -1) {
+    btn.disabled = true;
+    return;
+  }
+  btn.addEventListener("click", () => {
+    window.location.href = href;
+  });
+}
+
+setupNavBtn(prevChapterBtn);
+setupNavBtn(nextChapterBtn);
+setupNavBtn(prevVolumeBtn);
+setupNavBtn(nextVolumeBtn);
+setupNavBtn(indexBtn);
+
+    </script>
+  </body>
+</html>

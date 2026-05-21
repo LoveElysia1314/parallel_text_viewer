@@ -1,0 +1,1524 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>第8话 理想与现实 - 第二卷 - 不时轻声地以俄语遮羞的邻座艾莉同学(邻座的艾琳同学偶尔会用俄语悄悄撒娇)</title>
+    <style>
+      :root{--bg:#0f1724;--panel:#0b1220;--fg:#e6eef8;--muted:#94a3b8;--accent:#60a5fa;--line:#111827;--font-size:16px;--spacing:1;--container-width:75%;--control-bg:#071123;--control-text:var(--fg);--control-border:rgba(255,255,255,0.06)}
+:root.light-theme{--bg:#f5f5f5;--panel:#ffffff;--fg:#1a1a1a;--muted:#666666;--accent:#2563eb;--line:#eeeeee;--control-bg:#f5f5f5;--control-text:var(--fg);--control-border:rgba(0,0,0,0.06)}
+body{font-family:Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; margin:0; padding:0; background:var(--bg); color:var(--fg); transition:background 0.3s, color 0.3s;padding-bottom:80px}
+.container{max-width:var(--container-width);margin:24px auto;padding:8px}
+@media (aspect-ratio: 1 / 1.2){.container{margin:0;padding:0}}
+.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:12px}
+.controls{display:flex;gap:8px;align-items:center}
+.search{padding:8px;border-radius:6px;border:1px solid var(--control-border);background:var(--control-bg);color:var(--control-text)}
+.footer{margin-top:20px;text-align:center;color:var(--muted);font-size:13px}
+.hide{display:none}
+.title-heading{font-size:calc(var(--font-size) * 1.25);font-weight:600;margin:0;line-height:1.3;word-break:break-word;overflow-wrap:break-word}
+.scroll-top-btn{position:fixed;bottom:20px;right:calc(clamp(32px,5dvh,52px) + clamp(8px,1.2vw + 0.8dvh,24px) + 12px);background:var(--accent);color:#fff;border:none;width:40px;height:40px;border-radius:50%;cursor:pointer;display:none;z-index:999;font-size:18px;transition:opacity 0.3s}
+.scroll-top-btn.show{display:flex;align-items:center;justify-content:center}
+
+/* ===== 控制面板 (玻璃拟态) ===== */
+.ctrl-toggle{position:fixed;right:clamp(8px,1.2vw + 0.8dvh,24px);bottom:clamp(8px,1.2vw + 0.8dvh,24px);z-index:50;width:clamp(32px,5dvh,52px);height:clamp(32px,5dvh,52px);border-radius:50%;border:1px solid rgba(255,255,255,0.12);background:rgba(11,18,32,0.7);backdrop-filter:blur(8px);cursor:pointer;font-size:clamp(16px,2.5dvh,26px);color:var(--fg);display:flex;align-items:center;justify-content:center;transition:all 0.35s cubic-bezier(0.4,0,0.2,1);box-shadow:0 4px 16px rgba(3,7,18,0.5)}
+.ctrl-toggle:hover{border-color:var(--accent);transform:scale(1.08)}
+.ctrl-toggle.active{border-color:var(--accent);background:rgba(96,165,250,0.15)}
+
+.ctrl-panel{position:fixed;right:clamp(8px,1.2vw + 0.8dvh,24px);bottom:calc(clamp(32px,5dvh,52px) + clamp(8px,1.2vw + 0.8dvh,24px) + 8px);z-index:49;min-width:200px;max-width:min(300px,calc(100vw - 32px));padding:12px 14px;background:rgba(11,18,32,0.82);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,0.08);border-radius:14px;box-shadow:0 8px 32px rgba(3,7,18,0.6);opacity:0;transform:translateY(12px) scale(0.95);pointer-events:none;transition:all 0.3s cubic-bezier(0.4,0,0.2,1);max-height:calc(100vh - 80px);overflow-y:auto}
+.ctrl-panel.open{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+
+.ctrl-panel-title{font-size:13px;font-weight:600;color:var(--muted);margin-bottom:8px;letter-spacing:0.3px}
+.ctrl-search{width:100%;box-sizing:border-box;padding:7px 10px;border-radius:8px;border:1px solid rgba(255,255,255,0.08);background:rgba(0,0,0,0.2);color:var(--fg);font-size:13px;margin-bottom:6px;outline:none;transition:border-color 0.2s}
+.ctrl-search:focus{border-color:var(--accent)}
+.ctrl-search::placeholder{color:var(--muted);opacity:0.6}
+
+.ctrl-row{display:flex;align-items:center;gap:8px;padding:5px 0;min-height:28px}
+.ctrl-label{font-size:12px;color:var(--muted);flex-shrink:0;min-width:44px}
+
+.ctrl-divider{height:1px;background:rgba(255,255,255,0.06);margin:4px 0}
+
+/* 开关滑块 */
+.ctrl-switch{position:relative;flex-shrink:0;width:clamp(24px,3.6dvh,36px);height:clamp(13px,2dvh,20px);border-radius:calc(clamp(13px,2dvh,20px) / 2);background:rgba(255,255,255,0.1);border:none;cursor:pointer;transition:background 0.25s cubic-bezier(0.4,0,0.2,1);padding:0;margin-left:auto}
+.ctrl-switch::after{content:'';position:absolute;left:2px;top:2px;height:calc(100% - 4px);aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,0.3);transition:all 0.25s cubic-bezier(0.4,0,0.2,1)}
+.ctrl-switch.on{background:rgba(96,165,250,0.3)}
+.ctrl-switch.on::after{background:var(--accent);left:calc(100% - 2px);transform:translateX(-100%);box-shadow:0 0 8px rgba(96,165,250,0.4)}
+
+/* 滑块组 */
+.ctrl-slider-group{display:flex;align-items:center;gap:6px;flex:1;min-width:0}
+.ctrl-slider{flex:1;height:4px;cursor:pointer;accent-color:var(--accent);min-width:0}
+.ctrl-slider-input{width:44px;padding:3px 4px;border:1px solid rgba(255,255,255,0.06);background:rgba(0,0,0,0.2);color:var(--fg);border-radius:4px;text-align:center;font-size:11px;flex-shrink:0;outline:none;transition:border-color 0.2s}
+.ctrl-slider-input:focus{border-color:var(--accent)}
+
+/* 下拉选择 */
+.ctrl-select{padding:4px 6px;border-radius:6px;border:1px solid rgba(255,255,255,0.08);background:rgba(0,0,0,0.2);color:var(--fg);font-size:12px;cursor:pointer;outline:none;margin-left:auto}
+.ctrl-select:focus{border-color:var(--accent)}
+
+/* 操作按钮行 */
+.ctrl-row-actions{display:flex;gap:6px;justify-content:flex-end;padding:4px 0}
+.ctrl-btn{padding:5px 10px;border-radius:6px;border:1px solid rgba(255,255,255,0.08);background:rgba(0,0,0,0.15);color:var(--fg);font-size:12px;cursor:pointer;transition:all 0.2s}
+.ctrl-btn:hover{background:rgba(96,165,250,0.1);border-color:var(--accent)}
+
+/* light-theme 适配 */
+:root.light-theme .ctrl-toggle{background:rgba(245,245,245,0.8);border-color:rgba(0,0,0,0.1)}
+:root.light-theme .ctrl-panel{background:rgba(245,245,245,0.85);border-color:rgba(0,0,0,0.08)}
+:root.light-theme .ctrl-search,:root.light-theme .ctrl-slider-input,:root.light-theme .ctrl-select,:root.light-theme .ctrl-btn{background:rgba(0,0,0,0.04);border-color:rgba(0,0,0,0.08)}
+:root.light-theme .ctrl-switch{background:rgba(0,0,0,0.1)}
+:root.light-theme .ctrl-switch.on{background:rgba(37,99,235,0.25)}
+:root.light-theme .ctrl-switch.on::after{background:var(--accent)}
+
+@media (aspect-ratio: 1 / 1.2){.ctrl-panel{max-width:calc(100vw - 32px);right:8px}}
+@media (prefers-reduced-motion: reduce){*{transition:none!important} }
+
+      .view-panel{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--font-size) * var(--spacing) * 1.8)}
+@media (aspect-ratio: 1 / 1.2){.view-panel{gap:0;grid-template-columns:1fr}}
+.col{background:var(--panel);padding:calc(var(--font-size) * var(--spacing) * 0.4) 8px;border-radius:8px;box-shadow:0 1px 0 rgba(255,255,255,0.03) inset;display:flex;flex-direction:column;gap:0}
+@media (aspect-ratio: 1 / 1.2){.col{padding:calc(var(--font-size) * var(--spacing) * 0.4) 8px;border-radius:0;box-shadow:none}}
+.pair-wrapper{display:flex;flex-direction:column;gap:0;padding:0;border-radius:6px}
+.pair-wrapper.horizontal{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;align-items:start}
+.pair-wrapper.horizontal .block-main, .pair-wrapper.horizontal .block-side{margin-bottom:0}
+.pair-wrapper.horizontal .block-side.hidden{display:none}
+.pair-wrapper.horizontal .block-main{grid-column:auto}
+.pair-wrapper.horizontal .block-side{grid-column:auto}
+.pair-wrapper.horizontal:has(.block-side.hidden) .block-main{grid-column:1/-1;margin-bottom:0}
+.block-main, .block-side{display:block}
+.block-side.hidden{display:none}
+.row{padding:0;margin:0}
+.line{padding:0 8px;padding-top:calc(var(--font-size) * max(0, min(0.25, var(--spacing) - 0.75)));padding-bottom:calc(var(--font-size) * max(0.25, var(--spacing) - 0.75));margin-top:calc(var(--font-size) * min(0, var(--spacing) - 0.75));border-radius:6px;background:transparent;white-space:pre-wrap;font-size:var(--font-size);line-height:calc(var(--spacing) + 0.5);min-height:var(--font-size)}
+.line:hover{background:rgba(96,165,250,0.06);cursor:pointer}
+.line:focus-visible{outline:2px solid rgba(96,165,250,0.8);outline-offset:2px}
+.text{display:inline}
+.block-main, .block-side{margin-bottom:0}
+.pair-wrapper.highlight .line{background:rgba(96,165,250,0.08)}
+.pair-wrapper.swapped{background:rgba(96,165,250,0.04)}
+.pair-wrapper.expanded .block-side{display:block}
+.progress-bar{width:100%;height:4px;background:var(--line);border-radius:2px;margin-top:8px;overflow:hidden}
+.progress-fill{height:100%;background:var(--accent);transition:width 0.3s}
+
+/* 图片样式 */
+.line img {
+  display: block;
+  margin: 12px auto;
+  max-width: 100%;
+  max-height: 80vh;
+  height: auto;
+  width: auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.line img:hover {
+  transform: scale(1.02);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* 仅对包含图片的行应用居中对齐 */
+.line:has(img) {
+  text-align: center;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <div>
+          <h2 id="pageTitle" class="title-heading">第8话 理想与现实</h2>
+          <div style="color: var(--muted); font-size: 13px">
+            336 pairs
+          </div>
+        <!-- Breadcrumb navigation -->
+        <div class="breadcrumb">
+            <a href="../index.html">Index</a> &gt;
+            <span>不时轻声地以俄语遮羞的邻座艾莉同学(邻座的艾琳同学偶尔会用俄语悄悄撒娇)</span> &gt;
+            <span>第二卷</span> &gt;
+            <span>第8话 理想与现实</span>
+        </div>
+        
+        </div>
+      </div>
+
+      <button class="ctrl-toggle" id="ctrlToggle">⚙</button>
+      <div class="ctrl-panel" id="ctrlPanel">
+        <div class="ctrl-panel-title">Settings</div>
+        <input id="search" class="ctrl-search" placeholder="Search…" />
+
+        <div class="ctrl-row">
+          <span class="ctrl-label">Sync</span>
+          <button class="ctrl-switch" id="toggleSync"></button>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label" id="primaryLabel">Primary A</span>
+          <button class="ctrl-switch on" id="togglePrimaryDoc"></button>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label" id="layoutLabel">Layout V</span>
+          <button class="ctrl-switch on" id="toggleOrientation"></button>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Dark</span>
+          <button class="ctrl-switch on" id="toggleTheme"></button>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Progress</span>
+          <button class="ctrl-switch on" id="toggleSaveProgress"></button>
+        </div>
+
+        <div class="ctrl-divider"></div>
+
+        <div class="ctrl-row">
+          <span class="ctrl-label">Font</span>
+          <div class="ctrl-slider-group">
+            <input
+              type="range"
+              id="fontSlider"
+              class="ctrl-slider"
+              min="12"
+              max="28"
+              value="16"
+            />
+            <input
+              type="number"
+              id="fontInput"
+              class="ctrl-slider-input"
+              min="12"
+              max="28"
+              value="16"
+            />
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Space</span>
+          <div class="ctrl-slider-group">
+            <input
+              type="range"
+              id="spaceSlider"
+              class="ctrl-slider"
+              min="0.5"
+              max="3"
+              step="0.1"
+              value="1"
+            />
+            <input
+              type="number"
+              id="spaceInput"
+              class="ctrl-slider-input"
+              min="0.5"
+              max="3"
+              step="0.1"
+              value="1"
+            />
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Width</span>
+          <div class="ctrl-slider-group">
+            <input
+              type="range"
+              id="widthSlider"
+              class="ctrl-slider"
+              min="50"
+              max="100"
+              step="1"
+              value="75"
+            />
+            <input
+              type="number"
+              id="widthInput"
+              class="ctrl-slider-input"
+              min="50"
+              max="100"
+              step="1"
+              value="75"
+            />
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Pos</span>
+          <div class="ctrl-slider-group">
+            <input
+              type="range"
+              id="positionSlider"
+              class="ctrl-slider"
+              min="0"
+              max="100"
+              step="0.1"
+              value="0"
+            />
+            <input
+              type="number"
+              id="posInput"
+              class="ctrl-slider-input"
+              min="0"
+              max="100"
+              step="0.01"
+              value="0"
+            />
+          </div>
+        </div>
+
+        <div class="ctrl-divider"></div>
+
+        <div class="ctrl-row">
+          <span class="ctrl-label">Click</span>
+          <select id="clickAction" class="ctrl-select">
+            <option value="swap">Swap</option>
+            <option value="expand">Expand</option>
+          </select>
+        </div>
+
+        <div class="ctrl-row ctrl-row-actions">
+          <button id="resetSettings" class="ctrl-btn">↻ Reset</button>
+          <button id="clearSwaps" class="ctrl-btn">✕ Swap</button>
+          <button id="clearProgress" class="ctrl-btn">🗑️ Clear</button>
+        </div>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div id="content" class="col" style="min-height: 400px"></div>
+
+      <div
+        class="chapter-nav"
+        id="chapterNav"
+        style="
+          margin-top: 12px;
+          display: flex;
+          gap: 8px;
+          justify-content: center;
+        "
+      >
+        <button
+          class="nav-btn"
+          id="prevVolumeBtn"
+          data-href="../vol_001/插图.html"
+        >
+          上一卷
+        </button>
+        <button
+          class="nav-btn"
+          id="prevChapterBtn"
+          data-href="第7话 因为是约定.html"
+        >
+          上一章
+        </button>
+        <button class="nav-btn" id="indexBtn" data-href="../index.html">
+          返回书目
+        </button>
+        <button
+          class="nav-btn"
+          id="nextChapterBtn"
+          data-href="终章 理由.html"
+        >
+          下一章
+        </button>
+        <button
+          class="nav-btn"
+          id="nextVolumeBtn"
+          data-href="../vol_003/序章 周防.html"
+        >
+          下一卷
+        </button>
+      </div>
+
+      <div class="footer">
+        Tip: hover a line to highlight the pair. Double-click to mark the pair.
+      </div>
+    </div>
+
+    <button class="scroll-top-btn" id="scrollTopBtn">↑</button>
+
+    <script>
+      // ============= 状态管理器 =============
+// 这个模块专门负责管理所有状态的保存和加载
+
+class StateManager {
+  constructor(docId) {
+    this.docId = docId;
+    this.GLOBAL_STORAGE_KEY = 'bilingual-reader-global-settings';
+    this.DOC_STORAGE_KEY = `bilingual-reader-doc-settings-${docId}`;
+    this.isInitializing = true;
+    this.listeners = {};
+    
+    // 默认状态 - 分离全局和文档特定状态
+    this.globalState = {
+      // UI 设置
+      fontSize: 16,
+      spacing: 1,
+      containerWidth: 100,
+      
+      // 显示模式
+      syncMode: false,
+      primaryDocIdx: 0,
+      orientation: 'vertical',
+      // 标记用户是否显式切换过方向（若为 false 则可由章节默认覆盖）
+      userSetOrientation: false,
+      
+      // 外观
+      isDarkTheme: true,
+      ctrlPanelOpen: false,
+      
+      // 交互
+      clickAction: 'swap',
+      
+      // 内容过滤
+      searchQuery: '',
+      
+      // 每行对的展开/交换状态
+      perPairExpanded: {},
+      
+      // 阅读进度设置
+      saveReadingProgress: true
+    };
+    
+    this.docState = {
+      // 位置信息（文档特定）
+      scrollTop: 0,
+      panelScrollPercent: 0,
+      lastActivePair: null
+    };
+    
+    // 合并状态用于向后兼容
+    this.state = { ...this.globalState, ...this.docState };
+  }
+  
+  // 初始化：从 localStorage 加载状态
+  init() {
+    this.loadGlobal();
+    this.loadDoc();
+    this.isInitializing = false;
+  }
+  
+  // 保存状态到 localStorage
+  save() {
+    // 初始化时不保存（避免保存默认值）
+    if (this.isInitializing) return;
+    
+    this.saveGlobal();
+    this.saveDoc();
+    this.emit('save', this.state);
+  }
+  
+  // 保存全局状态
+  saveGlobal() {
+    try {
+      const data = JSON.stringify(this.globalState);
+      localStorage.setItem(this.GLOBAL_STORAGE_KEY, data);
+    } catch (e) {
+      console.warn('Failed to save global state:', e);
+      this.emit('error', { type: 'save', error: e });
+    }
+  }
+  
+  // 保存文档特定状态
+  saveDoc() {
+    try {
+      const data = JSON.stringify(this.docState);
+      localStorage.setItem(this.DOC_STORAGE_KEY, data);
+    } catch (e) {
+      console.warn('Failed to save doc state:', e);
+      this.emit('error', { type: 'save', error: e });
+    }
+  }
+  
+  // 从 localStorage 加载状态
+  load() {
+    this.loadGlobal();
+    this.loadDoc();
+  }
+  
+  // 加载全局状态
+  loadGlobal() {
+    try {
+      const saved = localStorage.getItem(this.GLOBAL_STORAGE_KEY);
+      if (!saved) {
+        // 首次加载：根据屏幕宽高比设置默认宽度
+        const isPortrait = window.innerHeight > window.innerWidth;
+        this.globalState.containerWidth = isPortrait ? 100 : 75;
+        this.emit('load', { fresh: true });
+        return;
+      }
+      
+      const data = JSON.parse(saved);
+      // 只覆盖已保存的属性，保留默认值
+      this.globalState = { ...this.globalState, ...data };
+      
+      // 兼容迁移: 旧版 panelCollapsed → ctrlPanelOpen
+      if ('panelCollapsed' in data && !('ctrlPanelOpen' in data)) {
+        this.globalState.ctrlPanelOpen = data.panelCollapsed;
+      }
+      this.emit('load', { fresh: false, data: data });
+    } catch (e) {
+      console.warn('Failed to load global state:', e);
+      this.emit('error', { type: 'load', error: e });
+    }
+  }
+  
+  // 加载文档特定状态
+  loadDoc() {
+    try {
+      const saved = localStorage.getItem(this.DOC_STORAGE_KEY);
+      if (saved) {
+        const data = JSON.parse(saved);
+        // 只覆盖已保存的属性，保留默认值
+        this.docState = { ...this.docState, ...data };
+      }
+      // 文档特定状态没有首次加载的特殊处理
+    } catch (e) {
+      console.warn('Failed to load doc state:', e);
+      this.emit('error', { type: 'load', error: e });
+    }
+    
+    // 更新合并状态
+    this.state = { ...this.globalState, ...this.docState };
+  }
+  
+  // 设置单个状态值
+  set(key, value) {
+    const old = this.state[key];
+    if (old === value) return; // 无变化则不保存
+    
+    this.state[key] = value;
+    
+    // 根据键的类型保存到对应状态对象
+    if (this.isDocSpecificKey(key)) {
+      this.docState[key] = value;
+      this.saveDoc();
+    } else {
+      this.globalState[key] = value;
+      this.saveGlobal();
+    }
+    
+    this.emit('change', { key, oldValue: old, newValue: value });
+  }
+  
+  // 判断是否为文档特定键
+  isDocSpecificKey(key) {
+    const docSpecificKeys = ['scrollTop', 'panelScrollPercent', 'lastActivePair'];
+    return docSpecificKeys.includes(key);
+  }
+  
+  // 获取状态值
+  get(key) {
+    return this.state[key];
+  }
+  
+  // 批量设置状态
+  setMany(updates) {
+    const changes = {};
+    let hasGlobalChanges = false;
+    let hasDocChanges = false;
+    
+    for (const [key, value] of Object.entries(updates)) {
+      if (this.state[key] !== value) {
+        changes[key] = { old: this.state[key], new: value };
+        this.state[key] = value;
+        
+        if (this.isDocSpecificKey(key)) {
+          this.docState[key] = value;
+          hasDocChanges = true;
+        } else {
+          this.globalState[key] = value;
+          hasGlobalChanges = true;
+        }
+      }
+    }
+    
+    if (Object.keys(changes).length > 0) {
+      this.emit('changeMany', changes);
+      if (hasGlobalChanges) this.saveGlobal();
+      if (hasDocChanges) this.saveDoc();
+    }
+  }
+  
+  // 获取所有状态
+  getAll() {
+    return { ...this.state };
+  }
+  
+  // 重置为默认值
+  reset() {
+    // 保存当前的阅读进度（文档特定状态）
+    const savedScrollTop = this.docState.scrollTop;
+    const savedPanelScrollPercent = this.docState.panelScrollPercent;
+    const savedLastActivePair = this.docState.lastActivePair;
+    
+    // 根据当前屏幕宽高比设置默认宽度
+    const isPortrait = window.innerHeight > window.innerWidth;
+    const defaultWidth = isPortrait ? 100 : 75;
+    
+    // 重置全局状态
+    this.globalState = {
+      fontSize: 16,
+      spacing: 1,
+      containerWidth: defaultWidth,
+      syncMode: false,
+      primaryDocIdx: 0,
+      orientation: 'vertical',
+      isDarkTheme: true,
+      ctrlPanelOpen: false,
+      clickAction: 'swap',
+      searchQuery: '',
+      perPairExpanded: {},
+      saveReadingProgress: true
+    };
+    
+    // 重置文档特定状态，但保留阅读进度
+    this.docState = {
+      scrollTop: savedScrollTop,
+      panelScrollPercent: savedPanelScrollPercent,
+      lastActivePair: savedLastActivePair
+    };
+    
+    // 更新合并状态
+    this.state = { ...this.globalState, ...this.docState };
+    
+    this.emit('reset');
+    this.saveGlobal(); // 只保存全局状态的重置
+  }
+  
+  // 清除 localStorage
+  clear() {
+    try {
+      localStorage.removeItem(this.GLOBAL_STORAGE_KEY);
+      localStorage.removeItem(this.DOC_STORAGE_KEY);
+      this.emit('clear');
+    } catch (e) {
+      console.warn('Failed to clear state:', e);
+    }
+  }
+  
+  // 订阅状态变化
+  on(event, callback) {
+    if (!this.listeners[event]) {
+      this.listeners[event] = [];
+    }
+    this.listeners[event].push(callback);
+  }
+  
+  // 触发事件
+  emit(event, data) {
+    if (this.listeners[event]) {
+      this.listeners[event].forEach(cb => cb(data));
+    }
+  }
+  
+  // 取消订阅
+  off(event, callback) {
+    if (this.listeners[event]) {
+      this.listeners[event] = this.listeners[event].filter(cb => cb !== callback);
+    }
+  }
+}
+
+// 创建全局状态管理器实例
+const stateManager = new StateManager('0527f6d6b7');
+
+
+// ========== 公共 DOM 元素查询 ==========
+const ctrlToggle = document.getElementById('ctrlToggle');
+const ctrlPanel = document.getElementById('ctrlPanel');
+const resetSettings = document.getElementById('resetSettings');
+const toggleTheme = document.getElementById('toggleTheme');
+const fontSlider = document.getElementById('fontSlider');
+const spaceSlider = document.getElementById('spaceSlider');
+const widthSlider = document.getElementById('widthSlider');
+const fontInput = document.getElementById('fontInput');
+const spaceInput = document.getElementById('spaceInput');
+const widthInput = document.getElementById('widthInput');
+const scrollTopBtn = document.getElementById('scrollTopBtn');
+const toggleSaveProgress = document.getElementById('toggleSaveProgress');
+const searchInput = document.getElementById('search');
+const content = document.getElementById('content');
+
+// 章节页面专属控件（在索引页面中为 null，所有引用处需判空）
+const toggleSync = document.getElementById('toggleSync');
+const togglePrimaryDoc = document.getElementById('togglePrimaryDoc');
+const toggleOrientation = document.getElementById('toggleOrientation');
+const positionSlider = document.getElementById('positionSlider');
+const posInput = document.getElementById('posInput');
+const clickActionSel = document.getElementById('clickAction');
+const progressFill = document.getElementById('progressFill');
+
+// 索引页面专属控件
+const toggleLanguage = document.getElementById('toggleLanguage');
+const langLabel = document.getElementById('langLabel');
+
+// 标签元素（用于同步开关状态）
+const primaryLabel = document.getElementById('primaryLabel');
+const layoutLabel = document.getElementById('layoutLabel');
+
+// ========== 公共变量和初始化 ==========
+let isDarkTheme = true;
+let ctrlPanelOpen = false;
+// 将保存进度状态集中在 window 对象上，避免在多个模板中重复声明
+window.saveReadingProgress = window.saveReadingProgress ?? true;
+let saveReadingProgress = window.saveReadingProgress;
+let scrollSaveTimer = null;
+
+// 初始化状态管理器
+stateManager.init();
+
+// 读取全局初始状态并应用
+const __globalInitialState = stateManager.getAll();
+isDarkTheme = __globalInitialState.isDarkTheme;
+ctrlPanelOpen = __globalInitialState.ctrlPanelOpen || false;
+window.saveReadingProgress = __globalInitialState.saveReadingProgress;
+saveReadingProgress = window.saveReadingProgress;
+
+// Apply initial settings
+document.documentElement.style.setProperty('--font-size', __globalInitialState.fontSize + 'px');
+document.documentElement.style.setProperty('--spacing', __globalInitialState.spacing);
+document.documentElement.style.setProperty('--container-width', __globalInitialState.containerWidth + '%');
+
+// ========== 事件处理 ==========
+if (toggleTheme) {
+  toggleTheme.addEventListener('click', () => {
+    isDarkTheme = !isDarkTheme;
+    stateManager.set('isDarkTheme', isDarkTheme);
+    syncStateToUI();
+  });
+}
+
+if (fontSlider) {
+  fontSlider.addEventListener('input', (e) => {
+    const size = e.target.value;
+    if (fontInput) fontInput.value = size;
+    document.documentElement.style.setProperty('--font-size', size + 'px');
+    stateManager.set('fontSize', parseInt(size));
+  });
+}
+
+if (spaceSlider) {
+  spaceSlider.addEventListener('input', (e) => {
+    const spacing = e.target.value;
+    if (spaceInput) spaceInput.value = spacing;
+    document.documentElement.style.setProperty('--spacing', spacing);
+    stateManager.set('spacing', parseFloat(spacing));
+  });
+}
+
+if (widthSlider) {
+  widthSlider.addEventListener('input', (e) => {
+    const width = e.target.value;
+    if (widthInput) widthInput.value = width;
+    document.documentElement.style.setProperty('--container-width', width + '%');
+    stateManager.set('containerWidth', parseInt(width));
+  });
+}
+
+// 数值输入框事件监听，确保与滑块同步
+if (fontInput) {
+  fontInput.addEventListener('input', (e) => {
+    const size = parseInt(e.target.value);
+    if (isNaN(size) || size < 12 || size > 28) return;
+    if (fontSlider) fontSlider.value = size;
+    document.documentElement.style.setProperty('--font-size', size + 'px');
+    stateManager.set('fontSize', size);
+  });
+}
+
+if (spaceInput) {
+  spaceInput.addEventListener('input', (e) => {
+    const spacing = parseFloat(e.target.value);
+    if (isNaN(spacing) || spacing < 0.5 || spacing > 3) return;
+    if (spaceSlider) spaceSlider.value = spacing;
+    document.documentElement.style.setProperty('--spacing', spacing);
+    stateManager.set('spacing', spacing);
+  });
+}
+
+if (widthInput) {
+  widthInput.addEventListener('input', (e) => {
+    const width = parseInt(e.target.value);
+    if (isNaN(width) || width < 50 || width > 100) return;
+    if (widthSlider) widthSlider.value = width;
+    document.documentElement.style.setProperty('--container-width', width + '%');
+    stateManager.set('containerWidth', width);
+  });
+}
+
+if (posInput) {
+  posInput.addEventListener('input', (e) => {
+    const percent = parseFloat(e.target.value);
+    if (isNaN(percent) || percent < 0 || percent > 100) return;
+    if (positionSlider) positionSlider.value = percent;
+    // goToPercent 由章节页面定义，使用 typeof 检查避免索引页面报错
+    if (typeof goToPercent === 'function') {
+      if (typeof isUpdatingPositionFromScroll !== 'undefined') {
+        isUpdatingPositionFromScroll = true;
+      }
+      goToPercent(percent);
+      if (typeof isUpdatingPositionFromScroll !== 'undefined') {
+        setTimeout(() => { isUpdatingPositionFromScroll = false; }, 150);
+      }
+    }
+    if (saveReadingProgress) {
+      stateManager.set('panelScrollPercent', percent);
+    }
+  });
+}
+
+if (ctrlToggle) {
+  ctrlToggle.addEventListener('click', (e) => {
+    e.stopPropagation();
+    ctrlPanelOpen = !ctrlPanelOpen;
+    stateManager.set('ctrlPanelOpen', ctrlPanelOpen);
+    syncStateToUI();
+  });
+}
+
+// 点击面板外自动关闭
+document.addEventListener('click', (e) => {
+  if (ctrlPanelOpen && ctrlPanel && !ctrlPanel.contains(e.target) && e.target !== ctrlToggle) {
+    ctrlPanelOpen = false;
+    stateManager.set('ctrlPanelOpen', false);
+    syncStateToUI();
+  }
+});
+
+if (resetSettings) {
+  resetSettings.addEventListener('click', () => {
+    if (confirm('Reset all settings to default?')) {
+      stateManager.reset();
+      location.reload();
+    }
+  });
+}
+
+if (toggleSaveProgress) {
+  toggleSaveProgress.addEventListener('click', () => {
+    saveReadingProgress = !saveReadingProgress;
+    stateManager.set('saveReadingProgress', saveReadingProgress);
+    syncStateToUI();
+  });
+}
+
+if (scrollTopBtn) {
+  scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+}
+
+window.addEventListener('scroll', () => {
+  if (scrollTopBtn) {
+    scrollTopBtn.classList.toggle('show', window.scrollY > 300);
+  }
+  if (saveReadingProgress) {
+    if (scrollSaveTimer) clearTimeout(scrollSaveTimer);
+    scrollSaveTimer = setTimeout(() => {
+      stateManager.set('scrollTop', Math.round(window.scrollY));
+    }, 200);
+  }
+});
+
+window.addEventListener('beforeunload', () => {
+  stateManager.save();
+});
+
+// ========== 唯一的 syncStateToUI 函数（覆盖所有控件，null-safe） ==========
+function syncStateToUI() {
+  const state = stateManager.getAll();
+
+  // 确保 saveReadingProgress 始终从 state 中同步到全局变量
+  window.saveReadingProgress = state.saveReadingProgress;
+  saveReadingProgress = window.saveReadingProgress;
+
+  // 同步面板展开状态
+  if (ctrlPanel) {
+    ctrlPanel.classList.toggle('open', state.ctrlPanelOpen);
+  }
+  if (ctrlToggle) {
+    ctrlToggle.classList.toggle('active', state.ctrlPanelOpen);
+  }
+
+  // 同步滑块和输入值
+  if (fontSlider) {
+    fontSlider.value = state.fontSize;
+    if (fontInput) fontInput.value = state.fontSize;
+    document.documentElement.style.setProperty('--font-size', state.fontSize + 'px');
+  }
+
+  if (spaceSlider) {
+    spaceSlider.value = state.spacing;
+    if (spaceInput) spaceInput.value = state.spacing;
+    document.documentElement.style.setProperty('--spacing', state.spacing);
+  }
+
+  if (widthSlider) {
+    widthSlider.value = state.containerWidth;
+    if (widthInput) widthInput.value = state.containerWidth;
+    document.documentElement.style.setProperty('--container-width', state.containerWidth + '%');
+  }
+
+  if (positionSlider) {
+    positionSlider.value = state.panelScrollPercent;
+    if (posInput) posInput.value = parseFloat(state.panelScrollPercent).toFixed(2);
+  }
+
+  // 同步开关滑块（使用 .on class）
+  if (toggleSync) {
+    toggleSync.classList.toggle('on', state.syncMode);
+  }
+
+  if (togglePrimaryDoc) {
+    togglePrimaryDoc.classList.toggle('on', state.primaryDocIdx === 0);
+    if (primaryLabel) primaryLabel.textContent = state.primaryDocIdx === 0 ? 'Primary A' : 'Primary B';
+  }
+
+  if (toggleOrientation) {
+    toggleOrientation.classList.toggle('on', state.orientation === 'vertical');
+    if (layoutLabel) layoutLabel.textContent = state.orientation === 'vertical' ? 'Layout V' : 'Layout H';
+  }
+
+  if (toggleLanguage) {
+    toggleLanguage.classList.toggle('on', state.currentLanguage === 'en');
+    if (langLabel) langLabel.textContent = state.currentLanguage === 'cn' ? 'Chinese' : 'English';
+  }
+
+  // 同步主题（用开关表示暗色/亮色）
+  if (state.isDarkTheme) {
+    document.documentElement.classList.remove('light-theme');
+  } else {
+    document.documentElement.classList.add('light-theme');
+  }
+  if (toggleTheme) {
+    toggleTheme.classList.toggle('on', state.isDarkTheme);
+  }
+
+  // 同步阅读进度保存设置
+  if (toggleSaveProgress) {
+    toggleSaveProgress.classList.toggle('on', state.saveReadingProgress);
+  }
+
+  // 同步搜索框
+  if (searchInput) {
+    searchInput.value = state.searchQuery || '';
+  }
+
+  // 同步点击行为选择器
+  if (clickActionSel) {
+    clickActionSel.value = state.clickAction || 'swap';
+  }
+}
+
+// 初始同步UI
+syncStateToUI();
+
+      // 从内联 JSON 加载章节数据
+const pairs = [["    On the day of the debate, Masachika and Alya arrived at the auditorium serving as the venue. As they headed toward the back entrance leading to the side of the stage, they happened to run into their opponents.", ""], ["    \"Oh, hello there—!\"", ""], ["    Sayaka merely gave a cold nod in greeting before quickly entering the auditorium. Behind her, another student spoke with a warm and friendly tone.", ""], ["    \"Long time no see, Masachika! Please treat me well today! Though, saying that feels kind of weird, doesn't it?\"", ""], ["    \"You're way too relaxed, aren't you?\"", ""], ["    \"Well, there's nothing for me to do during the debate anyway, so I'm just taking it easy.\"", ""], ["    As she spoke, she waved her hand with a carefree attitude. She was a girl with slightly curled blonde hair tied into a single-side ponytail. Her makeup was minimal, just enough to avoid getting scolded by the teachers, and her uniform was styled in a uniquely personal way. This flashy appearance, rare at Seirei Academy, was exactly what people called \"gyaru.\" Facing this type of person for the first time, Alya froze in place. At that moment, the girl turned her gaze toward her.", ""], ["    \"Is this the first time we're speaking directly? Hello—I'm Nonoha Miyamae. I'm Sayaka's partner, sort of...\"", ""], ["    \"I see... I'm Alisa Kujo. Let's make this debate a success together.\"", ""], ["    \"Haha, you're really serious, aren't you? I didn't expect you'd get along so well with Sayaka.\"", ""], ["    Nonoha laughed lightly, said, \"Well then, please treat me well,\" and entered the auditorium.", ""], ["    \"Was that Sayaka Taniyama just now? How should I put it...\"", ""], ["    \"It's quite a mismatch, isn't it? After all, looking only at appearances, it's a stiff straight-A student versus a laid-back gyaru. And she really is just as laid-back as she looks. I heard she even uses her flashy appearance as a model.\"", ""], ["    \"A model? Isn't that against school rules?\"", ""], ["    \"Hmm... It seems she's the spokesperson for a brand run by her parents, so it's barely okay?\"", ""], ["    \"Speaking of which, I've always wondered about her hair...\"", ""], ["    \"Oh, that's natural! I heard her grandmother's American.\"", ""], ["    \"...I see.\"", ""], ["    Seeing Alya's expression, though she understood, she still couldn't quite accept it, Masachika gave a wry smile and continued,", ""], ["    \"The two of them have known each other since childhood. Despite their vastly different personalities and impressions, they're actually very close.\"", ""], ["    \"Ah, I see...\"", ""], ["    \"But let me be clear: don't think they're partnering up just because of their friendship. Miyamae has nothing to do with the Student Council; she's already at the very top of the school's social hierarchy, and her network of connections is definitely among the best in the school.\"", ""], ["    \"That... certainly poses a significant threat in the election.\"", ""], ["    \"Anyway, you don't need to worry about any of that today. Just focus on going head-to-head with Sayaka.\"", ""], ["    \"That's true. I understand.\"", ""], ["    It seemed Alya had temporarily pushed Nonoha out of her mind. Masachika let out a soft sigh and asked,", ""], ["    \"So, shall we go?\"", ""], ["    \"Yes.\"", ""], ["    Then, the two stepped into the auditorium, the battleground for this decisive showdown.", ""], ["    ◇", ""], ["    \"Wow, there are so many people here! More than half of the students who aren't in any clubs are here!\"", ""], ["    \"This is the first debate of the year, and it's Sayaka Taniyama issuing the challenge, with Alisa Kujo accepting—it's bound to attract a lot of attention.\"", ""], ["    Even at this awkward time, right after exams, the number of attendees was almost filling all the seats. Tsuyoshi and Koharu, who had just arrived at the auditorium, stared around in astonishment. With this many people already present ten minutes before the start, it looked like some students would end up standing by the end.", ""], ["    \"I remember Sayaka was the girl who competed with that rich girl for the presidency until the very end, right?\"", ""], ["    \"That's right, she was considered the frontrunner for next year's presidency in her first year, but ended up losing to Yuki Suoh, didn't she?\"", ""], ["    \"Sayaka hasn't lost a single debate, has she? I think if those two had faced off in a debate before the election, the outcome would've been unpredictable.\"", ""], ["    \"I've thought about that too. But back then, she didn't compete in her area of expertise; she chose to settle it fairly through the election, which I think was very classy.\"", ""], ["    \"No, no, didn't you vote for Yuki Suoh?\"", ""], ["    \"That's a different matter. What I mean is, Sayaka is a worthy opponent.\"", ""], ["    As the two walked through the auditorium looking for two empty seats next to each other, snippets of conversations from surrounding students reached their ears. From first-year to third-year students, people from all walks of life were sharing their predictions about the debate or their impressions of the participants.", ""], ["    \"What do you think about this topic?\"", ""], ["    \"Hmm... Actually, it doesn't really concern most students, so it's hard to say... But she's definitely prepared thoroughly.\"", ""], ["    \"What about that transfer student? But I don't really know her well...\"", ""], ["    \"I don't either—I just know she's got great grades... By the way, will she be giving a speech?\"", ""], ["    \"This student named 'Kuse'—haven't I heard that name somewhere before?\"", ""], ["    \"I remember when Yuki Suoh was president, the vice-president had that name, didn't he? I'm not really sure either.\"", ""], ["    \"Ah, I think I've heard of that person? Wait, why is he with that transfer student?\"", ""], ["    Almost all the conversations revolved around Sayaka, with only a few mentioning Alya. And Masachika was hardly mentioned at all.", ""], ["    \"...How should I put it? Has it already become their home turf?\"", ""], ["    \"After all, in terms of debate, their popularity is just too far apart... Ah, look, there's someone sitting over there.\"", ""], ["    \"Wow, really!\"", ""], ["    After finding an empty seat in the middle of a row, Tsuyoshi and Koharu went over and sat down. Looking back toward the stage, Sayaka and Nonoha were seated on the right side of the central podium, while Alya and Masachika sat on the left.", ""], ["    Though everyone was simply sitting in chairs, their gazes were strangely drawn to Sayaka. Her straight posture, calmly closed eyes, and even the aura she radiated were captivating.", ""], ["    \"She's truly in her element... I feel like I can't beat her. In fact, I can't even imagine her losing.\"", ""], ["    \"Impressive how Masachika's managing to stay so calm... But is Alisa okay? Isn't she supposed to be the main speaker?\"", ""], ["    \"In general, in these debates, the presidential candidate does most of the talking, with the vice-presidential candidate providing support. If the vice-presidential candidate does most of the talking, the presidential candidate ends up looking like a decoration. Even if you win the debate, it's pointless if it hurts your image in the presidential election.\"", ""], ["    \"That's exactly it... So, is Alisa really okay? In my experience, Alisa's not very good at speaking—especially in front of so many people.\"", ""], ["    \"That's true... At the very least, she needs to be able to speak confidently and fluently, or the outcome will be one-sided.\"", ""], ["    The two watched Alya on the stage with growing concern. Alya didn't seem to notice their gaze, just sitting upright in her chair, staring straight ahead. Her blue eyes fixed on the empty podium showed no sign of hesitation or anxiety...", ""], ["    (There... so many people... My throat... My throat feels so tight... Will I even be able to make a sound?)", ""], ["    But inside, she was incredibly nervous.", ""], ["    This debate was crucial for her upcoming election campaign, and that pressure was certainly one of the reasons. But it wasn't just that; expressing her opinions aloud in front of so many people was a completely new experience for Alya.", ""], ["    To be honest, although Alya was strong-willed, she never forcefully asserted herself. Because she didn't expect anything from others, she'd never felt the need to assert herself. She didn't try to influence others with her opinions, nor was she easily influenced by others. That was Alya's basic principle.", ""], ["    But now, she was being asked to have the power to influence others—the power to persuade others with her words. This was something Alya had previously considered unnecessary and had thus dismissed.", ""], ["    (Can I really do this? I'll just get rejected again, just like last time...)", ""], ["    Recalling the merciless barrage of rejection she'd faced at the coordination meeting with the soccer and baseball clubs just a few days ago, Alya felt her fingertips growing colder. Her body felt awful, her legs numb and lifeless. Though her feet were firmly planted on the hard stage, it felt as if she were stepping on rubber.", ""], ["    \"Alya.\"", ""], ["    Hearing this voice beside her, Alya turned her head, half-hoping for rescue. She was deeply grateful to be able to take her eyes off the audience in front of her.", ""], ["    \"...What is it?\"", ""], ["    Did her voice, forced to sound calm, tremble? Alya wasn't sure. Right in front of her was the face of a boy looking at her with a serious expression. Normally, she'd find that reassuring, but right now, she even felt pressured by it.", ""], ["    (Masachika's so composed... I need to pull myself together too. Because I said I'd do it myself. I don't want to disappoint Masachika. I need to be more composed, more calm. Deep... deep breaths. Just one deep breath...)", ""], ["    Alya tried to inhale slowly, but her throat and lungs wouldn't cooperate. They trembled uncontrollably, and her hands and feet grew increasingly cold.", ""], ["    \"Alya...\"", ""], ["    \"Masachika...\"", ""], ["    She couldn't even pretend anymore. The voice she squeezed out, pleading for help, trembled so badly it was embarrassing. She wanted to cry, but for some reason, she almost started laughing instead, her mind in complete chaos—", ""], ["    \"Are you really an E-cup?\"", ""], ["    \"...Huh?\"", ""], ["    Hearing this utterly bizarre question out of the blue, Alya was momentarily dumbfounded, unable to comprehend what Masachika was saying. But when Masachika's gaze flicked down to her chest, she finally grasped the situation. Though she instinctively wanted to cover her chest, she managed to restrain herself at the last moment, remembering that they were on stage.", ""], ["    \"Y-you pervert...! What are you even saying in this situation?!\"", ""], ["    Alya barely managed to suppress her voice as she scolded him, and Masachika immediately turned to face the audience with the most serious expression imaginable.", ""], ["    \"Yeah, I thought so too... In a situation where everyone's watching, we really shouldn't act recklessly... But here's the thing: if we can't act recklessly, then we also can't slap someone or run away.\"", ""], ["    Then Masachika suddenly broke into a smile, turning to Alya with an unexpectedly gentle expression.", ""], ["    \"I just realized something... Huh? Doesn't that mean we can freely sexually harass each other now? Like this.\"", ""], ["    \"Go to hell.\"", ""], ["    \"Kukuku... They probably never dreamed we'd be having such shameless conversations right here on stage.\"", ""], ["    \"I certainly didn't.\"", ""], ["    \"Guhahaha... Miss, what color underwear are you wearing today?\"", ""], ["    \"Hmph!... Ugh.\"", ""], ["    Facing her partner who maintained a serious expression while uttering such lewd remarks, Alya reflexively reached for her palm but struggled to hold back, letting out an utterly exhausted sigh. Was it really okay to have chosen this person as her partner? She began to feel uneasy about her own judgment.", ""], ["    \"Please, just a little bit of tension would be nice...\"", ""], ["    \"Hey, hey, hey, I'm a little nervous too, you know? Ah, I spotted Tsuyoshi and Koharu. Hey~~\"", ""], ["    \"Where? Ah, wait a minute...!\"", ""], ["    Masachika waved to his friends, and Alya grabbed his wrist, forcing his hand onto her thigh, then glared fiercely at his completely unflustered face.", ""], ["    \"Hey, seriously, stop it, okay? It's embarrassing.\"", ""], ["    \"Don't worry, I'm definitely more embarrassed than you are.\"", ""], ["    \"Then just be a little embarrassed yourself.\"", ""], ["    \"Y-your hands are so strong... No, please don't look at me with such fiery eyes. I... I'm so embarrassed...!\"", ""], ["    \"...\"", ""], ["    \"Oh, is that supposed to be a look of disdain?\"", ""], ["    Masachika was always acting so unseriously, and Alya roughly pulled her hand away, silently turning her head away.", ""], ["    \"Hey~~Miss Alya~~\"", ""], ["    \"...\"", ""], ["    \"What's wrong? You looked so tense just now, I was just trying to help you relax.\"", ""], ["    \"...I wasn't tense.\"", ""], ["    \"Really now? Your face still looks a bit stiff.\"", ""], ["    Masachika scrutinized Alya's coldly responding profile, voicing his suspicion. In fact, her cheeks had largely regained their color, but she still seemed to be putting up a brave front. Masachika sighed softly, then spoke gently in a serious tone:", ""], ["    \"There's no need to hide your nervousness. This is your first Student Council meeting, of course you're going to be nervous. It's actually just right to openly admit, 'I'm very nervous, but I'll do my best, so please give me your guidance.'\"", ""], ["    \"...I'd never say something like that.\"", ""], ["    \"Well, I figured as much.\"", ""], ["    Alya would never take such preemptive defensive measures, indulging herself in this way.", ""], ["    As a perfectionist, Alya would want to perfectly overcome this challenge from start to finish.", ""], ["    \"Alya, look at me.\"", ""], ["    \"...?\"", ""], ["    Alya turned her head in confusion, and Masachika gazed into her eyes, asking:", ""], ["    \"Alya, who is your enemy?\"", ""], ["    \"...Isn't it Sayaka Taniyama?\"", ""], ["    \"No. Your enemy is the perfect version of yourself in your ideal world. Right?\"", ""], ["    Hearing Masachika's words, Alya's eyes flickered slightly, then she slowly nodded.", ""], ["    \"...You're right. Not being able to reach my ideal self might be what I fear most.\"", ""], ["    \"Right? In other words, your own standards are your benchmark. And you're the only one speaking on the podium. The audience is always just the audience. Since you don't have to answer questions from below, it doesn't matter how many there are. Right?\"", ""], ["    \"...Is that so?\"", ""], ["    \"Yes.\"", ""], ["    Seeing Alya's anxious, wandering gaze, Masachika deliberately spoke with absolute certainty. Masachika knew that the more unstable one's mental state, the more effective confident, decisive words were.", ""], ["    \"You just need to think about how to portray the coolest version of yourself. Don't worry, I'll handle everything if necessary.\"", ""], ["    \"...\"", ""], ["    Alya blinked slowly, as if savoring Masachika's words, then faced forward again with a slightly calmer demeanor.", ""], ["    Just then, Tomoya, the chairperson, walked over from the side of the stage.", ""], ["    \"Masachika, Alisa, it's about time, are you ready?\"", ""], ["    \"Yes, we're ready.\"", ""], ["    After Masachika responded clearly, he turned his gaze toward Alya beside him. Then Alya quietly nodded to Tomoya as well:", ""], ["    \"I'm ready too.\"", ""], ["    \"Good.\"", ""], ["    Tomoya nodded firmly, then turned toward Sayaka. After confirming that she was also ready, Tomoya stood at the podium set up on the left side of the stage and spoke into the microphone:", ""], ["    \"The time has come, the Student Council meeting is now in session.\"", ""], ["    Hearing Tomoya announce the opening, the noisy audience gradually quieted down. Tomoya waited until everyone was silent, then began introducing the participants.", ""], ["    \"I am the chairperson, Tomoya Kenzaki, student council president. The proposers are Sayaka Taniyama from Class F, Year 1, and Nonoha Miyamae from Class D, Year 1.\"", ""], ["    Under Tomoya's gaze, Sayaka and Nonoha stood up and bowed. Scattered applause rose from the audience, along with cheers from supporters.", ""], ["    \"The opposing side is Alisa Kujo, student council treasurer, and Masachika Kuse, student council general secretary.\"", ""], ["    Then Alya bowed with standard grace, and Masachika bowed with a slightly exaggerated flourish. Again, scattered applause broke out, but fewer this time, and no cheers.", ""], ["    \"The agenda is 'Introducing a teacher review process for joining the student council.' Now, proposers, please present your arguments.\"", ""], ["    \"Yes.\"", ""], ["    Sayaka responded clearly in a voice loud enough without a microphone, then stood up. She walked across the stage without any sign of nervousness, pausing once to bow to Tomoya, then confidently stepped onto the podium. At the same time, a large screen behind the stage magnified Sayaka's image.", ""], ["    \"Hello everyone. Thank you for taking time out of your busy schedules to attend. My proposal this time is 'Introducing a teacher review process for joining the student council.' Frankly speaking, it's a proposal that students must have a teacher's recommendation when joining the student council.\"", ""], ["    After greeting the audience with a sweeping glance, Sayaka smoothly presented her argument.", ""], ["    \"Currently, student officers are selected by the president and vice-president. However, considering the actual situation, it's not an exaggeration to say that any student who wishes to join is equally permitted. In fact, in both junior and senior high school, regardless of length of service, I conducted a survey among all students who have served as student council officers—\"", ""], ["    (\"...Really? Did she even prepare this kind of material specifically?\")", ""], ["    The fact that she had prepared data in such a short period, such thorough preparation deeply impressed Masachika.", ""], ["    (\"No, this wasn't done by Taniyama, was it Miyamae...\")", ""], ["    Masachika cast a gaze mixed with admiration and bitterness toward Nonoha, who was absentmindedly staring at her nails as if it had nothing to do with her.", ""], ["    It seemed she truly intended to remain completely aloof in this council meeting.", ""], ["    \"I think you can understand from this material that currently anyone who volunteers can become a student council officer. But is this approach feasible? Seirei Academy has an excellent tradition and school spirit, yet the student council, which represents all students, allows any student, no matter how serious their behavioral issues, to join simply by volunteering. Can the student council really be such an organization?\"", ""], ["    Sayaka not only presented objective facts but also emphasized her points with a forceful tone directed at the audience.", ""], ["    \"I believe the student council should only allow truly selected, outstanding students to join, don't you agree? Student council officers are representatives of all students, and for those involved in club activities, they sometimes occupy a higher position as superiors. Don't you want qualified individuals to hold these positions? Imagine a student with poor grades and bad behavior suddenly becoming a student council officer, standing above you, in a position to give you orders and approve various matters? Wouldn't you resist?\"", ""], ["    After Sayaka finished speaking, Masachika sensed an atmosphere of \"Indeed, that's exactly right...\" spreading throughout the audience.", ""], ["    (\"Amazing, truly masterful...\")", ""], ["    Students who had previously thought, \"Anyway, I don't want to join the student council, so it doesn't matter either way,\" were made to see themselves as stakeholders through Sayaka's change in perspective.", ""], ["    Now, students' opinions tended toward \"Although it doesn't matter either way, if I really have to choose, I'd rather have outstanding people in charge.\" It seemed to be unfolding exactly according to Sayaka's carefully crafted script.", ""], ["    \"Therefore, we should introduce a teacher review process. Specifically, the student council application form must be signed by the class advisor, grade level director, disciplinary advisor, and principal. Through this format, the student council can be composed entirely of students who have received teachers' endorsement and are truly outstanding.\"", ""], ["    Sayaka swept her gaze across the audience, concluding with powerful words.", ""], ["    \"To achieve a more refined student council, one that combines noble character and authority! Please cast your votes in favor!... That concludes my presentation, thank you for listening.\"", ""], ["    After Sayaka bowed, the audience erupted in enthusiastic applause and cheers from her supporters. Sayaka raised her hand once more to acknowledge them, then looked at Tsuyoshi for guidance. Upon receiving the signal, Tsuyoshi picked up the microphone.", ""], ["    \"So, next we move on to the question-and-answer session. Does the opposing side have any questions?\"", ""], ["    Tsuyoshi looked at Alya and Masachika, and the audience's gaze also converged on them. Faced with Sayaka's brilliant arguments, how would the legendary transfer student strike back? Amidst the attentive and expectant gazes, Alya quietly looked at Tsuyoshi... and silently shook her head.", ""], ["    \"Hmm... no questions?\"", ""], ["    Tsuyoshi confirmed this with a look of genuine surprise, and Masachika waved his hand, signaling that they should proceed to the next step. This unexpected turn of events created an atmosphere of disappointment among the students: \"What's wrong? Is there really nothing they can do?\" However, this was something Masachika had discussed and decided upon with Alya from the very beginning.", ""], ["    Sayaka, with her wealth of experience, was virtually impervious to being caught off guard during the Q&amp;A session. If the questions weren't sharp enough, she would simply counterattack flawlessly, turning the tables and gaining even more points. It was better not to ask unfavorable questions at all. Rather than asking questions, it was far better to listen carefully to the opponent's arguments and then passionately present one's own views, demonstrating composure and confidence. That was their mutual assessment.", ""], ["    (\"So far, everything's going according to plan.\")", ""], ["    Sayaka's arguments had also largely matched expectations. No problem there. Now it was Alya's turn to shine.", ""], ["    \"So, are you ready?\"", ""], ["    \"...Yes, I'm ready.\"", ""], ["    Alya answered quietly, and Tsuyoshi's voice echoed throughout the auditorium.", ""], ["    \"Then, next up is the opposing side's statement.\"", ""], ["    \"Yes.\"", ""], ["    Alya stood up, responding with a voice that was surprisingly loud despite not raising it at all.", ""], ["    \"Alright, go for it!\"", ""], ["    Masachika's encouraging words came from behind her, and Alya slowly walked toward the podium. Her every step drew the audience's deeply interested—and slightly mischievous—gazes.", ""], ["    (\"Now, how will she turn defeat into victory?\")", ""], ["    (\"No, no, no! If she can't utter a single word during the Q&amp;A, she's as good as finished! With things looking like this, Taniyama's victory is already assured, isn't it?\")", ""], ["    (\"I told you so! There's no chance of winning unless Suoh steps up!\")", ""], ["    (\"Come on, let's at least hear what kind of speech the 'proud princess' will deliver.\")", ""], ["    (\"Speaking of which, will she even be able to explain herself clearly? Please, don't start crying~~?\")", ""], ["    Throughout the auditorium, voices mingled with insults and mockery. The current atmosphere wasn't so much about anticipating how Alya would counterattack, but rather about eagerly awaiting the manner in which the \"proud princess\" would meet her downfall.", ""], ["    This unpleasant atmosphere made Yanagi Kaya, standing stage-side, bristle with anger and almost rush onto the stage, only to be stopped by Maria, who grabbed her arm. As Maria watched Alya walk toward the podium, her eyes reflected a mix of sternness, tenderness, and unwavering faith in her younger sister. Meanwhile, Alya herself... remained completely oblivious to all the surrounding changes, her attention entirely focused inward.", ""], ["    (\"The ideal me in my heart... the most handsome me...\")", ""], ["    Alya ruminated over Masachika's words, imagining her ideal self. Speaking of handsome, Sayaka just now had been dignified and handsome as well. But surpassing even her...", ""], ["    (\"Yes, that time... what exactly happened?\")", ""], ["    Alya tried to recall. At that moment, the image of \"him,\" who had been the most handsome of all. That him...", ""], ["    (\"Ah, I remember now.\")", ""], ["    Her inner vision had taken shape. All that remained was to act according to the image she had painted in her mind.", ""], ["    Alya stepped onto the podium, her gaze slowly sweeping across the audience, and then... she smiled.", ""], ["    ◇", ""], ["    The moment Alya stepped onto the podium and smiled, it caused a small stir in the audience. Some felt as though they'd been struck by a cold arrow, some were simply taken aback, and others... saw in that smile the fleeting image of a certain young man, their eyes wide with astonishment.", ""], ["    \"Hello everyone, I'm Kujo, the Student Council Treasurer. Regarding this motion, I'm representing the Student Council as the opposing side. Please give me your guidance.\"", ""], ["    Then, she bowed with a slightly affected manner, displaying an effortless grace, boldly and fearlessly praising the opponent's efforts.", ""], ["    Everyone present instantly sensed that Alya's silence during the previous Q&amp;A session wasn't because she \"couldn't think of a question,\" but rather because she \"didn't need to ask one.\"", ""], ["    Defying the image of the \"proud princess,\" this slightly provocative greeting changed the audience's perception.", ""], ["    \"By the way, Ms. Taniyama just mentioned that adding teacher reviews to the application process for Student Council officers could enhance the Council's authority. But I hold the opposite view. I believe that adding teacher reviews would actually diminish the Council's authority, because it would strip the core members—the President and Vice-President—of their power to appoint Student Council officers.\"", ""], ["    Sayaka's argument sounded extremely logical, yet Alya directly refuted it, immediately capturing the interest of the students in the audience.", ""], ["    \"After all, within the Student Council, the people most admired and respected by students are the President and Vice-President, elected through a rigorous campaign. It's precisely because these two emerged victorious from such a fierce election that the school has granted them so many powers. Among these, the power to appoint Student Council officers is perhaps the most significant. Although it's only partial, can this power really be handed over to teachers? Isn't that tantamount to saying that the current Student Council must rely on teachers' support to maintain its dignity?\"", ""], ["    Alya's argument resonated throughout the auditorium. Her strikingly beautiful presence made some sigh with admiration, while her composed demeanor earned the admiration of others. In just a few minutes, Alya had dramatically transformed the atmosphere of the hall, though she herself hadn't even noticed it. She continued speaking eloquently about her thoughts.", ""], ["    \"This school values student self-governance. Granting the Student Council broad discretionary powers is precisely for this reason. It's precisely because the President and Vice-President stand in a position where they can freely determine the Council's members that these positions are so special. What would happen if teacher reviews were added to the selection process for Student Council officers? The President and Vice-President would no longer be able to freely invite students they trust to join the Council, nor would they be able to refuse officers recommended by teachers. In fact, this would mean handing over the power to appoint Student Council officers to teachers. Most of the Council's actual work would then be carried out by officers chosen by teachers. Wouldn't this deviate from the original form that Seirei Academy's Student Council should have?\"", ""], ["    Masachika sensed that Alya's passionate speech had shaken the audience, which had previously leaned toward supporting Sayaka's views.", ""], ["    (\"Good, she's stated her position calmly and confidently. Perfect.\")", ""], ["    Alya's composed and confident delivery relieved Masachika greatly. Frankly, it exceeded his expectations. Seeing Alya's nervous demeanor before she took the stage, he had anticipated a more stiff and awkward performance... but now it seemed more than capable of holding its own.", ""], ["    (\"Taniyama argues that gathering only elite students approved by teachers can elevate the Student Council's status. Alya argues that it's precisely because the President and Vice-President, elected by student votes, hold all appointment powers that the Student Council's status is preserved. Both sides have valid points... currently, it seems like a close contest...?\")", ""], ["    As Masachika contentedly watched Alya's back, he felt a sharp gaze from his left and turned to see who it was.", ""], ["    There stood Sayaka, her sharp eyes behind her glasses fixed intently on him. Those eyes clearly asked, \"Was this your idea?\"", ""], ["    (\"You're wrong, Taniyama. These... are all Alya's own words.\")", ""], ["    This time, Masachika hadn't contributed a single idea to Alya's arguments. All Masachika had done was predict Sayaka's arguments. These arguments by Alya were entirely constructed by her based on Masachika's predictions, and belonged 100% to Alya.", ""], ["    (\"Your opponent isn't me, it's Alya.\")", ""], ["    With this thought in mind, Masachika looked back at Sayaka just as Alya finished presenting her arguments and the Q&amp;A session began. Sayaka immediately raised her hand and launched an attack on Alya.", ""], ["    \"You just mentioned that the President and Vice-President hold the power to appoint Student Council officers, but as I said earlier, in recent years, all students who volunteered have become officers. What do you think about that?\"", ""], ["    \"As long as it doesn't cause problems, it's fine, isn't it? If problems arise, students will voice their dissatisfaction, and then the President can make sweeping reforms. That's the responsibility of senior management, isn't it?\"", ""], ["    Since Masachika had come up with the idea, there was bound to be a loophole in the Q&amp;A session. That's probably what Sayaka thought, but Alya remained unshaken.", ""], ["    \"I've heard that some alumni are also concerned about the recent decline in the Student Council's standards. Precisely because of this, I believe teacher oversight is necessary. What do you think?\"", ""], ["    \"That's something the President and Vice-President should decide. Admitting one's own inadequacy and seeking help from teachers is also a form of decision-making. But this is absolutely not something for us to decide.\"", ""], ["    On the contrary, Sayaka's composure gradually waned. Her opponent was unexpectedly formidable, and her arguments became increasingly illogical.", ""], ["    (\"Your failure lies in misjudging your opponent. You refuse to face Alya standing right there, instead chasing after an illusion of me that doesn't exist. Your opponent has always been Alya from the very beginning, yet you keep fixating on me...\")", ""], ["    From the very start, Masachika had no intention of becoming Sayaka's opponent. After listening to Alya's arguments beforehand and judging that she was more than capable of handling Sayaka, he had completely entrusted the task to her.", ""], ["    Indeed, Masachika's true opponent wasn't Sayaka. His real adversary was...", ""], ["    (\"Well then, how will you proceed?\")", ""], ["    As Sayaka posed an unfair question to Alya, Masachika turned his gaze toward Nonoha beside her. Nonoha, who had thus far maintained a hands-off stance, quietly returned Masachika's gaze.", ""], ["    Then, as if apologizing for something, Nonoha closed her eyes in greeting and reached into her skirt pocket.", ""], ["    (\"...?\")", ""], ["    ...A subtle transformation began to take place.", ""], ["    First appeared a whisper so faint it was barely audible. The murmurs gradually spread throughout the lecture hall. If one listened closely, one could discern fragments like \"transfer student\" or \"outsider.\" Simultaneously, cheers erupted from the audience in support of Sayaka.", ""], ["    (\"Tsk, to resort to such tactics... undercover agents, huh?\")", ""], ["    It's all about manipulating the winds. Precisely because Nonoha boasts an exceptionally extensive network within the school, she's able to wage this psychological warfare from beyond the chessboard.", ""], ["    This school is home to many children of the upper class, and consequently, quite a few students harbor elitist sentiments. To these students, the image of Koharu Kiyomine, daughter of a CEO of a top-tier corporation, stands in stark contrast to that of Alya, a transfer student from the middle class. By simply instructing the undercover agents mingled among the audience to stir up these preconceived notions, it becomes highly probable that students will disregard the logical merits of either side's arguments and vote for Koharu based purely on emotional resonance. But the bigger issue lies elsewhere...", ""], ["    (\"Ah...\")", ""], ["    Alya became aware of the audience's presence. Until now, she had kept her focus inward to maintain her composure, but now, upon realizing the audience was there, she lost her equilibrium.", ""], ["    Even from behind, one could clearly see her body tensing up rapidly.", ""], ["    (\"Ugh...!\")", ""], ["    Alya suddenly fell silent, and the students grew even more boisterous. The more frantically she tried to respond, the more unable she became to utter a single word.", ""], ["    (\"I must say something quickly... Wait, say something... It's Q&amp;A time, hurry, say a few words, but what should I say—\")", ""], ["    Alya was so tense she was on the verge of a mild panic attack when someone gently patted her back.", ""], ["    (\"You've done well. Leave the rest to me.\")", ""], ["    Alya turned sharply toward the source of the voice, and there stood the boy she trusted most of all.", ""], ["    Masachika stepped onto the podium alongside Alya and cheerfully picked up the microphone.", ""], ["    (\"Excuse me, although we're in the middle of Q&amp;A, please allow me to take over now. You talked for longer than expected, did your throat go hoarse? Really, it's because you don't speak enough normally that this happens, isn't it?\")", ""], ["    He then turned to Alya and said this teasingly. Alya, caught off guard by the jest, immediately frowned, prompting laughter from the audience.", ""], ["    With the atmosphere in the hall now relaxed, Masachika decided to play his trump card.", ""], ["    (\"If we can win fairly based on the logic of our arguments, that's the best outcome... but since you're appealing to emotions, let's use the same tactic in return.\")", ""], ["    Ideally, he'd rather not do this, but... Masachika had already made an agreement with Alya: \"I'll handle everything if necessary.\" So... Masachika resolved to destroy everything with a smile.", ""], ["    (\"Uh~ so, for my partner whose throat's gone hoarse, I'd like to wrap up this discussion quickly... but speaking of which, do we really need to continue debating?\")", ""], ["    Masachika's casual remark sparked an uproar among the audience. Seizing the opportunity, Masachika immediately pressed his advantage.", ""], ["    (\"This debate reached its conclusion a month ago, didn't it?\")", ""], ["    What does that mean? The audience tilted their heads in confusion. Masachika scanned the audience below and gently raised his right hand, pointing toward Tsuyoshi Maruyama standing at the podium.", ""], ["    (\"The timing of choosing Kenzaki as president... wasn't everyone's opinion already set then?\")", ""], ["    Tsuyoshi, caught off guard by being suddenly named, drew the students' attention.", ""], ["    (\"As you know, until a year ago, President Kenzaki was an unremarkable underachiever in class. No, since he himself admitted it, let me state it plainly now: the president was originally a complete loser! And not just any loser, but an absolute loser who would never have received a teacher's endorsement!\")", ""], ["    (\"Hey~!\")", ""], ["    Tsuyoshi, half-laughing, half-annoyed, couldn't help but shout, prompting peals of laughter from the audience. Masachika immediately seized the momentum to press his advantage further.", ""], ["    (\"However, President Kenzaki worked hard to improve himself. After joining the Student Council, he studied tirelessly, improved his grades, honed his masculinity, and finally won over 'the mother of Seirei Academy'! Didn't President Kenzaki once make your hearts race? Didn't you want to cheer him on as he transformed from a loser into a great Student Council president?\")", ""], ["    Adding gestures as he spoke in one breath, Masachika paused briefly to scan the audience. Then, at the moment when the students' gazes converged on him, he shifted to a calm tone and continued:", ""], ["    (\"President Kenzaki became president precisely because of this system that allows any student with passion to become a Student Council officer. Let me ask again, do we really need to continue debating?\")", ""], ["    Masachika's question went unanswered. Everyone... even Sayaka and Nonoha remained utterly silent.", ""], ["    (\"Ah~ uh, I was suddenly teased by a junior, so I was startled... but if there are no other questions, we'll move on to the final debate. Does the proposer agree?\")", ""], ["    (\"...\")", ""], ["    Seeing Sayaka silently rise, Masachika gently nudged Alya's back, urging her to return to her seat.", ""], ["    As the two descended from the podium... suddenly Nonoha let out a cry of surprise.", ""], ["    (\"Huh, wait, Sayaka-chan?\")", ""], ["    Turning at the sound, Sayaka was actually running toward the side of the stage. This development was completely unexpected. Moreover, the expression Sayaka displayed in that instant... left Masachika rooted to the spot, unable to move. Alya took action in place of the stunned Masachika. She immediately dashed forward, chasing after Sayaka who had disappeared toward the side of the stage.", ""], ["    Both the proponent and opponent representatives had withdrawn midway through. This unprecedented situation caused an uproar in the lecture hall. As everyone was at a loss and gripped by panic, Nonoha scratched her head, stood up, and quickly walked to the center of the stage.", ""], ["    (\"I'm sorry for causing you trouble.\")", ""], ["    She said this to Masachika midway through, then stepped onto the podium and raised both hands.", ""], ["    (\"Alright~ we surrender~\")", ""], ["    Hearing this equally unprecedented declaration of surrender, the crowd fell silent for a moment, then murmurs of confusion gradually spread throughout the hall. The quickest to regain his composure, Tsuyoshi, asked with a troubled heart:", ""], ["    (\"Uh, ah~ so the proposer's motion is rejected... is that okay?\")", ""], ["    (\"Ah, yes, yes. Oh dear~ I'm sorry my Sayaka-chan disturbed everyone.\")", ""], ["    Nonoha bowed deeply in apology, and Tsuyoshi, seeing this, cleared his throat and announced:", ""], ["    (\"Then, the motion is rejected... the Student Council meeting is adjourned here.\")", ""], ["    And so, the Student Council meeting concluded amidst confusion.", ""], ["    ◇", ""], ["    (\"Then I'm counting on you, Masachika-kun.\")", ""], ["    (\"Yeah, leave it to me, Yuki.\")", ""], ["    When I saw those two, I thought they were exactly the ideal pair in my mind.", ""], ["    A personality that captivates everyone, an unparalleled leadership quality. A behind-the-scenes hero who supports from the sidelines.", ""], ["    Entrusting one's entire self to the other, supporting them from behind with endless devotion, cooperating seamlessly with each other.", ""], ["    Ah, these two are bound together by a trust and affection deeper than anyone else could ever achieve. It's inevitable that no one can compete with them. Filled with admiration, awe... and a touch of envy, I willingly give up competing with them.", ""], ["    So, when I saw those two, I felt betrayed.", ""], ["    Why are you there? Was the noble bond I longed for and held so dear all along just an illusion? Longing and respect turned into hatred, wanting to tear those two apart by any means, to destroy their relationship.", ""], ["    But... why does my heart tremble when I see those two standing side by side on the podium?", ""], ["    Previously, he stood behind his partner; now, he stands beside her. His expression is even brighter and more vibrant than before.", ""], ["    Her partner beside him isn't her, so why does he wear that expression? Why does my... my heart ache so much?", ""], ["    ◇", ""], ["    (\"Stop right there!\")", ""], ["    Alya rushed out of the lecture hall and caught up with Sayaka at the back of the gymnasium, grabbing her hand from behind and forcing her to stop.", ""], ["    (\"Come back to the lecture hall. I won't forgive you for running away mid-way!\")", ""], ["    Sayaka stopped, but she neither turned around nor responded. This made Alya bristle.", ""], ["    (\"Answer me—\")", ""], ["    Then Alya forcibly moved to the front and gasped upon seeing her face.", ""], ["    (\"You—\")", ""], ["    Alya's voice faltered in confusion, and Sayaka glared at her through tears, roughly shaking off her hand.", ""], ["    (\"Why...! Why did you...!\")", ""], ["    Sayaka's words, spilling out in a torrent of emotion, left Alya frozen in place.", ""], ["    \"Masachika Kuse and Masachika Suoh are truly one-of-a-kind partners! It's precisely because it's them that I... I was even willing to give up! Why...!\"", ""], ["    Tears streamed down Sayaka's furious face as she squeezed out these words, as if bleeding from her very soul. Alya, standing so close, absorbed this cry—a chaotic mélange of anger, sorrow, and countless other emotions—almost to the point of saturation, and dimly began to grasp her true feelings.", ""], ["    \"You... you're...\"", ""], ["    Alya couldn't continue. She had always assumed Sayaka's actions and words stemmed from malice, but now she realized the exact opposite: they were driven by kindness. And now that she knew this, Alya found herself utterly speechless.", ""], ["    It had always been this way. In moments like these, she simply couldn't utter comforting words. She couldn't touch someone's heart. So... Alya resolved to bear it all herself. At least she would take on Sayaka's intense emotions in his stead. Alya believed this was the only duty she could fulfill.", ""], ["    \"If... if there's something you want to say to me, just go ahead and speak.\"", ""], ["    \"!\"", ""], ["    Alya said this with straightforward determination, and Sayaka stared back at her with simmering resentment... then suddenly lowered her head, let out a long sigh, and spoke in a trembling voice:", ""], ["    \"I don't have the right to say anything.\"", ""], ["    When Sayaka raised her head again, her face bore a strangely hollow expression—half-crying, half-smiling.", ""], ["    \"I'm such a fool... blindly believing, blindly idealizing, then feeling betrayed and throwing tantrums—all entirely of my own making. Haha... hahaha... sob... sob...\"", ""], ["    Alya didn't fully understand Sayaka's feelings, but she could roughly sense that Sayaka had always been an extremely rational person.", ""], ["    The fact that Masachika wasn't paired with Yuki, but with Alya—that had struck her so deeply, driving her to lose all reason.", ""], ["    \"Oh, I've found you!\"", ""], ["    Suddenly, this voice rang out, and Alya turned to see Nonoha rounding the corner of the gymnasium and approaching.", ""], ["    \"Ah~~ah~~crying so miserably... I'm so sorry, Kujo. Leave this to me. Can you go back to Asu now?\"", ""], ["    \"Um...\"", ""], ["    \"Come on now, please? I'm begging you.\"", ""], ["    Hearing Nonoha say this, Alya took a step toward the lecture hall, glancing back at Sayaka as she did so. But after just a few steps, she turned around again and addressed Sayaka, who was now being embraced by Nonoha.", ""], ["    \"Taniyama-san.\"", ""], ["    Sayaka didn't turn around. Even so, Alya continued speaking without hesitation.", ""], ["    \"I don't know why Kuse chose me... but I want to honor his wishes. So...\"", ""], ["    She couldn't quite put her thoughts into words, nor was she sure whether it was even right to say this to her. Still, Alya did her best to convey her message to Sayaka.", ""], ["    \"So... I'll do my utmost. And I hope that in the near future, I can earn your approval... That's all I have to say.\"", ""], ["    Then Alya quickly hurried away from the scene. Nonoha watched her retreating figure and murmured softly, full of emotion:", ""], ["    \"Aww... Kujo's such a good kid. I thought she'd be much colder, but she's actually pretty nice...\"", ""], ["    \"...I think so too. After all, she's the partner Masachika chose.\"", ""], ["    Sayaka, her voice choked with sobs, tilted her head slightly and asked:", ""], ["    \"What about the discussion?\"", ""], ["    \"Huh? Oh, I declared we'd raised the white flag and surrendered. Sure, it caused quite a stir, but I think Asu and the president will manage to smooth things over nicely.\"", ""], ["    \"Is that so... I'm sorry for troubling you too...\"", ""], ["    \"Oh, don't worry about it~~we're friends, after all.\"", ""], ["    Nonoha said this casually with a smile, then gently removed Sayaka's glasses and pulled her into a tight embrace from the front.", ""], ["    \"And honestly, what's with all the formalities now? Really, Sayaka's always been prone to sudden crying fits and tantrums—nobody's ever been able to handle you...\"", ""], ["    \"No way...\"", ""], ["    \"Yes, yes, absolutely! Think about how many times I've been stuck listening to you vent your feelings.\"", ""], ["    Contrary to her words, Nonoha gently stroked Sayaka's back and spoke as if gently advising her:", ""], ["    \"So when you've calmed down a bit, go apologize to Asu and Kujo. I'll accompany you.\"", ""], ["    \"...\"", ""], ["    Sayaka silently nodded in response to her friend's words. Nonoha continued to gently stroke her back, as if offering comfort.", ""]];
+const titles = {"a": "Chapter 8: Ideal vs. Reality", "b": "第8话 理想与现实"};
+
+// 页面标题（由后端渲染时填入，含完整层级：章节名 - 卷名 - 作品名）
+const pageTitle = "第8话 理想与现实 - 第二卷 - 不时轻声地以俄语遮羞的邻座艾莉同学(邻座的艾琳同学偶尔会用俄语悄悄撒娇)";
+
+// 所有 DOM 元素已在 COMMON_JS 中声明，此处只定义章节专属状态变量
+// 引用 COMMON_JS 中声明的变量: content, searchInput, toggleSync, togglePrimaryDoc,
+//   toggleOrientation, positionSlider, posInput, clickActionSel, progressFill
+
+// 与状态管理器同步的变量
+let syncMode = false;
+let primaryDocIdx = 0;
+let orientation = "vertical";
+let filteredCount = pairs.length;
+let clickAction = "swap";
+let lastActivePair = null;
+const expandedPairs = {};
+const pairHeights = {};
+let pairObserver = null;
+let tempOverrideIdx = null;
+let tempOverridePrimary = null;
+let isUpdatingPositionFromScroll = false;
+let isDragging = false;
+
+// 移动端拖动检测，防止拖动时触发点击切换
+content.addEventListener("touchstart", () => {
+  isDragging = false;
+});
+
+content.addEventListener("touchmove", () => {
+  isDragging = true;
+});
+
+// 从状态管理器读取所有状态值
+const initialState = stateManager.getAll();
+syncMode = initialState.syncMode;
+primaryDocIdx = initialState.primaryDocIdx;
+// 如果用户未显式切换过方向，则使用章节模板传入的默认方向
+if (initialState.userSetOrientation) {
+  orientation = initialState.orientation;
+} else {
+  orientation = "vertical";
+}
+clickAction = initialState.clickAction;
+lastActivePair = initialState.lastActivePair;
+saveReadingProgress = initialState.saveReadingProgress;
+Object.assign(expandedPairs, initialState.perPairExpanded || {});
+
+// 应用搜索查询
+if (initialState.searchQuery) {
+  searchInput.value = initialState.searchQuery;
+  filter(initialState.searchQuery);
+}
+
+// 渲染内容
+render();
+
+// 更新页面标题
+updatePageTitle();
+
+// 恢复滚动位置
+requestAnimationFrame(() => {
+  if (initialState.panelScrollPercent > 0) {
+    goToPercent(initialState.panelScrollPercent);
+  } else if (initialState.scrollTop > 0) {
+    window.scrollTo(0, initialState.scrollTop);
+  }
+
+  // 高亮最后活跃的行
+  if (lastActivePair !== null) {
+    const p = content.querySelector(
+      `.pair-wrapper[data-pair='${lastActivePair}']`,
+    );
+    if (p) {
+      p.scrollIntoView({ behavior: "auto", block: "center" });
+      p.classList.add("highlight");
+    }
+  }
+});
+
+// ========== 章节页面专用事件处理 ==========
+if (toggleSync) {
+  toggleSync.addEventListener("click", () => {
+    syncMode = !syncMode;
+    stateManager.set("syncMode", syncMode);
+    syncStateToUI();
+    if (syncMode && tempOverrideIdx !== null) {
+      clearTempOverride();
+    }
+    render();
+  });
+}
+
+if (togglePrimaryDoc) {
+  togglePrimaryDoc.addEventListener("click", () => {
+    primaryDocIdx = 1 - primaryDocIdx;
+    stateManager.set("primaryDocIdx", primaryDocIdx);
+    syncStateToUI();
+    updatePageTitle();
+    render();
+  });
+}
+
+if (toggleOrientation) {
+  toggleOrientation.addEventListener("click", () => {
+    const currentIdx = findClosestVisibleIndexToCenter();
+    orientation = orientation === "vertical" ? "horizontal" : "vertical";
+    // 标记用户已显式切换方向，避免打开其它章节时被章节默认覆盖
+    stateManager.set("orientation", orientation);
+    stateManager.set("userSetOrientation", true);
+    Object.keys(pairHeights).forEach((k) => delete pairHeights[k]);
+    syncStateToUI();
+    render();
+
+    requestAnimationFrame(() => {
+      const targetWrapper = content.querySelector(
+        `.pair-wrapper[data-pair='${currentIdx}']`,
+      );
+      if (targetWrapper) {
+        targetWrapper.scrollIntoView({ behavior: "auto", block: "center" });
+      }
+    });
+  });
+}
+
+if (searchInput) {
+  searchInput.addEventListener("input", (e) => {
+    filter(e.target.value);
+    stateManager.set("searchQuery", e.target.value);
+  });
+}
+
+window.addEventListener("scroll", () => {
+  scrollTopBtn.classList.toggle("show", window.scrollY > 300);
+  updateProgress();
+  updatePositionFromCenter();
+  // scrollTop 的保存由 common.js 的 scroll 处理器负责
+  // 此处只需保存 panelScrollPercent（首次加载恢复位置用）
+  if (saveReadingProgress) {
+    if (window._posScrollTimer) clearTimeout(window._posScrollTimer);
+    window._posScrollTimer = setTimeout(() => {
+      const idx = findClosestVisibleIndexToCenter();
+      const pct = indexToPercent(idx);
+      stateManager.set("panelScrollPercent", pct);
+    }, 200);
+  }
+});
+
+// ========== 章节页面专用函数 ==========
+let _recomputeTimer = null;
+function scheduleRecomputeHeights() {
+  if (_recomputeTimer) clearTimeout(_recomputeTimer);
+  _recomputeTimer = setTimeout(() => {
+    Object.keys(pairHeights).forEach((k) => delete pairHeights[k]);
+    const visiblePairs = Array.from(content.querySelectorAll(".pair-wrapper"))
+      .filter((p) => p.style.display !== "none")
+      .map((p) => Number(p.dataset.pair));
+    if (visiblePairs.length) applyEqualHeightsForPairs(visiblePairs);
+  }, 150);
+}
+
+function createPair(pairIdx, textA, textB) {
+  const wrapper = document.createElement("div");
+  wrapper.className = "pair-wrapper";
+  wrapper.dataset.pair = pairIdx;
+
+  const mainBlock = document.createElement("div");
+  mainBlock.className = "block-main";
+  const mainRow = document.createElement("div");
+  mainRow.className = "row";
+  mainRow.tabIndex = 0;
+  mainRow.setAttribute("role", "button");
+  const mainLine = document.createElement("div");
+  mainLine.className = "line";
+  const mainText = document.createElement("span");
+  mainText.className = "text";
+  mainText.textContent = textA + "\n\n";
+  mainLine.appendChild(mainText);
+  mainRow.appendChild(mainLine);
+  mainBlock.appendChild(mainRow);
+
+  const sideBlock = document.createElement("div");
+  sideBlock.className = "block-side";
+  const sideRow = document.createElement("div");
+  sideRow.className = "row";
+  sideRow.tabIndex = 0;
+  sideRow.setAttribute("role", "button");
+  const sideLine = document.createElement("div");
+  sideLine.className = "line";
+  const sideText = document.createElement("span");
+  sideText.className = "text";
+  sideText.textContent = textB + "\n\n";
+  sideLine.appendChild(sideText);
+  sideRow.appendChild(sideLine);
+  sideBlock.appendChild(sideRow);
+
+  wrapper.appendChild(mainBlock);
+  wrapper.appendChild(sideBlock);
+  return wrapper;
+}
+
+function highlight(i, on) {
+  const mainBlock = content.querySelector(`[data-pair='${i}']`);
+  if (mainBlock) mainBlock.classList.toggle("highlight", on);
+}
+
+function render() {
+  content.innerHTML = "";
+  const frag = document.createDocumentFragment();
+  pairs.forEach((p, i) => {
+    const [textA, textB] = [p[0], p[1]];
+    const wrapper = createPair(i, textA, textB);
+
+    const mainBlock = wrapper.querySelector(".block-main");
+    const sideBlock = wrapper.querySelector(".block-side");
+
+    const localPrimary = getPairPrimaryIdx(i);
+    // Use innerHTML to render HTML content (like <img> tags), not just text
+    mainBlock.querySelector(".text").innerHTML =
+      pairs[i][localPrimary] + "\n\n";
+    sideBlock.querySelector(".text").innerHTML =
+      pairs[i][1 - localPrimary] + "\n\n";
+
+    wrapper.classList.toggle("horizontal", orientation === "horizontal");
+    const isExpanded = !!expandedPairs[i];
+    wrapper.classList.toggle("expanded", isExpanded);
+    if (syncMode) {
+      mainBlock.classList.remove("hidden");
+      sideBlock.classList.remove("hidden");
+      sideBlock.setAttribute("aria-hidden", "false");
+    } else {
+      mainBlock.classList.remove("hidden");
+      if (isExpanded) {
+        sideBlock.classList.remove("hidden");
+        sideBlock.setAttribute("aria-hidden", "false");
+      } else {
+        sideBlock.classList.add("hidden");
+        sideBlock.setAttribute("aria-hidden", "true");
+      }
+    }
+    wrapper.classList.toggle("swapped", localPrimary !== primaryDocIdx);
+
+    frag.appendChild(wrapper);
+  });
+  content.appendChild(frag);
+  updateProgress();
+  if (pairObserver) {
+    pairObserver.disconnect();
+    pairObserver = null;
+  }
+  if (typeof IntersectionObserver !== "undefined") {
+    pairObserver = new IntersectionObserver(
+      (entries) => {
+        const toMeasure = [];
+        entries.forEach((en) => {
+          if (en.isIntersecting) toMeasure.push(Number(en.target.dataset.pair));
+        });
+        if (toMeasure.length) applyEqualHeightsForPairs(toMeasure);
+      },
+      { root: null, rootMargin: "500px 0px" },
+    );
+    Array.from(content.querySelectorAll("[data-pair]")).forEach((n) =>
+      pairObserver.observe(n),
+    );
+  }
+  const visiblePairs = Array.from(content.querySelectorAll("[data-pair]"))
+    .filter((p) => p.style.display !== "none")
+    .map((p) => Number(p.dataset.pair));
+  if (visiblePairs.length) applyEqualHeightsForPairs(visiblePairs);
+}
+
+function filter(q) {
+  const s = q.trim().toLowerCase();
+  filteredCount = 0;
+  pairs.forEach((p, i) => {
+    const mainBlock = content.querySelector(`[data-pair='${i}']`);
+    if (!s) {
+      mainBlock.style.display = "block";
+      filteredCount++;
+      return;
+    }
+    const inA = p[0].toLowerCase().includes(s);
+    const inB = p[1].toLowerCase().includes(s);
+    const show = inA || inB;
+    mainBlock.style.display = show ? "block" : "none";
+    if (show) filteredCount++;
+  });
+  updateProgress();
+  updatePositionFromCenter(); // 更新位置滑块以反映过滤后的状态
+  scheduleRecomputeHeights();
+}
+
+function updateProgress() {
+  const visible = Array.from(document.querySelectorAll("[data-pair]")).filter(
+    (p) => p.style.display !== "none",
+  ).length;
+  const progress = visible > 0 ? (visible / filteredCount) * 100 : 0;
+  const progressFill = document.getElementById("progressFill");
+  if (progressFill) progressFill.style.width = progress + "%";
+}
+
+function getPairPrimaryIdx(i) {
+  if (
+    tempOverrideIdx === i &&
+    typeof tempOverridePrimary !== "undefined" &&
+    tempOverridePrimary !== null
+  )
+    return tempOverridePrimary;
+  return primaryDocIdx;
+}
+
+function updatePageTitle() {
+  const docLabels = ["a", "b"];
+  const displayDoc = docLabels[primaryDocIdx];
+  const langSuffix = displayDoc === "b" ? " [EN]" : "";
+  // h2 显示当前主要语言的标题，标签页显示完整层级
+  const displayTitle = titles[displayDoc] || "第8话 理想与现实";
+  const h2 = document.querySelector("h2");
+  if (h2) h2.textContent = displayTitle;
+  // 标签页使用完整页面标题（作品名 - 卷名 - 章节名）+ 语言指示
+  document.title = pageTitle + langSuffix;
+}
+
+function setTempOverride(i, primary) {
+  if (tempOverrideIdx !== null && tempOverrideIdx !== i) {
+    clearTempOverride();
+  }
+  tempOverrideIdx = i;
+  tempOverridePrimary = Number(primary);
+}
+
+function clearTempOverride() {
+  tempOverrideIdx = null;
+  tempOverridePrimary = null;
+}
+
+function renderPair(i) {
+  const wrapper = content.querySelector(`.pair-wrapper[data-pair='${i}']`);
+  if (!wrapper) return;
+  const mainBlock = wrapper.querySelector(".block-main");
+  const sideBlock = wrapper.querySelector(".block-side");
+  const localPrimary = getPairPrimaryIdx(i);
+  mainBlock.querySelector(".text").textContent =
+    pairs[i][localPrimary] + "\n\n";
+  sideBlock.querySelector(".text").textContent =
+    pairs[i][1 - localPrimary] + "\n\n";
+  wrapper.classList.toggle("horizontal", orientation === "horizontal");
+  const isExpanded = !!expandedPairs[i];
+  wrapper.classList.toggle("expanded", isExpanded);
+  if (syncMode) {
+    mainBlock.classList.remove("hidden");
+    sideBlock.classList.remove("hidden");
+    sideBlock.setAttribute("aria-hidden", "false");
+  } else {
+    mainBlock.classList.remove("hidden");
+    if (isExpanded) {
+      sideBlock.classList.remove("hidden");
+      sideBlock.setAttribute("aria-hidden", "false");
+    } else {
+      sideBlock.classList.add("hidden");
+      sideBlock.setAttribute("aria-hidden", "true");
+    }
+  }
+  wrapper.classList.toggle("swapped", localPrimary !== primaryDocIdx);
+  applyEqualHeightsForPairs([i]);
+}
+
+function applyEqualHeightsForPairs(indices) {
+  if (!Array.isArray(indices) || indices.length === 0) return;
+}
+
+function indexToPercent(idx) {
+  if (pairs.length <= 1) return 0;
+  // 当有搜索过滤时，基于可见pairs的数量进行计算
+  const visiblePairs = Array.from(
+    content.querySelectorAll(".pair-wrapper"),
+  ).filter((p) => p.style.display !== "none");
+  if (visiblePairs.length <= 1) return 0;
+  // 找到当前idx在可见pairs中的位置
+  const visibleIndices = visiblePairs
+    .map((p) => Number(p.dataset.pair))
+    .sort((a, b) => a - b);
+  const visibleIndex = visibleIndices.indexOf(idx);
+  if (visibleIndex === -1) return 0;
+  return (visibleIndex / (visibleIndices.length - 1)) * 100;
+}
+
+function percentToIndex(pct) {
+  const visiblePairs = Array.from(
+    content.querySelectorAll(".pair-wrapper"),
+  ).filter((p) => p.style.display !== "none");
+  if (visiblePairs.length === 0) return 0;
+  if (visiblePairs.length === 1) return Number(visiblePairs[0].dataset.pair);
+  // 获取可见pairs的索引数组
+  const visibleIndices = visiblePairs
+    .map((p) => Number(p.dataset.pair))
+    .sort((a, b) => a - b);
+  const v = Math.round((pct / 100) * (visibleIndices.length - 1));
+  const clampedIndex = Math.max(0, Math.min(v, visibleIndices.length - 1));
+  return visibleIndices[clampedIndex];
+}
+
+function findClosestVisibleIndexToCenter() {
+  const centerY = window.scrollY + window.innerHeight / 2;
+  let bestIdx = 0;
+  let bestDist = Infinity;
+  pairs.forEach((p, i) => {
+    const mainBlock = content.querySelector(`[data-pair='${i}']`);
+    if (!mainBlock || mainBlock.style.display === "none") return;
+    const mainRow = mainBlock.querySelector(".row");
+    if (!mainRow) return;
+    const rect = mainRow.getBoundingClientRect();
+    const top = rect.top + window.scrollY;
+    const mainCenter = top + rect.height / 2;
+    const dist = Math.abs(mainCenter - centerY);
+    if (dist < bestDist) {
+      bestDist = dist;
+      bestIdx = i;
+    }
+  });
+  return bestIdx;
+}
+
+function updatePositionFromCenter() {
+  if (!positionSlider) return;
+  if (isUpdatingPositionFromScroll) return;
+  const idx = findClosestVisibleIndexToCenter();
+  const pct = indexToPercent(idx);
+  positionSlider.value = Number(pct).toFixed(1);
+  if (posInput) posInput.value = Number(pct).toFixed(2);
+  // 同步到 stateManager，确保面板打开时 syncStateToUI 读到正确值
+  stateManager.set("panelScrollPercent", pct);
+}
+
+function goToPercent(pct) {
+  const idx = percentToIndex(pct);
+  const target = content.querySelector(`.pair-wrapper[data-pair='${idx}']`);
+  if (!target || target.style.display === "none") {
+    // 如果目标被隐藏，找到最近的可见pair
+    const visiblePairs = Array.from(
+      content.querySelectorAll(".pair-wrapper"),
+    ).filter((p) => p.style.display !== "none");
+    if (visiblePairs.length === 0) return;
+    const closestVisible = visiblePairs.reduce((closest, current) => {
+      const currentIdx = Number(current.dataset.pair);
+      const closestIdx = Number(closest.dataset.pair);
+      return Math.abs(currentIdx - idx) < Math.abs(closestIdx - idx)
+        ? current
+        : closest;
+    });
+    closestVisible.scrollIntoView({ behavior: "auto", block: "center" });
+    lastActivePair = Number(closestVisible.dataset.pair);
+  } else {
+    target.scrollIntoView({ behavior: "auto", block: "center" });
+    lastActivePair = idx;
+  }
+  if (saveReadingProgress) {
+    stateManager.set("lastActivePair", lastActivePair);
+  }
+}
+
+content.addEventListener("click", (e) => {
+  const row = e.target.closest(".row");
+  if (!row) return;
+  const pair = row.closest(".pair-wrapper");
+  if (!pair) return;
+  const idx = Number(pair.dataset.pair);
+  lastActivePair = idx;
+  if (saveReadingProgress) {
+    stateManager.set("lastActivePair", idx);
+  }
+
+  // 延迟执行切换逻辑，以检查是否有选中文本或拖动（避免在选词或拖动时触发）
+  setTimeout(() => {
+    if (isDragging) {
+      // 如果是拖动操作，则不执行切换
+      return;
+    }
+    const selection = window.getSelection();
+    if (selection.toString().trim() !== "") {
+      // 如果有选中文本（例如双击选词），则不执行切换
+      return;
+    }
+
+    if (clickAction === "swap" && !syncMode) {
+      const currPrimary = getPairPrimaryIdx(idx);
+      const newPrimary = 1 - currPrimary;
+      if (tempOverrideIdx === idx) {
+        clearTempOverride();
+      } else {
+        setTempOverride(idx, newPrimary);
+      }
+    } else if (clickAction === "expand") {
+      expandedPairs[idx] = !expandedPairs[idx];
+      stateManager.set("perPairExpanded", expandedPairs);
+    }
+    renderPair(idx);
+  }, 200); // 延迟200ms，以确保双击选词和拖动检测有足够时间
+});
+
+content.addEventListener("pointerover", (e) => {
+  const pair = e.target.closest(".pair-wrapper");
+  if (pair) {
+    highlight(pair.dataset.pair, true);
+  }
+});
+
+content.addEventListener("pointerout", (e) => {
+  const pair = e.target.closest(".pair-wrapper");
+  if (pair) {
+    highlight(pair.dataset.pair, false);
+  }
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "p" || e.key === "P") {
+    if (togglePrimaryDoc) togglePrimaryDoc.click();
+  }
+  if (e.key === "s" || e.key === "S") {
+    if (toggleSync) toggleSync.click();
+  }
+  if (e.key === "o" || e.key === "O") {
+    if (toggleOrientation) toggleOrientation.click();
+  }
+  if (e.key === "ArrowUp") {
+    e.preventDefault();
+    window.scrollBy(0, -100);
+  }
+});
+
+// clickActionSel 已在 COMMON_JS 中声明，此处直接使用
+if (clickActionSel) {
+  clickActionSel.addEventListener("change", (e) => {
+    clickAction = e.target.value;
+    stateManager.set("clickAction", clickAction);
+    clearTempOverride();
+    if (clickAction === "swap") {
+      Object.keys(expandedPairs).forEach((k) => delete expandedPairs[k]);
+    }
+    render();
+  });
+}
+
+const clearSwapsBtn = document.getElementById("clearSwaps");
+if (clearSwapsBtn) {
+  clearSwapsBtn.addEventListener("click", () => {
+    if (tempOverrideIdx !== null) {
+      const idx = tempOverrideIdx;
+      clearTempOverride();
+      renderPair(idx);
+    }
+  });
+}
+
+const clearProgressBtn = document.getElementById("clearProgress");
+if (clearProgressBtn) {
+  clearProgressBtn.addEventListener("click", () => {
+    if (confirm("Clear all reading progress for this document?")) {
+      // 清除文档特定的阅读进度状态
+      stateManager.set("scrollTop", 0);
+      stateManager.set("panelScrollPercent", 0);
+      stateManager.set("lastActivePair", null);
+      // 重新加载页面以应用更改
+      location.reload();
+    }
+  });
+}
+
+if (positionSlider) {
+  positionSlider.addEventListener("input", (e) => {
+    isUpdatingPositionFromScroll = true;
+    const p = parseFloat(e.target.value);
+    if (posInput) posInput.value = p.toFixed(2);
+    goToPercent(p);
+    if (saveReadingProgress) {
+      stateManager.set("panelScrollPercent", p);
+    }
+    setTimeout(() => {
+      isUpdatingPositionFromScroll = false;
+    }, 150);
+  });
+}
+
+// ========== 章节/卷 导航按钮逻辑（如模板提供 URL 占位符则启用）
+const prevChapterBtn = document.getElementById("prevChapterBtn");
+const nextChapterBtn = document.getElementById("nextChapterBtn");
+const prevVolumeBtn = document.getElementById("prevVolumeBtn");
+const nextVolumeBtn = document.getElementById("nextVolumeBtn");
+const indexBtn = document.getElementById("indexBtn");
+
+function setupNavBtn(btn) {
+  if (!btn) return;
+  const href = btn.dataset.href;
+  if (!href || href === "#" || href.indexOf("__") !== -1) {
+    btn.disabled = true;
+    return;
+  }
+  btn.addEventListener("click", () => {
+    window.location.href = href;
+  });
+}
+
+setupNavBtn(prevChapterBtn);
+setupNavBtn(nextChapterBtn);
+setupNavBtn(prevVolumeBtn);
+setupNavBtn(nextVolumeBtn);
+setupNavBtn(indexBtn);
+
+    </script>
+  </body>
+</html>

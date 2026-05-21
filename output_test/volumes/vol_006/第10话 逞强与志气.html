@@ -1,0 +1,1524 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>第10话 逞强与志气 - 第五卷 - 不时轻声地以俄语遮羞的邻座艾莉同学(邻座的艾琳同学偶尔会用俄语悄悄撒娇)</title>
+    <style>
+      :root{--bg:#0f1724;--panel:#0b1220;--fg:#e6eef8;--muted:#94a3b8;--accent:#60a5fa;--line:#111827;--font-size:16px;--spacing:1;--container-width:75%;--control-bg:#071123;--control-text:var(--fg);--control-border:rgba(255,255,255,0.06)}
+:root.light-theme{--bg:#f5f5f5;--panel:#ffffff;--fg:#1a1a1a;--muted:#666666;--accent:#2563eb;--line:#eeeeee;--control-bg:#f5f5f5;--control-text:var(--fg);--control-border:rgba(0,0,0,0.06)}
+body{font-family:Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; margin:0; padding:0; background:var(--bg); color:var(--fg); transition:background 0.3s, color 0.3s;padding-bottom:80px}
+.container{max-width:var(--container-width);margin:24px auto;padding:8px}
+@media (aspect-ratio: 1 / 1.2){.container{margin:0;padding:0}}
+.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:12px}
+.controls{display:flex;gap:8px;align-items:center}
+.search{padding:8px;border-radius:6px;border:1px solid var(--control-border);background:var(--control-bg);color:var(--control-text)}
+.footer{margin-top:20px;text-align:center;color:var(--muted);font-size:13px}
+.hide{display:none}
+.title-heading{font-size:calc(var(--font-size) * 1.25);font-weight:600;margin:0;line-height:1.3;word-break:break-word;overflow-wrap:break-word}
+.scroll-top-btn{position:fixed;bottom:20px;right:calc(clamp(32px,5dvh,52px) + clamp(8px,1.2vw + 0.8dvh,24px) + 12px);background:var(--accent);color:#fff;border:none;width:40px;height:40px;border-radius:50%;cursor:pointer;display:none;z-index:999;font-size:18px;transition:opacity 0.3s}
+.scroll-top-btn.show{display:flex;align-items:center;justify-content:center}
+
+/* ===== 控制面板 (玻璃拟态) ===== */
+.ctrl-toggle{position:fixed;right:clamp(8px,1.2vw + 0.8dvh,24px);bottom:clamp(8px,1.2vw + 0.8dvh,24px);z-index:50;width:clamp(32px,5dvh,52px);height:clamp(32px,5dvh,52px);border-radius:50%;border:1px solid rgba(255,255,255,0.12);background:rgba(11,18,32,0.7);backdrop-filter:blur(8px);cursor:pointer;font-size:clamp(16px,2.5dvh,26px);color:var(--fg);display:flex;align-items:center;justify-content:center;transition:all 0.35s cubic-bezier(0.4,0,0.2,1);box-shadow:0 4px 16px rgba(3,7,18,0.5)}
+.ctrl-toggle:hover{border-color:var(--accent);transform:scale(1.08)}
+.ctrl-toggle.active{border-color:var(--accent);background:rgba(96,165,250,0.15)}
+
+.ctrl-panel{position:fixed;right:clamp(8px,1.2vw + 0.8dvh,24px);bottom:calc(clamp(32px,5dvh,52px) + clamp(8px,1.2vw + 0.8dvh,24px) + 8px);z-index:49;min-width:200px;max-width:min(300px,calc(100vw - 32px));padding:12px 14px;background:rgba(11,18,32,0.82);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,0.08);border-radius:14px;box-shadow:0 8px 32px rgba(3,7,18,0.6);opacity:0;transform:translateY(12px) scale(0.95);pointer-events:none;transition:all 0.3s cubic-bezier(0.4,0,0.2,1);max-height:calc(100vh - 80px);overflow-y:auto}
+.ctrl-panel.open{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+
+.ctrl-panel-title{font-size:13px;font-weight:600;color:var(--muted);margin-bottom:8px;letter-spacing:0.3px}
+.ctrl-search{width:100%;box-sizing:border-box;padding:7px 10px;border-radius:8px;border:1px solid rgba(255,255,255,0.08);background:rgba(0,0,0,0.2);color:var(--fg);font-size:13px;margin-bottom:6px;outline:none;transition:border-color 0.2s}
+.ctrl-search:focus{border-color:var(--accent)}
+.ctrl-search::placeholder{color:var(--muted);opacity:0.6}
+
+.ctrl-row{display:flex;align-items:center;gap:8px;padding:5px 0;min-height:28px}
+.ctrl-label{font-size:12px;color:var(--muted);flex-shrink:0;min-width:44px}
+
+.ctrl-divider{height:1px;background:rgba(255,255,255,0.06);margin:4px 0}
+
+/* 开关滑块 */
+.ctrl-switch{position:relative;flex-shrink:0;width:clamp(24px,3.6dvh,36px);height:clamp(13px,2dvh,20px);border-radius:calc(clamp(13px,2dvh,20px) / 2);background:rgba(255,255,255,0.1);border:none;cursor:pointer;transition:background 0.25s cubic-bezier(0.4,0,0.2,1);padding:0;margin-left:auto}
+.ctrl-switch::after{content:'';position:absolute;left:2px;top:2px;height:calc(100% - 4px);aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,0.3);transition:all 0.25s cubic-bezier(0.4,0,0.2,1)}
+.ctrl-switch.on{background:rgba(96,165,250,0.3)}
+.ctrl-switch.on::after{background:var(--accent);left:calc(100% - 2px);transform:translateX(-100%);box-shadow:0 0 8px rgba(96,165,250,0.4)}
+
+/* 滑块组 */
+.ctrl-slider-group{display:flex;align-items:center;gap:6px;flex:1;min-width:0}
+.ctrl-slider{flex:1;height:4px;cursor:pointer;accent-color:var(--accent);min-width:0}
+.ctrl-slider-input{width:44px;padding:3px 4px;border:1px solid rgba(255,255,255,0.06);background:rgba(0,0,0,0.2);color:var(--fg);border-radius:4px;text-align:center;font-size:11px;flex-shrink:0;outline:none;transition:border-color 0.2s}
+.ctrl-slider-input:focus{border-color:var(--accent)}
+
+/* 下拉选择 */
+.ctrl-select{padding:4px 6px;border-radius:6px;border:1px solid rgba(255,255,255,0.08);background:rgba(0,0,0,0.2);color:var(--fg);font-size:12px;cursor:pointer;outline:none;margin-left:auto}
+.ctrl-select:focus{border-color:var(--accent)}
+
+/* 操作按钮行 */
+.ctrl-row-actions{display:flex;gap:6px;justify-content:flex-end;padding:4px 0}
+.ctrl-btn{padding:5px 10px;border-radius:6px;border:1px solid rgba(255,255,255,0.08);background:rgba(0,0,0,0.15);color:var(--fg);font-size:12px;cursor:pointer;transition:all 0.2s}
+.ctrl-btn:hover{background:rgba(96,165,250,0.1);border-color:var(--accent)}
+
+/* light-theme 适配 */
+:root.light-theme .ctrl-toggle{background:rgba(245,245,245,0.8);border-color:rgba(0,0,0,0.1)}
+:root.light-theme .ctrl-panel{background:rgba(245,245,245,0.85);border-color:rgba(0,0,0,0.08)}
+:root.light-theme .ctrl-search,:root.light-theme .ctrl-slider-input,:root.light-theme .ctrl-select,:root.light-theme .ctrl-btn{background:rgba(0,0,0,0.04);border-color:rgba(0,0,0,0.08)}
+:root.light-theme .ctrl-switch{background:rgba(0,0,0,0.1)}
+:root.light-theme .ctrl-switch.on{background:rgba(37,99,235,0.25)}
+:root.light-theme .ctrl-switch.on::after{background:var(--accent)}
+
+@media (aspect-ratio: 1 / 1.2){.ctrl-panel{max-width:calc(100vw - 32px);right:8px}}
+@media (prefers-reduced-motion: reduce){*{transition:none!important} }
+
+      .view-panel{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--font-size) * var(--spacing) * 1.8)}
+@media (aspect-ratio: 1 / 1.2){.view-panel{gap:0;grid-template-columns:1fr}}
+.col{background:var(--panel);padding:calc(var(--font-size) * var(--spacing) * 0.4) 8px;border-radius:8px;box-shadow:0 1px 0 rgba(255,255,255,0.03) inset;display:flex;flex-direction:column;gap:0}
+@media (aspect-ratio: 1 / 1.2){.col{padding:calc(var(--font-size) * var(--spacing) * 0.4) 8px;border-radius:0;box-shadow:none}}
+.pair-wrapper{display:flex;flex-direction:column;gap:0;padding:0;border-radius:6px}
+.pair-wrapper.horizontal{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;align-items:start}
+.pair-wrapper.horizontal .block-main, .pair-wrapper.horizontal .block-side{margin-bottom:0}
+.pair-wrapper.horizontal .block-side.hidden{display:none}
+.pair-wrapper.horizontal .block-main{grid-column:auto}
+.pair-wrapper.horizontal .block-side{grid-column:auto}
+.pair-wrapper.horizontal:has(.block-side.hidden) .block-main{grid-column:1/-1;margin-bottom:0}
+.block-main, .block-side{display:block}
+.block-side.hidden{display:none}
+.row{padding:0;margin:0}
+.line{padding:0 8px;padding-top:calc(var(--font-size) * max(0, min(0.25, var(--spacing) - 0.75)));padding-bottom:calc(var(--font-size) * max(0.25, var(--spacing) - 0.75));margin-top:calc(var(--font-size) * min(0, var(--spacing) - 0.75));border-radius:6px;background:transparent;white-space:pre-wrap;font-size:var(--font-size);line-height:calc(var(--spacing) + 0.5);min-height:var(--font-size)}
+.line:hover{background:rgba(96,165,250,0.06);cursor:pointer}
+.line:focus-visible{outline:2px solid rgba(96,165,250,0.8);outline-offset:2px}
+.text{display:inline}
+.block-main, .block-side{margin-bottom:0}
+.pair-wrapper.highlight .line{background:rgba(96,165,250,0.08)}
+.pair-wrapper.swapped{background:rgba(96,165,250,0.04)}
+.pair-wrapper.expanded .block-side{display:block}
+.progress-bar{width:100%;height:4px;background:var(--line);border-radius:2px;margin-top:8px;overflow:hidden}
+.progress-fill{height:100%;background:var(--accent);transition:width 0.3s}
+
+/* 图片样式 */
+.line img {
+  display: block;
+  margin: 12px auto;
+  max-width: 100%;
+  max-height: 80vh;
+  height: auto;
+  width: auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.line img:hover {
+  transform: scale(1.02);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* 仅对包含图片的行应用居中对齐 */
+.line:has(img) {
+  text-align: center;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <div>
+          <h2 id="pageTitle" class="title-heading">第10话 逞强与志气</h2>
+          <div style="color: var(--muted); font-size: 13px">
+            227 pairs
+          </div>
+        <!-- Breadcrumb navigation -->
+        <div class="breadcrumb">
+            <a href="../index.html">Index</a> &gt;
+            <span>不时轻声地以俄语遮羞的邻座艾莉同学(邻座的艾琳同学偶尔会用俄语悄悄撒娇)</span> &gt;
+            <span>第五卷</span> &gt;
+            <span>第10话 逞强与志气</span>
+        </div>
+        
+        </div>
+      </div>
+
+      <button class="ctrl-toggle" id="ctrlToggle">⚙</button>
+      <div class="ctrl-panel" id="ctrlPanel">
+        <div class="ctrl-panel-title">Settings</div>
+        <input id="search" class="ctrl-search" placeholder="Search…" />
+
+        <div class="ctrl-row">
+          <span class="ctrl-label">Sync</span>
+          <button class="ctrl-switch" id="toggleSync"></button>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label" id="primaryLabel">Primary A</span>
+          <button class="ctrl-switch on" id="togglePrimaryDoc"></button>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label" id="layoutLabel">Layout V</span>
+          <button class="ctrl-switch on" id="toggleOrientation"></button>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Dark</span>
+          <button class="ctrl-switch on" id="toggleTheme"></button>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Progress</span>
+          <button class="ctrl-switch on" id="toggleSaveProgress"></button>
+        </div>
+
+        <div class="ctrl-divider"></div>
+
+        <div class="ctrl-row">
+          <span class="ctrl-label">Font</span>
+          <div class="ctrl-slider-group">
+            <input
+              type="range"
+              id="fontSlider"
+              class="ctrl-slider"
+              min="12"
+              max="28"
+              value="16"
+            />
+            <input
+              type="number"
+              id="fontInput"
+              class="ctrl-slider-input"
+              min="12"
+              max="28"
+              value="16"
+            />
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Space</span>
+          <div class="ctrl-slider-group">
+            <input
+              type="range"
+              id="spaceSlider"
+              class="ctrl-slider"
+              min="0.5"
+              max="3"
+              step="0.1"
+              value="1"
+            />
+            <input
+              type="number"
+              id="spaceInput"
+              class="ctrl-slider-input"
+              min="0.5"
+              max="3"
+              step="0.1"
+              value="1"
+            />
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Width</span>
+          <div class="ctrl-slider-group">
+            <input
+              type="range"
+              id="widthSlider"
+              class="ctrl-slider"
+              min="50"
+              max="100"
+              step="1"
+              value="75"
+            />
+            <input
+              type="number"
+              id="widthInput"
+              class="ctrl-slider-input"
+              min="50"
+              max="100"
+              step="1"
+              value="75"
+            />
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Pos</span>
+          <div class="ctrl-slider-group">
+            <input
+              type="range"
+              id="positionSlider"
+              class="ctrl-slider"
+              min="0"
+              max="100"
+              step="0.1"
+              value="0"
+            />
+            <input
+              type="number"
+              id="posInput"
+              class="ctrl-slider-input"
+              min="0"
+              max="100"
+              step="0.01"
+              value="0"
+            />
+          </div>
+        </div>
+
+        <div class="ctrl-divider"></div>
+
+        <div class="ctrl-row">
+          <span class="ctrl-label">Click</span>
+          <select id="clickAction" class="ctrl-select">
+            <option value="swap">Swap</option>
+            <option value="expand">Expand</option>
+          </select>
+        </div>
+
+        <div class="ctrl-row ctrl-row-actions">
+          <button id="resetSettings" class="ctrl-btn">↻ Reset</button>
+          <button id="clearSwaps" class="ctrl-btn">✕ Swap</button>
+          <button id="clearProgress" class="ctrl-btn">🗑️ Clear</button>
+        </div>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div id="content" class="col" style="min-height: 400px"></div>
+
+      <div
+        class="chapter-nav"
+        id="chapterNav"
+        style="
+          margin-top: 12px;
+          display: flex;
+          gap: 8px;
+          justify-content: center;
+        "
+      >
+        <button
+          class="nav-btn"
+          id="prevVolumeBtn"
+          data-href="../vol_005/插图.html"
+        >
+          上一卷
+        </button>
+        <button
+          class="nav-btn"
+          id="prevChapterBtn"
+          data-href="第9话 这些人的斗嘴功力太强了吧.html"
+        >
+          上一章
+        </button>
+        <button class="nav-btn" id="indexBtn" data-href="../index.html">
+          返回书目
+        </button>
+        <button
+          class="nav-btn"
+          id="nextChapterBtn"
+          data-href="第11话 胜者是.html"
+        >
+          下一章
+        </button>
+        <button
+          class="nav-btn"
+          id="nextVolumeBtn"
+          data-href="../vol_007/序章 我的魔法师.html"
+        >
+          下一卷
+        </button>
+      </div>
+
+      <div class="footer">
+        Tip: hover a line to highlight the pair. Double-click to mark the pair.
+      </div>
+    </div>
+
+    <button class="scroll-top-btn" id="scrollTopBtn">↑</button>
+
+    <script>
+      // ============= 状态管理器 =============
+// 这个模块专门负责管理所有状态的保存和加载
+
+class StateManager {
+  constructor(docId) {
+    this.docId = docId;
+    this.GLOBAL_STORAGE_KEY = 'bilingual-reader-global-settings';
+    this.DOC_STORAGE_KEY = `bilingual-reader-doc-settings-${docId}`;
+    this.isInitializing = true;
+    this.listeners = {};
+    
+    // 默认状态 - 分离全局和文档特定状态
+    this.globalState = {
+      // UI 设置
+      fontSize: 16,
+      spacing: 1,
+      containerWidth: 100,
+      
+      // 显示模式
+      syncMode: false,
+      primaryDocIdx: 0,
+      orientation: 'vertical',
+      // 标记用户是否显式切换过方向（若为 false 则可由章节默认覆盖）
+      userSetOrientation: false,
+      
+      // 外观
+      isDarkTheme: true,
+      ctrlPanelOpen: false,
+      
+      // 交互
+      clickAction: 'swap',
+      
+      // 内容过滤
+      searchQuery: '',
+      
+      // 每行对的展开/交换状态
+      perPairExpanded: {},
+      
+      // 阅读进度设置
+      saveReadingProgress: true
+    };
+    
+    this.docState = {
+      // 位置信息（文档特定）
+      scrollTop: 0,
+      panelScrollPercent: 0,
+      lastActivePair: null
+    };
+    
+    // 合并状态用于向后兼容
+    this.state = { ...this.globalState, ...this.docState };
+  }
+  
+  // 初始化：从 localStorage 加载状态
+  init() {
+    this.loadGlobal();
+    this.loadDoc();
+    this.isInitializing = false;
+  }
+  
+  // 保存状态到 localStorage
+  save() {
+    // 初始化时不保存（避免保存默认值）
+    if (this.isInitializing) return;
+    
+    this.saveGlobal();
+    this.saveDoc();
+    this.emit('save', this.state);
+  }
+  
+  // 保存全局状态
+  saveGlobal() {
+    try {
+      const data = JSON.stringify(this.globalState);
+      localStorage.setItem(this.GLOBAL_STORAGE_KEY, data);
+    } catch (e) {
+      console.warn('Failed to save global state:', e);
+      this.emit('error', { type: 'save', error: e });
+    }
+  }
+  
+  // 保存文档特定状态
+  saveDoc() {
+    try {
+      const data = JSON.stringify(this.docState);
+      localStorage.setItem(this.DOC_STORAGE_KEY, data);
+    } catch (e) {
+      console.warn('Failed to save doc state:', e);
+      this.emit('error', { type: 'save', error: e });
+    }
+  }
+  
+  // 从 localStorage 加载状态
+  load() {
+    this.loadGlobal();
+    this.loadDoc();
+  }
+  
+  // 加载全局状态
+  loadGlobal() {
+    try {
+      const saved = localStorage.getItem(this.GLOBAL_STORAGE_KEY);
+      if (!saved) {
+        // 首次加载：根据屏幕宽高比设置默认宽度
+        const isPortrait = window.innerHeight > window.innerWidth;
+        this.globalState.containerWidth = isPortrait ? 100 : 75;
+        this.emit('load', { fresh: true });
+        return;
+      }
+      
+      const data = JSON.parse(saved);
+      // 只覆盖已保存的属性，保留默认值
+      this.globalState = { ...this.globalState, ...data };
+      
+      // 兼容迁移: 旧版 panelCollapsed → ctrlPanelOpen
+      if ('panelCollapsed' in data && !('ctrlPanelOpen' in data)) {
+        this.globalState.ctrlPanelOpen = data.panelCollapsed;
+      }
+      this.emit('load', { fresh: false, data: data });
+    } catch (e) {
+      console.warn('Failed to load global state:', e);
+      this.emit('error', { type: 'load', error: e });
+    }
+  }
+  
+  // 加载文档特定状态
+  loadDoc() {
+    try {
+      const saved = localStorage.getItem(this.DOC_STORAGE_KEY);
+      if (saved) {
+        const data = JSON.parse(saved);
+        // 只覆盖已保存的属性，保留默认值
+        this.docState = { ...this.docState, ...data };
+      }
+      // 文档特定状态没有首次加载的特殊处理
+    } catch (e) {
+      console.warn('Failed to load doc state:', e);
+      this.emit('error', { type: 'load', error: e });
+    }
+    
+    // 更新合并状态
+    this.state = { ...this.globalState, ...this.docState };
+  }
+  
+  // 设置单个状态值
+  set(key, value) {
+    const old = this.state[key];
+    if (old === value) return; // 无变化则不保存
+    
+    this.state[key] = value;
+    
+    // 根据键的类型保存到对应状态对象
+    if (this.isDocSpecificKey(key)) {
+      this.docState[key] = value;
+      this.saveDoc();
+    } else {
+      this.globalState[key] = value;
+      this.saveGlobal();
+    }
+    
+    this.emit('change', { key, oldValue: old, newValue: value });
+  }
+  
+  // 判断是否为文档特定键
+  isDocSpecificKey(key) {
+    const docSpecificKeys = ['scrollTop', 'panelScrollPercent', 'lastActivePair'];
+    return docSpecificKeys.includes(key);
+  }
+  
+  // 获取状态值
+  get(key) {
+    return this.state[key];
+  }
+  
+  // 批量设置状态
+  setMany(updates) {
+    const changes = {};
+    let hasGlobalChanges = false;
+    let hasDocChanges = false;
+    
+    for (const [key, value] of Object.entries(updates)) {
+      if (this.state[key] !== value) {
+        changes[key] = { old: this.state[key], new: value };
+        this.state[key] = value;
+        
+        if (this.isDocSpecificKey(key)) {
+          this.docState[key] = value;
+          hasDocChanges = true;
+        } else {
+          this.globalState[key] = value;
+          hasGlobalChanges = true;
+        }
+      }
+    }
+    
+    if (Object.keys(changes).length > 0) {
+      this.emit('changeMany', changes);
+      if (hasGlobalChanges) this.saveGlobal();
+      if (hasDocChanges) this.saveDoc();
+    }
+  }
+  
+  // 获取所有状态
+  getAll() {
+    return { ...this.state };
+  }
+  
+  // 重置为默认值
+  reset() {
+    // 保存当前的阅读进度（文档特定状态）
+    const savedScrollTop = this.docState.scrollTop;
+    const savedPanelScrollPercent = this.docState.panelScrollPercent;
+    const savedLastActivePair = this.docState.lastActivePair;
+    
+    // 根据当前屏幕宽高比设置默认宽度
+    const isPortrait = window.innerHeight > window.innerWidth;
+    const defaultWidth = isPortrait ? 100 : 75;
+    
+    // 重置全局状态
+    this.globalState = {
+      fontSize: 16,
+      spacing: 1,
+      containerWidth: defaultWidth,
+      syncMode: false,
+      primaryDocIdx: 0,
+      orientation: 'vertical',
+      isDarkTheme: true,
+      ctrlPanelOpen: false,
+      clickAction: 'swap',
+      searchQuery: '',
+      perPairExpanded: {},
+      saveReadingProgress: true
+    };
+    
+    // 重置文档特定状态，但保留阅读进度
+    this.docState = {
+      scrollTop: savedScrollTop,
+      panelScrollPercent: savedPanelScrollPercent,
+      lastActivePair: savedLastActivePair
+    };
+    
+    // 更新合并状态
+    this.state = { ...this.globalState, ...this.docState };
+    
+    this.emit('reset');
+    this.saveGlobal(); // 只保存全局状态的重置
+  }
+  
+  // 清除 localStorage
+  clear() {
+    try {
+      localStorage.removeItem(this.GLOBAL_STORAGE_KEY);
+      localStorage.removeItem(this.DOC_STORAGE_KEY);
+      this.emit('clear');
+    } catch (e) {
+      console.warn('Failed to clear state:', e);
+    }
+  }
+  
+  // 订阅状态变化
+  on(event, callback) {
+    if (!this.listeners[event]) {
+      this.listeners[event] = [];
+    }
+    this.listeners[event].push(callback);
+  }
+  
+  // 触发事件
+  emit(event, data) {
+    if (this.listeners[event]) {
+      this.listeners[event].forEach(cb => cb(data));
+    }
+  }
+  
+  // 取消订阅
+  off(event, callback) {
+    if (this.listeners[event]) {
+      this.listeners[event] = this.listeners[event].filter(cb => cb !== callback);
+    }
+  }
+}
+
+// 创建全局状态管理器实例
+const stateManager = new StateManager('7e355c5c14');
+
+
+// ========== 公共 DOM 元素查询 ==========
+const ctrlToggle = document.getElementById('ctrlToggle');
+const ctrlPanel = document.getElementById('ctrlPanel');
+const resetSettings = document.getElementById('resetSettings');
+const toggleTheme = document.getElementById('toggleTheme');
+const fontSlider = document.getElementById('fontSlider');
+const spaceSlider = document.getElementById('spaceSlider');
+const widthSlider = document.getElementById('widthSlider');
+const fontInput = document.getElementById('fontInput');
+const spaceInput = document.getElementById('spaceInput');
+const widthInput = document.getElementById('widthInput');
+const scrollTopBtn = document.getElementById('scrollTopBtn');
+const toggleSaveProgress = document.getElementById('toggleSaveProgress');
+const searchInput = document.getElementById('search');
+const content = document.getElementById('content');
+
+// 章节页面专属控件（在索引页面中为 null，所有引用处需判空）
+const toggleSync = document.getElementById('toggleSync');
+const togglePrimaryDoc = document.getElementById('togglePrimaryDoc');
+const toggleOrientation = document.getElementById('toggleOrientation');
+const positionSlider = document.getElementById('positionSlider');
+const posInput = document.getElementById('posInput');
+const clickActionSel = document.getElementById('clickAction');
+const progressFill = document.getElementById('progressFill');
+
+// 索引页面专属控件
+const toggleLanguage = document.getElementById('toggleLanguage');
+const langLabel = document.getElementById('langLabel');
+
+// 标签元素（用于同步开关状态）
+const primaryLabel = document.getElementById('primaryLabel');
+const layoutLabel = document.getElementById('layoutLabel');
+
+// ========== 公共变量和初始化 ==========
+let isDarkTheme = true;
+let ctrlPanelOpen = false;
+// 将保存进度状态集中在 window 对象上，避免在多个模板中重复声明
+window.saveReadingProgress = window.saveReadingProgress ?? true;
+let saveReadingProgress = window.saveReadingProgress;
+let scrollSaveTimer = null;
+
+// 初始化状态管理器
+stateManager.init();
+
+// 读取全局初始状态并应用
+const __globalInitialState = stateManager.getAll();
+isDarkTheme = __globalInitialState.isDarkTheme;
+ctrlPanelOpen = __globalInitialState.ctrlPanelOpen || false;
+window.saveReadingProgress = __globalInitialState.saveReadingProgress;
+saveReadingProgress = window.saveReadingProgress;
+
+// Apply initial settings
+document.documentElement.style.setProperty('--font-size', __globalInitialState.fontSize + 'px');
+document.documentElement.style.setProperty('--spacing', __globalInitialState.spacing);
+document.documentElement.style.setProperty('--container-width', __globalInitialState.containerWidth + '%');
+
+// ========== 事件处理 ==========
+if (toggleTheme) {
+  toggleTheme.addEventListener('click', () => {
+    isDarkTheme = !isDarkTheme;
+    stateManager.set('isDarkTheme', isDarkTheme);
+    syncStateToUI();
+  });
+}
+
+if (fontSlider) {
+  fontSlider.addEventListener('input', (e) => {
+    const size = e.target.value;
+    if (fontInput) fontInput.value = size;
+    document.documentElement.style.setProperty('--font-size', size + 'px');
+    stateManager.set('fontSize', parseInt(size));
+  });
+}
+
+if (spaceSlider) {
+  spaceSlider.addEventListener('input', (e) => {
+    const spacing = e.target.value;
+    if (spaceInput) spaceInput.value = spacing;
+    document.documentElement.style.setProperty('--spacing', spacing);
+    stateManager.set('spacing', parseFloat(spacing));
+  });
+}
+
+if (widthSlider) {
+  widthSlider.addEventListener('input', (e) => {
+    const width = e.target.value;
+    if (widthInput) widthInput.value = width;
+    document.documentElement.style.setProperty('--container-width', width + '%');
+    stateManager.set('containerWidth', parseInt(width));
+  });
+}
+
+// 数值输入框事件监听，确保与滑块同步
+if (fontInput) {
+  fontInput.addEventListener('input', (e) => {
+    const size = parseInt(e.target.value);
+    if (isNaN(size) || size < 12 || size > 28) return;
+    if (fontSlider) fontSlider.value = size;
+    document.documentElement.style.setProperty('--font-size', size + 'px');
+    stateManager.set('fontSize', size);
+  });
+}
+
+if (spaceInput) {
+  spaceInput.addEventListener('input', (e) => {
+    const spacing = parseFloat(e.target.value);
+    if (isNaN(spacing) || spacing < 0.5 || spacing > 3) return;
+    if (spaceSlider) spaceSlider.value = spacing;
+    document.documentElement.style.setProperty('--spacing', spacing);
+    stateManager.set('spacing', spacing);
+  });
+}
+
+if (widthInput) {
+  widthInput.addEventListener('input', (e) => {
+    const width = parseInt(e.target.value);
+    if (isNaN(width) || width < 50 || width > 100) return;
+    if (widthSlider) widthSlider.value = width;
+    document.documentElement.style.setProperty('--container-width', width + '%');
+    stateManager.set('containerWidth', width);
+  });
+}
+
+if (posInput) {
+  posInput.addEventListener('input', (e) => {
+    const percent = parseFloat(e.target.value);
+    if (isNaN(percent) || percent < 0 || percent > 100) return;
+    if (positionSlider) positionSlider.value = percent;
+    // goToPercent 由章节页面定义，使用 typeof 检查避免索引页面报错
+    if (typeof goToPercent === 'function') {
+      if (typeof isUpdatingPositionFromScroll !== 'undefined') {
+        isUpdatingPositionFromScroll = true;
+      }
+      goToPercent(percent);
+      if (typeof isUpdatingPositionFromScroll !== 'undefined') {
+        setTimeout(() => { isUpdatingPositionFromScroll = false; }, 150);
+      }
+    }
+    if (saveReadingProgress) {
+      stateManager.set('panelScrollPercent', percent);
+    }
+  });
+}
+
+if (ctrlToggle) {
+  ctrlToggle.addEventListener('click', (e) => {
+    e.stopPropagation();
+    ctrlPanelOpen = !ctrlPanelOpen;
+    stateManager.set('ctrlPanelOpen', ctrlPanelOpen);
+    syncStateToUI();
+  });
+}
+
+// 点击面板外自动关闭
+document.addEventListener('click', (e) => {
+  if (ctrlPanelOpen && ctrlPanel && !ctrlPanel.contains(e.target) && e.target !== ctrlToggle) {
+    ctrlPanelOpen = false;
+    stateManager.set('ctrlPanelOpen', false);
+    syncStateToUI();
+  }
+});
+
+if (resetSettings) {
+  resetSettings.addEventListener('click', () => {
+    if (confirm('Reset all settings to default?')) {
+      stateManager.reset();
+      location.reload();
+    }
+  });
+}
+
+if (toggleSaveProgress) {
+  toggleSaveProgress.addEventListener('click', () => {
+    saveReadingProgress = !saveReadingProgress;
+    stateManager.set('saveReadingProgress', saveReadingProgress);
+    syncStateToUI();
+  });
+}
+
+if (scrollTopBtn) {
+  scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+}
+
+window.addEventListener('scroll', () => {
+  if (scrollTopBtn) {
+    scrollTopBtn.classList.toggle('show', window.scrollY > 300);
+  }
+  if (saveReadingProgress) {
+    if (scrollSaveTimer) clearTimeout(scrollSaveTimer);
+    scrollSaveTimer = setTimeout(() => {
+      stateManager.set('scrollTop', Math.round(window.scrollY));
+    }, 200);
+  }
+});
+
+window.addEventListener('beforeunload', () => {
+  stateManager.save();
+});
+
+// ========== 唯一的 syncStateToUI 函数（覆盖所有控件，null-safe） ==========
+function syncStateToUI() {
+  const state = stateManager.getAll();
+
+  // 确保 saveReadingProgress 始终从 state 中同步到全局变量
+  window.saveReadingProgress = state.saveReadingProgress;
+  saveReadingProgress = window.saveReadingProgress;
+
+  // 同步面板展开状态
+  if (ctrlPanel) {
+    ctrlPanel.classList.toggle('open', state.ctrlPanelOpen);
+  }
+  if (ctrlToggle) {
+    ctrlToggle.classList.toggle('active', state.ctrlPanelOpen);
+  }
+
+  // 同步滑块和输入值
+  if (fontSlider) {
+    fontSlider.value = state.fontSize;
+    if (fontInput) fontInput.value = state.fontSize;
+    document.documentElement.style.setProperty('--font-size', state.fontSize + 'px');
+  }
+
+  if (spaceSlider) {
+    spaceSlider.value = state.spacing;
+    if (spaceInput) spaceInput.value = state.spacing;
+    document.documentElement.style.setProperty('--spacing', state.spacing);
+  }
+
+  if (widthSlider) {
+    widthSlider.value = state.containerWidth;
+    if (widthInput) widthInput.value = state.containerWidth;
+    document.documentElement.style.setProperty('--container-width', state.containerWidth + '%');
+  }
+
+  if (positionSlider) {
+    positionSlider.value = state.panelScrollPercent;
+    if (posInput) posInput.value = parseFloat(state.panelScrollPercent).toFixed(2);
+  }
+
+  // 同步开关滑块（使用 .on class）
+  if (toggleSync) {
+    toggleSync.classList.toggle('on', state.syncMode);
+  }
+
+  if (togglePrimaryDoc) {
+    togglePrimaryDoc.classList.toggle('on', state.primaryDocIdx === 0);
+    if (primaryLabel) primaryLabel.textContent = state.primaryDocIdx === 0 ? 'Primary A' : 'Primary B';
+  }
+
+  if (toggleOrientation) {
+    toggleOrientation.classList.toggle('on', state.orientation === 'vertical');
+    if (layoutLabel) layoutLabel.textContent = state.orientation === 'vertical' ? 'Layout V' : 'Layout H';
+  }
+
+  if (toggleLanguage) {
+    toggleLanguage.classList.toggle('on', state.currentLanguage === 'en');
+    if (langLabel) langLabel.textContent = state.currentLanguage === 'cn' ? 'Chinese' : 'English';
+  }
+
+  // 同步主题（用开关表示暗色/亮色）
+  if (state.isDarkTheme) {
+    document.documentElement.classList.remove('light-theme');
+  } else {
+    document.documentElement.classList.add('light-theme');
+  }
+  if (toggleTheme) {
+    toggleTheme.classList.toggle('on', state.isDarkTheme);
+  }
+
+  // 同步阅读进度保存设置
+  if (toggleSaveProgress) {
+    toggleSaveProgress.classList.toggle('on', state.saveReadingProgress);
+  }
+
+  // 同步搜索框
+  if (searchInput) {
+    searchInput.value = state.searchQuery || '';
+  }
+
+  // 同步点击行为选择器
+  if (clickActionSel) {
+    clickActionSel.value = state.clickAction || 'swap';
+  }
+}
+
+// 初始同步UI
+syncStateToUI();
+
+      // 从内联 JSON 加载章节数据
+const pairs = [["    \"Then, the 66th Autumn Festival begins!\"", ""], ["    The school festival of Seirei Academy kicked off with this announcement from the executive committee chairperson. The first day was exclusively for internal students, without any external guests, so one might assume the executive committee wouldn't be too overwhelmed... but such an assumption would be overly naive.", ""], ["    \"Kuse-kun! It looks like the next performing group isn't ready yet!\"", ""], ["    \"What about the group after that?\"", ""], ["    \"Haven't they arrived yet?\"", ""], ["    \"How much longer will it take?\"", ""], ["    \"Um...\"", ""], ["    \"Please go ask quickly. This is stage management. Host, after this group finishes their performance, could you do a short transition? Please respond when you hear me.\"", ""], ["    The Autumn Festival featured stage performances at three locations: the gymnasium, the auditorium, and the playground. The operation of these stages was primarily managed by the executive committee, the broadcasting club, and the drama club. And Masachika had been personally appointed by the executive committee chairperson as the stage manager for the auditorium's performances. Of course, it was a rotating shift system, with two other stage managers besides him.", ""], ["    \"This is the assistant stage manager; they say it'll take another two minutes.\"", ""], ["    \"Roger that. Host, to avoid rushing things, please do a three-minute transition. For lighting, turn off all lights on stage, leave the audience lights on, and focus a spotlight on you. We'll make up for the delay during the next break, so the prop crew scheduled for the shift change should hand over during the transition.\"", ""], ["    Masachika stared intently at the execution schedule and program timetable, issuing instructions to the staff via radio. The staff responded succinctly with acknowledgments.", ""], ["    More than half of the staff were older than Masachika, yet their voices showed no hint of disrespect toward him. This was proof of the trust Masachika had earned through numerous rehearsals. Under his direction, despite some hiccups, the auditorium's stage performances proceeded smoothly, reaching the time for the shift change with the next stage manager.", ""], ["    \"Well then, I'll leave it to you from here.\"", ""], ["    \"Alright—thanks for your hard work!\"", ""], ["    A third-year executive committee member took over the stage management duties, and Masachika quickly dashed to the restroom before heading to the playground stage. The playground stage area was divided into sections using triangular cones, with about a hundred folding chairs lined up in front of the stage. Although there were still a few empty seats, Masachika didn't sit down; instead, he stood at the back near the triangular cones.", ""], ["    Not long after, two seats and a host's podium were set up on stage, and two familiar figures appeared.", ""], ["    \"Presented by the Quiz Research Club! Election Quiz Showdown—!\"", ""], ["    Then, the Quiz Club president, wearing a top hat, emerged last and announced the start of the show. Masachika stood at the back of the venue, watching as usual.", ""], ["    It wasn't that the Quiz Club president had specifically instructed him to do so. Given the unclear overall structure of this quiz show, Masachika judged it best to remain in a position where he could act immediately if something went wrong. Ayano seemed to share the same thought; she had somehow positioned herself slightly away from Masachika, standing rigidly like a statue.", ""], ["    \"Now, let me introduce the stars of today's show—the two contestants!\"", ""], ["    After the Quiz Club president, who was also the host, finished his self-introduction, he gestured toward the two contestants seated in the center of the stage. The screen on stage immediately zoomed in on Yuki's face.", ""], ["    \"The heiress of the Suoh family, entrusted with Japan's diplomacy! A future diplomat whose knowledge is truly impressive! From politics and economics to entertainment and subculture, she's equally at home in any topic! Will her vast knowledge prove useful in this quiz showdown? Contestant Yuki Suoh—!\"", ""], ["    Upon being introduced, Yuki smiled brightly and waved to the audience. The audience erupted in cheers and whistles, and nearby students began gathering around as if drawn in.", ""], ["    \"And now... transferring here and maintaining the top spot without a single defeat in midterms! The brightest student in the grade. No one would dare dispute this title anymore! Clear-minded and skilled in both academics and athletics, her natural talent remains unfathomable! Can she continue her undefeated streak in quiz competitions? Contestant Alisa Mikhailovna Kujo—!\"", ""], ["    \"Whoa, the host is amazing!\"", ""], ["    Masachika couldn't help but exclaim as Alisa, whose image appeared on the screen, maintained a serious expression and gave a slight bow. This greeting, contrasting sharply with Yuki's approach, elicited applause and cheers from the audience that were less enthusiastic than before but still warm and welcoming.", ""], ["    \"Hmm... honestly, I thought the difference in support would be even more pronounced... But maybe this 'cold idol' vibe is more palatable than I expected? That's a pleasant miscalculation.\"", ""], ["    As Masachika clapped moderately and pondered this, the crowd gradually calmed down. The direct showdown between two highly popular beauties within the school was bound to generate buzz, attracting a considerable number of attendees. Plus, it happened to be lunchtime, which was also a significant draw. Most of the gathered students carried simple meals, seemingly planning to watch while eating.", ""], ["    \"The seats are full, plus those standing and students peeking in from outside—there are roughly 130 people here.\"", ""], ["    At this moment, about 20% of the entire student body had gathered here. Not everyone would stay for the whole event, but with this many people present, the details of this showdown would soon spread throughout the entire student body.", ""], ["    \"So let's get started! This quiz showdown combines the traditional charm of quiz shows with electoral elements, using rules that are both orthodox and groundbreaking. Not just the two contestants, but everyone present can participate. All questions are multiple-choice; there are no essay questions. Because grading essay questions for everyone would be too much trouble.\"", ""], ["    The host joked lightly, then continued explaining:", ""], ["    \"The thinking time is ten seconds after I finish reading the question! Questions come from six categories, five from each. Plus one final question, totaling 31 questions to determine the overall score. Besides the two contestants, the audience member with the highest score will receive a luxurious prize, so please join in enthusiastically! Now, regarding the most important part—how to participate... there's one very important thing I need to tell you first.\"", ""], ["    The host paused at this point, raising his voice as if to ensure everyone in the venue could hear.", ""], ["    \"Though it's really just common courtesy, please remain silent while answering the quizzes. It's strictly forbidden to provide answers or hints to the two contestants; anyone caught doing so will be immediately asked to leave, and the question in question will be re-asked. Everyone clear on that? Please keep quiet, okay?\"", ""], ["    Under the host's repeated reminders, the audience's voices gradually subsided. And when the audience fell completely silent, the host smiled with satisfaction.", ""], ["    \"Thank you for your cooperation! Now, please use your phones to scan the QR code displayed on this screen, which will link you to the Quiz Club's specially designed answer form. There are also standees with the URL and QR code placed in several corners of the venue, so please make good use of those as well.\"", ""], ["    Following the instructions, Masachika, like the surrounding audience, raised his phone and scanned the large QR code displayed on the screen.", ""], ["    \"Wow, they actually made something like this... Wait, hmm?\"", ""], ["    The page that appeared immediately after scanning caused Masachika to raise an eyebrow slightly. It displayed the question, \"Who do you think is more suitable to be Student Council President?\" with Yuki and Alya's names listed as options.", ""], ["    \"What's this, a poll? Is this an electoral element? Like, adding points based on the vote count?\"", ""], ["    As this thought occurred to Masachika, he glanced around and noticed that some other audience members were also looking around somewhat confused.", ""], ["    \"While the audience prepares, let me explain the special rules that apply only to the two contestants. As mentioned earlier, this is a quiz with electoral elements. In other words, the two contestants' partners, Ayano Kimijima and Masachika Kuse, can also participate as assistants!\"", ""], ["    But when his name was suddenly called at this moment, Masachika quickly looked up at the stage.", ""], ["    \"Suoh-san and Kimijima-san, Kujo-san and Kuse-san. Each pair has one chance to use the 'Help Call.' As the name suggests, it's the right to request assistance from your partner. When you want to use it, raise your hand and say 'Help.' You can use your phone to call your partner for ten seconds. Oh, and please set your phone to speaker mode so everyone can hear the conversation!\"", ""], ["    After hearing the host's explanation, Yuki quietly raised her hand. After being called upon, Yuki spoke into the microphone, her voice echoing throughout the venue.", ""], ["    \"In this situation, how many seconds will the quiz time limit become? And since it's set to speaker mode, won't the contestant also hear the hint?\"", ""], ["    \"Oh, my apologies. If you use the Help Call, the actual time to receive the hint is after the contestant's answer has been locked, in other words, ten seconds after the quiz time limit. After locking, you have ten seconds to get advice from your partner, and then only the person making the call gets another ten seconds to answer.\"", ""], ["    \"I see. What if both contestants use the Help Call for the same question?\"", ""], ["    \"Only one person per question can use the Help Call. In other words, once one person announces 'Help,' the opponent cannot use the Help Call for that question.\"", ""], ["    \"Got it, thanks for the explanation.\"", ""], ["    \"You're welcome, that was a great question. By the way, besides the Help Call, Kimijima-san and Kuse-san are of course prohibited from giving hints to the contestants, so please be mindful of that.\"", ""], ["    (So that's it... Does this mean I only get one chance to tell Alya the answer? But the real question is whether I know the answer to a question Alya doesn't know...)", ""], ["    As Masachika pondered this, he shifted his gaze back to the two options displayed on his phone screen.", ""], ["    (Well, I'll just go with Alya as usual.)", ""], ["    He then tapped Alya's name, and the screen immediately displayed the message, \"Waiting...\" indicating it was in a reading state.", ""], ["    \"Finally, let me explain the point distribution for each question. Actually, the points for each question aren't exactly the same this time. Each type of question is assigned points based on its average correct answer rate.\"", ""], ["    \"What?\"", ""], ["    When Masachika looked up upon hearing this explanation, the host, who had been facing the two contestants, turned around to address the audience.", ""], ["    \"You've all seen quiz shows, right? The average correct answer rate—higher means easier questions, lower means harder questions. For this quiz, our Quiz Research Club has also calculated the average correct answer rates ourselves. In most quiz shows, easy questions are worth ten points, hard questions twenty... but this time, we're using the formula '100 minus the average correct answer rate equals the points!' In other words, a question with an 80% correct answer rate is worth twenty points. Conversely, if the average correct answer rate is 5%, it's worth 95 points!\"", ""], ["    \"What does this mean...?\"", ""], ["    In other words, easy questions hardly make a difference, while hard questions can create a big gap all at once. And these aren't essay questions—they're multiple-choice. So...", ""], ["    (If you randomly guess correctly on an extremely difficult question, that's terrifying. If you suddenly score around seventy points at that moment, and the subsequent questions are all common sense questions with a correct answer rate over ninety percent, you'll never catch up... But still, it probably won't be *that* uneven, will it?)", ""], ["    It seems this point distribution is the most unique rule of all.", ""], ["    (Let's recap the rules: there are thirty-one questions in total, ten seconds per question, points determined by the average correct answer rate, and Alya and Yuki each have only one chance to ask their partner for help.)", ""], ["    Overall, apart from the point system, there's nothing particularly novel here, including the help call. Other audience members probably feel the same way, and there's already a subtle atmosphere of indifference toward further explanations. Sensing this mood, the host asked the two contestants, \"Any more questions?\" After both shook their heads, the host turned to the audience and spread his arms wide.", ""], ["    \"I'm sorry to have kept you waiting. Let's begin! A ruthless quiz battle between Student Council officers!\"", ""], ["    Then he moved to the host's desk and operated the laptop placed there.", ""], ["    \"So~~... The first category is 'Society'! Question one!\"", ""], ["    The screen displayed the question content in sync with his voice.", ""], ["    \"Among the highest peaks of the seven continents, which one has the lowest elevation?\"", ""], ["    (Wait, isn't this question too hard?)", ""], ["    As Masachika inwardly complained, the screen continued to display the options.", ""], ["    \"1 Mount Vinson, 2 Mount Kilimanjaro, 3 Aconcagua, 4 Mount Kosciuszko. Time to think begins now!\"", ""], ["    \"Whoa, really?\"", ""], ["    Before his surprise had even subsided, the number ten in the upper right corner of the screen began counting down, and Masachika's brain started racing.", ""], ["    (Let me think... First, it can't be Mount Kilimanjaro. I've never heard of Mount Kosciuszko—where is that? Wait, no, if it's the highest peak on each continent, considering the area of each continent, Australia and Antarctica seem pretty suspicious. No, wait, isn't Antarctica surprisingly large? If that's the case, Australia's highest peak seems the lowest... I remember Aconcagua being somewhere in the Americas, but where's Mount Vinson...?)", ""], ["    Masachika reached this point in under two seconds and instinctively glanced down at his phone... then froze.", ""], ["    (Huh? What's this?)", ""], ["    Because his phone showed something unexpected. The question and options, plus the remaining time in the upper right corner—all identical to what was displayed on the stage screen. But above the question text... was something the stage screen didn't have.", ""], ["    Two square frames, each bearing the names Yuki and Alya.", ""], ["    (What's this...? Ah, does this have something to do with that earlier voting thing?)", ""], ["    Masachika thought as much, trying to tap the frames and names, but there was no response. These two mysterious icons momentarily made Masachika forget about the quiz and tilt his head in confusion, but when the countdown in the upper right corner reached four seconds, he naturally understood the meaning of these icons.", ""], ["    (Huh?)", ""], ["    The frame with Yuki's name displayed the number 4. One second later, Alya's frame also displayed 4.", ""], ["    (Huh, could this be... the two of them answering?)", ""], ["    Many audience members, like Masachika, voiced their confusion and discomfort, but immediately fell silent after the host called for quiet.", ""], ["    (In other words, this is an established mechanism...? Ah, I need to answer too. Hmm, definitely, this Mount Kosciuszko I've never heard of seems the most suspicious.)", ""], ["    Yuki and Alya choosing the same answer gave Masachika a push, and he selected option 4. One second later, the countdown hit zero, and the selection was locked.", ""], ["    \"That's it! Now, let's reveal the correct answer! The answer is~~... 4! Mount Kosciuszko! Both got it right! The average correct answer rate for this question is 68%! So each of you gets 32 points!\"", ""], ["    (Huh? Usually, shouldn't they confirm both answers before announcing the correct one...? Wait, ah, I see. There's no screen in front of the answer stations, so the audience can't see both answers...?)", ""], ["    The two answer stations were very simple—just classroom desks covered with tablecloths and topped with tablets. In front of the desks, only the tablecloths hung down, lacking the screens commonly used in quiz shows to display both contestants' answers.", ""], ["    (The eighty percent on the stage screen must be pre-prepared presentation materials, unable to display the answers... That's why the answers are shown on this response form... Even so, something still feels off...)", ""], ["    While Masachika was pondering this, the next question was already being presented on stage. But Masachika's attention was already more than half focused on investigating this incomprehensible answer display feature. This unnatural mechanism held some secret. Masachika let his intuition guide his thinking.", ""], ["    (Normally, it's just meant to be a reference for their answers, right? But even forcibly displaying hints like this only diminishes the fun of the quiz... Could it be to make it easier for everyone to choose the same answer as their supported contestant? That could explain the purpose of that initial questionnaire... But no, if that's the case, why show both answers simultaneously when all you need to do is show the one you support...?)", ""], ["    \"Aaaah~~ Someone got this one wrong! The correct answer is 2! Kujo player got it right! Suoh player chose 3, unfortunately the symbol for a metal can~~!\"", ""], ["    The host's voice brought Masachika back to reality and made him look up. It seemed Alya had already pulled ahead of Yuki early on.", ""], ["    (You've got this, Alya. Is this the result of your prep work paying off?)", ""], ["    If it were just textbook knowledge, Alya wouldn't lose to Yuki. But Masachika figured that alone wouldn't be enough to win the quiz competition, so after this quiz showdown was planned, every time Masachika went to the Quiz Club room, he'd casually glance at the quiz books stored there, noting down all their titles, and later prepared those books for Alya to study. As a result, Alya memorized everything perfectly, performing even better than Masachika had imagined.", ""], ["    (Some of the questions must have come from those books... Maybe slightly modified, but Alya can handle it!)", ""], ["    Watching his partner's reliable performance, Masachika felt uplifted and sent Alya a look of praise and encouragement from across the stage. But Alya cautiously kept her eyes glued to her tablet, avoiding eye contact with Masachika.", ""], ["    (...She's really nervous... I hope she can maintain her focus until the end.)", ""], ["    Feeling a bit uneasy, Masachika, having missed hearing the scores earlier, looked at his phone to check how many points ahead Alya was, only to realize that neither Yuki nor Alya's scores were displayed anywhere.", ""], ["    (Huh? Not even on the stage... They weren't displayed either. Was missing the scores earlier really that bad?)", ""], ["    Masachika was a little panicked, but fortunately the host quickly announced both players' scores.", ""], ["    \"Now! The first category's questions are finished, and the scores are... Suoh player has 148 points! In contrast, Kujo player has 192 points! Kujo player takes the lead!\"", ""], ["    \"Wow, she's ahead more than I expected.\"", ""], ["    Honestly, Alya leading after the first five questions was a pleasant surprise for Masachika. But he couldn't afford to be complacent. Because depending on the category of the questions, there was often a chance of being overtaken all at once.", ""], ["    For example, subculture and entertainment were categories Alya was particularly weak in. Masachika could only pray that this time's questions wouldn't fall into those categories...", ""], ["    \"So let's move on to the next category! The second category is~~...\"", ""], ["    The host's words naturally made Masachika tense up again.", ""], ["    ('Science'! Here's the first question!)", ""], ["    Masachika breathed a sigh of relief and once again focused his attention on the mysterious answer display feature. As for the quiz itself, he decided it was fine to leave it entirely up to Alya.", ""], ["    (It includes campaign elements. In other words... it's only natural to think that people could use the answers displayed on their phones to cheer for their supported candidates, right? The initial questionnaire was probably meant to leave everyone with an impression of these campaign elements...? Normally, one would send secret signals from the audience when their supported candidate picks the wrong answer... but that would be cheating...)", ""], ["    Or maybe it's fine as long as no one notices? But there's a problem with that—both contestants probably haven't even realized this mechanism exists. Under these circumstances, and within such a short time limit of just ten seconds, Masachika doesn't think effective \"communication\" is possible.", ""], ["    (No, on the contrary, if we can somehow make them aware of this mechanism... the contestants change their answers sequentially from 1 to 4, and the assistant nods subtly when the correct answer is selected—that would be very effective communication, wouldn't it? This... should work, right? Using this method, we can communicate secretly without anyone noticing.)", ""], ["    In an election campaign, such minor maneuvers are perfectly acceptable as long as they remain undetected. Even if they're somewhat obvious, as long as no concrete evidence is gathered, they might actually be seen as \"I don't know how they did it, but it's amazing!\" and thus boost their reputation.", ""], ["    (The real issue is... how to convey this situation to Alya. And frankly, the questions have been too difficult since the start; I'm not sure if we can even successfully communicate the correct answers.)", ""], ["    Masachika has been checking the question content since earlier, but every single one is so challenging that even using the internet, it's uncertain whether the correct answer can be found within ten seconds. Considering the communication time, the actual time available to verify the correct answer is at most around five seconds.", ""], ["    (Ugh... Is communication really this difficult...?)", ""], ["    Even as he thought this, Masachika still looked up at Alya on stage, hoping at least to convey this situation to her. However, Alya seemed completely absorbed in her tablet, not even glancing in his direction.", ""], ["    (...Alya?)", ""], ["    Alya's clear lack of awareness of her surroundings caused both anxiety and panic to swell within Masachika.", ""], ["    (No, calm down... panicking now won't help anything. If Alya isn't staying calm, then I need to be the one who stays calm first.)", ""], ["    Masachika shook his head and said this to himself, then switched his mindset and looked at his phone.", ""], ["    (Let's check Yuki's side first. If she's already cheating, there'll definitely be some sign when she answers.)", ""], ["    Masachika thought this, kept an eye on Yuki's answers on his phone, and also paid attention to Ayano standing nearby. But he couldn't spot anything particularly suspicious about either of them.", ""], ["    (It's pretty much the same as before... Honestly, I don't think Ayano would ever cheat on her own initiative.)", ""], ["    If she were acting on Yuki's instructions, that'd be one thing, but given Ayano's personality, she'd basically never come up with or carry out any cheating methods herself. Ayano's nature is far too kind to resort to such underhanded tactics.", ""], ["    \"Now, the second category's questions are finished, and the scores are... Suoh player has 304 points! In contrast, Kujo player has 390 points! As a result, Kujo player has widened the gap even further!\"", ""], ["    At this moment, the host's words reached Masachika's ears, and he exclaimed, \"Wow!\" with genuine admiration, looking at his partner on stage with heartfelt praise.", ""], ["    However, Alya herself was so tense that she had no energy left to notice this gaze.", ""], ["    (I've gotten everything right so far... my preparation has paid off. It's okay, I'll win. I'll show everyone that I can beat Yuki with my own strength.)", ""], ["    The mere ten seconds of thinking time, followed by the tension and relief of checking the answers, drained Alya's mental energy at an unimaginable speed. Thinking that she was only one-third of the way through, she began to doubt whether she could stay focused until the end and lost a bit of confidence. But Alya suppressed this weak feeling and concentrated on solving the problems.", ""], ["    Yet in the very next moment, the host's words shook Alya's heart profoundly.", ""], ["    \"The next category is 'Trends'! Here's the first question!\"", ""], ["    The category announced by the host sent Alya's sense of crisis skyrocketing. And this sense of crisis was immediately proven correct.", ""], ["    \"The hit TV series from last year, 'Detective Family's Holiday.' The line spoken by the protagonist in this scene from episode eight sparked intense debate. Which of the following lines is the correct one?\"", ""], ["    (Ugh, I don't know!)", ""], ["    She remembered at least hearing the title of the work in news reports, but nothing about its content. Even if she tried to deduce the line from the scenes shown on screen... each option differed only in a few words or word order, with the content itself being almost identical.", ""], ["    (A question that assumes the solver knows the line and tests whether they remember it correctly... Such a question can only be guessed at based on intuition!)", ""], ["    Instantly, the existence of the lifeline popped into her mind. But Alya immediately dismissed this option.", ""], ["    (It's okay, I won't lose to Yuki in the regular categories. If I get overtaken in this category, I can always turn the tables later.)", ""], ["    Saying this to herself, Alya answered based on intuition, then prepared to check the answer with a prayer-like feeling. But...", ""], ["    \"The correct answer is 1! Oh dear... Kujo player gets this one wrong for the first time! Suoh player narrows the total score gap to just a hair's breadth!\"", ""], ["    A wrong answer. This fact weighed heavily on Alya's stomach. She couldn't help but feel her heart waver, but she used an iron will to suppress her panic.", ""], ["    (It's okay. Statistically, there's a one-in-four chance of guessing correctly, so even if I answer based on intuition, I'm sure I'll get one or two questions right. As long as I get two right, even if Yuki gets them all right, I won't fall too far behind.)", ""], ["    \"Question two! This mascot that's recently gone viral on social media—is it the local mascot of which prefecture and city?\"", ""], ["    (It's okay, two questions. As long as I get two right...)", ""], ["    \"Question three! This handy little gadget that's been making headlines lately—is it a tool for doing what exactly?\"", ""], ["    (It's okay, there's still... )", ""], ["    \"Wow! The tide has finally turned! Suoh player has overtaken Kujo player!\"", ""], ["    (The next question, I'm sure I'll get the next one right...)", ""], ["    ..............................", ""], ["    \"The third category's questions are finished, and the rankings have reversed! Suoh player has 496 points, while Kujo player has 390! In this category, Kujo player got everything wrong and suffered a major setback! What a huge gap! At this point, with the first three categories completed, let's hear what the two players have to say! First, Suoh player, you just pulled off a stunning comeback, didn't you?\"", ""], ["    \"Thank you. The questions were harder than I expected—I'm really surprised. Do the members of the Quiz Research Club usually solve questions like these?\"", ""], ["    \"No, even we—the questions this time were—\"", ""], ["    The host and Yuki were talking, but Alya barely heard a thing. She could only stare blankly at her tablet, clenching her teeth.", ""], ["    As a result of her stubbornness just now, the total score gap had grown so large that it was impossible to turn things around with just one more question. Although she had already made a considerable resolution, experiencing the worst-case scenario of getting everything wrong at this moment, Alya could only curse her terrible intuition.", ""], ["    \"To provide everyday conversation topics, I try my best to keep up with current trends... But Alya isn't very familiar with popular things. I think she could have used the lifeline just now, too...\"", ""], ["    At this moment, Yuki mentioned her name, and Alya snapped back to reality. She lifted her head from the tablet and looked straight at Yuki. Yuki also returned Alya's gaze with a ladylike smile.", ""], ["    \"Knowing it's a category you're bad at, yet refusing to use the lifeline—is that just stubbornness? Or do you mean, as long as I don't use the lifeline, you won't use it either?\"", ""], ["    Stubbornness... Indeed, that's exactly it. But this stubbornness doesn't come from Alya's competitive spirit toward Yuki; it comes from Alya's stubbornness toward herself. For her own sake, she must continue to hold onto this stubbornness.", ""], ["    \"What exactly are you doing this project for?\"", ""], ["    Hearing Alya's counter-question, Yuki blinked her eyes as if caught off guard. Alya didn't wait for Yuki's reply and quietly continued.", ""], ["    \"I'm doing this project to prove my own abilities. To demonstrate that I'm qualified to stand on stage alongside Masachika as a student council presidential candidate. Precisely because of that...\"", ""], ["    At this moment, Alya picked up her phone, which was lying face down on the table, and flipped it over. It was as if she were demonstrating her absolute determination not to use her phone.", ""], ["    \"In this competition, I won't drag Masachika down with me. I'll bear the outcome of this battle entirely on my own.\"", ""], ["    This was a resolute determination, shining brightly even in the face of utter despair. Her noble spirit captivated the audience's attention.", ""], ["    \"I'm going to defeat you with my own strength. I will never lose.\"", ""], ["    Alya's declaration, filled with unwavering resolve, mesmerized everyone present. All the audience members held their breath as if frozen in place, unable even to blink, and even the host was left speechless for several seconds. Masachika, watching Alya from afar, was no exception.", ""], ["    \"Alya...\"", ""], ["    Masachika involuntarily called out his partner's name. He couldn't help but squint his eyes at her dazzling appearance.", ""], ["    (Oh, she's so cool.)", ""], ["    Masachika truly felt this way. Her dedication to becoming the ideal self she envisioned was so beautiful. This relentless focus and effort were more precious than anything else. Masachika believed this wholeheartedly.", ""], ["    (Haha, there's absolutely no need for cheating....)", ""], ["    With a touch of embarrassment, Masachika put down his phone. All he could do now was trust his partner. He just needed to believe that Alya could overcome her disadvantage with her own strength and support her from the sidelines.", ""], ["    (By the way... so that's how it is—she's been thinking about this all along?)", ""], ["    The reason she'd seemed strangely tense lately apparently had something to do with Masachika himself. Although he hadn't taken it seriously at the time, Yuki's words were indeed correct.", ""], ["    (As someone who's been through election campaigns myself, have I ended up smothering Alya with my overzealous support...?)", ""], ["    Looking back now, he realized he had indeed been excessively helpful in every possible way. Perhaps this overprotective behavior made Alya see him as an incompetent partner.", ""], ["    (There's no need to worry about that... you've always been ahead of me.)", ""], ["    Masachika watched Alya on stage with a hint of melancholy. Alya, shining brightly on stage, and himself, watching her merely as an ordinary spectator. It felt like a foreshadowing of some future, evoking in Masachika a strange sense of loneliness.", ""], ["    \"So~~now let's regroup and move on to the second half!\"", ""], ["    At this moment, the host announced the resumption of the competition. At the same time, enthusiastic cheers erupted from the audience.", ""], ["    Everyone watching this duel no longer considered it just another side event of the school festival. This was a serious competition where two rival candidates were staking their dignity. The audience's fervent cheers truly reflected this reality.", ""], ["    \"The next category is~~... 'Mathematics'! Here's the first question! Which one is the correct net for the following 3D object? Time starts now!\"", ""], ["    \"Uwaa...\"", ""], ["    The difficulty of the question made Masachika involuntarily let out a sound of dismay.", ""], ["    (Illustration 015)", ""], ["    No matter how you looked at it, this wasn't a problem that could be solved in ten seconds. If you tried to mentally assemble each option's net one by one, you wouldn't even have time to complete two within ten seconds. In fact, Yuki and Alya submitted nearly simultaneous answers with only two seconds remaining, yet their answers were completely different.", ""], ["    \"That's it! The correct answer is 3! Ah~~! Both of them got this question wrong for the very first time!\"", ""], ["    \"Oh dear~~... it can't be helped.\"", ""], ["    This was almost a matter of luck, Masachika thought with a wry smile. However...", ""], ["    \"By the way, the average correct answer rate for this question is eleven percent! Well, ten seconds is just too short after all.\"", ""], ["    \"...Huh?\"", ""], ["    The host's next remark instantly froze Masachika's smile.", ""], ["    (Wait a minute... what did he just say?)", ""], ["    A shiver ran down Masachika's spine. Something clearly wasn't right had entered his ears, and his sluggish mind immediately began to race.", ""], ["    (An average correct answer rate of eleven percent? No, that can't be right. Even if you guess randomly, the probability is twenty-five percent. Considering how many people can answer correctly based on their own abilities, it shouldn't drop below twenty percent. But the actual figure is eleven percent? It's almost as if...)", ""], ["    It was almost as if Yuki and Alya's incorrect answers had misled everyone.", ""], ["    (\"!\")", ""], ["    The moment Masachika realized this, his heart skipped a beat. His breath caught in his throat, and a feeling of fear rapidly spread throughout his body.", ""], ["    (Wait, wait, wait—put another way—)", ""], ["    He no longer had the energy to pay attention to the progress of the quiz. Masachika pressed his lips together and sank into his own thoughts.", ""], ["    (Isn't the average correct answer rate for the quiz not pre-calculated, but rather \"the correct answer rate of the audience present\"? In other words, can the audience manipulate the scoring? No, but even if they could manipulate the scoring, it would be meaningless if both answered correctly... wait, am I an idiot?)", ""], ["    Of course it exists. There's a way to manipulate the scoring to favor either Yuki or Alya. And this method is right here, right now.", ""], ["    (Is this answer display function meant for this purpose?)", ""], ["    To put it extremely, what if everyone present followed Alya's lead? If Alya answered correctly, the audience would naturally also answer correctly, resulting in a one hundred percent average correct answer rate. In other words, the score would be zero. And if Alya answered incorrectly while Yuki answered correctly, terrifyingly enough, the average correct answer rate would be zero percent, allowing Yuki to instantly earn a perfect score of one hundred points. Moreover, even if Alya went on to answer numerous subsequent questions correctly, she would never be able to close this scoring gap.", ""], ["    (Ha, ha ha... this really is an election. The audience casts votes in the form of quiz answers. Alya and Yuki's scores are determined by these votes.)", ""], ["    Probably very few in the audience have noticed this fact. At least not yet.", ""], ["    But what if more people become aware of it? How many supporters of Yuki are actually present in the audience? First of all, there are certainly far more supporters of Yuki than of Alya. So what needs to be done now is—", ""], ["    (Gather allies and ask them to follow Yuki's lead! This will minimize the scoring imbalance as much as possible! And there's one more thing to do—)", ""], ["    Masachika immediately began to act upon this thought. He returned the phone screen to the home page, opened the contacts, and turned around to prepare to temporarily leave the venue.", ""], ["    ...Masachika's judgment itself was not wrong. However, what proved to be a miscalculation for Masachika was that someone had noticed this scoring system even earlier than he had.", ""], ["    \"Oh, sorry, Kuse-kun, could you please stop?\"", ""], ["    \"Huh...?\"", ""], ["    Masachika had barely taken a few steps when he was stopped by a female student he knew. As he stood frozen in place due to this unexpected setback, two more female students he knew blocked the left side and the path behind him.", ""], ["    \"You're...\"", ""], ["    These three were people he had met several times through \"friends of friends.\" Since they were blocking Masachika's path, in other words—", ""], ["    \"I'm terribly sorry, Masachika-sama. Could you please stop your reckless actions and stay put here?\"", ""], ["    The moment this voice suddenly came from his right side, the hand holding his phone was firmly grasped. Turning his head, he saw a familiar girl standing there with a blank expression, appearing from somewhere unknown.", ""], ["    \"You... so that's how it is.\"", ""], ["    Among the more than one hundred students present, the first person to notice this quiz scoring rule... wasn't Masachika, nor anyone in the audience.", ""], ["    \"I fully understand that this is impolite. However, all of this is for Yuki-sama's victory... until this quiz duel ends, please allow me to restrict Masachika-sama's movements.\"", ""], ["    It was Yuki's partner—Ayano.", ""]];
+const titles = {"a": "Chapter 10: Bravado and Pride", "b": "第10话 逞强与志气"};
+
+// 页面标题（由后端渲染时填入，含完整层级：章节名 - 卷名 - 作品名）
+const pageTitle = "第10话 逞强与志气 - 第五卷 - 不时轻声地以俄语遮羞的邻座艾莉同学(邻座的艾琳同学偶尔会用俄语悄悄撒娇)";
+
+// 所有 DOM 元素已在 COMMON_JS 中声明，此处只定义章节专属状态变量
+// 引用 COMMON_JS 中声明的变量: content, searchInput, toggleSync, togglePrimaryDoc,
+//   toggleOrientation, positionSlider, posInput, clickActionSel, progressFill
+
+// 与状态管理器同步的变量
+let syncMode = false;
+let primaryDocIdx = 0;
+let orientation = "vertical";
+let filteredCount = pairs.length;
+let clickAction = "swap";
+let lastActivePair = null;
+const expandedPairs = {};
+const pairHeights = {};
+let pairObserver = null;
+let tempOverrideIdx = null;
+let tempOverridePrimary = null;
+let isUpdatingPositionFromScroll = false;
+let isDragging = false;
+
+// 移动端拖动检测，防止拖动时触发点击切换
+content.addEventListener("touchstart", () => {
+  isDragging = false;
+});
+
+content.addEventListener("touchmove", () => {
+  isDragging = true;
+});
+
+// 从状态管理器读取所有状态值
+const initialState = stateManager.getAll();
+syncMode = initialState.syncMode;
+primaryDocIdx = initialState.primaryDocIdx;
+// 如果用户未显式切换过方向，则使用章节模板传入的默认方向
+if (initialState.userSetOrientation) {
+  orientation = initialState.orientation;
+} else {
+  orientation = "vertical";
+}
+clickAction = initialState.clickAction;
+lastActivePair = initialState.lastActivePair;
+saveReadingProgress = initialState.saveReadingProgress;
+Object.assign(expandedPairs, initialState.perPairExpanded || {});
+
+// 应用搜索查询
+if (initialState.searchQuery) {
+  searchInput.value = initialState.searchQuery;
+  filter(initialState.searchQuery);
+}
+
+// 渲染内容
+render();
+
+// 更新页面标题
+updatePageTitle();
+
+// 恢复滚动位置
+requestAnimationFrame(() => {
+  if (initialState.panelScrollPercent > 0) {
+    goToPercent(initialState.panelScrollPercent);
+  } else if (initialState.scrollTop > 0) {
+    window.scrollTo(0, initialState.scrollTop);
+  }
+
+  // 高亮最后活跃的行
+  if (lastActivePair !== null) {
+    const p = content.querySelector(
+      `.pair-wrapper[data-pair='${lastActivePair}']`,
+    );
+    if (p) {
+      p.scrollIntoView({ behavior: "auto", block: "center" });
+      p.classList.add("highlight");
+    }
+  }
+});
+
+// ========== 章节页面专用事件处理 ==========
+if (toggleSync) {
+  toggleSync.addEventListener("click", () => {
+    syncMode = !syncMode;
+    stateManager.set("syncMode", syncMode);
+    syncStateToUI();
+    if (syncMode && tempOverrideIdx !== null) {
+      clearTempOverride();
+    }
+    render();
+  });
+}
+
+if (togglePrimaryDoc) {
+  togglePrimaryDoc.addEventListener("click", () => {
+    primaryDocIdx = 1 - primaryDocIdx;
+    stateManager.set("primaryDocIdx", primaryDocIdx);
+    syncStateToUI();
+    updatePageTitle();
+    render();
+  });
+}
+
+if (toggleOrientation) {
+  toggleOrientation.addEventListener("click", () => {
+    const currentIdx = findClosestVisibleIndexToCenter();
+    orientation = orientation === "vertical" ? "horizontal" : "vertical";
+    // 标记用户已显式切换方向，避免打开其它章节时被章节默认覆盖
+    stateManager.set("orientation", orientation);
+    stateManager.set("userSetOrientation", true);
+    Object.keys(pairHeights).forEach((k) => delete pairHeights[k]);
+    syncStateToUI();
+    render();
+
+    requestAnimationFrame(() => {
+      const targetWrapper = content.querySelector(
+        `.pair-wrapper[data-pair='${currentIdx}']`,
+      );
+      if (targetWrapper) {
+        targetWrapper.scrollIntoView({ behavior: "auto", block: "center" });
+      }
+    });
+  });
+}
+
+if (searchInput) {
+  searchInput.addEventListener("input", (e) => {
+    filter(e.target.value);
+    stateManager.set("searchQuery", e.target.value);
+  });
+}
+
+window.addEventListener("scroll", () => {
+  scrollTopBtn.classList.toggle("show", window.scrollY > 300);
+  updateProgress();
+  updatePositionFromCenter();
+  // scrollTop 的保存由 common.js 的 scroll 处理器负责
+  // 此处只需保存 panelScrollPercent（首次加载恢复位置用）
+  if (saveReadingProgress) {
+    if (window._posScrollTimer) clearTimeout(window._posScrollTimer);
+    window._posScrollTimer = setTimeout(() => {
+      const idx = findClosestVisibleIndexToCenter();
+      const pct = indexToPercent(idx);
+      stateManager.set("panelScrollPercent", pct);
+    }, 200);
+  }
+});
+
+// ========== 章节页面专用函数 ==========
+let _recomputeTimer = null;
+function scheduleRecomputeHeights() {
+  if (_recomputeTimer) clearTimeout(_recomputeTimer);
+  _recomputeTimer = setTimeout(() => {
+    Object.keys(pairHeights).forEach((k) => delete pairHeights[k]);
+    const visiblePairs = Array.from(content.querySelectorAll(".pair-wrapper"))
+      .filter((p) => p.style.display !== "none")
+      .map((p) => Number(p.dataset.pair));
+    if (visiblePairs.length) applyEqualHeightsForPairs(visiblePairs);
+  }, 150);
+}
+
+function createPair(pairIdx, textA, textB) {
+  const wrapper = document.createElement("div");
+  wrapper.className = "pair-wrapper";
+  wrapper.dataset.pair = pairIdx;
+
+  const mainBlock = document.createElement("div");
+  mainBlock.className = "block-main";
+  const mainRow = document.createElement("div");
+  mainRow.className = "row";
+  mainRow.tabIndex = 0;
+  mainRow.setAttribute("role", "button");
+  const mainLine = document.createElement("div");
+  mainLine.className = "line";
+  const mainText = document.createElement("span");
+  mainText.className = "text";
+  mainText.textContent = textA + "\n\n";
+  mainLine.appendChild(mainText);
+  mainRow.appendChild(mainLine);
+  mainBlock.appendChild(mainRow);
+
+  const sideBlock = document.createElement("div");
+  sideBlock.className = "block-side";
+  const sideRow = document.createElement("div");
+  sideRow.className = "row";
+  sideRow.tabIndex = 0;
+  sideRow.setAttribute("role", "button");
+  const sideLine = document.createElement("div");
+  sideLine.className = "line";
+  const sideText = document.createElement("span");
+  sideText.className = "text";
+  sideText.textContent = textB + "\n\n";
+  sideLine.appendChild(sideText);
+  sideRow.appendChild(sideLine);
+  sideBlock.appendChild(sideRow);
+
+  wrapper.appendChild(mainBlock);
+  wrapper.appendChild(sideBlock);
+  return wrapper;
+}
+
+function highlight(i, on) {
+  const mainBlock = content.querySelector(`[data-pair='${i}']`);
+  if (mainBlock) mainBlock.classList.toggle("highlight", on);
+}
+
+function render() {
+  content.innerHTML = "";
+  const frag = document.createDocumentFragment();
+  pairs.forEach((p, i) => {
+    const [textA, textB] = [p[0], p[1]];
+    const wrapper = createPair(i, textA, textB);
+
+    const mainBlock = wrapper.querySelector(".block-main");
+    const sideBlock = wrapper.querySelector(".block-side");
+
+    const localPrimary = getPairPrimaryIdx(i);
+    // Use innerHTML to render HTML content (like <img> tags), not just text
+    mainBlock.querySelector(".text").innerHTML =
+      pairs[i][localPrimary] + "\n\n";
+    sideBlock.querySelector(".text").innerHTML =
+      pairs[i][1 - localPrimary] + "\n\n";
+
+    wrapper.classList.toggle("horizontal", orientation === "horizontal");
+    const isExpanded = !!expandedPairs[i];
+    wrapper.classList.toggle("expanded", isExpanded);
+    if (syncMode) {
+      mainBlock.classList.remove("hidden");
+      sideBlock.classList.remove("hidden");
+      sideBlock.setAttribute("aria-hidden", "false");
+    } else {
+      mainBlock.classList.remove("hidden");
+      if (isExpanded) {
+        sideBlock.classList.remove("hidden");
+        sideBlock.setAttribute("aria-hidden", "false");
+      } else {
+        sideBlock.classList.add("hidden");
+        sideBlock.setAttribute("aria-hidden", "true");
+      }
+    }
+    wrapper.classList.toggle("swapped", localPrimary !== primaryDocIdx);
+
+    frag.appendChild(wrapper);
+  });
+  content.appendChild(frag);
+  updateProgress();
+  if (pairObserver) {
+    pairObserver.disconnect();
+    pairObserver = null;
+  }
+  if (typeof IntersectionObserver !== "undefined") {
+    pairObserver = new IntersectionObserver(
+      (entries) => {
+        const toMeasure = [];
+        entries.forEach((en) => {
+          if (en.isIntersecting) toMeasure.push(Number(en.target.dataset.pair));
+        });
+        if (toMeasure.length) applyEqualHeightsForPairs(toMeasure);
+      },
+      { root: null, rootMargin: "500px 0px" },
+    );
+    Array.from(content.querySelectorAll("[data-pair]")).forEach((n) =>
+      pairObserver.observe(n),
+    );
+  }
+  const visiblePairs = Array.from(content.querySelectorAll("[data-pair]"))
+    .filter((p) => p.style.display !== "none")
+    .map((p) => Number(p.dataset.pair));
+  if (visiblePairs.length) applyEqualHeightsForPairs(visiblePairs);
+}
+
+function filter(q) {
+  const s = q.trim().toLowerCase();
+  filteredCount = 0;
+  pairs.forEach((p, i) => {
+    const mainBlock = content.querySelector(`[data-pair='${i}']`);
+    if (!s) {
+      mainBlock.style.display = "block";
+      filteredCount++;
+      return;
+    }
+    const inA = p[0].toLowerCase().includes(s);
+    const inB = p[1].toLowerCase().includes(s);
+    const show = inA || inB;
+    mainBlock.style.display = show ? "block" : "none";
+    if (show) filteredCount++;
+  });
+  updateProgress();
+  updatePositionFromCenter(); // 更新位置滑块以反映过滤后的状态
+  scheduleRecomputeHeights();
+}
+
+function updateProgress() {
+  const visible = Array.from(document.querySelectorAll("[data-pair]")).filter(
+    (p) => p.style.display !== "none",
+  ).length;
+  const progress = visible > 0 ? (visible / filteredCount) * 100 : 0;
+  const progressFill = document.getElementById("progressFill");
+  if (progressFill) progressFill.style.width = progress + "%";
+}
+
+function getPairPrimaryIdx(i) {
+  if (
+    tempOverrideIdx === i &&
+    typeof tempOverridePrimary !== "undefined" &&
+    tempOverridePrimary !== null
+  )
+    return tempOverridePrimary;
+  return primaryDocIdx;
+}
+
+function updatePageTitle() {
+  const docLabels = ["a", "b"];
+  const displayDoc = docLabels[primaryDocIdx];
+  const langSuffix = displayDoc === "b" ? " [EN]" : "";
+  // h2 显示当前主要语言的标题，标签页显示完整层级
+  const displayTitle = titles[displayDoc] || "第10话 逞强与志气";
+  const h2 = document.querySelector("h2");
+  if (h2) h2.textContent = displayTitle;
+  // 标签页使用完整页面标题（作品名 - 卷名 - 章节名）+ 语言指示
+  document.title = pageTitle + langSuffix;
+}
+
+function setTempOverride(i, primary) {
+  if (tempOverrideIdx !== null && tempOverrideIdx !== i) {
+    clearTempOverride();
+  }
+  tempOverrideIdx = i;
+  tempOverridePrimary = Number(primary);
+}
+
+function clearTempOverride() {
+  tempOverrideIdx = null;
+  tempOverridePrimary = null;
+}
+
+function renderPair(i) {
+  const wrapper = content.querySelector(`.pair-wrapper[data-pair='${i}']`);
+  if (!wrapper) return;
+  const mainBlock = wrapper.querySelector(".block-main");
+  const sideBlock = wrapper.querySelector(".block-side");
+  const localPrimary = getPairPrimaryIdx(i);
+  mainBlock.querySelector(".text").textContent =
+    pairs[i][localPrimary] + "\n\n";
+  sideBlock.querySelector(".text").textContent =
+    pairs[i][1 - localPrimary] + "\n\n";
+  wrapper.classList.toggle("horizontal", orientation === "horizontal");
+  const isExpanded = !!expandedPairs[i];
+  wrapper.classList.toggle("expanded", isExpanded);
+  if (syncMode) {
+    mainBlock.classList.remove("hidden");
+    sideBlock.classList.remove("hidden");
+    sideBlock.setAttribute("aria-hidden", "false");
+  } else {
+    mainBlock.classList.remove("hidden");
+    if (isExpanded) {
+      sideBlock.classList.remove("hidden");
+      sideBlock.setAttribute("aria-hidden", "false");
+    } else {
+      sideBlock.classList.add("hidden");
+      sideBlock.setAttribute("aria-hidden", "true");
+    }
+  }
+  wrapper.classList.toggle("swapped", localPrimary !== primaryDocIdx);
+  applyEqualHeightsForPairs([i]);
+}
+
+function applyEqualHeightsForPairs(indices) {
+  if (!Array.isArray(indices) || indices.length === 0) return;
+}
+
+function indexToPercent(idx) {
+  if (pairs.length <= 1) return 0;
+  // 当有搜索过滤时，基于可见pairs的数量进行计算
+  const visiblePairs = Array.from(
+    content.querySelectorAll(".pair-wrapper"),
+  ).filter((p) => p.style.display !== "none");
+  if (visiblePairs.length <= 1) return 0;
+  // 找到当前idx在可见pairs中的位置
+  const visibleIndices = visiblePairs
+    .map((p) => Number(p.dataset.pair))
+    .sort((a, b) => a - b);
+  const visibleIndex = visibleIndices.indexOf(idx);
+  if (visibleIndex === -1) return 0;
+  return (visibleIndex / (visibleIndices.length - 1)) * 100;
+}
+
+function percentToIndex(pct) {
+  const visiblePairs = Array.from(
+    content.querySelectorAll(".pair-wrapper"),
+  ).filter((p) => p.style.display !== "none");
+  if (visiblePairs.length === 0) return 0;
+  if (visiblePairs.length === 1) return Number(visiblePairs[0].dataset.pair);
+  // 获取可见pairs的索引数组
+  const visibleIndices = visiblePairs
+    .map((p) => Number(p.dataset.pair))
+    .sort((a, b) => a - b);
+  const v = Math.round((pct / 100) * (visibleIndices.length - 1));
+  const clampedIndex = Math.max(0, Math.min(v, visibleIndices.length - 1));
+  return visibleIndices[clampedIndex];
+}
+
+function findClosestVisibleIndexToCenter() {
+  const centerY = window.scrollY + window.innerHeight / 2;
+  let bestIdx = 0;
+  let bestDist = Infinity;
+  pairs.forEach((p, i) => {
+    const mainBlock = content.querySelector(`[data-pair='${i}']`);
+    if (!mainBlock || mainBlock.style.display === "none") return;
+    const mainRow = mainBlock.querySelector(".row");
+    if (!mainRow) return;
+    const rect = mainRow.getBoundingClientRect();
+    const top = rect.top + window.scrollY;
+    const mainCenter = top + rect.height / 2;
+    const dist = Math.abs(mainCenter - centerY);
+    if (dist < bestDist) {
+      bestDist = dist;
+      bestIdx = i;
+    }
+  });
+  return bestIdx;
+}
+
+function updatePositionFromCenter() {
+  if (!positionSlider) return;
+  if (isUpdatingPositionFromScroll) return;
+  const idx = findClosestVisibleIndexToCenter();
+  const pct = indexToPercent(idx);
+  positionSlider.value = Number(pct).toFixed(1);
+  if (posInput) posInput.value = Number(pct).toFixed(2);
+  // 同步到 stateManager，确保面板打开时 syncStateToUI 读到正确值
+  stateManager.set("panelScrollPercent", pct);
+}
+
+function goToPercent(pct) {
+  const idx = percentToIndex(pct);
+  const target = content.querySelector(`.pair-wrapper[data-pair='${idx}']`);
+  if (!target || target.style.display === "none") {
+    // 如果目标被隐藏，找到最近的可见pair
+    const visiblePairs = Array.from(
+      content.querySelectorAll(".pair-wrapper"),
+    ).filter((p) => p.style.display !== "none");
+    if (visiblePairs.length === 0) return;
+    const closestVisible = visiblePairs.reduce((closest, current) => {
+      const currentIdx = Number(current.dataset.pair);
+      const closestIdx = Number(closest.dataset.pair);
+      return Math.abs(currentIdx - idx) < Math.abs(closestIdx - idx)
+        ? current
+        : closest;
+    });
+    closestVisible.scrollIntoView({ behavior: "auto", block: "center" });
+    lastActivePair = Number(closestVisible.dataset.pair);
+  } else {
+    target.scrollIntoView({ behavior: "auto", block: "center" });
+    lastActivePair = idx;
+  }
+  if (saveReadingProgress) {
+    stateManager.set("lastActivePair", lastActivePair);
+  }
+}
+
+content.addEventListener("click", (e) => {
+  const row = e.target.closest(".row");
+  if (!row) return;
+  const pair = row.closest(".pair-wrapper");
+  if (!pair) return;
+  const idx = Number(pair.dataset.pair);
+  lastActivePair = idx;
+  if (saveReadingProgress) {
+    stateManager.set("lastActivePair", idx);
+  }
+
+  // 延迟执行切换逻辑，以检查是否有选中文本或拖动（避免在选词或拖动时触发）
+  setTimeout(() => {
+    if (isDragging) {
+      // 如果是拖动操作，则不执行切换
+      return;
+    }
+    const selection = window.getSelection();
+    if (selection.toString().trim() !== "") {
+      // 如果有选中文本（例如双击选词），则不执行切换
+      return;
+    }
+
+    if (clickAction === "swap" && !syncMode) {
+      const currPrimary = getPairPrimaryIdx(idx);
+      const newPrimary = 1 - currPrimary;
+      if (tempOverrideIdx === idx) {
+        clearTempOverride();
+      } else {
+        setTempOverride(idx, newPrimary);
+      }
+    } else if (clickAction === "expand") {
+      expandedPairs[idx] = !expandedPairs[idx];
+      stateManager.set("perPairExpanded", expandedPairs);
+    }
+    renderPair(idx);
+  }, 200); // 延迟200ms，以确保双击选词和拖动检测有足够时间
+});
+
+content.addEventListener("pointerover", (e) => {
+  const pair = e.target.closest(".pair-wrapper");
+  if (pair) {
+    highlight(pair.dataset.pair, true);
+  }
+});
+
+content.addEventListener("pointerout", (e) => {
+  const pair = e.target.closest(".pair-wrapper");
+  if (pair) {
+    highlight(pair.dataset.pair, false);
+  }
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "p" || e.key === "P") {
+    if (togglePrimaryDoc) togglePrimaryDoc.click();
+  }
+  if (e.key === "s" || e.key === "S") {
+    if (toggleSync) toggleSync.click();
+  }
+  if (e.key === "o" || e.key === "O") {
+    if (toggleOrientation) toggleOrientation.click();
+  }
+  if (e.key === "ArrowUp") {
+    e.preventDefault();
+    window.scrollBy(0, -100);
+  }
+});
+
+// clickActionSel 已在 COMMON_JS 中声明，此处直接使用
+if (clickActionSel) {
+  clickActionSel.addEventListener("change", (e) => {
+    clickAction = e.target.value;
+    stateManager.set("clickAction", clickAction);
+    clearTempOverride();
+    if (clickAction === "swap") {
+      Object.keys(expandedPairs).forEach((k) => delete expandedPairs[k]);
+    }
+    render();
+  });
+}
+
+const clearSwapsBtn = document.getElementById("clearSwaps");
+if (clearSwapsBtn) {
+  clearSwapsBtn.addEventListener("click", () => {
+    if (tempOverrideIdx !== null) {
+      const idx = tempOverrideIdx;
+      clearTempOverride();
+      renderPair(idx);
+    }
+  });
+}
+
+const clearProgressBtn = document.getElementById("clearProgress");
+if (clearProgressBtn) {
+  clearProgressBtn.addEventListener("click", () => {
+    if (confirm("Clear all reading progress for this document?")) {
+      // 清除文档特定的阅读进度状态
+      stateManager.set("scrollTop", 0);
+      stateManager.set("panelScrollPercent", 0);
+      stateManager.set("lastActivePair", null);
+      // 重新加载页面以应用更改
+      location.reload();
+    }
+  });
+}
+
+if (positionSlider) {
+  positionSlider.addEventListener("input", (e) => {
+    isUpdatingPositionFromScroll = true;
+    const p = parseFloat(e.target.value);
+    if (posInput) posInput.value = p.toFixed(2);
+    goToPercent(p);
+    if (saveReadingProgress) {
+      stateManager.set("panelScrollPercent", p);
+    }
+    setTimeout(() => {
+      isUpdatingPositionFromScroll = false;
+    }, 150);
+  });
+}
+
+// ========== 章节/卷 导航按钮逻辑（如模板提供 URL 占位符则启用）
+const prevChapterBtn = document.getElementById("prevChapterBtn");
+const nextChapterBtn = document.getElementById("nextChapterBtn");
+const prevVolumeBtn = document.getElementById("prevVolumeBtn");
+const nextVolumeBtn = document.getElementById("nextVolumeBtn");
+const indexBtn = document.getElementById("indexBtn");
+
+function setupNavBtn(btn) {
+  if (!btn) return;
+  const href = btn.dataset.href;
+  if (!href || href === "#" || href.indexOf("__") !== -1) {
+    btn.disabled = true;
+    return;
+  }
+  btn.addEventListener("click", () => {
+    window.location.href = href;
+  });
+}
+
+setupNavBtn(prevChapterBtn);
+setupNavBtn(nextChapterBtn);
+setupNavBtn(prevVolumeBtn);
+setupNavBtn(nextVolumeBtn);
+setupNavBtn(indexBtn);
+
+    </script>
+  </body>
+</html>

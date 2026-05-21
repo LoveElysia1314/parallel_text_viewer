@@ -1,0 +1,1524 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>第1话 - BD特典 - 不时轻声地以俄语遮羞的邻座艾莉同学(邻座的艾琳同学偶尔会用俄语悄悄撒娇)</title>
+    <style>
+      :root{--bg:#0f1724;--panel:#0b1220;--fg:#e6eef8;--muted:#94a3b8;--accent:#60a5fa;--line:#111827;--font-size:16px;--spacing:1;--container-width:75%;--control-bg:#071123;--control-text:var(--fg);--control-border:rgba(255,255,255,0.06)}
+:root.light-theme{--bg:#f5f5f5;--panel:#ffffff;--fg:#1a1a1a;--muted:#666666;--accent:#2563eb;--line:#eeeeee;--control-bg:#f5f5f5;--control-text:var(--fg);--control-border:rgba(0,0,0,0.06)}
+body{font-family:Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; margin:0; padding:0; background:var(--bg); color:var(--fg); transition:background 0.3s, color 0.3s;padding-bottom:80px}
+.container{max-width:var(--container-width);margin:24px auto;padding:8px}
+@media (aspect-ratio: 1 / 1.2){.container{margin:0;padding:0}}
+.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:12px}
+.controls{display:flex;gap:8px;align-items:center}
+.search{padding:8px;border-radius:6px;border:1px solid var(--control-border);background:var(--control-bg);color:var(--control-text)}
+.footer{margin-top:20px;text-align:center;color:var(--muted);font-size:13px}
+.hide{display:none}
+.title-heading{font-size:calc(var(--font-size) * 1.25);font-weight:600;margin:0;line-height:1.3;word-break:break-word;overflow-wrap:break-word}
+.scroll-top-btn{position:fixed;bottom:20px;right:calc(clamp(32px,5dvh,52px) + clamp(8px,1.2vw + 0.8dvh,24px) + 12px);background:var(--accent);color:#fff;border:none;width:40px;height:40px;border-radius:50%;cursor:pointer;display:none;z-index:999;font-size:18px;transition:opacity 0.3s}
+.scroll-top-btn.show{display:flex;align-items:center;justify-content:center}
+
+/* ===== 控制面板 (玻璃拟态) ===== */
+.ctrl-toggle{position:fixed;right:clamp(8px,1.2vw + 0.8dvh,24px);bottom:clamp(8px,1.2vw + 0.8dvh,24px);z-index:50;width:clamp(32px,5dvh,52px);height:clamp(32px,5dvh,52px);border-radius:50%;border:1px solid rgba(255,255,255,0.12);background:rgba(11,18,32,0.7);backdrop-filter:blur(8px);cursor:pointer;font-size:clamp(16px,2.5dvh,26px);color:var(--fg);display:flex;align-items:center;justify-content:center;transition:all 0.35s cubic-bezier(0.4,0,0.2,1);box-shadow:0 4px 16px rgba(3,7,18,0.5)}
+.ctrl-toggle:hover{border-color:var(--accent);transform:scale(1.08)}
+.ctrl-toggle.active{border-color:var(--accent);background:rgba(96,165,250,0.15)}
+
+.ctrl-panel{position:fixed;right:clamp(8px,1.2vw + 0.8dvh,24px);bottom:calc(clamp(32px,5dvh,52px) + clamp(8px,1.2vw + 0.8dvh,24px) + 8px);z-index:49;min-width:200px;max-width:min(300px,calc(100vw - 32px));padding:12px 14px;background:rgba(11,18,32,0.82);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,0.08);border-radius:14px;box-shadow:0 8px 32px rgba(3,7,18,0.6);opacity:0;transform:translateY(12px) scale(0.95);pointer-events:none;transition:all 0.3s cubic-bezier(0.4,0,0.2,1);max-height:calc(100vh - 80px);overflow-y:auto}
+.ctrl-panel.open{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+
+.ctrl-panel-title{font-size:13px;font-weight:600;color:var(--muted);margin-bottom:8px;letter-spacing:0.3px}
+.ctrl-search{width:100%;box-sizing:border-box;padding:7px 10px;border-radius:8px;border:1px solid rgba(255,255,255,0.08);background:rgba(0,0,0,0.2);color:var(--fg);font-size:13px;margin-bottom:6px;outline:none;transition:border-color 0.2s}
+.ctrl-search:focus{border-color:var(--accent)}
+.ctrl-search::placeholder{color:var(--muted);opacity:0.6}
+
+.ctrl-row{display:flex;align-items:center;gap:8px;padding:5px 0;min-height:28px}
+.ctrl-label{font-size:12px;color:var(--muted);flex-shrink:0;min-width:44px}
+
+.ctrl-divider{height:1px;background:rgba(255,255,255,0.06);margin:4px 0}
+
+/* 开关滑块 */
+.ctrl-switch{position:relative;flex-shrink:0;width:clamp(24px,3.6dvh,36px);height:clamp(13px,2dvh,20px);border-radius:calc(clamp(13px,2dvh,20px) / 2);background:rgba(255,255,255,0.1);border:none;cursor:pointer;transition:background 0.25s cubic-bezier(0.4,0,0.2,1);padding:0;margin-left:auto}
+.ctrl-switch::after{content:'';position:absolute;left:2px;top:2px;height:calc(100% - 4px);aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,0.3);transition:all 0.25s cubic-bezier(0.4,0,0.2,1)}
+.ctrl-switch.on{background:rgba(96,165,250,0.3)}
+.ctrl-switch.on::after{background:var(--accent);left:calc(100% - 2px);transform:translateX(-100%);box-shadow:0 0 8px rgba(96,165,250,0.4)}
+
+/* 滑块组 */
+.ctrl-slider-group{display:flex;align-items:center;gap:6px;flex:1;min-width:0}
+.ctrl-slider{flex:1;height:4px;cursor:pointer;accent-color:var(--accent);min-width:0}
+.ctrl-slider-input{width:44px;padding:3px 4px;border:1px solid rgba(255,255,255,0.06);background:rgba(0,0,0,0.2);color:var(--fg);border-radius:4px;text-align:center;font-size:11px;flex-shrink:0;outline:none;transition:border-color 0.2s}
+.ctrl-slider-input:focus{border-color:var(--accent)}
+
+/* 下拉选择 */
+.ctrl-select{padding:4px 6px;border-radius:6px;border:1px solid rgba(255,255,255,0.08);background:rgba(0,0,0,0.2);color:var(--fg);font-size:12px;cursor:pointer;outline:none;margin-left:auto}
+.ctrl-select:focus{border-color:var(--accent)}
+
+/* 操作按钮行 */
+.ctrl-row-actions{display:flex;gap:6px;justify-content:flex-end;padding:4px 0}
+.ctrl-btn{padding:5px 10px;border-radius:6px;border:1px solid rgba(255,255,255,0.08);background:rgba(0,0,0,0.15);color:var(--fg);font-size:12px;cursor:pointer;transition:all 0.2s}
+.ctrl-btn:hover{background:rgba(96,165,250,0.1);border-color:var(--accent)}
+
+/* light-theme 适配 */
+:root.light-theme .ctrl-toggle{background:rgba(245,245,245,0.8);border-color:rgba(0,0,0,0.1)}
+:root.light-theme .ctrl-panel{background:rgba(245,245,245,0.85);border-color:rgba(0,0,0,0.08)}
+:root.light-theme .ctrl-search,:root.light-theme .ctrl-slider-input,:root.light-theme .ctrl-select,:root.light-theme .ctrl-btn{background:rgba(0,0,0,0.04);border-color:rgba(0,0,0,0.08)}
+:root.light-theme .ctrl-switch{background:rgba(0,0,0,0.1)}
+:root.light-theme .ctrl-switch.on{background:rgba(37,99,235,0.25)}
+:root.light-theme .ctrl-switch.on::after{background:var(--accent)}
+
+@media (aspect-ratio: 1 / 1.2){.ctrl-panel{max-width:calc(100vw - 32px);right:8px}}
+@media (prefers-reduced-motion: reduce){*{transition:none!important} }
+
+      .view-panel{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--font-size) * var(--spacing) * 1.8)}
+@media (aspect-ratio: 1 / 1.2){.view-panel{gap:0;grid-template-columns:1fr}}
+.col{background:var(--panel);padding:calc(var(--font-size) * var(--spacing) * 0.4) 8px;border-radius:8px;box-shadow:0 1px 0 rgba(255,255,255,0.03) inset;display:flex;flex-direction:column;gap:0}
+@media (aspect-ratio: 1 / 1.2){.col{padding:calc(var(--font-size) * var(--spacing) * 0.4) 8px;border-radius:0;box-shadow:none}}
+.pair-wrapper{display:flex;flex-direction:column;gap:0;padding:0;border-radius:6px}
+.pair-wrapper.horizontal{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;align-items:start}
+.pair-wrapper.horizontal .block-main, .pair-wrapper.horizontal .block-side{margin-bottom:0}
+.pair-wrapper.horizontal .block-side.hidden{display:none}
+.pair-wrapper.horizontal .block-main{grid-column:auto}
+.pair-wrapper.horizontal .block-side{grid-column:auto}
+.pair-wrapper.horizontal:has(.block-side.hidden) .block-main{grid-column:1/-1;margin-bottom:0}
+.block-main, .block-side{display:block}
+.block-side.hidden{display:none}
+.row{padding:0;margin:0}
+.line{padding:0 8px;padding-top:calc(var(--font-size) * max(0, min(0.25, var(--spacing) - 0.75)));padding-bottom:calc(var(--font-size) * max(0.25, var(--spacing) - 0.75));margin-top:calc(var(--font-size) * min(0, var(--spacing) - 0.75));border-radius:6px;background:transparent;white-space:pre-wrap;font-size:var(--font-size);line-height:calc(var(--spacing) + 0.5);min-height:var(--font-size)}
+.line:hover{background:rgba(96,165,250,0.06);cursor:pointer}
+.line:focus-visible{outline:2px solid rgba(96,165,250,0.8);outline-offset:2px}
+.text{display:inline}
+.block-main, .block-side{margin-bottom:0}
+.pair-wrapper.highlight .line{background:rgba(96,165,250,0.08)}
+.pair-wrapper.swapped{background:rgba(96,165,250,0.04)}
+.pair-wrapper.expanded .block-side{display:block}
+.progress-bar{width:100%;height:4px;background:var(--line);border-radius:2px;margin-top:8px;overflow:hidden}
+.progress-fill{height:100%;background:var(--accent);transition:width 0.3s}
+
+/* 图片样式 */
+.line img {
+  display: block;
+  margin: 12px auto;
+  max-width: 100%;
+  max-height: 80vh;
+  height: auto;
+  width: auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.line img:hover {
+  transform: scale(1.02);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* 仅对包含图片的行应用居中对齐 */
+.line:has(img) {
+  text-align: center;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <div>
+          <h2 id="pageTitle" class="title-heading">第1话</h2>
+          <div style="color: var(--muted); font-size: 13px">
+            542 pairs
+          </div>
+        <!-- Breadcrumb navigation -->
+        <div class="breadcrumb">
+            <a href="../index.html">Index</a> &gt;
+            <span>不时轻声地以俄语遮羞的邻座艾莉同学(邻座的艾琳同学偶尔会用俄语悄悄撒娇)</span> &gt;
+            <span>BD特典</span> &gt;
+            <span>第1话</span>
+        </div>
+        
+        </div>
+      </div>
+
+      <button class="ctrl-toggle" id="ctrlToggle">⚙</button>
+      <div class="ctrl-panel" id="ctrlPanel">
+        <div class="ctrl-panel-title">Settings</div>
+        <input id="search" class="ctrl-search" placeholder="Search…" />
+
+        <div class="ctrl-row">
+          <span class="ctrl-label">Sync</span>
+          <button class="ctrl-switch" id="toggleSync"></button>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label" id="primaryLabel">Primary A</span>
+          <button class="ctrl-switch on" id="togglePrimaryDoc"></button>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label" id="layoutLabel">Layout V</span>
+          <button class="ctrl-switch on" id="toggleOrientation"></button>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Dark</span>
+          <button class="ctrl-switch on" id="toggleTheme"></button>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Progress</span>
+          <button class="ctrl-switch on" id="toggleSaveProgress"></button>
+        </div>
+
+        <div class="ctrl-divider"></div>
+
+        <div class="ctrl-row">
+          <span class="ctrl-label">Font</span>
+          <div class="ctrl-slider-group">
+            <input
+              type="range"
+              id="fontSlider"
+              class="ctrl-slider"
+              min="12"
+              max="28"
+              value="16"
+            />
+            <input
+              type="number"
+              id="fontInput"
+              class="ctrl-slider-input"
+              min="12"
+              max="28"
+              value="16"
+            />
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Space</span>
+          <div class="ctrl-slider-group">
+            <input
+              type="range"
+              id="spaceSlider"
+              class="ctrl-slider"
+              min="0.5"
+              max="3"
+              step="0.1"
+              value="1"
+            />
+            <input
+              type="number"
+              id="spaceInput"
+              class="ctrl-slider-input"
+              min="0.5"
+              max="3"
+              step="0.1"
+              value="1"
+            />
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Width</span>
+          <div class="ctrl-slider-group">
+            <input
+              type="range"
+              id="widthSlider"
+              class="ctrl-slider"
+              min="50"
+              max="100"
+              step="1"
+              value="75"
+            />
+            <input
+              type="number"
+              id="widthInput"
+              class="ctrl-slider-input"
+              min="50"
+              max="100"
+              step="1"
+              value="75"
+            />
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Pos</span>
+          <div class="ctrl-slider-group">
+            <input
+              type="range"
+              id="positionSlider"
+              class="ctrl-slider"
+              min="0"
+              max="100"
+              step="0.1"
+              value="0"
+            />
+            <input
+              type="number"
+              id="posInput"
+              class="ctrl-slider-input"
+              min="0"
+              max="100"
+              step="0.01"
+              value="0"
+            />
+          </div>
+        </div>
+
+        <div class="ctrl-divider"></div>
+
+        <div class="ctrl-row">
+          <span class="ctrl-label">Click</span>
+          <select id="clickAction" class="ctrl-select">
+            <option value="swap">Swap</option>
+            <option value="expand">Expand</option>
+          </select>
+        </div>
+
+        <div class="ctrl-row ctrl-row-actions">
+          <button id="resetSettings" class="ctrl-btn">↻ Reset</button>
+          <button id="clearSwaps" class="ctrl-btn">✕ Swap</button>
+          <button id="clearProgress" class="ctrl-btn">🗑️ Clear</button>
+        </div>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div id="content" class="col" style="min-height: 400px"></div>
+
+      <div
+        class="chapter-nav"
+        id="chapterNav"
+        style="
+          margin-top: 12px;
+          display: flex;
+          gap: 8px;
+          justify-content: center;
+        "
+      >
+        <button
+          class="nav-btn"
+          id="prevVolumeBtn"
+          data-href="../vol_013/插图.html"
+        >
+          上一卷
+        </button>
+        <button
+          class="nav-btn"
+          id="prevChapterBtn"
+          data-href="../vol_013/插图.html"
+        >
+          上一章
+        </button>
+        <button class="nav-btn" id="indexBtn" data-href="../index.html">
+          返回书目
+        </button>
+        <button
+          class="nav-btn"
+          id="nextChapterBtn"
+          data-href="第2话.html"
+        >
+          下一章
+        </button>
+        <button
+          class="nav-btn"
+          id="nextVolumeBtn"
+          data-href="../vol_015/序章 共同战线.html"
+        >
+          下一卷
+        </button>
+      </div>
+
+      <div class="footer">
+        Tip: hover a line to highlight the pair. Double-click to mark the pair.
+      </div>
+    </div>
+
+    <button class="scroll-top-btn" id="scrollTopBtn">↑</button>
+
+    <script>
+      // ============= 状态管理器 =============
+// 这个模块专门负责管理所有状态的保存和加载
+
+class StateManager {
+  constructor(docId) {
+    this.docId = docId;
+    this.GLOBAL_STORAGE_KEY = 'bilingual-reader-global-settings';
+    this.DOC_STORAGE_KEY = `bilingual-reader-doc-settings-${docId}`;
+    this.isInitializing = true;
+    this.listeners = {};
+    
+    // 默认状态 - 分离全局和文档特定状态
+    this.globalState = {
+      // UI 设置
+      fontSize: 16,
+      spacing: 1,
+      containerWidth: 100,
+      
+      // 显示模式
+      syncMode: false,
+      primaryDocIdx: 0,
+      orientation: 'vertical',
+      // 标记用户是否显式切换过方向（若为 false 则可由章节默认覆盖）
+      userSetOrientation: false,
+      
+      // 外观
+      isDarkTheme: true,
+      ctrlPanelOpen: false,
+      
+      // 交互
+      clickAction: 'swap',
+      
+      // 内容过滤
+      searchQuery: '',
+      
+      // 每行对的展开/交换状态
+      perPairExpanded: {},
+      
+      // 阅读进度设置
+      saveReadingProgress: true
+    };
+    
+    this.docState = {
+      // 位置信息（文档特定）
+      scrollTop: 0,
+      panelScrollPercent: 0,
+      lastActivePair: null
+    };
+    
+    // 合并状态用于向后兼容
+    this.state = { ...this.globalState, ...this.docState };
+  }
+  
+  // 初始化：从 localStorage 加载状态
+  init() {
+    this.loadGlobal();
+    this.loadDoc();
+    this.isInitializing = false;
+  }
+  
+  // 保存状态到 localStorage
+  save() {
+    // 初始化时不保存（避免保存默认值）
+    if (this.isInitializing) return;
+    
+    this.saveGlobal();
+    this.saveDoc();
+    this.emit('save', this.state);
+  }
+  
+  // 保存全局状态
+  saveGlobal() {
+    try {
+      const data = JSON.stringify(this.globalState);
+      localStorage.setItem(this.GLOBAL_STORAGE_KEY, data);
+    } catch (e) {
+      console.warn('Failed to save global state:', e);
+      this.emit('error', { type: 'save', error: e });
+    }
+  }
+  
+  // 保存文档特定状态
+  saveDoc() {
+    try {
+      const data = JSON.stringify(this.docState);
+      localStorage.setItem(this.DOC_STORAGE_KEY, data);
+    } catch (e) {
+      console.warn('Failed to save doc state:', e);
+      this.emit('error', { type: 'save', error: e });
+    }
+  }
+  
+  // 从 localStorage 加载状态
+  load() {
+    this.loadGlobal();
+    this.loadDoc();
+  }
+  
+  // 加载全局状态
+  loadGlobal() {
+    try {
+      const saved = localStorage.getItem(this.GLOBAL_STORAGE_KEY);
+      if (!saved) {
+        // 首次加载：根据屏幕宽高比设置默认宽度
+        const isPortrait = window.innerHeight > window.innerWidth;
+        this.globalState.containerWidth = isPortrait ? 100 : 75;
+        this.emit('load', { fresh: true });
+        return;
+      }
+      
+      const data = JSON.parse(saved);
+      // 只覆盖已保存的属性，保留默认值
+      this.globalState = { ...this.globalState, ...data };
+      
+      // 兼容迁移: 旧版 panelCollapsed → ctrlPanelOpen
+      if ('panelCollapsed' in data && !('ctrlPanelOpen' in data)) {
+        this.globalState.ctrlPanelOpen = data.panelCollapsed;
+      }
+      this.emit('load', { fresh: false, data: data });
+    } catch (e) {
+      console.warn('Failed to load global state:', e);
+      this.emit('error', { type: 'load', error: e });
+    }
+  }
+  
+  // 加载文档特定状态
+  loadDoc() {
+    try {
+      const saved = localStorage.getItem(this.DOC_STORAGE_KEY);
+      if (saved) {
+        const data = JSON.parse(saved);
+        // 只覆盖已保存的属性，保留默认值
+        this.docState = { ...this.docState, ...data };
+      }
+      // 文档特定状态没有首次加载的特殊处理
+    } catch (e) {
+      console.warn('Failed to load doc state:', e);
+      this.emit('error', { type: 'load', error: e });
+    }
+    
+    // 更新合并状态
+    this.state = { ...this.globalState, ...this.docState };
+  }
+  
+  // 设置单个状态值
+  set(key, value) {
+    const old = this.state[key];
+    if (old === value) return; // 无变化则不保存
+    
+    this.state[key] = value;
+    
+    // 根据键的类型保存到对应状态对象
+    if (this.isDocSpecificKey(key)) {
+      this.docState[key] = value;
+      this.saveDoc();
+    } else {
+      this.globalState[key] = value;
+      this.saveGlobal();
+    }
+    
+    this.emit('change', { key, oldValue: old, newValue: value });
+  }
+  
+  // 判断是否为文档特定键
+  isDocSpecificKey(key) {
+    const docSpecificKeys = ['scrollTop', 'panelScrollPercent', 'lastActivePair'];
+    return docSpecificKeys.includes(key);
+  }
+  
+  // 获取状态值
+  get(key) {
+    return this.state[key];
+  }
+  
+  // 批量设置状态
+  setMany(updates) {
+    const changes = {};
+    let hasGlobalChanges = false;
+    let hasDocChanges = false;
+    
+    for (const [key, value] of Object.entries(updates)) {
+      if (this.state[key] !== value) {
+        changes[key] = { old: this.state[key], new: value };
+        this.state[key] = value;
+        
+        if (this.isDocSpecificKey(key)) {
+          this.docState[key] = value;
+          hasDocChanges = true;
+        } else {
+          this.globalState[key] = value;
+          hasGlobalChanges = true;
+        }
+      }
+    }
+    
+    if (Object.keys(changes).length > 0) {
+      this.emit('changeMany', changes);
+      if (hasGlobalChanges) this.saveGlobal();
+      if (hasDocChanges) this.saveDoc();
+    }
+  }
+  
+  // 获取所有状态
+  getAll() {
+    return { ...this.state };
+  }
+  
+  // 重置为默认值
+  reset() {
+    // 保存当前的阅读进度（文档特定状态）
+    const savedScrollTop = this.docState.scrollTop;
+    const savedPanelScrollPercent = this.docState.panelScrollPercent;
+    const savedLastActivePair = this.docState.lastActivePair;
+    
+    // 根据当前屏幕宽高比设置默认宽度
+    const isPortrait = window.innerHeight > window.innerWidth;
+    const defaultWidth = isPortrait ? 100 : 75;
+    
+    // 重置全局状态
+    this.globalState = {
+      fontSize: 16,
+      spacing: 1,
+      containerWidth: defaultWidth,
+      syncMode: false,
+      primaryDocIdx: 0,
+      orientation: 'vertical',
+      isDarkTheme: true,
+      ctrlPanelOpen: false,
+      clickAction: 'swap',
+      searchQuery: '',
+      perPairExpanded: {},
+      saveReadingProgress: true
+    };
+    
+    // 重置文档特定状态，但保留阅读进度
+    this.docState = {
+      scrollTop: savedScrollTop,
+      panelScrollPercent: savedPanelScrollPercent,
+      lastActivePair: savedLastActivePair
+    };
+    
+    // 更新合并状态
+    this.state = { ...this.globalState, ...this.docState };
+    
+    this.emit('reset');
+    this.saveGlobal(); // 只保存全局状态的重置
+  }
+  
+  // 清除 localStorage
+  clear() {
+    try {
+      localStorage.removeItem(this.GLOBAL_STORAGE_KEY);
+      localStorage.removeItem(this.DOC_STORAGE_KEY);
+      this.emit('clear');
+    } catch (e) {
+      console.warn('Failed to clear state:', e);
+    }
+  }
+  
+  // 订阅状态变化
+  on(event, callback) {
+    if (!this.listeners[event]) {
+      this.listeners[event] = [];
+    }
+    this.listeners[event].push(callback);
+  }
+  
+  // 触发事件
+  emit(event, data) {
+    if (this.listeners[event]) {
+      this.listeners[event].forEach(cb => cb(data));
+    }
+  }
+  
+  // 取消订阅
+  off(event, callback) {
+    if (this.listeners[event]) {
+      this.listeners[event] = this.listeners[event].filter(cb => cb !== callback);
+    }
+  }
+}
+
+// 创建全局状态管理器实例
+const stateManager = new StateManager('ff22b46994');
+
+
+// ========== 公共 DOM 元素查询 ==========
+const ctrlToggle = document.getElementById('ctrlToggle');
+const ctrlPanel = document.getElementById('ctrlPanel');
+const resetSettings = document.getElementById('resetSettings');
+const toggleTheme = document.getElementById('toggleTheme');
+const fontSlider = document.getElementById('fontSlider');
+const spaceSlider = document.getElementById('spaceSlider');
+const widthSlider = document.getElementById('widthSlider');
+const fontInput = document.getElementById('fontInput');
+const spaceInput = document.getElementById('spaceInput');
+const widthInput = document.getElementById('widthInput');
+const scrollTopBtn = document.getElementById('scrollTopBtn');
+const toggleSaveProgress = document.getElementById('toggleSaveProgress');
+const searchInput = document.getElementById('search');
+const content = document.getElementById('content');
+
+// 章节页面专属控件（在索引页面中为 null，所有引用处需判空）
+const toggleSync = document.getElementById('toggleSync');
+const togglePrimaryDoc = document.getElementById('togglePrimaryDoc');
+const toggleOrientation = document.getElementById('toggleOrientation');
+const positionSlider = document.getElementById('positionSlider');
+const posInput = document.getElementById('posInput');
+const clickActionSel = document.getElementById('clickAction');
+const progressFill = document.getElementById('progressFill');
+
+// 索引页面专属控件
+const toggleLanguage = document.getElementById('toggleLanguage');
+const langLabel = document.getElementById('langLabel');
+
+// 标签元素（用于同步开关状态）
+const primaryLabel = document.getElementById('primaryLabel');
+const layoutLabel = document.getElementById('layoutLabel');
+
+// ========== 公共变量和初始化 ==========
+let isDarkTheme = true;
+let ctrlPanelOpen = false;
+// 将保存进度状态集中在 window 对象上，避免在多个模板中重复声明
+window.saveReadingProgress = window.saveReadingProgress ?? true;
+let saveReadingProgress = window.saveReadingProgress;
+let scrollSaveTimer = null;
+
+// 初始化状态管理器
+stateManager.init();
+
+// 读取全局初始状态并应用
+const __globalInitialState = stateManager.getAll();
+isDarkTheme = __globalInitialState.isDarkTheme;
+ctrlPanelOpen = __globalInitialState.ctrlPanelOpen || false;
+window.saveReadingProgress = __globalInitialState.saveReadingProgress;
+saveReadingProgress = window.saveReadingProgress;
+
+// Apply initial settings
+document.documentElement.style.setProperty('--font-size', __globalInitialState.fontSize + 'px');
+document.documentElement.style.setProperty('--spacing', __globalInitialState.spacing);
+document.documentElement.style.setProperty('--container-width', __globalInitialState.containerWidth + '%');
+
+// ========== 事件处理 ==========
+if (toggleTheme) {
+  toggleTheme.addEventListener('click', () => {
+    isDarkTheme = !isDarkTheme;
+    stateManager.set('isDarkTheme', isDarkTheme);
+    syncStateToUI();
+  });
+}
+
+if (fontSlider) {
+  fontSlider.addEventListener('input', (e) => {
+    const size = e.target.value;
+    if (fontInput) fontInput.value = size;
+    document.documentElement.style.setProperty('--font-size', size + 'px');
+    stateManager.set('fontSize', parseInt(size));
+  });
+}
+
+if (spaceSlider) {
+  spaceSlider.addEventListener('input', (e) => {
+    const spacing = e.target.value;
+    if (spaceInput) spaceInput.value = spacing;
+    document.documentElement.style.setProperty('--spacing', spacing);
+    stateManager.set('spacing', parseFloat(spacing));
+  });
+}
+
+if (widthSlider) {
+  widthSlider.addEventListener('input', (e) => {
+    const width = e.target.value;
+    if (widthInput) widthInput.value = width;
+    document.documentElement.style.setProperty('--container-width', width + '%');
+    stateManager.set('containerWidth', parseInt(width));
+  });
+}
+
+// 数值输入框事件监听，确保与滑块同步
+if (fontInput) {
+  fontInput.addEventListener('input', (e) => {
+    const size = parseInt(e.target.value);
+    if (isNaN(size) || size < 12 || size > 28) return;
+    if (fontSlider) fontSlider.value = size;
+    document.documentElement.style.setProperty('--font-size', size + 'px');
+    stateManager.set('fontSize', size);
+  });
+}
+
+if (spaceInput) {
+  spaceInput.addEventListener('input', (e) => {
+    const spacing = parseFloat(e.target.value);
+    if (isNaN(spacing) || spacing < 0.5 || spacing > 3) return;
+    if (spaceSlider) spaceSlider.value = spacing;
+    document.documentElement.style.setProperty('--spacing', spacing);
+    stateManager.set('spacing', spacing);
+  });
+}
+
+if (widthInput) {
+  widthInput.addEventListener('input', (e) => {
+    const width = parseInt(e.target.value);
+    if (isNaN(width) || width < 50 || width > 100) return;
+    if (widthSlider) widthSlider.value = width;
+    document.documentElement.style.setProperty('--container-width', width + '%');
+    stateManager.set('containerWidth', width);
+  });
+}
+
+if (posInput) {
+  posInput.addEventListener('input', (e) => {
+    const percent = parseFloat(e.target.value);
+    if (isNaN(percent) || percent < 0 || percent > 100) return;
+    if (positionSlider) positionSlider.value = percent;
+    // goToPercent 由章节页面定义，使用 typeof 检查避免索引页面报错
+    if (typeof goToPercent === 'function') {
+      if (typeof isUpdatingPositionFromScroll !== 'undefined') {
+        isUpdatingPositionFromScroll = true;
+      }
+      goToPercent(percent);
+      if (typeof isUpdatingPositionFromScroll !== 'undefined') {
+        setTimeout(() => { isUpdatingPositionFromScroll = false; }, 150);
+      }
+    }
+    if (saveReadingProgress) {
+      stateManager.set('panelScrollPercent', percent);
+    }
+  });
+}
+
+if (ctrlToggle) {
+  ctrlToggle.addEventListener('click', (e) => {
+    e.stopPropagation();
+    ctrlPanelOpen = !ctrlPanelOpen;
+    stateManager.set('ctrlPanelOpen', ctrlPanelOpen);
+    syncStateToUI();
+  });
+}
+
+// 点击面板外自动关闭
+document.addEventListener('click', (e) => {
+  if (ctrlPanelOpen && ctrlPanel && !ctrlPanel.contains(e.target) && e.target !== ctrlToggle) {
+    ctrlPanelOpen = false;
+    stateManager.set('ctrlPanelOpen', false);
+    syncStateToUI();
+  }
+});
+
+if (resetSettings) {
+  resetSettings.addEventListener('click', () => {
+    if (confirm('Reset all settings to default?')) {
+      stateManager.reset();
+      location.reload();
+    }
+  });
+}
+
+if (toggleSaveProgress) {
+  toggleSaveProgress.addEventListener('click', () => {
+    saveReadingProgress = !saveReadingProgress;
+    stateManager.set('saveReadingProgress', saveReadingProgress);
+    syncStateToUI();
+  });
+}
+
+if (scrollTopBtn) {
+  scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+}
+
+window.addEventListener('scroll', () => {
+  if (scrollTopBtn) {
+    scrollTopBtn.classList.toggle('show', window.scrollY > 300);
+  }
+  if (saveReadingProgress) {
+    if (scrollSaveTimer) clearTimeout(scrollSaveTimer);
+    scrollSaveTimer = setTimeout(() => {
+      stateManager.set('scrollTop', Math.round(window.scrollY));
+    }, 200);
+  }
+});
+
+window.addEventListener('beforeunload', () => {
+  stateManager.save();
+});
+
+// ========== 唯一的 syncStateToUI 函数（覆盖所有控件，null-safe） ==========
+function syncStateToUI() {
+  const state = stateManager.getAll();
+
+  // 确保 saveReadingProgress 始终从 state 中同步到全局变量
+  window.saveReadingProgress = state.saveReadingProgress;
+  saveReadingProgress = window.saveReadingProgress;
+
+  // 同步面板展开状态
+  if (ctrlPanel) {
+    ctrlPanel.classList.toggle('open', state.ctrlPanelOpen);
+  }
+  if (ctrlToggle) {
+    ctrlToggle.classList.toggle('active', state.ctrlPanelOpen);
+  }
+
+  // 同步滑块和输入值
+  if (fontSlider) {
+    fontSlider.value = state.fontSize;
+    if (fontInput) fontInput.value = state.fontSize;
+    document.documentElement.style.setProperty('--font-size', state.fontSize + 'px');
+  }
+
+  if (spaceSlider) {
+    spaceSlider.value = state.spacing;
+    if (spaceInput) spaceInput.value = state.spacing;
+    document.documentElement.style.setProperty('--spacing', state.spacing);
+  }
+
+  if (widthSlider) {
+    widthSlider.value = state.containerWidth;
+    if (widthInput) widthInput.value = state.containerWidth;
+    document.documentElement.style.setProperty('--container-width', state.containerWidth + '%');
+  }
+
+  if (positionSlider) {
+    positionSlider.value = state.panelScrollPercent;
+    if (posInput) posInput.value = parseFloat(state.panelScrollPercent).toFixed(2);
+  }
+
+  // 同步开关滑块（使用 .on class）
+  if (toggleSync) {
+    toggleSync.classList.toggle('on', state.syncMode);
+  }
+
+  if (togglePrimaryDoc) {
+    togglePrimaryDoc.classList.toggle('on', state.primaryDocIdx === 0);
+    if (primaryLabel) primaryLabel.textContent = state.primaryDocIdx === 0 ? 'Primary A' : 'Primary B';
+  }
+
+  if (toggleOrientation) {
+    toggleOrientation.classList.toggle('on', state.orientation === 'vertical');
+    if (layoutLabel) layoutLabel.textContent = state.orientation === 'vertical' ? 'Layout V' : 'Layout H';
+  }
+
+  if (toggleLanguage) {
+    toggleLanguage.classList.toggle('on', state.currentLanguage === 'en');
+    if (langLabel) langLabel.textContent = state.currentLanguage === 'cn' ? 'Chinese' : 'English';
+  }
+
+  // 同步主题（用开关表示暗色/亮色）
+  if (state.isDarkTheme) {
+    document.documentElement.classList.remove('light-theme');
+  } else {
+    document.documentElement.classList.add('light-theme');
+  }
+  if (toggleTheme) {
+    toggleTheme.classList.toggle('on', state.isDarkTheme);
+  }
+
+  // 同步阅读进度保存设置
+  if (toggleSaveProgress) {
+    toggleSaveProgress.classList.toggle('on', state.saveReadingProgress);
+  }
+
+  // 同步搜索框
+  if (searchInput) {
+    searchInput.value = state.searchQuery || '';
+  }
+
+  // 同步点击行为选择器
+  if (clickActionSel) {
+    clickActionSel.value = state.clickAction || 'swap';
+  }
+}
+
+// 初始同步UI
+syncStateToUI();
+
+      // 从内联 JSON 加载章节数据
+const pairs = [["    Online translated version, reposted from Baidu Tieba", ""], ["    Translation: I Love White-Haired Girls", ""], ["    When I woke up, I found myself in another world.", ""], ["    \"Hmm?\"", ""], ["    When Masachika Kuse opened his eyes, he heard the bustling, noisy sounds all around him. The scene that came into view wasn't like the Student Council meeting room; it was more like something he'd seen in manga and anime. Before him was a room with marble floors covered by a red carpet, exuding the atmosphere of a royal throne room.", ""], ["    \"Oh, what's this?\"", ""], ["    Looking at the additional conditions—skills casually mentioned by Yuki in real life now implemented in the game—Masachika couldn't help but squint his eyes, feeling helpless. If its effects were as powerful as described, it would undoubtedly be a great help for future adventures.", ""], ["    \"Ah... um...?\"", ""], ["    He turned his head toward the sound nearby and saw Alisa and Maria.", ""], ["    The disparity in prominence between the protagonist and supporting characters here felt just like in an RPG game I played long ago.", ""], ["    They must have been working together in the Student Council room just moments ago. Behind them stood a group of medieval nobles dressed in bizarre costumes, neatly lined up against the wall. At their feet lay a magic circle emitting a blue glow.", ""], ["    \"...Is that so?\"", ""], ["    Looking down at the magic circle whose glow was gradually fading, Masachika couldn't help but frown.", ""], ["    \"Welcome, warriors from another world!\"", ""], ["    Then, a loud voice rang out from ahead, shattering the surrounding noise, and Masachika and the other two sharply raised their heads.", ""], ["    The first thing that caught their eyes was a girl sitting gracefully on a huge throne. However, the actual voice coming from above the throne didn't convey any sense of authority.", ""], ["    Standing beside the girl was a middle-aged man with curly facial hair, who also seemed to be a noble.", ""], ["    His attire was even more luxurious than the other nobles, suggesting he was likely a figure akin to a prime minister.", ""], ["    \"You must be confused upon arriving in this world, but first, you need to calm down and listen to me!\"", ""], ["    Hearing this, Masachika glanced at the two people beside him. Fortunately, although Alisa and Maria both looked confused, they didn't seem panicked. Masachika finally breathed a sigh of relief and said to them:", ""], ["    At this moment, Masachika couldn't help but sigh and frankly say,", ""], ["    \"Alright, let's hear what they have to say.\"", ""], ["    \"Um... yes, that's right.\"", ""], ["    Upon hearing Masachika's words, Alisa cautiously looked around. Meanwhile, Maria looked toward the throne and asked her with doubt,", ""], ["    \"Yes... but... um... Your Majesty? Princess? Is that person...?\"", ""], ["    \"Ah, yes. I know what you're thinking.\"", ""], ["    \"Ah... so it really is that person...\"", ""], ["    Following Maria's gaze, Masachika and Alisa also turned their eyes toward the girl on the throne. Perhaps taking Masachika and the others' puzzled looks as confirmation, the man standing beside the girl spoke again.", ""], ["    In this world, there exist demon races that have long been in opposition to humans, maintaining a state of balance and mutual restraint.", ""], ["    A few days ago, a powerful demon claiming to be the Demon King appeared in the royal capital and declared war on humans. To demonstrate his resolve, he abducted the fiancé of the princess, the son of a noble.", ""], ["    Even though Masachika and the others were wearing such eye-catching clothes, the people on the street moved mechanically along the streets like edited NPCs, not even glancing at them.", ""], ["    Saying this, the man who seemed to be the prime minister showed an expression of worry and regret, gesturing with his hand toward the girl sitting on the throne beside him.", ""], ["    \"Yes... the one who was taken away was precisely Miss Moreka's fiancé...\"", ""], ["    It really is her!", ""], ["    Indeed, just now Masachika and the others had been staring at the girl on the throne... no matter how you looked at it, she resembled our vice-president, Moreka Kazusa.", ""], ["    By the way... they kidnapped the president? Isn't the usual plot the other way around?", ""], ["    Her fiancé's name was also a name very familiar to us. Masachika quipped, \"Isn't it usually the princess who gets kidnapped...?\"", ""], ["    At the same time, a sinister feeling arose, like, \"Could this all be a dream?\" Alisa and Maria beside him seemed to share the same thought. At this moment, Alisa's expression was somewhat dazed, while Maria gave a vague smile, seemingly unable to show any anxiety about the current situation.", ""], ["    No, apart from Vice-President Moreka, everything else seemed strange to me. Because besides Kazusa... the prime minister who had just been speaking, and the group of nobles standing by the wall—they were all too lacking in presence. To exaggerate in one sentence, they were like air.", ""], ["    Was it because their faces were too common? Each of them was so immersed in their own role that I wondered if they themselves didn't even realize they had such ordinary faces... Looking around, it felt excessively cruel.", ""], ["    Here, the disparity in prominence between the protagonist and supporting characters felt just like in an RPG game I played long ago.", ""], ["    (What worries me is... it seems only Alisa and Maria still have independent consciousness... then what about Kazusa, who has become a princess?)", ""], ["    \"Speaking of which... if the king is so strong, there's no need to specially summon us, right? We don't even need to learn, do we?\"", ""], ["    Does she also have full independent consciousness...? Right in front of Masachika's line of sight, that", ""], ["    \"...Is that so?\"", ""], ["    The queen, who had remained silent all along, gripped the armrests of the throne so tightly that they shattered.", ""], ["    \"Your Majesty...?\"", ""], ["    The creaking sound emanating from the throne sent shivers down the spine of a man who wore an expression of remorse, revealing a face full of terror.", ""], ["    At the same time, the nobles standing by the wall also began to cry out, their gazes filled with trembling and fear intersecting with each other. In such a chaotic scene, Queen Kazusa suddenly stood up, her eyes wide open, shouting in anger,", ""], ["    \"Damn Demon King! I must personally go and rescue Tsuyoshi myself!!!\"", ""], ["    With that shout, something like a shockwave swept through the hall, causing the chandeliers on the ceiling", ""], ["    The walls shook violently, and the nobles by the wall fell over one after another with a thud.", ""], ["    \"This... this won't do! Your Majesty! Please restrain your power, curb your majesty!\"", ""], ["    \"Don't stop me, Prime Minister!\"", ""], ["    To the man who gently placed his hand on the princess's shoulder to try to stop her, the queen fiercely waved her arm, signaling her rejection. Indeed, in the process of waving her arm, the resulting aftershock blew part of the hall's wall away.", ""], ["    \"Well...\"", ""], ["    \"Whoa!\"", ""], ["    The walls shook violently, and the nobles by the wall fell over one after another with a thud.", ""], ["    \"Hm...?! \"", ""], ["    \"Oh dear...\"", ""], ["    Faced with the princess, who displayed a madness akin to a storm god even before the honored guests from another world, the three slightly retreated from reality. Then...", ""], ["    (No, this... surely we're not needed, are we?)", ""], ["    As the three shared the same thought, the prime minister, thrown against the wall, struggled to get up and pleaded with Masachika and the others,", ""], ["    \"Heroes from another world! Please, I beg you! Before the princess destroys the world, kill the Demon King and save Lord Tsuyoshi!\"", ""], ["    \"...Just who exactly is the Demon King...?\"", ""], ["    ◇", ""], ["    \"So, when will I wake up from this dream...?\"", ""], ["    Masachika and the others arrived in the town below the castle, once again seeing the typical medieval streets, and muttered wearily,", ""], ["    Afterwards, to avoid getting caught up in the princess's rampage, Masachika and the others were forced to retreat outside the hall, while the ministers by the wall chattered away, trying to calm the princess, they took refuge outside the castle (were they kicked out?). Inside the castle gates, the exaggerated sounds of the castle being destroyed still echoed.", ""], ["    \"Although it's impolite to make such conventional complaints about these settings... but seriously, inviting ordinary people from another world without any combat training, without a guide, just giving us money and equipment, and then saying 'Okay, good luck!'—is that really serious?\"", ""], ["    \"That's too unfair! It's downright unreasonable!\"", ""], ["    \"Well, Kazusa's fine, right? Hmm... it's to keep us from getting involved in the chaos, isn't it?\"", ""], ["    Maria soothed Alisa, whose expression was solemn and sulky, with a troubled smile.", ""], ["    But Alisa still nonchalantly looked back at the castle behind her... the castle whose sounds of destruction continued to reverberate.", ""], ["    \"Speaking of which... if the king is so strong, there's no need to specially summon us, right? We don't even need to learn, do we?\"", ""], ["    \"Well...\"", ""], ["    To this, Maria couldn't refute either, stammering with a troubled smile.", ""], ["    At this moment, Masachika couldn't help but sigh and said frankly,", ""], ["    \"Hmm... I don't understand it either. But if you think about it carefully, if God intervened directly, it would have a negative impact on the physical phenomena in the world, so instead, He sends out apostles—such stories are very common. ...Although I've never heard of a story where a queen's antics would destroy the world.\"", ""], ["    \"So, when will I wake up from this dream...?\"", ""], ["    \"Well...\"", ""], ["    \"That's it—fairy summoning.\"", ""], ["    \"Didn't someone call it 'overbearing' before... What? Is Kase-senpai an overlord?\"", ""], ["    \"The魔王 versus the霸王—it feels like some kind of ultimate showdown~\"", ""], ["    The outfits of the three people chatting like this were completely different from their previous attire.", ""], ["    Alisa was clad in silver armor, draped in blue-toned clothing, and carried a Western-style sword at her waist. Maria wore pure white clerical robes and tightly gripped a silver staff in her hand.", ""], ["    From these two outfits, it's clear that Alisa's profession is a hero, while Maria's is a saintess.", ""], ["    \"Hmm... From the perspective of outfit and profession compatibility, there's nothing to criticize... but when you calm down and think about it, it's really strange, isn't it?\"", ""], ["    \"Hmm...?!\"", ""], ["    Maria's clerical robes were quite nice—if they were garments designed to enhance divine power, that would make sense. But even so, this outfit, meant to symbolize holiness, accentuated her body curves in an exceptionally seductive way, revealing glimpses of what lay beneath through utterly unnecessary gaps—a truly problematic garment. It could only be seen as a test of the reason of foolish men tormented by desire.", ""], ["    Still, if clerical robes in another world look like this, I can accept it. It's understandable for a saintess, who serves as a backline, to wear gear with no defensive capabilities. But the problem lies in Alisa's front-line attire.", ""], ["    (This doesn't even include a helmet...)", ""], ["    Masachika inwardly criticized the gear that so deeply highlighted Alisa's otherworldly beauty.", ""], ["    This was already... less armor and more fashion. Although clad in armor, it didn't even adequately protect vital areas. While it offered some degree of bodily protection, the head, which should have been prioritized above all else... was merely adorned with something themed around wings, indistinguishable as either a crown or a hair ornament, certainly not a helmet. And then there was the inexplicable mini-skirt, exposing two long, pale thighs. If she fought enemies like this, she'd inevitably flash her undergarments.", ""], ["    (I'm the one with the lowest level of exposure here...)", ""], ["    Masachika himself wore a black hooded robe, clutching a book whose four corners were reinforced with metal pieces, looking rather chaotic. By default, he was a mage, and this book seemed to be a grimoire.", ""], ["    \"If that's really the case... then we might solve the problem through negotiation. Anyway, staying here any longer is pointless; shouldn't we leave soon?\"", ""], ["    \"Menu\"", ""], ["    Even so, Masachika couldn't help but suspect that this might be some kind of super-scientific technology, transmitting his consciousness into a game space and deliberately suppressing his pain perception, forcing him into a death game. Because this possibility existed, he stopped Maria and Alisa, who were preparing to depart.", ""], ["    According to the explanation given by the people in the castle, pronouncing the word would cause a translucent, bluish window to appear before his eyes.", ""], ["    The screen appeared before him, divided into left and right sections. The left half displayed personal information such as name and age, as well as possessed skills and various status values, while the right half featured a 3D model mimicking Masachika himself. In other words, the left side was the status window, and the right side was the equipment model.", ""], ["    Additionally, touching the clothing on the equipment model would open a small window displaying detailed equipment information. Beyond that, it could also display one's own funds in the upper-right corner, and clicking the topmost small tab would show character portraits of team members Alisa and Maria, effectively transforming it into their menu screens.", ""], ["    Her fiancé's name was also a familiar one to us. Masachika quipped, \"Isn't it usually princesses who get kidnapped...?\"", ""], ["    The outfits of the three people chatting like this were completely different from their previous attire.", ""], ["    But... unfortunately, there was no button there to end the game.", ""], ["    \"Oh... what should we do? Is it really impossible to return to the real world without defeating the魔王?\"", ""], ["    Actually, in this world overrun by monsters and demon races, we should be more anxious than we are now, feeling a greater sense of crisis about the current situation... perhaps lamenting being thrown into another world.", ""], ["    But... this worldview that can only be seen in games, and those faceless humans. And most importantly, why the main characters in this world are somehow all acquaintances—it's this that robbed Masachika of his sense of reality. \"Tian Da OS: I don't understand, I think the word order is messed up too.\"", ""], ["    Meanwhile, the nobles standing by the wall also began to shout wildly, their gazes trembling with fear and crossing each other. In such a chaotic scene, Queen Kazusa suddenly stood up, her eyes wide open, shouting angrily,", ""], ["    \"This clearly looks like the Student Council President... though, it's actually Kanzaki-senpai before becoming Student Council President.\"", ""], ["    Looking at the portrait in his hand, the object of this rescue mission, Masachika sighed and murmured softly.", ""], ["    The beautiful young man vividly depicted in the portrait was indeed a photo of Kanzaki-senpai when he had just become a high school student, previously shown by the person himself.", ""], ["    \"The king is Kase-senpai, and the princess is the Student Council President...? At this rate, Yuki and Ayano will also appear... won't they?\"", ""], ["    \"Well, well... maybe so~\"", ""], ["    \"If those two, like us, are representatives of the human side...\"", ""], ["    At this point, Alisa's words abruptly stopped. But what she hadn't finished saying was easily imagined by Masachika.", ""], ["    \"Maybe Yuki is the魔王, and Ayano is her attendant?\"", ""], ["    Masachika continued Alisa's unfinished sentence, and she gave him a slightly reproachful glance.", ""], ["    Then, she sighed softly and said to Masachika, who was wearing a mischievous grin,", ""], ["    \"If that's really the case... then we might solve the problem through negotiation. Anyway, staying here any longer is pointless; shouldn't we leave soon?\"", ""], ["    \"That's true. Although I can't feel their gazes... it still makes me somewhat uncomfortable.\"", ""], ["    Even though Masachika and the others wore such eye-catching clothes, the people on the street were like edited NPCs, mechanically walking back and forth without even glancing at them.", ""], ["    Faced with this scene, Masachika couldn't help but feel eerie and shiver.", ""], ["    Then, he once again (he'd lost count of how many times) bit his lips, substituting for pinching his cheeks.", ""], ["    \"Hmm... I can't feel any pain. Instead, there's a strange sensation of being pulled and pushed.\"", ""], ["    This meant they were in a dream, and moreover, a conscious dream—one with self-awareness and awareness of the surrounding environment, commonly known as a lucid dream.", ""], ["    Even so, Masachika couldn't help but suspect that this might be some kind of super-scientific technology, transmitting his consciousness into a game space and deliberately suppressing his pain perception, forcing him into a death game. Because this possibility existed, he stopped Maria and Alisa, who were preparing to depart.", ""], ["    It really is her!", ""], ["    \"Ah, wait a minute. Before we leave, I want to try out a skill.\"", ""], ["    \"Maybe Yuki is the魔王, and Ayano is her attendant?\"", ""], ["    ◇", ""], ["    \"Huh... what skill?\"", ""], ["    \"That's it—fairy summoning.\"", ""], ["    He pointed to a skill listed in his status bar. Alisa and Maria also opened their menus and checked Masachika's status.", ""], ["    Displayed alongside some typical mage skills like \"Fire-element magic\" and \"Water-element magic\" were two special skills.", ""], ["    One of these was the \"fairy summoning\" Masachika had just mentioned.", ""], ["    And the other was... \"Gain ten times the experience points (excluding ball sports).\"", ""], ["    (This is too much teasing...)", ""], ["    Looking at the attached conditions, seeing a skill casually mentioned by Yuki in real life implemented in the game, Masachika couldn't help but squint his eyes, feeling helpless. If its effect was as powerful as described above, it would undoubtedly be a great help for future adventures.", ""], ["    But he could still sense the creator's wicked sense of humor.", ""], ["    But compared to that, Masachika was more interested in the other skill, \"spirit summoning.\"", ""], ["    \"...What's wrong?\"", ""], ["    \"Fairy summoning...? Like fire spirits, water spirits, and the like? Is it a magic that summons them and makes them attack with a 'boom~'?\"", ""], ["    \"Yeah, probably... but that should belong to 'spirit magic' or 'summoning magic'...\"", ""], ["    The name Maria mentioned was that of a sprite frequently appearing in Western European mythology. While it's perfectly acceptable to regard the sprites appearing here as variations of those mythological beings, in the context of isekai stories, fairy summoning is often another classic trope.", ""], ["    \"In isekai stories involving summoning or reincarnation, these sprites are usually of the supportive type.\"", ""], ["    Masachika uttered these words with a hint of embarrassment. However, contrary to his expectations, a massive magical circle didn't appear before his eyes. Instead, accompanied by a wisp of smoke and a soft \"pop,\" Yuki, appearing as a little demon, materialized.", ""], ["    \"A supportive sprite?\"", ""], ["    \"From a gaming perspective, it's probably akin to those sprites that explain controls during tutorial levels. And the sprite summoned would likely be a mascot-type sprite capable of guiding you through the isekai... Look, this skill differs from other magics. It doesn't consume MP (magic points) to activate; rather, it's a one-time-use skill.\"", ""], ["    In this world, using magic requires consuming MP (magic points), while employing martial arts consumes SP (stamina points).", ""], ["    However, this particular skill consumes neither.", ""], ["    Masachika checked the skill's name, tapped it with his hand, and slowly explained it to the two girls. Although Alya and Maria still found it somewhat difficult to grasp, they thought Masachika would understand better than they did and nodded in agreement.", ""], ["    \"Yeah, sounds good, right? Want to give it a try...?\"", ""], ["    \"Sure, I think it's fine~ Ah, just to be safe, should we step back a bit?\"", ""], ["    \"Huh? If that's the case...\"", ""], ["    Although Masachika tried to grab the tiny figure and give her a proper scolding, his hands only flailed emptily in mid-air. To the two girls standing nearby, Masachika's sudden strange movements made Alya shrug her shoulders and let out a deep sigh.", ""], ["    \"Ah... yeah, that makes sense. Better safe than sorry...\"", ""], ["    If this were a cheat-like skill capable of summoning powerful entities at the level of great sprites or sprite kings, the aftermath of the summoning might affect the surroundings. Considering this possibility, the two girls moved slightly farther away.", ""], ["    \"So... Skill 'Fairy Summoning,' activate.\"", ""], ["    Masachika uttered these words with a hint of embarrassment. However, contrary to his expectations, a massive magical circle didn't appear before his eyes. Instead, accompanied by a wisp of smoke and a soft \"pop,\" Yuki, appearing as a little demon, materialized.", ""], ["    \"Hehehe, calling for me, my master?\"", ""], ["    \"What are you doing?\"", ""], ["    Seeing the little demon Yuki materialize from within his mind, Masachika delivered a deadpan retort. And when he noticed Yuki, palm-sized and sporting a distinctly demonic grin, he felt his strength completely drain away, dropping straight down to a squat.", ""], ["    \"Oh dear, my beloved master, what's got you so down? You should be delighted to have such a cute sprite appear before you!\"", ""], ["    \"You're no sprite! You look more like a demon to me!\"", ""], ["    Masachika looked up at Yuki, her fluttering bat wings, and her perfectly formed horns and tail, causing him to squint his eyes involuntarily. At this moment, Alya and Maria, who had been watching from a distance, stepped closer.", ""], ["    \"Um, Masachika...? Is it already over?\"", ""], ["    Maria looked around, speaking with a puzzled expression.", ""], ["    \"Hmm~ We can't see anything at all...~\"", ""], ["    \"What?\" Upon hearing Maria's words, Masachika turned to look at Yuki.", ""], ["    \"Of course, you're originally the embodiment of the demon in my mind. But don't casually claim you're the 'embodiment of freedom'...\"", ""], ["    Yuki proudly puffed out her chest.", ""], ["    \"Hehehe, I'm an entity invisible and inaudible to anyone except the summoner... and I can even converse simply by imagining it in one's mind—truly a free spirit!\"", ""], ["    \"Of course, you're originally the embodiment of the demon in my mind. But don't casually claim you're the 'embodiment of freedom'...\"", ""], ["    \"Hehehe, precisely because I am the embodiment of freedom... I can even do things like this!\"", ""], ["    Saying this, Yuki floated lightly through the air and boldly peeked up under Alya's skirt.", ""], ["    \"Whoa, stop it!\"", ""], ["    \"Oh... white... it's white... hoo hoo~!\"", ""], ["    \"Stop this nonsense, you idiot!\"", ""], ["    \"No way! It's just a sensation. But wow, it's huge... truly a breathtaking view, a breathtaking view.\"", ""], ["    Witnessing this blatant act of sexual harassment unfolding before his eyes, Masachika hastily reached out to grab Yuki. But his hand missed Yuki entirely, brushing instead against Alya's exposed thigh.", ""], ["    Instantly, Alya's pale cheeks flushed red.", ""], ["    \"What... what are you doing!\"", ""], ["    \"Oh!? \"", ""], ["    The name Maria mentioned was that of a sprite frequently appearing in Western European mythology. While it's perfectly acceptable to regard the sprites appearing here as variations of those mythological beings, in the context of isekai stories, fairy summoning is often another classic trope.", ""], ["    Masachika let out a scream and jumped to his feet, as Alya fiercely kicked his shin. Although he didn't actually feel any pain, he caught a glimpse in the corner of his vision that his HP bar had plummeted due to this attack from the forward position.", ""], ["    \"A supportive sprite?\"", ""], ["    \"You've gone too far!\"", ""], ["    \"Ah~ ah~ Alya, violence is wrong. Uh~ I need to find a healing spell, a healing spell...\"", ""], ["    Maria hurriedly pulled out a spell from the beginner's spellbook she'd received from the castle's people, clumsily raising her wand and chanting the incantation.", ""], ["    [Minor Healing]", ""], ["    ◇", ""], ["    Instantly, the wand emitted a dazzling light that enveloped Masachika's body, and his depleted HP bar rapidly recovered.", ""], ["    \"Thank you, Maria.\"", ""], ["    Masachika couldn't possibly say, \"Yuki happily peeked under Alya's skirt and then enjoyed being sandwiched between Maria's breasts,\" so he could only stammer out his reply.", ""], ["    \"You're welcome~\"", ""], ["    As Masachika thanked Maria, he fell into thought.", ""], ["    (But speaking of which...)", ""], ["    Maria seemed to recall something, pressing her index finger to her lips and tilting her head in confusion.", ""], ["    \"Say, these spells are all in Russian~\"", ""], ["    (Exactly!!!)", ""], ["    Masachika mentally expressed strong agreement, recalling the rudimentary instructions he'd received at the castle.", ""], ["    ◇", ""], ["    \"These are the weapons of the heroes. They are the Sacred Sword, the Sacred Staff, and the Magic Book.\"", ""], ["    In a room of the castle, Masachika and the others were given what were said to be legendary weapons, while the room continued to reverberate occasionally with sounds of destruction accompanied by vibrations. (Tendou's note: The vice-president really knows how to tear things apart... )", ""], ["    \"These weapons are blessed with 'durability' and 'growth,' ensuring they'll never break or get dirty. And they'll grow stronger along with their owner.\"", ""], ["    In other words, as the owner levels up, the weapon also automatically upgrades.", ""], ["    For a Sacred Sword, sharpness increases and various abilities may be added; for a Sacred Staff, magical effects become stronger or their range expands; and for a Magic Book, new usable spells may be added.", ""], ["    Hearing this, Masachika couldn't help but speak up.", ""], ["    \"Ah...\"", ""], ["    \"Wait a minute. We've never used magic before—how can we use it?\"", ""], ["    \"As for that, as long as you follow the instructions in the Magic Book, you can cast spells...\"", ""], ["    \"Follow the instructions...\"", ""], ["    Masachika opened the book as instructed and bent down to read the text. Then, with a serious expression, he said:", ""], ["    \"Why is it in Russian?\"", ""], ["    The text in the book was neither Japanese nor English... it was entirely in Russian. In fact, Masachika had vaguely realized this when he was summoned.", ""], ["    Because the letters inscribed on the glowing magical circle beneath his feet at the time of summoning weren't magical symbols like runic script, but Cyrillic letters.", ""], ["    However, despite having noticed this, Masachika still found it hard to accept.", ""], ["    (Why is this happening! Usually in isekai fantasy works, shouldn't magic spells be in English? Like Fireball, Wind Cutter, Stone Wall, and the like!)", ""], ["    If it were English, Masachika might have been able to understand the contents of the book.", ""], ["    In this world, using magic requires consuming MP (magic points), while using martial arts requires consuming SP (stamina points).", ""], ["    But his command of Russian was honed through practical experience, so while his listening skills were good, his reading ability left much to be desired. In other words, this Magic Book was somewhat difficult for him to understand in certain parts.", ""], ["    (Although he could barely manage to pronounce the magic spells, even if this were a dream, reciting spells in Russian in front of Alya was just too much...)", ""], ["    \"By the way, when reciting spells, if the pronunciation isn't accurate, the magic might go haywire, so please be extremely careful. Every year, many people lose their lives due to runaway magic.\"", ""], ["    \"This is an unsolvable game, isn't it?\"", ""], ["    Hearing this cold reminder, Masachika couldn't help but complain. Then he had a question.", ""], ["    \"I can't control it. And what exactly is mana?\"", ""], ["    \"Why is it in Russian?\"", ""], ["    \"By the way, how do ordinary mages practice their spells?\"", ""], ["    \"Of course, by controlling mana to prevent the spell from being cast... Doesn't the Sage also have a mana control skill? And it's even at the highest level... Can't you control your mana either?\"", ""], ["    \"I can't control it. And what exactly is mana?\"", ""], ["    Afterwards, despite several explanations, Masachika still couldn't sense mana.", ""], ["    Eventually, Masachika came to a conclusion: although as a \"Sage,\" he could cast magic simply by reciting the incantation; conversely, whenever he recited the incantation, the magic would automatically (but uncontrollably) activate.", ""], ["    \"I'm completely screwed.\"", ""], ["    And so, due to various reasons, a \"Sage who can't use magic\" was born.", ""], ["    \"Hmm... she's a fairy who loves playing pranks very much.\"", ""], ["    ◇", ""], ["    (I had actually hoped this 'Fairy Summoning' could solve some problems...)", ""], ["    Masachika stared with resentful eyes at Yuki, who gave no response, as she was laughing heartily because Alisa had kicked Masachika. Perhaps sensing Masachika's gaze, Alisa relaxed her tense expression and asked,", ""], ["    \"...Is there really a fairy there?\"", ""], ["    \"Hmm... she's a fairy who loves playing pranks very much.\"", ""], ["    Masachika said, hesitating slightly before continuing,", ""], ["    \"Why is it in Russian?\"", ""], ["    \"And anyway, no matter how you look at it, this fairy is just a miniature version of Yuki...\"", ""], ["    \"What?\"", ""], ["    \"Oh~ is that Yuki-chan? Can you see her?\"", ""], ["    \"...Miss Maria can't see her.\"", ""], ["    Seeing Maria waving her hand toward where Yuki was, Masachika helplessly complained. At that moment, Yuki floated up to Maria's face and waved her little hand.", ""], ["    \"Oh~ I can see it over here~ but not over there~ not over there~? Good, that's enough.\"", ""], ["    Yuki nodded contentedly, slowly lowered her altitude, then suddenly dove straight into the deep valley between Maria's ample breasts, squeezing herself in there and showing a satisfied smile.", ""], ["    \"Kukuku, since I'm this small, I just have to do something like this.\"", ""], ["    \"Ah...\"", ""], ["    Just as Masachika was about to make a sound, he suddenly remembered something Yuki had said and mentally asked himself,", ""], ["    \"You... if you rush in like this, like a bug in a game, how does it feel?\"", ""], ["    \"Nope? It just feels different. But wow, it's huge... it's a spectacular view, truly spectacular.\"", ""], ["    \"...\"", ""], ["    Facing this willful demon, Masachika half-jokingly thought about things like, \"Should I send this guy away?\" Just then, Alisa spoke coldly.", ""], ["    Seeing the blatant sexual harassment happening right before his eyes, Masachika quickly reached out to grab Yuki. But his hand didn't touch Yuki; instead, it brushed past Alisa's bare thigh.", ""], ["    Although Masachika tried to catch the tiny body and punish her severely, his hand only flailed in mid-air. To the two people beside him, Masachika's sudden strange movement made Alisa shrug her shoulders and sigh deeply.", ""], ["    \"Wait... what are you looking at?\"", ""], ["    \"...\"", ""], ["    \"Huh?\"", ""], ["    \"Oh, being looked at like this makes me a bit shy~\"", ""], ["    And Maria, with her troubled smile and wavering posture, finally made Masachika realize that, from their perspective, he seemed to be staring at Maria's chest.", ""], ["    \"No...! I was... yes, I was thinking about Yuki...!\"", ""], ["    \"...Really?\"", ""], ["    The text in the book was neither Japanese nor English... it was entirely in Russian. In fact, Masachika had vaguely realized this when he was summoned.", ""], ["    \"I'm serious! I wouldn't stare so obviously at someone else's chest!\"", ""], ["    \"You just touched my thigh a moment ago; your current explanation has absolutely no credibility.\"", ""], ["    \"Well, that too...\"", ""], ["    \"Then let me ask you, what's Yuki doing?\"", ""], ["    \"Well, that...\"", ""], ["    Masachika couldn't possibly say, \"Yuki happily peeked under Alisa's skirt and then happily got sandwiched between Maria's breasts,\" and could only stammer out a reply.", ""], ["    As a result, Alisa's gaze became even colder, and Masachika could only glare fiercely at Yuki. At this moment, Yuki was floating in front of Masachika, wearing a provocative smile.", ""], ["    \"Hmm? What's wrong? Are you jealous? Jealous of me?\"", ""], ["    \"You little brat...!\"", ""], ["    Although Masachika tried to catch the tiny body and punish her severely, his hand only flailed in mid-air. To the two people beside him, Masachika's sudden strange movement made Alisa shrug her shoulders and sigh deeply.", ""], ["    \"...Forget it, enough is enough. So, what can Yuki do?\"", ""], ["    \"...Hey, you've been asked. What can you do?\"", ""], ["    In response to Alisa and Masachika's questions, Yuki lay down in mid-air, propping her cheek with her hand.", ""], ["    \"Hmm? Like this...\"", ""], ["    She pretended to think for a moment, then winked at Masachika.", ""], ["    \"Can bring joy and pleasure to the master's journey, yo☆\"", ""], ["    \"According to the content...\"", ""], ["    \"...\"", ""], ["    \"Can bring joy and pleasure to the master's journey...\"", ""], ["    \"No need to repeat, just skip the repeated parts.\" Masachika repeatedly pinched the bridge of his nose, confirming once again.", ""], ["    \"Hmm... actually, it's really hard to find a situation where this skill can be used... Although you can continue fighting after leaving the team, you won't get any experience points, and without seeing your MP and SP, you can't provide effective support... More importantly, the targets for Maria's team-wide recovery and enhancement skills will also be excluded.\"", ""], ["    \"Huh? Are you... some kind of helper fairy? Providing advice during travel, like the location of shops or how to operate mechanisms?\"", ""], ["    \"Hey hey hey, master... I'm a resident of another dimension, you know? My knowledge in this area surely isn't much different from yours.\"", ""], ["    \"Go back already!!\"", ""], ["    Facing this little demon who not only couldn't help but also caused trouble, Masachika couldn't help but shout from the bottom of his heart. However, Yuki remained completely unresponsive, casually spreading her arms and shrugging her shoulders.", ""], ["    \"In fact, I don't know how to go back either.\"", ""], ["    \"Aren't you unable to cast magic?\"", ""], ["    \"What?\"", ""], ["    \"Because the innate skill 'Fairy Summoning' is a one-time-use skill, it doesn't have a teleportation function. And I don't have a physical form, nor HP, so I won't be forcibly teleported after being defeated.\"", ""], ["    Masachika checked the menu and found that 'Fairy Summoning' had completely disappeared from the innate skills section, with absolutely no clues left.", ""], ["    \"So... let's just get along well! Master☆\"", ""], ["    Yuki flew onto Masachika's right shoulder and winked at him again. What she received in return was Masachika's cold gaze.", ""], ["    Yuki rested her chin on her hands, blinked her eyes, and pouted at Masachika:", ""], ["    \"Aren't you unable to cast magic?\"", ""], ["    \"What's wrong, what's wrong? Are you captivated by the overwhelming cuteness of little Yuki on your shoulder?\"", ""], ["    \"...What a clever little thing with no physical form.\"", ""], ["    \"Although it can't be touched, its relative position can be fixed.\"", ""], ["    Masachika avoided Yuki's incomprehensible answer and turned to the Kujo sisters:", ""], ["    \"Ah... in short, this fairy is just a fun gimmick. It's promising, but seems to have no practical use.\"", ""], ["    Ignoring Yuki's protest ringing in his ears (actually directly in his mind), \"How dare you call me useless!\" Masachika continued,", ""], ["    \"I can only see her figure and hear her voice, and she doesn't seem to have any magical abilities either...\"", ""], ["    \"Don't put on such a nonchalant expression! You're a member of the team too!\"", ""], ["    At this point, Masachika suddenly realized something.", ""], ["    \"...Wait, since you can make others invisible and directly transmit sound into my head, aren't you very useful for reconnaissance?\"", ""], ["    \"I guess I can't stay too far from the master.\"", ""], ["    \"You're really useless.\"", ""], ["    Ignoring Yuki's renewed protest, Masachika said again,", ""], ["    \"So, it really seems she's just a fun character. Let's stop thinking about her and hurry up and leave.\"", ""], ["    \"Yeah, yeah...\"", ""], ["    \"Hmm, though I can't see her~it's kind of strange feeling Yuki's presence there~\"", ""], ["    Encouraged by the two confused individuals, Masachika bought a \"three-person adventurer's set\" containing recovery items and emergency rations at a street-side equipment store.", ""], ["    \"This is truly the ultimate contactless payment method.\"", ""], ["    In fact, when making the purchase, there was no exchange of money or goods; instead, the menu balance decreased while the item \"adventurer's set\" appeared in the inventory, Masachika murmured to himself.", ""], ["    After clicking this option, a small brown leather pouch appeared in a new window.", ""], ["    \"These potions are healing potions, and this one's a magic potion... It can be both consumed and cast. To ensure immediate usability, it's best to keep some of these recovery items handy, right?\"", ""], ["    \"Exactly. As for those items that take up space in your luggage, just store them in your inventory... What's this? A folding tent?\"", ""], ["    \"It looks like a magical item~and there are all sorts of other amazing things too~\"", ""], ["    \"We've got to go! We simply have to go; we can't afford to stall at the starting line!\"", ""], ["    Thus, Maria would continue to serve as the central defender, safeguarding herself and the backline with her magical abilities, while simultaneously providing support and healing to the frontliners—this seemed to be the standard approach. However, the real challenge was—", ""], ["    After confirming various items, including lighting magic tools and ignition magic tools, Masachika and the others finally headed toward the gate leading out of town.", ""], ["    \"Judging from these statuses... the frontliner is Alya, the central defender is Maria, and I'm the reserve caster providing magic support from the rear...\"", ""], ["    \"...\"", ""], ["    On the way, Masachika re-examined everyone's statuses, glancing at the other two as he spoke.", ""], ["    Masachika's skill set included magical abilities corresponding to the five elements: fire, water, wind, thunder, and earth, along with several skills essential for a magic-based class. In contrast, he possessed absolutely no close-combat skills.", ""], ["    Maria's skill composition, on the other hand, replaced Masachika's five-element magic with \"light-element magic.\" This \"light-element magic\" broadly encompassed three abilities: protection, healing, and purification.", ""], ["    \"Protection\" enhanced teammates' statuses and erected defensive barriers; \"healing\" literally healed wounds; and \"purification\" could remove poisons and curses, as well as inflict damage on certain monsters such as undead and demons.", ""], ["    (Demons... huh)", ""], ["    Because Maria had no other offensive skills. Her only inherent skills were \"The Miracle of the Holy Mother,\" a mysterious ability with a \"high probability of getting lost but guaranteed to reach the destination,\" and \"The Mercy of the Saint,\" a resurrection skill limited to three uses—but neither of these skills had any offensive power. Moreover, she was extremely weak in physical attacks, entirely focused on support and recovery.", ""], ["    Gazing at Yuki, who resembled a little demon (and claimed to be a fairy), Masachika's mind conjured up the dangerous thought, \"What if I cast purification on her?\" He immediately shook his head to dispel the idea.", ""], ["    (Still, undead monsters do exist... If a truly terrifying scenario like real-life zombies were to unfold, I'd surely feel so sick I'd throw up... In that case, I'd have no choice but to rely on Maria.)", ""], ["    Masachika keenly realized the advantages of having a cleric class with special abilities against the undead, but conversely, this also meant Maria's potential as an offensive role was quite limited.", ""], ["    Because Maria had no other offensive skills. Her only inherent skills were \"The Miracle of the Holy Mother,\" a mysterious ability with a \"high probability of getting lost but guaranteed to reach the destination,\" and \"The Mercy of the Saint,\" a resurrection skill limited to three uses—but neither of these skills had any offensive power. Moreover, she was extremely weak in physical attacks, entirely focused on support and recovery.", ""], ["    (If I were to use an attack... a barrier defense followed by a charge? But whether a defensive barrier could effectively double as an offensive tool remains unclear; better not to get our hopes up too much...)", ""], ["    Thus, Maria would continue to serve as the central defender, safeguarding herself and the backline with her magical abilities, while simultaneously providing support and healing to the frontliners—this seemed to be the standard approach. However, the real challenge was—", ""], ["    \"Aren't you unable to cast magic?\"", ""], ["    \"That's right~\"", ""], ["    The crucial backline player, Masachika, was completely useless as a magic-based class. With a saintess whose offensive capabilities were zero and a magician who couldn't use magic, the only offensive role was left to Alya alone.", ""], ["    \"...Come on, Hero Alya!\"", ""], ["    \"Don't put on such a nonchalant expression! You're part of the team too!\"", ""], ["    \"Well, after all...\"", ""], ["    Masachika mumbled vaguely as he looked down at Alya's status screen. She possessed close-combat skills such as \"Swordsmanship\" and \"Martial Arts,\" along with skills corresponding to the six elements: fire, water, wind, thunder, earth, and light, plus \"Holy Light Magic,\" a monster-specific skill exclusive to heroes. Her stats were well-balanced, enabling her to wield martial arts and cast magic alike.", ""], ["    \"This is already entirely dependent on Alya, isn't it?\"", ""], ["    \"Alya-chan may be a hero, but this imbalance is really a bit off, isn't it?\"", ""], ["    \"To be honest, I'm powerless too...\"", ""], ["    Although not quite as specialized as professional classes, she could single-handedly handle roles ranging from close combat to ranged attacks, support, and recovery. Plus, she had an inherent skill called \"Hero's Strike,\" which, when her HP dropped below a certain level, consumed all her MP and SP to unleash a super-powerful ultimate move—a truly protagonist-like ability.", ""], ["    \"But monsters will appear here, won't they?\"", ""], ["    However, Alya had another inherent skill...", ""], ["    \"Especially this inherent skill... what exactly is 'The Solitary Princess'? 'All stats increase when there are no teammates'...\"", ""], ["    Upon hearing this nickname originating from the academy (which she herself didn't particularly care for), Alya's expression turned somewhat irritated. (os: A nickname or title)", ""], ["    \"No need to repeat it; there's no need to say what's already been repeated,\" Masachika repeatedly pinched the bridge of his nose, confirming once again.", ""], ["    \"A skill exclusively for players of the Solitary Princess—it's really laughable.\"", ""], ["    \"Very true.\"", ""], ["    Masachika inwardly mocked Yuki while forcing a smile.", ""], ["    \"Hmm... actually, it's really hard to find a situation where this skill would be useful... Although you can continue fighting after separating from the team, you won't receive experience points, and without seeing MP and SP, you can't provide effective support... More importantly, Maria's team-wide recovery and enhancement skills would also exclude you.\"", ""], ["    \"Exactly. If it's useful at all... maybe when encountering a maze or something similar where you're split apart? But even then, not being able to see HP is worrying.\"", ""], ["    \"Actually, even when split apart, team-wide magic seems to still be castable within a certain range, so maintaining the team in such cases is actually better...\"", ""], ["    \"Indeed, it's hard to find a specific scenario for its use... But it doesn't matter.\"", ""], ["    It seemed Alya herself didn't much care for this skill's name either, shrugging her shoulders as she said this.", ""], ["    \"Then, since no one else besides me can directly engage in combat, I'll take on the role of frontliner. Maria will handle magical support.\"", ""], ["    \"Got it~\"", ""], ["    \"And I...\"", ""], ["    Under the gaze of the two sisters, Masachika pondered for a moment, then gave a thumbs-up.", ""], ["    \"...I'll be responsible for cheering you on, and throwing items when necessary!\"", ""], ["    \"Yeah, cheering's really important.\"", ""], ["    \"Kuse-kun, aren't you bad at catching balls?\"", ""], ["    \"As long as it's not a ball, I'm fine!\"", ""], ["    \"Where does that confidence come from... And wasn't there a smoke bomb in that little bag earlier? That's totally ball-shaped.\"", ""], ["    \"Then I'll throw potions instead!\"", ""], ["    \"There's Maria for recovery, isn't there? And wouldn't throwing bottles cause harm?\"", ""], ["    \"Sorry, Alya, it looks like all I can do is cheer you on.\"", ""], ["    \"Don't be too discouraged~Cheering's important too~\"", ""], ["    Maria gently patted Masachika's shoulder, comforting him as he dejectedly lowered his head.", ""], ["    [Ouch]", ""], ["    Yuki, perched on that shoulder, let out a squeak like a squeezed cat due to this sudden impact, but Alya and Maria couldn't hear it, and Masachika chose to ignore it as well.", ""], ["    \"Alright then... let's set off with that feeling.\"", ""], ["    \"Actually, I don't know how to get back either.\"", ""], ["    As they walked, they reached the gate. Alya, Maria, and Masachika exchanged glances, then stepped out of the city.", ""], ["    \"Oh~~what a beautiful meadow!\"", ""], ["    Gazing at the vast expanse of the meadow, Masachika exclaimed in admiration—not just Masachika, but the Kujo sisters were also excitedly looking around... But suddenly, Alya frowned and said,", ""], ["    \"But monsters will appear here, won't they?\"", ""], ["    \"Hmm... indeed.\"", ""], ["    She then resumed observing her surroundings, noting that tall grass grew on both sides of the ten-meter-wide path, making it impossible to see at a glance what might be lurking within.", ""], ["    \"Oh no... I wish we'd gathered information about what kind of monsters would appear.\"", ""], ["    Masachika regretted his carelessness and wondered how to turn back, when suddenly, about five meters ahead on the left, the grass began rustling as if something were about to burst through.", ""], ["    \"!\"", ""], ["    \"Ugh, it's an enemy!\"", ""], ["    Thinking that their first battle would come so soon, the three of them braced themselves and looked toward whatever was charging toward them.", ""], ["    \"A unicorn rabbit! Isn't that a unicorn rabbit?\"", ""], ["    \"The initial common enemy that you'd definitely encounter in games or fantasy worlds appeared: the unicorn rabbit.\"", ""], ["    Faced with a white rabbit sporting a single horn on its head, Masachika and Yuki inexplicably became excited, but", ""], ["    \"It feels... a bit crude in terms of art quality.\"", ""], ["    Alya was right. Specifically, it seemed mostly made of plastic.", ""], ["    (If I were to use an attack... a barrier defense followed by a charge? But whether a defensive barrier could effectively double as an offensive tool remains unclear; better not to get our hopes up too much...)", ""], ["    The fur looked extremely rough, with no sense of muscle or bone structure at all. It resembled a doll more than a living creature. Even the green HP bar displayed on its head seemed surreal.", ""], ["    Yuki, perched on that shoulder, let out a squeak like a squeezed cat in response to this sudden attack, but Alya and Maria couldn't hear it, and Masachika chose to ignore it as well.", ""], ["    \"Anyway, we're going to fight, right?\"", ""], ["    \"Ah... but is it really okay?", ""], ["    Though it had grown horns and adopted a ferocious expression, it was still just a small animal. Using a sword to strike it still felt psychologically too harsh... Masachika worried thusly.", ""], ["    \"We're going in! We have no choice but to go in; we can't afford to stall at this early stage!\"", ""], ["    \"!\"", ""], ["    Alya let out a voice that sounded like self-encouragement, and Masachika was so surprised that he held his breath. At that moment, the unicorn rabbit launched a charge with its hind legs, hurtling toward Alya.", ""], ["    The unicorn rabbit, aiming to pierce Alya's body, drew closer. But Alya, a novice in combat, couldn't react immediately to the attack.", ""], ["    \"Aah—\"", ""], ["    To attack, to defend, or to dodge.", ""], ["    Unable to make a decision, Alya simply stood there, sword in hand.", ""], ["    At that moment, the merciless unicorn rabbit lunged forward—crashing headlong into the holy sword Alya was holding.", ""], ["    \"Aah\"", ""], ["    \"...\"", ""], ["    \"Aah—\"", ""], ["    The unicorn rabbit, determined to charge into the blade, emitted a sound effect of injury, and the HP bar on its head plummeted rapidly. It turned yellow, then red... accompanied by a final cry of [Eek!], its body dissolved into particles of light and vanished.", ""], ["    Afterward, he once again surveyed the surroundings. Tall grass grew on both sides of the ten-meter-long road, making it impossible to see at a glance what might be lurking within.", ""], ["    \"!\"", ""], ["    \"In fact, even when separated, magic targeting the entire party seems to still be castable within a certain range, so maintaining the team in this situation is actually better...\"", ""], ["    \"...\"", ""], ["    \"We're going in! We have no choice but to go in; we can't afford to stall at this early stage!\"", ""], ["    In an atmosphere where no one could speak, Masachika's vision showed him gaining experience points, instantly leveling up to level three.", ""], ["    (An early-game common enemy leveled me up two levels? No wonder it's ten times the experience!)", ""], ["    Masachika, feeling as though his unique skill had become cheating (activated), turned to Alya and said,", ""], ["    \"Ah, congratulations on your first victory.\"", ""], ["    \"I didn't feel like I was fighting at all.\"", ""], ["    \"Well, turns out it wasn't a rabbit after all, but a wild boar.\"", ""], ["    \"Where does that confidence come from... And by the way, wasn't there a smoke bomb in that little bag? It was completely spherical.\" Masachika added, commenting on her reckless approach, as he observed Alya's expression.", ""], ["    \"So, are you okay?\"", ""], ["    \"Are you asking about hitting an animal? Yeah, because there's no real sense of reality, it's surprisingly calm, actually.\"", ""], ["    \"Indeed.\"", ""], ["    An enemy that felt more like a doll than a living creature. No flesh flying around during the slash. No corpse left behind. Opening the item menu, he found several materials that appeared to be drops, which should have been treated as biological, but this was also very game-like, lacking any sense of realism.", ""], ["    \"Well, I don't know what it's made of, but as long as it's not grotesque, it's fine.\"", ""], ["    \"Yes.\"", ""], ["    \"Is Masha okay too?\"", ""], ["    \"Yeah, thanks.\"", ""], ["    After Masachika confirmed that Maria was also unharmed and felt relieved, he proposed returning to town first to gather information. Alya and Maria both agreed, and the three headed to the guild where materials could be bought and sold to collect intelligence about the surrounding monsters.", ""], ["    \"The main monsters are unicorn rabbits, horned wolves, and goblins, right?\"", ""], ["    \"Why would there be wolves on the plains? And how can wolves and rabbits coexist?\"", ""], ["    \"That's it, run away, rabbit.\"", ""], ["    While吐槽ing together with Yuki, they set out again. Along the way, unicorn rabbits and horned wolves attacked sporadically, but Alya alone was more than enough to handle them.", ""], ["    \"Ha\"", ""], ["    Had she reached a certain level of resolve through repeated battles? Alya hesitated no longer and swung her holy sword at the horned wolf (which also looked very much like a doll). Perhaps due to skill bonuses, she delivered a sharp slash that seemed impossible for a beginner.", ""], ["    After slaying one, to the surprise of Alya, who was preparing to use a left-slash, Masachika was equally surprised.", ""], ["    \"...\"", ""], ["    \"Ya!\"", ""], ["    \"Dizziness? You mean fainting?\"", ""], ["    As expected of a hero, an opponent of this level seemed to fall with just one swing of the holy sword, dissolving into light. But one horn thrust forward as if trying to pierce through that very light.", ""], ["    \"Alya!\"", ""], ["    \"Got it!\"", ""], ["    Alerted by Masachika's warning about the charging unicorn rabbit, Alya immediately released her right hand gripping the holy sword and delivered a short punch to the unicorn rabbit's horn. Probably thanks to《Combat Arts》bonus as well, this improvised short punch broke the horn.", ""], ["    \"Eek!\"", ""], ["    Then the unicorn rabbit with its broken horn was sent flying, landing on the ground. It quickly got back up, but couldn't maintain its balance and began to stagger.", ""], ["    \"Huh? Dizzy?\"", ""], ["    \"Dizziness? You mean fainting?\"", ""], ["    \"It's more like a concussion than fainting.\"", ""], ["    Masachika replied to Maria, and a speculation flashed through his mind.", ""], ["    (Could it be that the horn was broken, meaning it suffered a powerful impact? Since the horn is connected to the skull, did the impact received by the horn directly transmit to the brain?)", ""], ["    If that were truly the case, this monster was using its own vulnerable spot as a weapon... Isn't that a significant flaw for a living creature?", ""], ["    (Well, in the real world, there are animals like the babirusa (a type of wild boar—I couldn't find a Chinese translation) that die from teeth growing so long they pierce their skulls. In a game world, there's even less need to worry about it.)", ""], ["    \"Eek!\"", ""], ["    While pondering this, the staggering unicorn rabbit stood before Alya.", ""], ["    \"Heh-ei\"", ""], ["    Alya hesitated to attack such a defenseless enemy, and as if to sever her hesitation, she raised her voice and swung her holy sword downward.", ""], ["    She suddenly planted her right foot firmly. With a roar, the holy sword sliced through the air, creating a gust of wind that caused Alya's short skirt to flutter, just as Masachika had worried (or perhaps hoped?).", ""], ["    [I won't let you see it]", ""], ["    Masachika's view was blocked by a sign Yuki had produced from somewhere unknown. (os: Groove, Koharu is still chasing me.)", ""], ["    \"...\"", ""], ["    \"What's Masha's impression of the teacher?\"", ""], ["    [Huff... What a wonderful job.]", ""], ["    \"Is Masha okay too?\"", ""], ["    \"Indeed.\"", ""], ["    \"Ya!\"", ""], ["    \"In other words, I'll take the lead.\"", ""], ["    Masachika teased Yuki, who was wiping nonexistent sweat with her tiny fists.", ""], ["    Then, noticing Maria's surprised gaze, he initiated a thoughtful conversation.", ""], ["    \"So where did you pull that sign out from?\"", ""], ["    \"Hmph, oioi my master. I'm an assistant fairy (feels a bit odd, but I don't have a better translation). Protecting this world's age restriction is also one of my tasks.\"", ""], ["    \"Just a wardrobe malfunction doesn't count as R18 content, does it? But your explanation, it really does seem like this is a game space.\"", ""], ["    \"Who knows?\"", ""], ["    She suddenly planted her right foot firmly. With a roar, the holy sword sliced through the air, creating a gust of wind that caused Alya's short skirt to flutter, just as Masachika had worried (or perhaps hoped?).", ""], ["    Yuki flipped in mid-air, and the sign she was holding disappeared somewhere unknown, only to return to Masachika's shoulder. Masachika sighed at his sister, who failed to perform at crucial moments.", ""], ["    \"Kuse-kun?\"", ""], ["    \"Huh? Come to think of it, there's no one else here.\"", ""], ["    Masachika glanced at Maria, who was frowning, then looked around. As he said, Alya, who had returned, also nodded.", ""], ["    \"Indeed. This road is supposed to be a major route connecting to the royal capital. Normally, there should be many merchants and others here.\"", ""], ["    \"Yes.\"", ""], ["    Alya's words made sense, but contrary to what she pointed out, there wasn't a single person around—only horned monsters.", ""], ["    Before the stunned Masachika, Alya delivered a slash to the goblin on her left.", ""], ["    Alya's words made sense, but contrary to what she pointed out, there wasn't a single person around—only horned monsters.", ""], ["    \"Well, in a game's battle area, it'd be too disruptive if irrelevant NPCs were wandering around everywhere. That's just how it is.\"", ""], ["    \"So this really is a game?\"", ""], ["    \"I rather think it's a dream or some kind of collective hallucination.\"", ""], ["    As he spoke, the nearby grass began rustling, and the three quickly turned toward it. Then, what appeared was a familiar four-legged monster with long horns... but it wasn't.", ""], ["    \"It's a goblin!?\"", ""], ["    \"...\"", ""], ["    Alya's expression turned serious as she saw two new enemies appear simultaneously.", ""], ["    \"Is that a goblin? It looks more like a doll.\"", ""], ["    The green little monster, about one meter tall, was wrapped in tattered rags. When you think of goblins, you usually get an impression of something impure (os: having single-handedly defeated countless virgins—records available), but this one seemed to have that aspect somewhat suppressed. Whether or not this particular goblin was impure remained uncertain.", ""], ["    \"I thought only the unicorns and horned wolves were like that, but these guys are exactly the same too.\"", ""], ["    The two standing goblins looked exactly alike, as if they had been copied. From the tears in their rags to the uneven texture of the crude sticks they held, everything was identical.", ""], ["    \"What's your impression of the teacher, Masha?\"", ""], ["    \"There's absolutely no sense of reality... after all, it's just a dream.\"", ""], ["    Masachika muttered to himself, then spoke from behind Alya.", ""], ["    \"Are you sure you're okay? Should I take one down too?\"", ""], ["    \"I'm fine. The backline, who can't use magic, should step back.\"", ""], ["    \"How harsh... but it's the truth.\"", ""], ["    Suddenly, a muffled sound of blunt impact came from the goblin's face, followed by a deep, wounded sound effect... Its HP vanished instantly, and its body dissipated.", ""], ["    Before the stunned Masachika, Alya delivered a slash to the goblin on her left.", ""], ["    The goblin tried to block with its stick, but Alya had an overwhelming advantage in both physique and weapon, and the downward attack also benefited from gravity, making it impossible for the goblin to defend.", ""], ["    \"Gah.\"", ""], ["    A loud wounded sound came from the goblin's upper body, accompanied by a mournful cry as its body was destroyed. But at that very moment, something unexpected happened.", ""], ["    \"Gagaga.\"", ""], ["    \"Aah!\"", ""], ["    The remaining goblin completely ignored Alya and charged straight toward the backline.", ""], ["    After Alya had just slain one, she was caught off guard by the goblin charging toward her, and Masachika felt the same way.", ""], ["    \"Oh...\"", ""], ["    This kind of situation had never occurred in any previous battle, and he had unconsciously let his guard down. By the time he realized it, it was already too late. The goblin was already very close.", ""], ["    (I must protect Masha!)", ""], ["    Masachika braced himself, shielding Maria from behind.", ""], ["    (I can't use magic, so should I go hand-to-hand? At least I'll kick—no, I'm the backline, not the time for empty-handed combat, but this book is really getting in the way.)", ""], ["    In an instant, he decided to meet the attack with his fist, only to realize his right hand was still holding the grimoire. As he thought this, the goblin raised its stick.", ""], ["    \"Huff!\"", ""], ["    \"Huff!\"", ""], ["    Masachika immediately swung the grimoire toward the goblin's face.", ""], ["    Masachika, wiping non-existent sweat with his tiny fists, quipped to Yuki, who was watching from behind.", ""], ["    Suddenly, a muffled sound of blunt impact came from the goblin's face, followed by a deep, wounded sound effect... Its HP vanished instantly, and its body dissipated.", ""], ["    \"...\"", ""], ["    \"Ara~ It seems Kuse is just like the teacher~\"", ""], ["    \"What's your impression of the teacher, Masha?\"", ""], ["    If that's really the case, this monster is using its own weak spot as a weapon... Isn't that a major flaw for a living creature?", ""], ["    \"...\"", ""], ["    After Masachika made this somewhat peculiar observation about Maria, he looked up toward Alya. There, Alya, still poised to charge forward, gave a cold laugh.", ""], ["    \"So magic is just hitting people with books?\"", ""], ["    \"Absolutely not!\"", ""], ["    Alya's point was reasonable and practically effective. The effect of the innate skill \"Gain ten times the experience points (excluding ball sports)\" was enormous.", ""], ["    In this world, experience points are distributed equally among team members, regardless of their contribution to the battle. Masachika's innate skill caused the experience points he received to be multiplied by ten.", ""], ["    While he was pondering this, the unsteady unicorn stood directly in front of Alya.", ""], ["    As a result, even though he was just watching from the back, his level soared far beyond that of his two teammates. Despite being a backline player, his strength, agility, and stamina stats were already higher than Alya's, who was a frontline player. Moreover, with the bonus from blunt weapons determined by his martial arts experience, Masachika now possessed even greater close-combat capabilities than Alya.", ""], ["    \"In other words, I'll take the frontline position.\"", ""], ["    And so, a \"fighting sage who can't use magic,\" unprecedented in previous generations, was born.", ""]];
+const titles = {"a": "Chapter 1", "b": "第1话"};
+
+// 页面标题（由后端渲染时填入，含完整层级：章节名 - 卷名 - 作品名）
+const pageTitle = "第1话 - BD特典 - 不时轻声地以俄语遮羞的邻座艾莉同学(邻座的艾琳同学偶尔会用俄语悄悄撒娇)";
+
+// 所有 DOM 元素已在 COMMON_JS 中声明，此处只定义章节专属状态变量
+// 引用 COMMON_JS 中声明的变量: content, searchInput, toggleSync, togglePrimaryDoc,
+//   toggleOrientation, positionSlider, posInput, clickActionSel, progressFill
+
+// 与状态管理器同步的变量
+let syncMode = false;
+let primaryDocIdx = 0;
+let orientation = "vertical";
+let filteredCount = pairs.length;
+let clickAction = "swap";
+let lastActivePair = null;
+const expandedPairs = {};
+const pairHeights = {};
+let pairObserver = null;
+let tempOverrideIdx = null;
+let tempOverridePrimary = null;
+let isUpdatingPositionFromScroll = false;
+let isDragging = false;
+
+// 移动端拖动检测，防止拖动时触发点击切换
+content.addEventListener("touchstart", () => {
+  isDragging = false;
+});
+
+content.addEventListener("touchmove", () => {
+  isDragging = true;
+});
+
+// 从状态管理器读取所有状态值
+const initialState = stateManager.getAll();
+syncMode = initialState.syncMode;
+primaryDocIdx = initialState.primaryDocIdx;
+// 如果用户未显式切换过方向，则使用章节模板传入的默认方向
+if (initialState.userSetOrientation) {
+  orientation = initialState.orientation;
+} else {
+  orientation = "vertical";
+}
+clickAction = initialState.clickAction;
+lastActivePair = initialState.lastActivePair;
+saveReadingProgress = initialState.saveReadingProgress;
+Object.assign(expandedPairs, initialState.perPairExpanded || {});
+
+// 应用搜索查询
+if (initialState.searchQuery) {
+  searchInput.value = initialState.searchQuery;
+  filter(initialState.searchQuery);
+}
+
+// 渲染内容
+render();
+
+// 更新页面标题
+updatePageTitle();
+
+// 恢复滚动位置
+requestAnimationFrame(() => {
+  if (initialState.panelScrollPercent > 0) {
+    goToPercent(initialState.panelScrollPercent);
+  } else if (initialState.scrollTop > 0) {
+    window.scrollTo(0, initialState.scrollTop);
+  }
+
+  // 高亮最后活跃的行
+  if (lastActivePair !== null) {
+    const p = content.querySelector(
+      `.pair-wrapper[data-pair='${lastActivePair}']`,
+    );
+    if (p) {
+      p.scrollIntoView({ behavior: "auto", block: "center" });
+      p.classList.add("highlight");
+    }
+  }
+});
+
+// ========== 章节页面专用事件处理 ==========
+if (toggleSync) {
+  toggleSync.addEventListener("click", () => {
+    syncMode = !syncMode;
+    stateManager.set("syncMode", syncMode);
+    syncStateToUI();
+    if (syncMode && tempOverrideIdx !== null) {
+      clearTempOverride();
+    }
+    render();
+  });
+}
+
+if (togglePrimaryDoc) {
+  togglePrimaryDoc.addEventListener("click", () => {
+    primaryDocIdx = 1 - primaryDocIdx;
+    stateManager.set("primaryDocIdx", primaryDocIdx);
+    syncStateToUI();
+    updatePageTitle();
+    render();
+  });
+}
+
+if (toggleOrientation) {
+  toggleOrientation.addEventListener("click", () => {
+    const currentIdx = findClosestVisibleIndexToCenter();
+    orientation = orientation === "vertical" ? "horizontal" : "vertical";
+    // 标记用户已显式切换方向，避免打开其它章节时被章节默认覆盖
+    stateManager.set("orientation", orientation);
+    stateManager.set("userSetOrientation", true);
+    Object.keys(pairHeights).forEach((k) => delete pairHeights[k]);
+    syncStateToUI();
+    render();
+
+    requestAnimationFrame(() => {
+      const targetWrapper = content.querySelector(
+        `.pair-wrapper[data-pair='${currentIdx}']`,
+      );
+      if (targetWrapper) {
+        targetWrapper.scrollIntoView({ behavior: "auto", block: "center" });
+      }
+    });
+  });
+}
+
+if (searchInput) {
+  searchInput.addEventListener("input", (e) => {
+    filter(e.target.value);
+    stateManager.set("searchQuery", e.target.value);
+  });
+}
+
+window.addEventListener("scroll", () => {
+  scrollTopBtn.classList.toggle("show", window.scrollY > 300);
+  updateProgress();
+  updatePositionFromCenter();
+  // scrollTop 的保存由 common.js 的 scroll 处理器负责
+  // 此处只需保存 panelScrollPercent（首次加载恢复位置用）
+  if (saveReadingProgress) {
+    if (window._posScrollTimer) clearTimeout(window._posScrollTimer);
+    window._posScrollTimer = setTimeout(() => {
+      const idx = findClosestVisibleIndexToCenter();
+      const pct = indexToPercent(idx);
+      stateManager.set("panelScrollPercent", pct);
+    }, 200);
+  }
+});
+
+// ========== 章节页面专用函数 ==========
+let _recomputeTimer = null;
+function scheduleRecomputeHeights() {
+  if (_recomputeTimer) clearTimeout(_recomputeTimer);
+  _recomputeTimer = setTimeout(() => {
+    Object.keys(pairHeights).forEach((k) => delete pairHeights[k]);
+    const visiblePairs = Array.from(content.querySelectorAll(".pair-wrapper"))
+      .filter((p) => p.style.display !== "none")
+      .map((p) => Number(p.dataset.pair));
+    if (visiblePairs.length) applyEqualHeightsForPairs(visiblePairs);
+  }, 150);
+}
+
+function createPair(pairIdx, textA, textB) {
+  const wrapper = document.createElement("div");
+  wrapper.className = "pair-wrapper";
+  wrapper.dataset.pair = pairIdx;
+
+  const mainBlock = document.createElement("div");
+  mainBlock.className = "block-main";
+  const mainRow = document.createElement("div");
+  mainRow.className = "row";
+  mainRow.tabIndex = 0;
+  mainRow.setAttribute("role", "button");
+  const mainLine = document.createElement("div");
+  mainLine.className = "line";
+  const mainText = document.createElement("span");
+  mainText.className = "text";
+  mainText.textContent = textA + "\n\n";
+  mainLine.appendChild(mainText);
+  mainRow.appendChild(mainLine);
+  mainBlock.appendChild(mainRow);
+
+  const sideBlock = document.createElement("div");
+  sideBlock.className = "block-side";
+  const sideRow = document.createElement("div");
+  sideRow.className = "row";
+  sideRow.tabIndex = 0;
+  sideRow.setAttribute("role", "button");
+  const sideLine = document.createElement("div");
+  sideLine.className = "line";
+  const sideText = document.createElement("span");
+  sideText.className = "text";
+  sideText.textContent = textB + "\n\n";
+  sideLine.appendChild(sideText);
+  sideRow.appendChild(sideLine);
+  sideBlock.appendChild(sideRow);
+
+  wrapper.appendChild(mainBlock);
+  wrapper.appendChild(sideBlock);
+  return wrapper;
+}
+
+function highlight(i, on) {
+  const mainBlock = content.querySelector(`[data-pair='${i}']`);
+  if (mainBlock) mainBlock.classList.toggle("highlight", on);
+}
+
+function render() {
+  content.innerHTML = "";
+  const frag = document.createDocumentFragment();
+  pairs.forEach((p, i) => {
+    const [textA, textB] = [p[0], p[1]];
+    const wrapper = createPair(i, textA, textB);
+
+    const mainBlock = wrapper.querySelector(".block-main");
+    const sideBlock = wrapper.querySelector(".block-side");
+
+    const localPrimary = getPairPrimaryIdx(i);
+    // Use innerHTML to render HTML content (like <img> tags), not just text
+    mainBlock.querySelector(".text").innerHTML =
+      pairs[i][localPrimary] + "\n\n";
+    sideBlock.querySelector(".text").innerHTML =
+      pairs[i][1 - localPrimary] + "\n\n";
+
+    wrapper.classList.toggle("horizontal", orientation === "horizontal");
+    const isExpanded = !!expandedPairs[i];
+    wrapper.classList.toggle("expanded", isExpanded);
+    if (syncMode) {
+      mainBlock.classList.remove("hidden");
+      sideBlock.classList.remove("hidden");
+      sideBlock.setAttribute("aria-hidden", "false");
+    } else {
+      mainBlock.classList.remove("hidden");
+      if (isExpanded) {
+        sideBlock.classList.remove("hidden");
+        sideBlock.setAttribute("aria-hidden", "false");
+      } else {
+        sideBlock.classList.add("hidden");
+        sideBlock.setAttribute("aria-hidden", "true");
+      }
+    }
+    wrapper.classList.toggle("swapped", localPrimary !== primaryDocIdx);
+
+    frag.appendChild(wrapper);
+  });
+  content.appendChild(frag);
+  updateProgress();
+  if (pairObserver) {
+    pairObserver.disconnect();
+    pairObserver = null;
+  }
+  if (typeof IntersectionObserver !== "undefined") {
+    pairObserver = new IntersectionObserver(
+      (entries) => {
+        const toMeasure = [];
+        entries.forEach((en) => {
+          if (en.isIntersecting) toMeasure.push(Number(en.target.dataset.pair));
+        });
+        if (toMeasure.length) applyEqualHeightsForPairs(toMeasure);
+      },
+      { root: null, rootMargin: "500px 0px" },
+    );
+    Array.from(content.querySelectorAll("[data-pair]")).forEach((n) =>
+      pairObserver.observe(n),
+    );
+  }
+  const visiblePairs = Array.from(content.querySelectorAll("[data-pair]"))
+    .filter((p) => p.style.display !== "none")
+    .map((p) => Number(p.dataset.pair));
+  if (visiblePairs.length) applyEqualHeightsForPairs(visiblePairs);
+}
+
+function filter(q) {
+  const s = q.trim().toLowerCase();
+  filteredCount = 0;
+  pairs.forEach((p, i) => {
+    const mainBlock = content.querySelector(`[data-pair='${i}']`);
+    if (!s) {
+      mainBlock.style.display = "block";
+      filteredCount++;
+      return;
+    }
+    const inA = p[0].toLowerCase().includes(s);
+    const inB = p[1].toLowerCase().includes(s);
+    const show = inA || inB;
+    mainBlock.style.display = show ? "block" : "none";
+    if (show) filteredCount++;
+  });
+  updateProgress();
+  updatePositionFromCenter(); // 更新位置滑块以反映过滤后的状态
+  scheduleRecomputeHeights();
+}
+
+function updateProgress() {
+  const visible = Array.from(document.querySelectorAll("[data-pair]")).filter(
+    (p) => p.style.display !== "none",
+  ).length;
+  const progress = visible > 0 ? (visible / filteredCount) * 100 : 0;
+  const progressFill = document.getElementById("progressFill");
+  if (progressFill) progressFill.style.width = progress + "%";
+}
+
+function getPairPrimaryIdx(i) {
+  if (
+    tempOverrideIdx === i &&
+    typeof tempOverridePrimary !== "undefined" &&
+    tempOverridePrimary !== null
+  )
+    return tempOverridePrimary;
+  return primaryDocIdx;
+}
+
+function updatePageTitle() {
+  const docLabels = ["a", "b"];
+  const displayDoc = docLabels[primaryDocIdx];
+  const langSuffix = displayDoc === "b" ? " [EN]" : "";
+  // h2 显示当前主要语言的标题，标签页显示完整层级
+  const displayTitle = titles[displayDoc] || "第1话";
+  const h2 = document.querySelector("h2");
+  if (h2) h2.textContent = displayTitle;
+  // 标签页使用完整页面标题（作品名 - 卷名 - 章节名）+ 语言指示
+  document.title = pageTitle + langSuffix;
+}
+
+function setTempOverride(i, primary) {
+  if (tempOverrideIdx !== null && tempOverrideIdx !== i) {
+    clearTempOverride();
+  }
+  tempOverrideIdx = i;
+  tempOverridePrimary = Number(primary);
+}
+
+function clearTempOverride() {
+  tempOverrideIdx = null;
+  tempOverridePrimary = null;
+}
+
+function renderPair(i) {
+  const wrapper = content.querySelector(`.pair-wrapper[data-pair='${i}']`);
+  if (!wrapper) return;
+  const mainBlock = wrapper.querySelector(".block-main");
+  const sideBlock = wrapper.querySelector(".block-side");
+  const localPrimary = getPairPrimaryIdx(i);
+  mainBlock.querySelector(".text").textContent =
+    pairs[i][localPrimary] + "\n\n";
+  sideBlock.querySelector(".text").textContent =
+    pairs[i][1 - localPrimary] + "\n\n";
+  wrapper.classList.toggle("horizontal", orientation === "horizontal");
+  const isExpanded = !!expandedPairs[i];
+  wrapper.classList.toggle("expanded", isExpanded);
+  if (syncMode) {
+    mainBlock.classList.remove("hidden");
+    sideBlock.classList.remove("hidden");
+    sideBlock.setAttribute("aria-hidden", "false");
+  } else {
+    mainBlock.classList.remove("hidden");
+    if (isExpanded) {
+      sideBlock.classList.remove("hidden");
+      sideBlock.setAttribute("aria-hidden", "false");
+    } else {
+      sideBlock.classList.add("hidden");
+      sideBlock.setAttribute("aria-hidden", "true");
+    }
+  }
+  wrapper.classList.toggle("swapped", localPrimary !== primaryDocIdx);
+  applyEqualHeightsForPairs([i]);
+}
+
+function applyEqualHeightsForPairs(indices) {
+  if (!Array.isArray(indices) || indices.length === 0) return;
+}
+
+function indexToPercent(idx) {
+  if (pairs.length <= 1) return 0;
+  // 当有搜索过滤时，基于可见pairs的数量进行计算
+  const visiblePairs = Array.from(
+    content.querySelectorAll(".pair-wrapper"),
+  ).filter((p) => p.style.display !== "none");
+  if (visiblePairs.length <= 1) return 0;
+  // 找到当前idx在可见pairs中的位置
+  const visibleIndices = visiblePairs
+    .map((p) => Number(p.dataset.pair))
+    .sort((a, b) => a - b);
+  const visibleIndex = visibleIndices.indexOf(idx);
+  if (visibleIndex === -1) return 0;
+  return (visibleIndex / (visibleIndices.length - 1)) * 100;
+}
+
+function percentToIndex(pct) {
+  const visiblePairs = Array.from(
+    content.querySelectorAll(".pair-wrapper"),
+  ).filter((p) => p.style.display !== "none");
+  if (visiblePairs.length === 0) return 0;
+  if (visiblePairs.length === 1) return Number(visiblePairs[0].dataset.pair);
+  // 获取可见pairs的索引数组
+  const visibleIndices = visiblePairs
+    .map((p) => Number(p.dataset.pair))
+    .sort((a, b) => a - b);
+  const v = Math.round((pct / 100) * (visibleIndices.length - 1));
+  const clampedIndex = Math.max(0, Math.min(v, visibleIndices.length - 1));
+  return visibleIndices[clampedIndex];
+}
+
+function findClosestVisibleIndexToCenter() {
+  const centerY = window.scrollY + window.innerHeight / 2;
+  let bestIdx = 0;
+  let bestDist = Infinity;
+  pairs.forEach((p, i) => {
+    const mainBlock = content.querySelector(`[data-pair='${i}']`);
+    if (!mainBlock || mainBlock.style.display === "none") return;
+    const mainRow = mainBlock.querySelector(".row");
+    if (!mainRow) return;
+    const rect = mainRow.getBoundingClientRect();
+    const top = rect.top + window.scrollY;
+    const mainCenter = top + rect.height / 2;
+    const dist = Math.abs(mainCenter - centerY);
+    if (dist < bestDist) {
+      bestDist = dist;
+      bestIdx = i;
+    }
+  });
+  return bestIdx;
+}
+
+function updatePositionFromCenter() {
+  if (!positionSlider) return;
+  if (isUpdatingPositionFromScroll) return;
+  const idx = findClosestVisibleIndexToCenter();
+  const pct = indexToPercent(idx);
+  positionSlider.value = Number(pct).toFixed(1);
+  if (posInput) posInput.value = Number(pct).toFixed(2);
+  // 同步到 stateManager，确保面板打开时 syncStateToUI 读到正确值
+  stateManager.set("panelScrollPercent", pct);
+}
+
+function goToPercent(pct) {
+  const idx = percentToIndex(pct);
+  const target = content.querySelector(`.pair-wrapper[data-pair='${idx}']`);
+  if (!target || target.style.display === "none") {
+    // 如果目标被隐藏，找到最近的可见pair
+    const visiblePairs = Array.from(
+      content.querySelectorAll(".pair-wrapper"),
+    ).filter((p) => p.style.display !== "none");
+    if (visiblePairs.length === 0) return;
+    const closestVisible = visiblePairs.reduce((closest, current) => {
+      const currentIdx = Number(current.dataset.pair);
+      const closestIdx = Number(closest.dataset.pair);
+      return Math.abs(currentIdx - idx) < Math.abs(closestIdx - idx)
+        ? current
+        : closest;
+    });
+    closestVisible.scrollIntoView({ behavior: "auto", block: "center" });
+    lastActivePair = Number(closestVisible.dataset.pair);
+  } else {
+    target.scrollIntoView({ behavior: "auto", block: "center" });
+    lastActivePair = idx;
+  }
+  if (saveReadingProgress) {
+    stateManager.set("lastActivePair", lastActivePair);
+  }
+}
+
+content.addEventListener("click", (e) => {
+  const row = e.target.closest(".row");
+  if (!row) return;
+  const pair = row.closest(".pair-wrapper");
+  if (!pair) return;
+  const idx = Number(pair.dataset.pair);
+  lastActivePair = idx;
+  if (saveReadingProgress) {
+    stateManager.set("lastActivePair", idx);
+  }
+
+  // 延迟执行切换逻辑，以检查是否有选中文本或拖动（避免在选词或拖动时触发）
+  setTimeout(() => {
+    if (isDragging) {
+      // 如果是拖动操作，则不执行切换
+      return;
+    }
+    const selection = window.getSelection();
+    if (selection.toString().trim() !== "") {
+      // 如果有选中文本（例如双击选词），则不执行切换
+      return;
+    }
+
+    if (clickAction === "swap" && !syncMode) {
+      const currPrimary = getPairPrimaryIdx(idx);
+      const newPrimary = 1 - currPrimary;
+      if (tempOverrideIdx === idx) {
+        clearTempOverride();
+      } else {
+        setTempOverride(idx, newPrimary);
+      }
+    } else if (clickAction === "expand") {
+      expandedPairs[idx] = !expandedPairs[idx];
+      stateManager.set("perPairExpanded", expandedPairs);
+    }
+    renderPair(idx);
+  }, 200); // 延迟200ms，以确保双击选词和拖动检测有足够时间
+});
+
+content.addEventListener("pointerover", (e) => {
+  const pair = e.target.closest(".pair-wrapper");
+  if (pair) {
+    highlight(pair.dataset.pair, true);
+  }
+});
+
+content.addEventListener("pointerout", (e) => {
+  const pair = e.target.closest(".pair-wrapper");
+  if (pair) {
+    highlight(pair.dataset.pair, false);
+  }
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "p" || e.key === "P") {
+    if (togglePrimaryDoc) togglePrimaryDoc.click();
+  }
+  if (e.key === "s" || e.key === "S") {
+    if (toggleSync) toggleSync.click();
+  }
+  if (e.key === "o" || e.key === "O") {
+    if (toggleOrientation) toggleOrientation.click();
+  }
+  if (e.key === "ArrowUp") {
+    e.preventDefault();
+    window.scrollBy(0, -100);
+  }
+});
+
+// clickActionSel 已在 COMMON_JS 中声明，此处直接使用
+if (clickActionSel) {
+  clickActionSel.addEventListener("change", (e) => {
+    clickAction = e.target.value;
+    stateManager.set("clickAction", clickAction);
+    clearTempOverride();
+    if (clickAction === "swap") {
+      Object.keys(expandedPairs).forEach((k) => delete expandedPairs[k]);
+    }
+    render();
+  });
+}
+
+const clearSwapsBtn = document.getElementById("clearSwaps");
+if (clearSwapsBtn) {
+  clearSwapsBtn.addEventListener("click", () => {
+    if (tempOverrideIdx !== null) {
+      const idx = tempOverrideIdx;
+      clearTempOverride();
+      renderPair(idx);
+    }
+  });
+}
+
+const clearProgressBtn = document.getElementById("clearProgress");
+if (clearProgressBtn) {
+  clearProgressBtn.addEventListener("click", () => {
+    if (confirm("Clear all reading progress for this document?")) {
+      // 清除文档特定的阅读进度状态
+      stateManager.set("scrollTop", 0);
+      stateManager.set("panelScrollPercent", 0);
+      stateManager.set("lastActivePair", null);
+      // 重新加载页面以应用更改
+      location.reload();
+    }
+  });
+}
+
+if (positionSlider) {
+  positionSlider.addEventListener("input", (e) => {
+    isUpdatingPositionFromScroll = true;
+    const p = parseFloat(e.target.value);
+    if (posInput) posInput.value = p.toFixed(2);
+    goToPercent(p);
+    if (saveReadingProgress) {
+      stateManager.set("panelScrollPercent", p);
+    }
+    setTimeout(() => {
+      isUpdatingPositionFromScroll = false;
+    }, 150);
+  });
+}
+
+// ========== 章节/卷 导航按钮逻辑（如模板提供 URL 占位符则启用）
+const prevChapterBtn = document.getElementById("prevChapterBtn");
+const nextChapterBtn = document.getElementById("nextChapterBtn");
+const prevVolumeBtn = document.getElementById("prevVolumeBtn");
+const nextVolumeBtn = document.getElementById("nextVolumeBtn");
+const indexBtn = document.getElementById("indexBtn");
+
+function setupNavBtn(btn) {
+  if (!btn) return;
+  const href = btn.dataset.href;
+  if (!href || href === "#" || href.indexOf("__") !== -1) {
+    btn.disabled = true;
+    return;
+  }
+  btn.addEventListener("click", () => {
+    window.location.href = href;
+  });
+}
+
+setupNavBtn(prevChapterBtn);
+setupNavBtn(nextChapterBtn);
+setupNavBtn(prevVolumeBtn);
+setupNavBtn(nextVolumeBtn);
+setupNavBtn(indexBtn);
+
+    </script>
+  </body>
+</html>

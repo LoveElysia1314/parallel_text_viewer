@@ -1,0 +1,1524 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>◆全新创作短篇小说 对了，去泳池吧 - 短篇集 秘闻 - 不时轻声地以俄语遮羞的邻座艾莉同学(邻座的艾琳同学偶尔会用俄语悄悄撒娇)</title>
+    <style>
+      :root{--bg:#0f1724;--panel:#0b1220;--fg:#e6eef8;--muted:#94a3b8;--accent:#60a5fa;--line:#111827;--font-size:16px;--spacing:1;--container-width:75%;--control-bg:#071123;--control-text:var(--fg);--control-border:rgba(255,255,255,0.06)}
+:root.light-theme{--bg:#f5f5f5;--panel:#ffffff;--fg:#1a1a1a;--muted:#666666;--accent:#2563eb;--line:#eeeeee;--control-bg:#f5f5f5;--control-text:var(--fg);--control-border:rgba(0,0,0,0.06)}
+body{font-family:Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; margin:0; padding:0; background:var(--bg); color:var(--fg); transition:background 0.3s, color 0.3s;padding-bottom:80px}
+.container{max-width:var(--container-width);margin:24px auto;padding:8px}
+@media (aspect-ratio: 1 / 1.2){.container{margin:0;padding:0}}
+.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:12px}
+.controls{display:flex;gap:8px;align-items:center}
+.search{padding:8px;border-radius:6px;border:1px solid var(--control-border);background:var(--control-bg);color:var(--control-text)}
+.footer{margin-top:20px;text-align:center;color:var(--muted);font-size:13px}
+.hide{display:none}
+.title-heading{font-size:calc(var(--font-size) * 1.25);font-weight:600;margin:0;line-height:1.3;word-break:break-word;overflow-wrap:break-word}
+.scroll-top-btn{position:fixed;bottom:20px;right:calc(clamp(32px,5dvh,52px) + clamp(8px,1.2vw + 0.8dvh,24px) + 12px);background:var(--accent);color:#fff;border:none;width:40px;height:40px;border-radius:50%;cursor:pointer;display:none;z-index:999;font-size:18px;transition:opacity 0.3s}
+.scroll-top-btn.show{display:flex;align-items:center;justify-content:center}
+
+/* ===== 控制面板 (玻璃拟态) ===== */
+.ctrl-toggle{position:fixed;right:clamp(8px,1.2vw + 0.8dvh,24px);bottom:clamp(8px,1.2vw + 0.8dvh,24px);z-index:50;width:clamp(32px,5dvh,52px);height:clamp(32px,5dvh,52px);border-radius:50%;border:1px solid rgba(255,255,255,0.12);background:rgba(11,18,32,0.7);backdrop-filter:blur(8px);cursor:pointer;font-size:clamp(16px,2.5dvh,26px);color:var(--fg);display:flex;align-items:center;justify-content:center;transition:all 0.35s cubic-bezier(0.4,0,0.2,1);box-shadow:0 4px 16px rgba(3,7,18,0.5)}
+.ctrl-toggle:hover{border-color:var(--accent);transform:scale(1.08)}
+.ctrl-toggle.active{border-color:var(--accent);background:rgba(96,165,250,0.15)}
+
+.ctrl-panel{position:fixed;right:clamp(8px,1.2vw + 0.8dvh,24px);bottom:calc(clamp(32px,5dvh,52px) + clamp(8px,1.2vw + 0.8dvh,24px) + 8px);z-index:49;min-width:200px;max-width:min(300px,calc(100vw - 32px));padding:12px 14px;background:rgba(11,18,32,0.82);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,0.08);border-radius:14px;box-shadow:0 8px 32px rgba(3,7,18,0.6);opacity:0;transform:translateY(12px) scale(0.95);pointer-events:none;transition:all 0.3s cubic-bezier(0.4,0,0.2,1);max-height:calc(100vh - 80px);overflow-y:auto}
+.ctrl-panel.open{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+
+.ctrl-panel-title{font-size:13px;font-weight:600;color:var(--muted);margin-bottom:8px;letter-spacing:0.3px}
+.ctrl-search{width:100%;box-sizing:border-box;padding:7px 10px;border-radius:8px;border:1px solid rgba(255,255,255,0.08);background:rgba(0,0,0,0.2);color:var(--fg);font-size:13px;margin-bottom:6px;outline:none;transition:border-color 0.2s}
+.ctrl-search:focus{border-color:var(--accent)}
+.ctrl-search::placeholder{color:var(--muted);opacity:0.6}
+
+.ctrl-row{display:flex;align-items:center;gap:8px;padding:5px 0;min-height:28px}
+.ctrl-label{font-size:12px;color:var(--muted);flex-shrink:0;min-width:44px}
+
+.ctrl-divider{height:1px;background:rgba(255,255,255,0.06);margin:4px 0}
+
+/* 开关滑块 */
+.ctrl-switch{position:relative;flex-shrink:0;width:clamp(24px,3.6dvh,36px);height:clamp(13px,2dvh,20px);border-radius:calc(clamp(13px,2dvh,20px) / 2);background:rgba(255,255,255,0.1);border:none;cursor:pointer;transition:background 0.25s cubic-bezier(0.4,0,0.2,1);padding:0;margin-left:auto}
+.ctrl-switch::after{content:'';position:absolute;left:2px;top:2px;height:calc(100% - 4px);aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,0.3);transition:all 0.25s cubic-bezier(0.4,0,0.2,1)}
+.ctrl-switch.on{background:rgba(96,165,250,0.3)}
+.ctrl-switch.on::after{background:var(--accent);left:calc(100% - 2px);transform:translateX(-100%);box-shadow:0 0 8px rgba(96,165,250,0.4)}
+
+/* 滑块组 */
+.ctrl-slider-group{display:flex;align-items:center;gap:6px;flex:1;min-width:0}
+.ctrl-slider{flex:1;height:4px;cursor:pointer;accent-color:var(--accent);min-width:0}
+.ctrl-slider-input{width:44px;padding:3px 4px;border:1px solid rgba(255,255,255,0.06);background:rgba(0,0,0,0.2);color:var(--fg);border-radius:4px;text-align:center;font-size:11px;flex-shrink:0;outline:none;transition:border-color 0.2s}
+.ctrl-slider-input:focus{border-color:var(--accent)}
+
+/* 下拉选择 */
+.ctrl-select{padding:4px 6px;border-radius:6px;border:1px solid rgba(255,255,255,0.08);background:rgba(0,0,0,0.2);color:var(--fg);font-size:12px;cursor:pointer;outline:none;margin-left:auto}
+.ctrl-select:focus{border-color:var(--accent)}
+
+/* 操作按钮行 */
+.ctrl-row-actions{display:flex;gap:6px;justify-content:flex-end;padding:4px 0}
+.ctrl-btn{padding:5px 10px;border-radius:6px;border:1px solid rgba(255,255,255,0.08);background:rgba(0,0,0,0.15);color:var(--fg);font-size:12px;cursor:pointer;transition:all 0.2s}
+.ctrl-btn:hover{background:rgba(96,165,250,0.1);border-color:var(--accent)}
+
+/* light-theme 适配 */
+:root.light-theme .ctrl-toggle{background:rgba(245,245,245,0.8);border-color:rgba(0,0,0,0.1)}
+:root.light-theme .ctrl-panel{background:rgba(245,245,245,0.85);border-color:rgba(0,0,0,0.08)}
+:root.light-theme .ctrl-search,:root.light-theme .ctrl-slider-input,:root.light-theme .ctrl-select,:root.light-theme .ctrl-btn{background:rgba(0,0,0,0.04);border-color:rgba(0,0,0,0.08)}
+:root.light-theme .ctrl-switch{background:rgba(0,0,0,0.1)}
+:root.light-theme .ctrl-switch.on{background:rgba(37,99,235,0.25)}
+:root.light-theme .ctrl-switch.on::after{background:var(--accent)}
+
+@media (aspect-ratio: 1 / 1.2){.ctrl-panel{max-width:calc(100vw - 32px);right:8px}}
+@media (prefers-reduced-motion: reduce){*{transition:none!important} }
+
+      .view-panel{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--font-size) * var(--spacing) * 1.8)}
+@media (aspect-ratio: 1 / 1.2){.view-panel{gap:0;grid-template-columns:1fr}}
+.col{background:var(--panel);padding:calc(var(--font-size) * var(--spacing) * 0.4) 8px;border-radius:8px;box-shadow:0 1px 0 rgba(255,255,255,0.03) inset;display:flex;flex-direction:column;gap:0}
+@media (aspect-ratio: 1 / 1.2){.col{padding:calc(var(--font-size) * var(--spacing) * 0.4) 8px;border-radius:0;box-shadow:none}}
+.pair-wrapper{display:flex;flex-direction:column;gap:0;padding:0;border-radius:6px}
+.pair-wrapper.horizontal{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;align-items:start}
+.pair-wrapper.horizontal .block-main, .pair-wrapper.horizontal .block-side{margin-bottom:0}
+.pair-wrapper.horizontal .block-side.hidden{display:none}
+.pair-wrapper.horizontal .block-main{grid-column:auto}
+.pair-wrapper.horizontal .block-side{grid-column:auto}
+.pair-wrapper.horizontal:has(.block-side.hidden) .block-main{grid-column:1/-1;margin-bottom:0}
+.block-main, .block-side{display:block}
+.block-side.hidden{display:none}
+.row{padding:0;margin:0}
+.line{padding:0 8px;padding-top:calc(var(--font-size) * max(0, min(0.25, var(--spacing) - 0.75)));padding-bottom:calc(var(--font-size) * max(0.25, var(--spacing) - 0.75));margin-top:calc(var(--font-size) * min(0, var(--spacing) - 0.75));border-radius:6px;background:transparent;white-space:pre-wrap;font-size:var(--font-size);line-height:calc(var(--spacing) + 0.5);min-height:var(--font-size)}
+.line:hover{background:rgba(96,165,250,0.06);cursor:pointer}
+.line:focus-visible{outline:2px solid rgba(96,165,250,0.8);outline-offset:2px}
+.text{display:inline}
+.block-main, .block-side{margin-bottom:0}
+.pair-wrapper.highlight .line{background:rgba(96,165,250,0.08)}
+.pair-wrapper.swapped{background:rgba(96,165,250,0.04)}
+.pair-wrapper.expanded .block-side{display:block}
+.progress-bar{width:100%;height:4px;background:var(--line);border-radius:2px;margin-top:8px;overflow:hidden}
+.progress-fill{height:100%;background:var(--accent);transition:width 0.3s}
+
+/* 图片样式 */
+.line img {
+  display: block;
+  margin: 12px auto;
+  max-width: 100%;
+  max-height: 80vh;
+  height: auto;
+  width: auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.line img:hover {
+  transform: scale(1.02);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* 仅对包含图片的行应用居中对齐 */
+.line:has(img) {
+  text-align: center;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <div>
+          <h2 id="pageTitle" class="title-heading">◆全新创作短篇小说 对了，去泳池吧</h2>
+          <div style="color: var(--muted); font-size: 13px">
+            532 pairs
+          </div>
+        <!-- Breadcrumb navigation -->
+        <div class="breadcrumb">
+            <a href="../index.html">Index</a> &gt;
+            <span>不时轻声地以俄语遮羞的邻座艾莉同学(邻座的艾琳同学偶尔会用俄语悄悄撒娇)</span> &gt;
+            <span>短篇集 秘闻</span> &gt;
+            <span>◆全新创作短篇小说 对了，去泳池吧</span>
+        </div>
+        
+        </div>
+      </div>
+
+      <button class="ctrl-toggle" id="ctrlToggle">⚙</button>
+      <div class="ctrl-panel" id="ctrlPanel">
+        <div class="ctrl-panel-title">Settings</div>
+        <input id="search" class="ctrl-search" placeholder="Search…" />
+
+        <div class="ctrl-row">
+          <span class="ctrl-label">Sync</span>
+          <button class="ctrl-switch" id="toggleSync"></button>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label" id="primaryLabel">Primary A</span>
+          <button class="ctrl-switch on" id="togglePrimaryDoc"></button>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label" id="layoutLabel">Layout V</span>
+          <button class="ctrl-switch on" id="toggleOrientation"></button>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Dark</span>
+          <button class="ctrl-switch on" id="toggleTheme"></button>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Progress</span>
+          <button class="ctrl-switch on" id="toggleSaveProgress"></button>
+        </div>
+
+        <div class="ctrl-divider"></div>
+
+        <div class="ctrl-row">
+          <span class="ctrl-label">Font</span>
+          <div class="ctrl-slider-group">
+            <input
+              type="range"
+              id="fontSlider"
+              class="ctrl-slider"
+              min="12"
+              max="28"
+              value="16"
+            />
+            <input
+              type="number"
+              id="fontInput"
+              class="ctrl-slider-input"
+              min="12"
+              max="28"
+              value="16"
+            />
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Space</span>
+          <div class="ctrl-slider-group">
+            <input
+              type="range"
+              id="spaceSlider"
+              class="ctrl-slider"
+              min="0.5"
+              max="3"
+              step="0.1"
+              value="1"
+            />
+            <input
+              type="number"
+              id="spaceInput"
+              class="ctrl-slider-input"
+              min="0.5"
+              max="3"
+              step="0.1"
+              value="1"
+            />
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Width</span>
+          <div class="ctrl-slider-group">
+            <input
+              type="range"
+              id="widthSlider"
+              class="ctrl-slider"
+              min="50"
+              max="100"
+              step="1"
+              value="75"
+            />
+            <input
+              type="number"
+              id="widthInput"
+              class="ctrl-slider-input"
+              min="50"
+              max="100"
+              step="1"
+              value="75"
+            />
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Pos</span>
+          <div class="ctrl-slider-group">
+            <input
+              type="range"
+              id="positionSlider"
+              class="ctrl-slider"
+              min="0"
+              max="100"
+              step="0.1"
+              value="0"
+            />
+            <input
+              type="number"
+              id="posInput"
+              class="ctrl-slider-input"
+              min="0"
+              max="100"
+              step="0.01"
+              value="0"
+            />
+          </div>
+        </div>
+
+        <div class="ctrl-divider"></div>
+
+        <div class="ctrl-row">
+          <span class="ctrl-label">Click</span>
+          <select id="clickAction" class="ctrl-select">
+            <option value="swap">Swap</option>
+            <option value="expand">Expand</option>
+          </select>
+        </div>
+
+        <div class="ctrl-row ctrl-row-actions">
+          <button id="resetSettings" class="ctrl-btn">↻ Reset</button>
+          <button id="clearSwaps" class="ctrl-btn">✕ Swap</button>
+          <button id="clearProgress" class="ctrl-btn">🗑️ Clear</button>
+        </div>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div id="content" class="col" style="min-height: 400px"></div>
+
+      <div
+        class="chapter-nav"
+        id="chapterNav"
+        style="
+          margin-top: 12px;
+          display: flex;
+          gap: 8px;
+          justify-content: center;
+        "
+      >
+        <button
+          class="nav-btn"
+          id="prevVolumeBtn"
+          data-href="../vol_011/插图.html"
+        >
+          上一卷
+        </button>
+        <button
+          class="nav-btn"
+          id="prevChapterBtn"
+          data-href="全新创作短篇小说 对了去猫咖吧.html"
+        >
+          上一章
+        </button>
+        <button class="nav-btn" id="indexBtn" data-href="../index.html">
+          返回书目
+        </button>
+        <button
+          class="nav-btn"
+          id="nextChapterBtn"
+          data-href="后记.html"
+        >
+          下一章
+        </button>
+        <button
+          class="nav-btn"
+          id="nextVolumeBtn"
+          data-href="../vol_013/序章 妹妹模式 解放.html"
+        >
+          下一卷
+        </button>
+      </div>
+
+      <div class="footer">
+        Tip: hover a line to highlight the pair. Double-click to mark the pair.
+      </div>
+    </div>
+
+    <button class="scroll-top-btn" id="scrollTopBtn">↑</button>
+
+    <script>
+      // ============= 状态管理器 =============
+// 这个模块专门负责管理所有状态的保存和加载
+
+class StateManager {
+  constructor(docId) {
+    this.docId = docId;
+    this.GLOBAL_STORAGE_KEY = 'bilingual-reader-global-settings';
+    this.DOC_STORAGE_KEY = `bilingual-reader-doc-settings-${docId}`;
+    this.isInitializing = true;
+    this.listeners = {};
+    
+    // 默认状态 - 分离全局和文档特定状态
+    this.globalState = {
+      // UI 设置
+      fontSize: 16,
+      spacing: 1,
+      containerWidth: 100,
+      
+      // 显示模式
+      syncMode: false,
+      primaryDocIdx: 0,
+      orientation: 'vertical',
+      // 标记用户是否显式切换过方向（若为 false 则可由章节默认覆盖）
+      userSetOrientation: false,
+      
+      // 外观
+      isDarkTheme: true,
+      ctrlPanelOpen: false,
+      
+      // 交互
+      clickAction: 'swap',
+      
+      // 内容过滤
+      searchQuery: '',
+      
+      // 每行对的展开/交换状态
+      perPairExpanded: {},
+      
+      // 阅读进度设置
+      saveReadingProgress: true
+    };
+    
+    this.docState = {
+      // 位置信息（文档特定）
+      scrollTop: 0,
+      panelScrollPercent: 0,
+      lastActivePair: null
+    };
+    
+    // 合并状态用于向后兼容
+    this.state = { ...this.globalState, ...this.docState };
+  }
+  
+  // 初始化：从 localStorage 加载状态
+  init() {
+    this.loadGlobal();
+    this.loadDoc();
+    this.isInitializing = false;
+  }
+  
+  // 保存状态到 localStorage
+  save() {
+    // 初始化时不保存（避免保存默认值）
+    if (this.isInitializing) return;
+    
+    this.saveGlobal();
+    this.saveDoc();
+    this.emit('save', this.state);
+  }
+  
+  // 保存全局状态
+  saveGlobal() {
+    try {
+      const data = JSON.stringify(this.globalState);
+      localStorage.setItem(this.GLOBAL_STORAGE_KEY, data);
+    } catch (e) {
+      console.warn('Failed to save global state:', e);
+      this.emit('error', { type: 'save', error: e });
+    }
+  }
+  
+  // 保存文档特定状态
+  saveDoc() {
+    try {
+      const data = JSON.stringify(this.docState);
+      localStorage.setItem(this.DOC_STORAGE_KEY, data);
+    } catch (e) {
+      console.warn('Failed to save doc state:', e);
+      this.emit('error', { type: 'save', error: e });
+    }
+  }
+  
+  // 从 localStorage 加载状态
+  load() {
+    this.loadGlobal();
+    this.loadDoc();
+  }
+  
+  // 加载全局状态
+  loadGlobal() {
+    try {
+      const saved = localStorage.getItem(this.GLOBAL_STORAGE_KEY);
+      if (!saved) {
+        // 首次加载：根据屏幕宽高比设置默认宽度
+        const isPortrait = window.innerHeight > window.innerWidth;
+        this.globalState.containerWidth = isPortrait ? 100 : 75;
+        this.emit('load', { fresh: true });
+        return;
+      }
+      
+      const data = JSON.parse(saved);
+      // 只覆盖已保存的属性，保留默认值
+      this.globalState = { ...this.globalState, ...data };
+      
+      // 兼容迁移: 旧版 panelCollapsed → ctrlPanelOpen
+      if ('panelCollapsed' in data && !('ctrlPanelOpen' in data)) {
+        this.globalState.ctrlPanelOpen = data.panelCollapsed;
+      }
+      this.emit('load', { fresh: false, data: data });
+    } catch (e) {
+      console.warn('Failed to load global state:', e);
+      this.emit('error', { type: 'load', error: e });
+    }
+  }
+  
+  // 加载文档特定状态
+  loadDoc() {
+    try {
+      const saved = localStorage.getItem(this.DOC_STORAGE_KEY);
+      if (saved) {
+        const data = JSON.parse(saved);
+        // 只覆盖已保存的属性，保留默认值
+        this.docState = { ...this.docState, ...data };
+      }
+      // 文档特定状态没有首次加载的特殊处理
+    } catch (e) {
+      console.warn('Failed to load doc state:', e);
+      this.emit('error', { type: 'load', error: e });
+    }
+    
+    // 更新合并状态
+    this.state = { ...this.globalState, ...this.docState };
+  }
+  
+  // 设置单个状态值
+  set(key, value) {
+    const old = this.state[key];
+    if (old === value) return; // 无变化则不保存
+    
+    this.state[key] = value;
+    
+    // 根据键的类型保存到对应状态对象
+    if (this.isDocSpecificKey(key)) {
+      this.docState[key] = value;
+      this.saveDoc();
+    } else {
+      this.globalState[key] = value;
+      this.saveGlobal();
+    }
+    
+    this.emit('change', { key, oldValue: old, newValue: value });
+  }
+  
+  // 判断是否为文档特定键
+  isDocSpecificKey(key) {
+    const docSpecificKeys = ['scrollTop', 'panelScrollPercent', 'lastActivePair'];
+    return docSpecificKeys.includes(key);
+  }
+  
+  // 获取状态值
+  get(key) {
+    return this.state[key];
+  }
+  
+  // 批量设置状态
+  setMany(updates) {
+    const changes = {};
+    let hasGlobalChanges = false;
+    let hasDocChanges = false;
+    
+    for (const [key, value] of Object.entries(updates)) {
+      if (this.state[key] !== value) {
+        changes[key] = { old: this.state[key], new: value };
+        this.state[key] = value;
+        
+        if (this.isDocSpecificKey(key)) {
+          this.docState[key] = value;
+          hasDocChanges = true;
+        } else {
+          this.globalState[key] = value;
+          hasGlobalChanges = true;
+        }
+      }
+    }
+    
+    if (Object.keys(changes).length > 0) {
+      this.emit('changeMany', changes);
+      if (hasGlobalChanges) this.saveGlobal();
+      if (hasDocChanges) this.saveDoc();
+    }
+  }
+  
+  // 获取所有状态
+  getAll() {
+    return { ...this.state };
+  }
+  
+  // 重置为默认值
+  reset() {
+    // 保存当前的阅读进度（文档特定状态）
+    const savedScrollTop = this.docState.scrollTop;
+    const savedPanelScrollPercent = this.docState.panelScrollPercent;
+    const savedLastActivePair = this.docState.lastActivePair;
+    
+    // 根据当前屏幕宽高比设置默认宽度
+    const isPortrait = window.innerHeight > window.innerWidth;
+    const defaultWidth = isPortrait ? 100 : 75;
+    
+    // 重置全局状态
+    this.globalState = {
+      fontSize: 16,
+      spacing: 1,
+      containerWidth: defaultWidth,
+      syncMode: false,
+      primaryDocIdx: 0,
+      orientation: 'vertical',
+      isDarkTheme: true,
+      ctrlPanelOpen: false,
+      clickAction: 'swap',
+      searchQuery: '',
+      perPairExpanded: {},
+      saveReadingProgress: true
+    };
+    
+    // 重置文档特定状态，但保留阅读进度
+    this.docState = {
+      scrollTop: savedScrollTop,
+      panelScrollPercent: savedPanelScrollPercent,
+      lastActivePair: savedLastActivePair
+    };
+    
+    // 更新合并状态
+    this.state = { ...this.globalState, ...this.docState };
+    
+    this.emit('reset');
+    this.saveGlobal(); // 只保存全局状态的重置
+  }
+  
+  // 清除 localStorage
+  clear() {
+    try {
+      localStorage.removeItem(this.GLOBAL_STORAGE_KEY);
+      localStorage.removeItem(this.DOC_STORAGE_KEY);
+      this.emit('clear');
+    } catch (e) {
+      console.warn('Failed to clear state:', e);
+    }
+  }
+  
+  // 订阅状态变化
+  on(event, callback) {
+    if (!this.listeners[event]) {
+      this.listeners[event] = [];
+    }
+    this.listeners[event].push(callback);
+  }
+  
+  // 触发事件
+  emit(event, data) {
+    if (this.listeners[event]) {
+      this.listeners[event].forEach(cb => cb(data));
+    }
+  }
+  
+  // 取消订阅
+  off(event, callback) {
+    if (this.listeners[event]) {
+      this.listeners[event] = this.listeners[event].filter(cb => cb !== callback);
+    }
+  }
+}
+
+// 创建全局状态管理器实例
+const stateManager = new StateManager('fe9951f13e');
+
+
+// ========== 公共 DOM 元素查询 ==========
+const ctrlToggle = document.getElementById('ctrlToggle');
+const ctrlPanel = document.getElementById('ctrlPanel');
+const resetSettings = document.getElementById('resetSettings');
+const toggleTheme = document.getElementById('toggleTheme');
+const fontSlider = document.getElementById('fontSlider');
+const spaceSlider = document.getElementById('spaceSlider');
+const widthSlider = document.getElementById('widthSlider');
+const fontInput = document.getElementById('fontInput');
+const spaceInput = document.getElementById('spaceInput');
+const widthInput = document.getElementById('widthInput');
+const scrollTopBtn = document.getElementById('scrollTopBtn');
+const toggleSaveProgress = document.getElementById('toggleSaveProgress');
+const searchInput = document.getElementById('search');
+const content = document.getElementById('content');
+
+// 章节页面专属控件（在索引页面中为 null，所有引用处需判空）
+const toggleSync = document.getElementById('toggleSync');
+const togglePrimaryDoc = document.getElementById('togglePrimaryDoc');
+const toggleOrientation = document.getElementById('toggleOrientation');
+const positionSlider = document.getElementById('positionSlider');
+const posInput = document.getElementById('posInput');
+const clickActionSel = document.getElementById('clickAction');
+const progressFill = document.getElementById('progressFill');
+
+// 索引页面专属控件
+const toggleLanguage = document.getElementById('toggleLanguage');
+const langLabel = document.getElementById('langLabel');
+
+// 标签元素（用于同步开关状态）
+const primaryLabel = document.getElementById('primaryLabel');
+const layoutLabel = document.getElementById('layoutLabel');
+
+// ========== 公共变量和初始化 ==========
+let isDarkTheme = true;
+let ctrlPanelOpen = false;
+// 将保存进度状态集中在 window 对象上，避免在多个模板中重复声明
+window.saveReadingProgress = window.saveReadingProgress ?? true;
+let saveReadingProgress = window.saveReadingProgress;
+let scrollSaveTimer = null;
+
+// 初始化状态管理器
+stateManager.init();
+
+// 读取全局初始状态并应用
+const __globalInitialState = stateManager.getAll();
+isDarkTheme = __globalInitialState.isDarkTheme;
+ctrlPanelOpen = __globalInitialState.ctrlPanelOpen || false;
+window.saveReadingProgress = __globalInitialState.saveReadingProgress;
+saveReadingProgress = window.saveReadingProgress;
+
+// Apply initial settings
+document.documentElement.style.setProperty('--font-size', __globalInitialState.fontSize + 'px');
+document.documentElement.style.setProperty('--spacing', __globalInitialState.spacing);
+document.documentElement.style.setProperty('--container-width', __globalInitialState.containerWidth + '%');
+
+// ========== 事件处理 ==========
+if (toggleTheme) {
+  toggleTheme.addEventListener('click', () => {
+    isDarkTheme = !isDarkTheme;
+    stateManager.set('isDarkTheme', isDarkTheme);
+    syncStateToUI();
+  });
+}
+
+if (fontSlider) {
+  fontSlider.addEventListener('input', (e) => {
+    const size = e.target.value;
+    if (fontInput) fontInput.value = size;
+    document.documentElement.style.setProperty('--font-size', size + 'px');
+    stateManager.set('fontSize', parseInt(size));
+  });
+}
+
+if (spaceSlider) {
+  spaceSlider.addEventListener('input', (e) => {
+    const spacing = e.target.value;
+    if (spaceInput) spaceInput.value = spacing;
+    document.documentElement.style.setProperty('--spacing', spacing);
+    stateManager.set('spacing', parseFloat(spacing));
+  });
+}
+
+if (widthSlider) {
+  widthSlider.addEventListener('input', (e) => {
+    const width = e.target.value;
+    if (widthInput) widthInput.value = width;
+    document.documentElement.style.setProperty('--container-width', width + '%');
+    stateManager.set('containerWidth', parseInt(width));
+  });
+}
+
+// 数值输入框事件监听，确保与滑块同步
+if (fontInput) {
+  fontInput.addEventListener('input', (e) => {
+    const size = parseInt(e.target.value);
+    if (isNaN(size) || size < 12 || size > 28) return;
+    if (fontSlider) fontSlider.value = size;
+    document.documentElement.style.setProperty('--font-size', size + 'px');
+    stateManager.set('fontSize', size);
+  });
+}
+
+if (spaceInput) {
+  spaceInput.addEventListener('input', (e) => {
+    const spacing = parseFloat(e.target.value);
+    if (isNaN(spacing) || spacing < 0.5 || spacing > 3) return;
+    if (spaceSlider) spaceSlider.value = spacing;
+    document.documentElement.style.setProperty('--spacing', spacing);
+    stateManager.set('spacing', spacing);
+  });
+}
+
+if (widthInput) {
+  widthInput.addEventListener('input', (e) => {
+    const width = parseInt(e.target.value);
+    if (isNaN(width) || width < 50 || width > 100) return;
+    if (widthSlider) widthSlider.value = width;
+    document.documentElement.style.setProperty('--container-width', width + '%');
+    stateManager.set('containerWidth', width);
+  });
+}
+
+if (posInput) {
+  posInput.addEventListener('input', (e) => {
+    const percent = parseFloat(e.target.value);
+    if (isNaN(percent) || percent < 0 || percent > 100) return;
+    if (positionSlider) positionSlider.value = percent;
+    // goToPercent 由章节页面定义，使用 typeof 检查避免索引页面报错
+    if (typeof goToPercent === 'function') {
+      if (typeof isUpdatingPositionFromScroll !== 'undefined') {
+        isUpdatingPositionFromScroll = true;
+      }
+      goToPercent(percent);
+      if (typeof isUpdatingPositionFromScroll !== 'undefined') {
+        setTimeout(() => { isUpdatingPositionFromScroll = false; }, 150);
+      }
+    }
+    if (saveReadingProgress) {
+      stateManager.set('panelScrollPercent', percent);
+    }
+  });
+}
+
+if (ctrlToggle) {
+  ctrlToggle.addEventListener('click', (e) => {
+    e.stopPropagation();
+    ctrlPanelOpen = !ctrlPanelOpen;
+    stateManager.set('ctrlPanelOpen', ctrlPanelOpen);
+    syncStateToUI();
+  });
+}
+
+// 点击面板外自动关闭
+document.addEventListener('click', (e) => {
+  if (ctrlPanelOpen && ctrlPanel && !ctrlPanel.contains(e.target) && e.target !== ctrlToggle) {
+    ctrlPanelOpen = false;
+    stateManager.set('ctrlPanelOpen', false);
+    syncStateToUI();
+  }
+});
+
+if (resetSettings) {
+  resetSettings.addEventListener('click', () => {
+    if (confirm('Reset all settings to default?')) {
+      stateManager.reset();
+      location.reload();
+    }
+  });
+}
+
+if (toggleSaveProgress) {
+  toggleSaveProgress.addEventListener('click', () => {
+    saveReadingProgress = !saveReadingProgress;
+    stateManager.set('saveReadingProgress', saveReadingProgress);
+    syncStateToUI();
+  });
+}
+
+if (scrollTopBtn) {
+  scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+}
+
+window.addEventListener('scroll', () => {
+  if (scrollTopBtn) {
+    scrollTopBtn.classList.toggle('show', window.scrollY > 300);
+  }
+  if (saveReadingProgress) {
+    if (scrollSaveTimer) clearTimeout(scrollSaveTimer);
+    scrollSaveTimer = setTimeout(() => {
+      stateManager.set('scrollTop', Math.round(window.scrollY));
+    }, 200);
+  }
+});
+
+window.addEventListener('beforeunload', () => {
+  stateManager.save();
+});
+
+// ========== 唯一的 syncStateToUI 函数（覆盖所有控件，null-safe） ==========
+function syncStateToUI() {
+  const state = stateManager.getAll();
+
+  // 确保 saveReadingProgress 始终从 state 中同步到全局变量
+  window.saveReadingProgress = state.saveReadingProgress;
+  saveReadingProgress = window.saveReadingProgress;
+
+  // 同步面板展开状态
+  if (ctrlPanel) {
+    ctrlPanel.classList.toggle('open', state.ctrlPanelOpen);
+  }
+  if (ctrlToggle) {
+    ctrlToggle.classList.toggle('active', state.ctrlPanelOpen);
+  }
+
+  // 同步滑块和输入值
+  if (fontSlider) {
+    fontSlider.value = state.fontSize;
+    if (fontInput) fontInput.value = state.fontSize;
+    document.documentElement.style.setProperty('--font-size', state.fontSize + 'px');
+  }
+
+  if (spaceSlider) {
+    spaceSlider.value = state.spacing;
+    if (spaceInput) spaceInput.value = state.spacing;
+    document.documentElement.style.setProperty('--spacing', state.spacing);
+  }
+
+  if (widthSlider) {
+    widthSlider.value = state.containerWidth;
+    if (widthInput) widthInput.value = state.containerWidth;
+    document.documentElement.style.setProperty('--container-width', state.containerWidth + '%');
+  }
+
+  if (positionSlider) {
+    positionSlider.value = state.panelScrollPercent;
+    if (posInput) posInput.value = parseFloat(state.panelScrollPercent).toFixed(2);
+  }
+
+  // 同步开关滑块（使用 .on class）
+  if (toggleSync) {
+    toggleSync.classList.toggle('on', state.syncMode);
+  }
+
+  if (togglePrimaryDoc) {
+    togglePrimaryDoc.classList.toggle('on', state.primaryDocIdx === 0);
+    if (primaryLabel) primaryLabel.textContent = state.primaryDocIdx === 0 ? 'Primary A' : 'Primary B';
+  }
+
+  if (toggleOrientation) {
+    toggleOrientation.classList.toggle('on', state.orientation === 'vertical');
+    if (layoutLabel) layoutLabel.textContent = state.orientation === 'vertical' ? 'Layout V' : 'Layout H';
+  }
+
+  if (toggleLanguage) {
+    toggleLanguage.classList.toggle('on', state.currentLanguage === 'en');
+    if (langLabel) langLabel.textContent = state.currentLanguage === 'cn' ? 'Chinese' : 'English';
+  }
+
+  // 同步主题（用开关表示暗色/亮色）
+  if (state.isDarkTheme) {
+    document.documentElement.classList.remove('light-theme');
+  } else {
+    document.documentElement.classList.add('light-theme');
+  }
+  if (toggleTheme) {
+    toggleTheme.classList.toggle('on', state.isDarkTheme);
+  }
+
+  // 同步阅读进度保存设置
+  if (toggleSaveProgress) {
+    toggleSaveProgress.classList.toggle('on', state.saveReadingProgress);
+  }
+
+  // 同步搜索框
+  if (searchInput) {
+    searchInput.value = state.searchQuery || '';
+  }
+
+  // 同步点击行为选择器
+  if (clickActionSel) {
+    clickActionSel.value = state.clickAction || 'swap';
+  }
+}
+
+// 初始同步UI
+syncStateToUI();
+
+      // 从内联 JSON 加载章节数据
+const pairs = [["    “It’s so hot! My hands hurt so much!”", ""], ["    Irene’s plaintive cries echoed throughout the vast park.", ""], ["    Immediately afterward, Nonoha chimed in with a voice even less commanding than usual:", ""], ["    “Isn’t it October already? Where on earth has autumn gone～～?”", ""], ["    Everyone present wholeheartedly agreed with this complaint.", ""], ["    It was a Saturday in mid-October. With the upcoming equestrian battle competition fast approaching, the twelve members of the Kujō Kyusei faction had gathered together for their first joint practice session.", ""], ["    To prevent any leakage of member information to the Yuki faction, they’d chosen a park slightly removed from school as their practice venue... yet today was a cloudless, brilliantly sunny day—more like the height of summer than mid-October.", ""], ["    Under these conditions, engaging in the physically demanding and tightly-contact sport of equestrian combat meant that the nine riders supporting others atop their backs were already drenched in sweat within thirty minutes. The Shiki sisters, true mainstays of the girls’ kendo club, still seemed to have plenty of energy left, but Maria and Irene, who weren’t particularly active in any sports clubs, plus Elisa, the tall rider perched atop them, made the burden especially grueling for the two.", ""], ["    “Maybe… we should wrap things up a bit earlier?” Masachika suggested to Elisa, watching Maria, utterly exhausted and in a daze, and Irene, slumped on the ground flapping her hands about.", ""], ["    Originally, they’d planned to gather at eleven o’clock, practice for roughly an hour and a half, then wrap up with a lunch together—a reward meal and rallying ceremony all in one... but judging by how things were going, there was no way they could keep going for another hour.", ""], ["    “You’re right... our previous estimate was a bit too optimistic.”", ""], ["    Each equestrian team had already practiced individually several times prior to today, and with adequate breaks in between, they could maintain the equestrian stance for extended periods. But actual combat practice was a different story altogether. To put it simply, the strain on the supporting riders’ arms was vastly different. Every time a rider snatched a headband, shifted their center of gravity, or twisted their body, it placed immense pressure on the arms holding up their legs. The supporting riders had to grip the riders’ feet firmly without letting go, squeezing tightly from both sides and enduring the excruciating pain at the base of their fingers where they were stepped on from above. If they continued practicing at this pace, they might not even be able to hold chopsticks during lunchtime.", ""], ["    “Masachika～～ there’s no way we can keep going for another hour like this.”", ""], ["    “That’s right. And I just want to take a shower already.”", ""], ["    Tsuyoshi seemed to have reached the same conclusion, saying this while flexing his fingers, and Nonoha nodded in agreement. Hikaru also gave a slightly hesitant nod, prompting Masachika and Elisa to decide to shorten the practice time... just at that moment.", ""], ["    “Wait a minute.”", ""], ["    Sumire, fanning herself with a folding fan as she stirred her cascading curls, spoke up. She scanned the exhausted supporting riders, asking as if confirming something:", ""], ["    “The real issues are this scorching heat and the strain on the supporting riders’ arms, right?”", ""], ["    Hearing Sumire’s question, the eight nodded, wearing expressions that said, “That’s true, but what’s your point?” Upon seeing their reactions, Sumire snapped her fan shut with a crisp “pah,” a smile playing on her lips.", ""], ["    “Well then, why don’t we change locations for practice? I’ll take care of arranging the venue.”", ""], ["    “Huh...? Oh, are we moving indoors? But is there a place spacious enough, cool enough, and suitable for practicing equestrian combat... ah, are you renting out an indoor basketball court somewhere?”", ""], ["    “No.”", ""], ["    Sumire decisively dismissed Masachika’s speculation, flashing a fearless smile.", ""], ["    “I have a secret plan.”", ""], ["    ◇", ""], ["    “To be honest... rich people are really something else.”", ""], ["    “That’s so true...”", ""], ["    “No, you can’t lump all rich people together! It’s just that Senpai Kiryuin is exceptionally unique...”", ""], ["    Later, everyone accepted Sumire’s suggestion: “Let’s eat lunch early while she arranges the venue,” and headed to a restaurant ahead of schedule, completely unaware of what was coming next. After finishing their meal, they hopped into three taxis Sumire had summoned and arrived at a luxurious hotel... specifically, its grand annex and its swimming pool. Sumire explained her choice of venue thusly:", ""], ["    “If we’re at the pool, it’s nice and cool, we can rinse off sweat immediately, and the buoyancy helps lighten the load on the supporting riders. It’s practically killing three birds with one stone!”", ""], ["    At this point, Masachika was itching to retort about all sorts of things, but faced with Sumire’s smug expression, the Shiki sisters nodded approvingly as if saying, “Amazing!” while Irene and Nonoha exclaimed, “Ooh～～ the pool～～,” clearly eager to join in. So Masachika swallowed his words.", ""], ["    “Can you really rent out an entire hotel pool...? Or rather, can non-guests use it too?”", ""], ["    Spacious and equipped with state-of-the-art facilities like a fully functional water slide, and with the empty pool stretching out before them, unoccupied except for a handful of hotel staff, Masachika posed this question. Hikaru tilted his head and replied:", ""], ["    “Hmm, hmm～～... I’m not entirely sure myself, but some pools do open up as night pools, right? So it’s not impossible to rent the whole thing... though you’d definitely need to book in advance, wouldn’t you?”", ""], ["    “Are you saying ‘advance’ means ‘an hour ago’?”", ""], ["    “Tsuyoshi, that explanation is brilliant.”", ""], ["    “Really? Oh, and just to clarify, I think it’s generally impossible to rent out a super-large pool like this year-round, right? Plus, on our way here just now, there was an announcement saying the pool was under maintenance and unavailable...”", ""], ["    “Really?”", ""], ["    “Yeah. I mentioned this to Senpai Kiryuin...”", ""], ["    “Oh?”", ""], ["    At this point, Tsuyoshi calmly pressed the back of his right hand against his cheek, mimicking Sumire with hilariously bad acting:", ""], ["    ‘‘This is an inspection. As the future president of the Kiryuin Group, I’ve come to inspect this facility!’’ she said.", ""], ["    “Just casually claiming to be the future president... and anyway, if it’s an inspection, shouldn’t it make sense to inspect while guests are actually using the facilities...?”", ""], ["    At this point, Masachika realized arguing further with Tsuyoshi was pointless and stopped thinking about it. Besides, when you thought about it carefully, practicing equestrian combat while guests were splashing around would be dangerous and cause a huge disturbance. Even for the hotel, having the daughter of such a powerful boss suddenly show up for an inspection (?), was quite a hassle.", ""], ["    “...Well, if you start overthinking it, you’re just setting yourself up for defeat.”", ""], ["    “That’s true... especially since overthinking won’t help now anyway.”", ""], ["    “If Senpai Kiryuin says it’s okay, then it’s okay. Probably.”", ""], ["    “That’s right. Anyway, if it weren’t for opportunities like this, we’d never get to experience what it’s like to have an entire pool to ourselves, so we should just gratefully accept it.”", ""], ["    The three, having reached this philosophical conclusion, suddenly felt it might not be appropriate to jump into the water just yet, and decided instead to wait by the poolside for the girls. Of course, nobody had brought swimsuits with them, so they all bought them at the hotel’s on-site store.", ""], ["    “So Hikaru, what’s with those goggles?”", ""], ["    For some reason, Hikaru had already put on a pair of goggles with particularly dark lenses even before getting into the water, prompting Masachika to ask somewhat belatedly. Hikaru then hid his gaze behind the goggles, twisting his mouth in self-mockery.", ""], ["    “So I can avoid seeing the girls as much as possible.”", ""], ["    “...I feel really sorry for you.”", ""], ["    With so many girls in swimsuits around, it would normally be a delightful situation for an ordinary high school boy, but for Hikaru, who dreaded girls, it seemed nothing short of penance.", ""], ["    “No, this is my problem, not anyone else’s fault... I’m the difficult one here, so I’m the one who should apologize.”", ""], ["    “No, no, no, this really isn’t something you need to apologize for—”", ""], ["    Masachika had barely gotten halfway through his sentence when he heard the girls’ cheerful chatter behind him, and Sumire’s voice clearly reached his ears.", ""], ["    “Oh dear, did we keep you waiting?”", ""], ["    Turning around at the sound...", ""], ["    “Ugh, wow!”", ""], ["    Masachika couldn’t help but lean back slightly.", ""], ["    Because Sumire, standing at the very front of the girls, was wearing an incredibly sexy black swimsuit that looked like something a foreign socialite would wear. And she’d even hung a pair of designer sunglasses from the crossed straps at her chest. Right inside an indoor pool. Right inside an indoor pool!", ""], ["    In short, this swimsuit fit her perfectly, making any criticism seem utterly insensitive. Paired with her stunning figure, she didn’t look like a high schooler at all. But...", ""], ["    “Sumire-senpai, this swimsuit looks amazing on you... but are you really going to wear this for equestrian combat practice?”", ""], ["    “My name’s Sumire!... Yes, is there something wrong with that?”", ""], ["    “More than ‘wrong’...”", ""], ["    Frankly speaking, the concern was, “Wouldn’t this lead to something like ‘Heart-fluttering! A swimsuit-filled equestrian battle tournament! With accidental wardrobe malfunctions too!’ Is this swimsuit really okay?” But Masachika ultimately didn’t dare say it outright.", ""], ["    “...Anyway, since Ouret-senpai says it’s fine, then it must be fine.”", ""], ["    “My name’s Sumire! Wait, didn’t I just say that too?”", ""], ["    Masachika elegantly ignored Sumire’s immediate retort, but at that moment, Irene, also wearing a fiery bikini, kindly chimed in to clarify:", ""], ["    “Ou-chan, Kujō-kun’s worried you might have a wardrobe malfunction during equestrian combat practice.”", ""], ["    “No need to worry unnecessarily.”", ""], ["    “Oh, about that... don’t worry at all. Because I’d never make such a mistake. Even in a swimsuit, I’ll achieve victory for you all with elegance and grace!”", ""], ["    “Good to hear.”", ""], ["    Though it might have been an illusion, Masachika felt the icy stares from the girls, as if they were thinking, “What exactly are you imagining?” and glared back at Irene with a slightly resentful look. Irene immediately leaned forward slightly, striking a pose like a gravure idol and giving him a flirtatious wink.", ""], ["    “What’s wrong? Are you worried about me, Ero-Na-senpai?”", ""], ["    Her ample bosom, encased in a yellow bikini, was lifted and emphasized by her arms, showcasing her seniority. In stark contrast to the heavy, swaying spectacle, Masachika’s heart remained astonishingly calm.", ""], ["    “Yes, please be extra careful. If Irene-senpai panics because of a wardrobe malfunction, Elisa, riding on top, will be in serious danger.”", ""], ["    “Aren’t you worried about me?”", ""], ["    “Don’t worry. I’m not looking anyway, and even if I were, I wouldn’t be able to see it from this position.”", ""], ["    “But Kiyomiya-kun and Maruyama-kun will be able to see it...”", ""], ["    “…Do you still think so after seeing them like this?”", ""], ["    Hikaru and Takeshi had somehow moved to a slightly distant position. After Makoto gestured with his eyes, he asked this question. One of them was wearing dark swimming goggles, slightly lowering his head as he chatted with Nonoka and Sayaka. The other stood by the poolside, repeatedly dipping his toes into the water and deliberately exclaiming, “Uwaa~ So cold~!” Oh, right—this is a heated pool.", ""], ["    “…Hmm, it seems even more reassuring than I imagined.”", ""], ["    “Right?”", ""], ["    The boy who’s afraid of girls deliberately avoids looking directly at girls in swimsuits, while the innocent boy shyly averts his gaze from girls in swimsuits. Watching these two, Irene nodded as if regaining her composure. Makoto shrugged in response, then finally turned his gaze toward the two standing behind Irene. He looked at them…", ""], ["    (Ah, maybe it’s still a bit too soon after all.)", ""], ["    He quietly shifted his gaze upward and to the side. The shock caused by the swimsuit-clad beauties effortlessly pierced through the mental defenses Makoto had secretly erected, launching a direct attack.", ""], ["    (Oh no… This is just too much to bear.)", ""], ["    In terms of how revealing they are, their swimsuits aren’t much different from what you’d see on the beach during summer vacation. Yet, seeing them now feels completely different… It’s unclear whether it’s because these two girls have become even more stunning, or whether Makoto’s own perspective has changed.", ""], ["    But such an obvious shift in gaze couldn’t possibly go unnoticed by the two right in front of him.", ""], ["    “Kuse-kun, where exactly are you looking?”", ""], ["    “Oh? Could it be that you’re feeling shy?”", ""], ["    Just from their voices, Makoto knew Maria was wearing an expression of surprise, while Elisa wore an expression of mischief.", ""], ["    “Huh? Is your reaction really different from just now when you saw me?”", ""], ["    Irene, meanwhile, wore a stiff smile.", ""], ["    “…Here’s a piece of advice for you, Irene-senpai: If you deliberately show off to boys, they’ll actually take it very seriously.”", ""], ["    “Could you please stop pointing that out so calmly?”", ""], ["    “I should say, Irene-senpai, you know full well that showing off like this will only make me react this way, right? Because you believe that offense is the best defense.”", ""], ["    “Could you please stop pointing that out so calmly!”", ""], ["    Even though she was called out, Irene still insisted, “No way~! It’s just that this delicate, curvaceous body simply overflows with irresistible sex appeal—I can’t help myself~!” Thanks to her, Makoto managed to calm down slightly and let out a long sigh.", ""], ["    (I need to stay calm… I can’t lose my composure. I mustn’t reveal even a trace of lustful thoughts, but instead skillfully offer sincere compliments. That’s right, Kuse Makoto—you must become a gentleman! Especially at this very moment, you must awaken the former Shuho Makoto, the well-bred gentleman you once were!)", ""], ["    Makoto closed his eyes, letting his consciousness sink inward with each deep breath, and immediately saw young Shuho Makoto standing deep within his heart. He tried calling out to his former, pure and innocent self—", ""], ["    “Whoa, little Maria in a swimsuit… How lewd~!”", ""], ["    “…”", ""], ["    Where’s the gentlemanliness here? You’re just a precocious little brat!", ""], ["    (What’s with this “Whoa”? You’re still milky-skinned—stop blushing already! It’s disgusting.)", ""], ["    Shuho Makoto wasn’t nearly as pure and innocent as Makoto had imagined. As Makoto rolled his eyes at him, the little demon Hiki fluttered in from somewhere, addressing young Shuho Makoto.", ""], ["    “Little one, this is the first step toward an older sister and younger brother pairing… Treasure this feeling you have right now!”", ""], ["    “No way! Don’t implant strange knowledge into my subconscious!”", ""], ["    Makoto launched an uppercut, sending the little demon Hiki flying, and returned from his subconscious. He clicked his tongue at himself for his dashed expectations, then resignedly faced the two again, embracing his most authentic self.", ""], ["    “Whoa!”", ""], ["    As a result, his reaction was exactly the same as young Shuho Makoto deep within his heart. He probably even blushed.", ""], ["    Even though he quickly clamped his mouth shut and looked away, it was already too late. He could feel the Kujou sisters instantly displaying expressions of surprise, followed by the elder sister smiling shyly and the younger sister laughing happily.", ""], ["    (Illustration 021)", ""], ["    “Eh, eeeh~? Oh no, seeing you react like this makes me so shy…”", ""], ["    “Hehe, what a lovely reaction. Are we really that captivating in our swimsuits?”", ""], ["    Elisa’s smiling question was clearly an aggressive advance, and Makoto gritted his teeth inwardly… recalling the words he’d just said to Irene: “Offense is the best defense.” Then he turned back to face the two, speaking with a completely serious expression.", ""], ["    “Yes, honestly, I was taken aback. It’s too stimulating—I just couldn’t bring myself to look directly at you.”", ""], ["    “Eh… is that so?”", ""], ["    “Oh no~ Seriously, this is making me so shy~!”", ""], ["    Upon hearing Makoto say “too stimulating,” Elisa belatedly covered her chest and shyly looked away. Maria also pressed her hands against her cheeks, hearts seemingly bursting from her head as she blushed.", ""], ["    “What are you two doing?”", ""], ["    At that moment, Sayaka approached, looking utterly bewildered, and Makoto raised one eyebrow upon seeing her.", ""], ["    “Huh? You’re going to swim with those glasses on?”", ""], ["    “…I take them off when I get in the water. Besides, my vision isn’t so bad that I can’t play horseback fighting.”", ""], ["    “Is that so… Well, anyway, it’s a private session, so it won’t be that restrictive.”", ""], ["    As Makoto accepted this explanation, Nonoka tilted her upper body toward his face.", ""], ["    “Speaking of which, Ase~ Don’t you have any reaction at all to seeing us in our swimsuits~?”", ""], ["    “Eh? Well, I guess they suit you… I mean, your whole look is just so astonishing.”", ""], ["    Nonoka was adorned from head to toe with various accessories and ribbons, perhaps even more concerned with appearance than practicality than Sumire herself, causing Makoto to give a vague smile. Seeing this reaction, Nonoka straightened her tilted upper body and tilted her head in the opposite direction.", ""], ["    “Ase’s reaction is so boring~ By the way, let’s go tease Takeshi!”", ""], ["    “Stop it, don’t do that!”", ""], ["    Nonoka locked her gaze on Takeshi, who was somewhere by the poolside, doing who knows what with Hikaru. Makoto, knowing it was futile, still tried to intervene. And sure enough, Nonoka completely ignored his warning and ran off to find Takeshi. As Makoto shook his head in resignation, Irene behind him chimed in again with another remark.", ""], ["    “Kuse-kun likes big breasts, doesn’t he…?”", ""], ["    “Could you please stop spreading rumors so enthusiastically? It’s just that the closer someone is to you, the more likely they are to catch your eye and leave you flustered at moments like these.”", ""], ["    “Oh really~? Is that so? After all, you didn’t react at all to the headlights of me and Baiou-chan, did you? Let’s just chalk it up to that~?”", ""], ["    “You actually said ‘headlights’… Are you really eighteen?”", ""], ["    “Eighty-eight!”", ""], ["    “That’s not what I asked!”", ""], ["    Makoto deliberately avoided confirming what exactly was eighty-eight, pretending not to notice Elisa’s sidelong glance as he addressed the Shiki sisters.", ""], ["    “So, it’s about time… Shall we start practicing?”", ""], ["    “But wait!”", ""], ["    Sumire responded somewhat abruptly, startling Makoto.", ""], ["    (Huh? What? Is there something else we need to do?)", ""], ["    Makoto blinked repeatedly, pondering, as Sumire glared at him and boldly puffed out her chest to announce:", ""], ["    “We need to do some warm-up exercises!”", ""], ["    “Ah, okay.”", ""], ["    ◇", ""], ["    And so, after completing their warm-up exercises, everyone entered the pool and formed teams to create horseback formations… but they quickly realized something after just a brief attempt to move.", ""], ["    “Isn’t the burden on the riders’ arms pretty much the same either way?”", ""], ["    “Yeah, I knew that already.”", ""], ["    It was obvious without even thinking about it. After all, the pool was only deep enough to reach just below the chest, and the riders had their arms crossed above their shoulders, with the rider standing on top. Simply put, everything above the rider’s feet was above the water. Although buoyancy provided some assistance, it was only within the margin of error—perhaps enough to slightly reduce the force with which the rider pressed downward?", ""], ["    Nevertheless, the three riders whose chests were submerged in water found it extremely difficult to move due to the strong resistance of the water. Plus, they couldn’t use their hands to paddle, so if they wanted to move forward, they had to lean far forward. And once they picked up speed, they couldn’t brake suddenly, nor was turning easy.", ""], ["    “It feels like this actually increases the burden…”", ""], ["    “…Well, at least it’s safe for the rider even if they fall off—that’s got to be an advantage, right?”", ""], ["    Makoto himself thought this consolation was rather weak, yet he said it anyway, turning his gaze toward Sumire, the proposer standing nearby… only to blink in surprise when he noticed that the rider had somehow been switched from Sumire to Ayame.", ""], ["    Perhaps sensing this gaze, Sumire, who had been serving as the lead rider, announced proudly:", ""], ["    “Due to height restrictions, we’ve switched riders!”", ""], ["    “What are you even doing here?”", ""], ["    Makoto was starting to completely lose track of the purpose of this practice, muttering under his breath, too softly for Sumire to hear.", ""], ["    In short, when the shorter Ayame stood in the pool, leaning forward would cause waves to splash right onto her lips. If her breathing was disrupted every time, she wouldn’t be able to participate in the horseback fighting, and that made sense. Still, using a formation different from the official competition during practice—what exactly was the point of that…?", ""], ["    “Anyway, isn’t the main purpose of this practice for our group? Considering the official competition, it’s actually more important to battle against a variety of different riders!”", ""], ["    “That’s true~ Considering Hiki’s build, having Ayame as an opponent is actually great practice!”", ""], ["    “Now that you mention it… yeah, that makes sense.”", ""], ["    “Ah, well, that’s certainly true, isn’t it?”", ""], ["    Makoto slightly accepted Maria’s reasoning, nodding as he looked at Ayame… who was wearing a strangely joyful expression and repeatedly swinging her fists in the air, causing his heart to suddenly grow uneasy.", ""], ["    “…Is that really okay?”", ""], ["    Ayame, the smallest and most bloodthirsty among the Shiki sisters… Her fiercely murderous demeanor made Makoto wonder, “Is it really limited to just snatching headbands?” But just then, he heard Sayaka’s voice: “Sorry to keep you waiting.” Makoto turned around to look.", ""], ["    And he discovered that Takeshi seemed to be staring downward, while Hikaru wore swimming goggles with a completely expressionless face, finally understanding why it had taken them so long to form the horseback team.", ""], ["    (Ah, that’s right… I’m standing in the front, so my view is pretty much unobstructed. But since Yui and Kouru are standing in the back, does that mean Sayaka, who’s wearing a swimsuit, is sitting on their arms?)", ""], ["    For Yui and Kouru, each of them would feel uncomfortable for completely different reasons. Sayaka herself might also have hesitated slightly in the end, as she could be seen lifting her hips just a bit without fully sitting down.", ""], ["    (Um~~~…)", ""], ["    Is it really possible to practice properly like this? Just as this doubt resurfaced, Sumire announced, “Alright, let’s begin!” And so, Masachika and the others naturally started moving.", ""], ["    “First, towards Sayaka-chan.”", ""], ["    “Roger that! Ready… go!”", ""], ["    Synchronizing their breaths, they began advancing as if pushing through the heavy water. Meanwhile, Sayaka seemed to sense their intention and cautiously approached, keeping an eye on Ayame. However…", ""], ["    “Whoa! Whoa!”", ""], ["    “Oh! Oh oh?”", ""], ["    “Eh? Whoa!”", ""], ["    “What… what’s going on…?”", ""], ["    Even before reaching striking distance, Sayaka and her teammates suddenly collapsed. The three riders made a series of splashing sounds—more like flapping than splashing—as they sank one after another. Above them, Sayaka, wearing a puzzled expression of “Huh?”, slowly disappeared beneath the surface.", ""], ["    It seemed that because their riding postures were too forward-leaning, their centers of gravity couldn’t be maintained, causing them to topple forward. And since their feet had left the pool bottom, Sayaka, riding atop them, was dragged underwater as well… Nevertheless, everyone immediately broke the riding formation and popped their heads above the water.", ""], ["    “Hey~! Are you okay~?”", ""], ["    “Are you okay~?”", ""], ["    Masachika called out loudly just to be sure, but given how slowly they’d collapsed, it didn’t seem like there was any real trouble, and no one was coughing noticeably. Relieved, Masachika turned his gaze toward the Shiki sisters—", ""], ["    “Uwah?”", ""], ["    Ignoring both the resistance of the water and the mishap of their junior classmates, Sumire and the others charged straight at them from the side. Masachika was utterly shocked by this sudden attack.", ""], ["    “Um, turn left!”", ""], ["    “R… Roger!”", ""], ["    Upon receiving Elisa’s instruction, Masachika slammed his left foot down, trying desperately to brake and turn… or rather, trying to do exactly what he’d practiced doing on land while wearing sneakers. He hadn’t realized that he was now barefoot, with his soles sliding effortlessly across the pool floor, far smoother than any park surface. As a result…", ""], ["    “Wahpu!”", ""], ["    Masachika tumbled headlong. His bare feet slipped completely on the smooth pool bottom, and with his hands already occupied, he couldn’t regain his balance. It was as if his body had been flung downward, plunging into the water with a “plop” starting from his right ear.", ""], ["    “Whoa!”", ""], ["    “Eh, wait—plop!”", ""], ["    Immediately afterward, Maria and Ireina, whose hands were resting on Masachika’s shoulders, also lost their balance. With their postures already heavily tilted forward, they suddenly found themselves without support, and with Masachika’s hand pulling theirs downward, they too slipped and plunged into the water, falling forward like dominoes. And so, Elisa couldn’t hold on much longer either.", ""], ["    “Eh, yaaah!”", ""], ["    The seat suddenly tilted forward, leaving nothing to step on, and Elisa was spectacularly tossed upward, landing right on top of Masachika. Though she splashed water everywhere, fortunately her limbs remained free, allowing her to immediately swim breaststroke and raise her head above the surface. Almost simultaneously, Maria and Ireina, who had just released Masachika’s hand, also popped their heads out of the water with a “Puhah!” But now, it was Masachika’s turn to struggle… because the very surface he needed to rise to was unexpectedly crowded with girls.", ""], ["    The fall had somehow caused their clasped fingers to become tangled, and Masachika forcibly shook off Maria and Ireina’s hands, finally freeing his own. His first priority now was to surface. Yet his head was immediately struck by something, obstructing his ascent.", ""], ["    “Goo? Bo!”", ""], ["    Even as he exhaled in surprise, Masachika quickly realized that Elisa was above him, and tried to swim downward temporarily… but his hand collided with something else, his arm felt as if kicked by someone’s foot, and his left foot was also stepped on by someone else, leaving Masachika completely immobilized underwater.", ""], ["    “Ugh! Uwah?”", ""], ["    At this point, Masachika finally began to panic—more accurately, he was beginning to drown.", ""], ["    His body was buoyed upward by the water’s buoyancy, but Elisa was still pressing down from above, pinning the back of his head against her body. Even if he tried to move to the side, his limbs wouldn’t obey.", ""], ["    “~~~~~!”", ""], ["    As oxygen deprivation set in, Masachika desperately tried to escape the water… when suddenly, Elisa’s body, which had been pressing down on the back of his head, slowly shifted forward, creating space above his head.", ""], ["    “Ugh, Puhah!”", ""], ["    Masachika immediately raised his head above the water and took a deep breath—", ""], ["    “Cough! Cough-cough! Goo! Ugh-cough! Gag!”", ""], ["    …but instead of inhaling, he hunched over and coughed violently. His forehead and nose tip bumped into something, and Masachika, with eyes blurred by pool water and tears, peered ahead. And right there, literally right in front of his eyes, was Elisa’s round buttocks—and the crotch area of her swimsuit. Masachika froze upon realizing this. Even the cough, which should have been a natural reflex, stopped dead in its tracks.", ""], ["    “——”", ""], ["    For a moment, Masachika’s mind went completely blank, but gravity, undeterred, pulled the unsteady Masachika back into the water. At last, Masachika came to his senses and swam backward, trying once more to raise his head above the surface—", ""], ["    “Goo-uh? Eek!”", ""], ["    But Elisa delivered a powerful kick, far stronger than any ordinary kicking motion. Then his shoulders, head, calves, and feet were all brutally kicked, and Masachika struggled and struggled until he finally managed to escape backward, standing upright in the pool and coughing again.", ""], ["    “Cough-cough! Gag, cough-cough!”", ""], ["    After the discomfort in his chest had subsided somewhat, Masachika raised his blurry eyes and looked ahead—meeting Elisa’s tearful glare.", ""], ["    With his oxygen levels restored and his panic subsiding, Masachika’s brain finally clearly understood the situation. He realized that just moments ago… he had surfaced between Elisa’s legs, right between her thighs, and had coughed violently right then and there. And apparently, this had inadvertently led to contact that went far beyond acceptable boundaries. Elisa, clutching the lower part of her swimsuit in the water, confirmed that this understanding was indeed correct.", ""], ["    At that moment, the little demon Hikari appeared in his mind with a “Bo” sound, saying admiringly:", ""], ["    “Hey, hey, hey! To actually bury your face between someone’s legs while coughing—that’s genius! Or maybe you’re the protagonist of an erotic manga?”", ""], ["    “No need to put it so bluntly! Besides, I didn’t go that far! Just my forehead brushed against her butt… or so I think.”", ""], ["    “You don’t even have confidence in that?”", ""], ["    Even hearing this, Masachika couldn’t clearly recall what had happened during his near-drowning experience.", ""], ["    But even if it was only contact with her buttocks, it was still serious enough to warrant a full apology. After all, the very fact that Elisa had fallen was Masachika’s fault.", ""], ["    “Um, I’m sorry! I caused you to fall just now…!”", ""], ["    Aware of the gazes around him, Masachika refrained from further explanation and lowered his head in apology. Since they were in the water, he couldn’t kneel, but he bowed so low that even his nose touched the surface. But what reached Masachika’s ears was…", ""], ["    [“I will never forgive you…”]", ""], ["    Russian, trembling with anger and humiliation.", ""], ["    [“How dare you… put your face… where it doesn’t belong… I’ll make you pay for this for the rest of your life…”]", ""], ["    “No, no, don’t be angry, Elly. After all, Kuse-kun didn’t do it on purpose, did he?”", ""], ["    Hearing Maria speak as if mediating, Elisa raised her head slightly and glared fiercely at Maria, asking excitedly:", ""], ["    [“Didn’t do it on purpose? Does that mean any accidental touch is forgivable, no matter where it is? The most important thing about a girl—”]", ""], ["    [“Elly! Even if it’s in Russian, I think it’s best not to say things like that!”]", ""], ["    Elly thought no one around her could understand anyway, so she continued speaking fluently in Russian. Maria, however, knew that at least one person nearby could understand, so she unusually emphasized her words to stop her. Seeing her sister’s unusually stern attitude, Elly involuntarily swallowed her words. At the same time, her obviously abnormal demeanor made Masachika feel the piercing stares of his two male friends—“Masachika’s done it again”—and he was utterly humiliated.", ""], ["    “Um, I’ll really make it up to you… Please forgive me…”", ""], ["    Masachika said this, shrinking his shoulders and looking at Ireina as if seeking help… and only now did he finally notice something strange about Ireina.", ""], ["    Ireina was fiddling with the upper part of her swimsuit with her fingers, and for some reason refused to meet Masachika’s gaze. This suspicious behavior made Masachika frown slightly, and suddenly a possibility occurred to him.", ""], ["    (Illustration 022)", ""], ["    (No way…)", ""], ["    Could it be that during his desperate struggles in the water just now, he had also made some inappropriate contact with Ireina…?", ""], ["    “Um, Ireina-senpai… Did I perhaps touch somewhere I shouldn’t have?”", ""], ["    According to Masachika’s recollection, he didn’t remember touching anything particularly odd…", ""], ["    “Eh, ah~~… No, nothing like that on my end…”", ""], ["    Even though she denied it verbally, it was clear that something had happened to Ireina.", ""], ["    “…Ireina-senpai, wait, I’ll treat you to something later too.”", ""], ["    Asking further about what exactly had happened wouldn’t lead anywhere good. Having learned this lesson, Masachika said only this and turned his gaze toward the Shiki sisters. He looked at Sumire, Kikyo, and Hiiragi, who wore subtle expressions from their victory without a fight, and at Ayame, who stood above them, eagerly asking, “Huh? Where’s the battle? Ah, where’s the battle?”", ""], ["    “It’s definitely too dangerous, so let’s not practice horseback combat.”", ""], ["    ◇", ""], ["    “Incomplete combustion! I want to have a truly passionate battle too!”", ""], ["    “Now, now~ Ayame, let’s cool your head down~”", ""], ["    There, by the poolside, Ayame, fists clenched in frustration, was suddenly hurled into the water by Kikyō’s powerful German suplex. Masachika watched this rather shocking scene from the corner of his vision, then led Irena and the Kujō sisters to a small shop tucked away at the back of the waterslide area, where they sold drinks and light snacks.", ""], ["    “So, feel free to order whatever you’d like…”", ""], ["    “Really? Then—I’ll have a hot dog!”", ""], ["    “I’ll go for some soft-serve ice cream—vanilla flavor.”", ""], ["    “…I’ll have soft-serve too, but chocolate.”", ""], ["    “Oh—then make that two vanilla soft-serves, please.”", ""], ["    “Got it!”", ""], ["    After the four placed their orders, the shopkeeper—a single auntie tending to the place—quickly got to work preparing their food.", ""], ["    “Here you go—the total comes to 2,300 yen.”", ""], ["    “Um, I’d like to pay with electronic payment.”", ""], ["    Since his wallet was safely locked away in a locker, Masachika used his phone to settle the bill, then carried their treats over to a nearby table for four. Irena, seemingly having regained her composure, immediately popped a hot dog into her mouth.", ""], ["    “Well then, thanks to junior Kuze for the treat…I’m digging in now! Ouch! Hot! So hot!”", ""], ["    “You don’t have to eat so fast…”", ""], ["    “Achoo! No, it’s not that—it’s just that the juicy meatball splashed right onto my chest…”", ""], ["    “You don’t have to phrase it so deliberately misleadingly.”", ""], ["    As Irena wiped her chest with her palm, she uttered words that were needlessly suggestive. Maria tilted her head, as if barely understanding what Irena had said, while Elisa, though she didn’t grasp the meaning, somehow sensed it was rather risqué and shot Irena a cold, piercing glare.", ""], ["    “No, seriously though—I probably should’ve followed your example and bought a hoodie too…”", ""], ["    Looking at the Kujō sisters, who had carefully shielded their upper bodies with hoodies, Irena wore an expression of “I totally overlooked that.” Maria responded with an awkward little smile.", ""], ["    “It’s just that even in a warm-water pool, your body can still get chilled once you step out…”", ""], ["    “Oh…well, if that’s the case, isn’t eating soft-serve ice cream kind of counterproductive?”", ""], ["    “Ahaha, maybe so…”", ""], ["    Maria replied with a chuckle, then licked her soft-serve and exclaimed, “It’s so delicious!” with a blissful smile. Meanwhile, Elisa, for some reason, wore a deeply troubled expression, prompting Masachika to cautiously speak up.", ""], ["    “Elisa? What’s wrong? Isn’t it how you imagined it would taste?”", ""], ["    “…It’s nothing.”", ""], ["    Elisa responded coolly, then glanced away and murmured softly:", ""], ["    “Six hundred yen…my very first…”", ""], ["    “I’m sorry. I’ll do absolutely anything you ask—please forgive me.”", ""], ["    Even as Masachika pleaded pitifully, Elisa coldly turned her head and ignored him.", ""], ["    (Should I kowtow? Is kneeling and kowtowing really the only option left?)", ""], ["    Masachika thought to himself, and with that, he popped the last bite of his soft-serve cone into his mouth, preparing to drop to his knees and kowtow. At almost the very same moment, Maria, who had finished her soft-serve just moments before, glanced back and forth between Elisa and Masachika, then slowly rose to her feet.", ""], ["    “Thanks for the treat! Ah, I want to ride the waterslide! Junior Kuze, will you join me?”", ""], ["    “Huh?”", ""], ["    Masachika, who was just about to kneel down, and Elisa, who had turned her head away, both spoke up simultaneously. The waterslide Maria pointed straight toward was a classic type: a circular tube winding its way through twists and turns. Next to the steps were rows of ordinary swimming rings and double-person rings. Presumably, you’d choose your favorite ring, climb the steps, sit down, and then slide all the way down.", ""], ["    But for a teenage boy, sharing a ring with a girl presented challenges on multiple levels. It wasn’t just embarrassing; if Tsuyoshi or Hikaru happened to see them, who knew what kind of reaction they’d have?", ""], ["    “No, if you want to ride, why don’t you just go by yourself?”", ""], ["    “Aw, come on—don’t be so cold! Isn’t it way more fun to scream and slide together?”", ""], ["    “Ah, I see… But if that’s the case, why not go with Elisa instead?”", ""], ["    “But Elisa and Senpai Irena are still eating!”", ""], ["    Hearing this, Elisa, who had been eating her soft-serve with a solemn expression, snapped out of her reverie and tried to finish off her remaining cone. But before she could, Maria had already unzipped and slipped off her hoodie.", ""], ["    (Ugh…)", ""], ["    Though she was simply back to her swimsuit, the sight of Maria’s pale, smooth skin gradually revealed through the zipper made Masachika feel as if he’d glimpsed something he shouldn’t have, and he quickly turned his head away. At that very moment, Maria seized the opportunity and swiftly grabbed his hand.", ""], ["    “All right—let’s go! Okay? GOGO! Oh, Elisa, could you hold onto my hoodie for me?”", ""], ["    “Oh, ah—then we’re off!”", ""], ["    Before Masachika could even protest, let alone kneel down and kowtow, Maria dragged him along by the hand. As they climbed the steps holding their rings, Masachika asked Maria, who was walking ahead.", ""], ["    “Are you doing this to help me out?”", ""], ["    \"Hmm? What are you talking about?\"", ""], ["    Maria answered without looking back, her voice calm and mature, which only confirmed Masachika’s suspicions. If things had continued as they were, Masachika and Elisa’s moods would have grown increasingly gloomy, and Maria, trying to ease their tension, had deliberately invited Masachika along to break that oppressive atmosphere.", ""], ["    “…Ms. Masha, thank you.”", ""], ["    \"Hmm? You're welcome!\"", ""], ["    As they chatted, they reached the top of the stairs, where the facility’s attendant—a friendly older sister—led them to the waterslide entrance.", ""], ["    \"Junior Kuze, do you want to sit in front or back?\"", ""], ["    \"I think sitting in front will be more thrilling—Ms. Masha, please take the front seat.\"", ""], ["    \"Huh? Is that okay?\"", ""], ["    \"Absolutely.\"", ""], ["    Masachika readily offered the front seat to Maria, though of course, that was just an excuse. After all, this double ring wasn’t formed by connecting two ordinary rings in a figure-eight shape; rather, it was a single elongated ring resembling a rubber boat. And since there were no handles or grips, the two riders naturally ended up pressed closely together, with the person in front reclining slightly over the one behind.", ""], ["    Reclining in front of Maria? Or being reclined over by Maria? Considering Masachika’s mental well-being, there was no need to even think twice about which option to choose.", ""], ["    So Maria took the front seat, and Masachika sat behind her.", ""], ["    (Um, hmm? Does that mean Ms. Masha’s armpit will be pressing against my thigh…? That’s kind of awkward in its own way…)", ""], ["    His legs, like any other man’s, were covered in leg hair, and the sensation of Maria’s pale, silky skin brushing against them filled Masachika not only with shyness but also with a strange sense of guilt. Yet…", ""], ["    “Okay, sorry to bother you…”", ""], ["    With this inexplicable announcement, Maria’s entire body shifted and leaned over, instantly banishing those feelings to the farthest reaches of his mind.", ""], ["    (Um, oh?)", ""], ["    Through Maria’s shoulder, Masachika gazed directly down upon towering peaks and deep valleys. This breathtaking view, irresistibly drawing his gaze, left him utterly speechless.", ""], ["    (So intense… Yuki once said, ‘Truly large breasts obscure your feet, making it dangerous when going downstairs,’ but this is on a whole different level! I always thought she was just pulling my leg…)", ""], ["    Recalling how he’d dismissed his sister’s erotic tidbit with a laugh—‘No way, stop lying!’—Masachika was stunned to realize, ‘So she wasn’t kidding after all…’ and at the same time, he became acutely aware of his own precarious situation.", ""], ["    (Ah, this won’t do.)", ""], ["    The reason it wouldn’t do was simple: any healthy high school boy fortunate enough to witness such a spectacle would inevitably find his blood rushing not just to his head, but also to another part of his body—one that was now pressed tightly against Maria’s back. Yes, for a man, this was a social death sentence.", ""], ["    (Stop looking! Stop looking! Stop looking!)", ""], ["    Despite Masachika’s rational cries, roused by his heightened sense of crisis, his gaze remained fixed, unable to tear itself away. He couldn’t even hear what the attendant behind them was saying. Completely captivated by Maria’s magnificent curves, he finally…", ""], ["    “Alright—have a safe ride!”", ""], ["    The attendant cheerfully called out as she gently pushed the ring forward. Instantly, the ring carrying Masachika and Maria shot down the waterslide.", ""], ["    (Ughhh!)", ""], ["    Completely caught off guard, Masachika braced himself against the unimaginable speed and centrifugal force, leaning his body to maintain balance and avoid being flung off the ring. Water splashed onto his face, and even squinting tightly against the spray, he desperately kept his eyes fixed on the path ahead, striving to keep his center of gravity steady.", ""], ["    (Yaaah!)", ""], ["    Maria raised both hands and cheered joyfully, showing no sign whatsoever of trying to stabilize herself, leaving Masachika to struggle all the more. Sliding all the way to the end of the white waterslide, bright sunlight flooded his vision… and soon, the two of them plunged into the pool.", ""], ["    At the same moment, the ring encountered the powerful resistance of the water and suddenly slowed down, causing both of them to be pulled forward by inertia. Losing its balance, the ring flipped over as if detaching from behind, and the two of them sank into the pool together.", ""], ["    (Pwah!)", ""], ["    (Wah!)", ""], ["    Then, simultaneously, they broke the surface, wiping the water from their faces.", ""], ["    “Aha, ahahaha! This is so much fun! ♪”", ""], ["    Maria’s cheerful voice and radiant smile prompted Masachika, blinking repeatedly, to offer a quiet smile in return. If she was having this much fun, then his earlier efforts hadn’t been in vain. Thinking this, Masachika shrugged lightly… only to have his hand grabbed again.", ""], ["    “Ah, let’s do it again! Just one more time!”", ""], ["    \"Huh?\"", ""], ["    \"It’s fine, right? There doesn’t seem to be anyone else wanting to ride anyway!\"", ""], ["    Maria said this as she grabbed the ring and repeatedly tugged at Masachika’s hand. That smile… suddenly overlapped with the smile of the little girl who used to pull Masachika’s hand in the park years ago.", ""], ["    “!”", ""], ["    A cherished memory from long ago. Yet, unlike before, there was no lingering feeling of wistfulness or sadness. Surely because the girl standing before him now was smiling brightly.", ""], ["    “Alright, little Masha.”", ""], ["    Masachika found himself saying it naturally. Hearing this, Maria’s eyes widened…", ""], ["    \"Hmm! Let's go!\"", ""], ["    She wore a sweet smile and once again headed toward the waterslide entrance. Maria's joy was utterly pure and innocent, and Masaki thought to himself, \"Well, since we're already here, I might as well join in and have some fun with her...\"", ""], ["    \"Alright, this time you get to sit in front!\"", ""], ["    \"Huh?\"", ""], ["    \"Alright~~ Have a safe ride~~\"", ""], ["    \"Oh...\"", ""], ["    She was pulled backward with force, and the famous peak she'd been gazing at from above just moments ago was now right beneath her back—", ""], ["    \"...Whoa.\"", ""], ["    Sitting in the back was already pretty risky, but sitting in the front? Even more so. That's it—game over.", ""], ["    ◇", ""], ["    \"...Masaki? Why are you washed up on the shore like this?\"", ""], ["    Only his upper body lay sprawled by the poolside, his lower half submerged in water, when Masaki heard Tsuyoshi's puzzled voice above him.", ""], ["    Masaki slowly raised his gaze and replied in a weary tone,", ""], ["    \"I'm completely exhausted from that kid's energy.\"", ""], ["    \"What do you mean?\"", ""], ["    Tsuyoshi tilted his head, clearly confused, but Masaki didn't even feel like explaining further.", ""], ["    After being forced to ride the waterslide three more times, Masaki, pushed to his absolute limit in every way, finally surrendered with a groan. Maria said with a hint of disappointment, \"Well then, I'll go invite Ellie to play instead...\" and watched her walk away... only to end up lying here, lifeless. As for why only his lower half remained in the water, it was because he'd run out of strength halfway up the shore. Absolutely not to cool down his lower body. Definitely not.", ""], ["    \"...What about Hikaru?\"", ""], ["    \"Huh? Ahhh... He's swimming on the other side... I just couldn't handle that vibe anymore, so I escaped over here.\"", ""], ["    Tsuyoshi finished speaking and gestured with his eyes. Looking in the direction he indicated, Nene was sitting atop a huge shell-shaped float, snapping selfies, while Sayaka was clearly being coerced into posing alongside her.", ""], ["    \"...It's like a full-blown party scene.\"", ""], ["    \"Right? I just couldn't bring myself to join in there...\"", ""], ["    Sitting atop that giant shell, Nene probably felt just like Venus herself. The atmosphere there seemed entirely different, and Masaki narrowed his eyes, averting his gaze from that scene. But as soon as he looked away, he caught sight of yet another scene with an entirely different vibe, causing him to squint even more tightly.", ""], ["    \"Hyaa!\"", ""], ["    Sumire stepped off the poolside and immediately began vigorously stomping in place, sinking deeper into the water. The trio of girls on the poolside cheered her on.", ""], ["    \"...I have no idea what they're doing.\"", ""], ["    \"Hmm? Ahh... I bet they're trying to... on the water's surface...\"", ""], ["    \"No need to spell it out. I've got a vague idea already.\"", ""], ["    \"Haha... By the way, the lifeguard seems really worried about us over here, so you should probably get out of the water.\"", ""], ["    \"Huh? Ahh...\"", ""], ["    This pose certainly could lead to misunderstandings. Realizing this, Masaki quickly scrambled onto the shore and gave a polite bow to the lifeguard standing in the distance. Then, feeling somewhat awkward, he scanned the area, looking for Irena and the Kujō sisters. Not far away, Elisa was sitting on a waterslide ring, while Irena and Maria were flipping the ring upside down, as if pushing it upward from below. This scene came into Masaki's view.", ""], ["    It seemed they were taking turns sitting on the ring, challenging each other to see how long they could stay balanced without being flipped over by the other two. Watching Elisa gleefully push Irena into the water, Masaki narrowed his eyes.", ""], ["    \"Hey, hey, hey, it's pretty rare to see Princess Ellie having this much fun, isn't it?\"", ""], ["    \"Ahh, you're right...\"", ""], ["    Tsuyoshi, watching the same scene, nodded with deep understanding.", ""], ["    (Who would've thought the day would come when Ellie would have such a great time playing with her female friends...)", ""], ["    Masaki unexpectedly felt like a guardian, deciding that joining them would be terribly tactless. Elisa was having such a wonderful time with her friends; there was no need for him, feeling somewhat awkward, to deliberately join in and ruin the mood.", ""], ["    (Anyway, I can apologize to Ellie later...)", ""], ["    But then, who was he supposed to meet up with...? Thinking this, Masaki suddenly turned to Tsuyoshi.", ""], ["    \"Say, did you take a picture with Sayaka?\"", ""], ["    \"Huh? No, no way! I just said earlier, I couldn't possibly join in there... I mean, only a beautiful girl like her deserves to sit on that shell, right?\"", ""], ["    \"That's true.\"", ""], ["    Honestly, he had to agree on this point. But since he'd promised to support Tsuyoshi on the path of love, now was the time to give his friend a little push.", ""], ["    \"No, no, no! Even so, how can you not be brave enough to step forward at a moment like this? If you just say 'Let's take one together too~' right now, you can legally get a swimsuit photo of Sayaka!\"", ""], ["    Masaki's words made Tsuyoshi's shoulders shake. But Tsuyoshi still hesitated, his usual lecherous gaze at the pin-up photos in manga magazines completely gone.", ""], ["    \"Umm... Well... But...\"", ""], ["    \"Don't worry, I'll go with you. At least at times like these, we should let loose and act a little silly. So let's go!\"", ""], ["    \"Wait, wait, whoa?\"", ""], ["    Masaki wrapped his arm around the hesitant Tsuyoshi, practically dragging him into the pool, and repeatedly pulled him closer to Nene and Sayaka, addressing the two girls on the float.", ""], ["    \"Hey~ It's a rare opportunity, let's take a picture together~ To make a memory.\"", ""], ["    \"Hmm~? Oh~ Sure~ Is Sayaka okay with it too~?\"", ""], ["    \"Huh? Well, I guess so...\"", ""], ["    Hearing Nene ask this, Sayaka, though a bit hesitant, still shifted her gaze and nodded. Then the two of them moved to the center of the float, signaling with their eyes for the boys to come to either side. Masaki immediately sat next to Nene, and Tsuyoshi, somewhat cautiously, sat beside Sayaka.", ""], ["    \"Whoa, it's really getting crowded~\"", ""], ["    \"Yeah... I think I'm about to fall off!\"", ""], ["    On the plastic float, which kept swaying and slipping, Masaki spread out his arms to keep his balance. Just then...", ""], ["    \"Don't panic so much, come a little closer~\"", ""], ["    Nene grabbed Masaki's left arm and pulled him over. Instantly, his left arm, pressed against Nene's skin, broke out in goosebumps.", ""], ["    (Ugh, oh!)", ""], ["    A chill ran down his spine, and his cheeks nearly froze; Masaki desperately tried to endure it. At that moment, Nene handed her phone to Masaki and used her left hand to pull Sayaka's hand over as well.", ""], ["    \"Alright, Sayaka, come a little closer too~ We don't have a selfie stick, so Asei will press the shutter for us~\"", ""], ["    \"Oh... Alright, then let's take the picture~ Come on, smile!\"", ""], ["    Masaki held the phone high at an angle, capturing all four of them in the frame, and pressed the shutter. Since he wasn't used to taking selfies, the photo wasn't great, but at least all four faces were definitely in the shot.", ""], ["    (Wait, oh no, the most important parts—the faces of Tsuyoshi and Sayaka—are too small!)", ""], ["    Masaki remembered his original purpose and handed the phone to Tsuyoshi.", ""], ["    \"Here, take one from your side too.\"", ""], ["    \"Huh? Oh, alright, then, excuse me...\"", ""], ["    Tsuyoshi wiped his hands on his swim trunks before taking the phone. However, whether it was nervousness or wet hands, the phone in his left hand kept trembling, unable to focus...", ""], ["    \"Ah!\"", ""], ["    Finally, it slipped from his grasp, spinning and sliding through his fingers.", ""], ["    \"Whoa, wait!\"", ""], ["    Nene's phone tumbled headfirst toward the water, and Tsuyoshi hastily reached out with his right hand to catch it... only to fall into the pool himself in the process. The recoil from the splash sent the shell-shaped float flying backward, violently jolting the three people on top.", ""], ["    \"Whoa whoa whoa?\"", ""], ["    \"Whoa?\"", ""], ["    \"Whoa, dangerous...\"", ""], ["    Masaki, kneeling at the edge of the float, quickly lowered his posture and braced himself to avoid slipping off—", ""], ["    \"Whoa~\"", ""], ["    \"Wait, you—\"", ""], ["    Nene leaned toward Masaki, and on the slippery plastic float, neither of them could find a firm footing, so the two of them fell into the water, tangled together. But Masaki immediately stood up, while Nene... rather, even more tightly clung to his left arm than before, clearly pressing her body against him, prompting Masaki to roll his eyes in exasperation.", ""], ["    \"Hey, are you doing this on purpose?\"", ""], ["    \"What do you mean~?\"", ""], ["    \"You dare ask what I mean? Sayaka stayed perfectly dry, yet you managed to drag me under—do you really think you can hide it from me?\"", ""], ["    Sayaka, despite having her arm entangled with Nene just like Masaki, somehow hadn't fallen into the water, prompting Masaki to glare at Nene. Then Nene suddenly grinned mischievously, raising her left palm upright in front of her.", ""], ["    \"Oh come on~ It was just a little joke~ Don't get so upset~\"", ""], ["    \"Whoa, my goosebumps...\"", ""], ["    Goosebumps erupted again, and this time not just on his left arm, but across his entire upper body, causing Masaki to shiver uncontrollably. Just then, a series of splashing sounds suddenly arose, and Masaki and Nene looked in that direction to see Tsuyoshi's right hand, clutching the phone, poking out of the water like a submarine periscope, flailing about underwater.", ""], ["    \"...What's that guy doing?\"", ""], ["    Could it be a cramp? As Masaki took a step closer, Tsuyoshi suddenly stood up.", ""], ["    \"Puha! Whoa, wait a minute...\"", ""], ["    Then, gasping for breath, he anxiously peered downward, groping around for something.", ""], ["    \"?\"", ""], ["    Masaki frowned in confusion, but at that very moment, Sayaka, sitting on the float, let out a soft scream.", ""], ["    \"Eek!\"", ""], ["    At that instant, Tsuyoshi's face contorted in horror, and he made a motion as if pulling something upward. Masaki noticed his left hand gripping the back of Tsuyoshi's swim trunks underwater, and finally understood what was happening.", ""], ["    \"...Could it be that his swim trunks shifted when he fell in?\"", ""], ["    \"...Just a little.\"", ""], ["    Tsuyoshi said this awkwardly, stealing a glance at Sayaka. Following his gaze, Sayaka covered her eyes and turned her head away on the float. Apparently, from her angle, she had inadvertently caught a glimpse of half of Tsuyoshi's rear end just now.", ""], ["    \"Whose lucky break is this starring you, you pervert?\"", ""], ["    \"I didn't do this on purpose either! But I can't properly adjust it with just one hand...!\"", ""], ["    It seemed Tsuyoshi realized his swim trunks had shifted as soon as he fell into the water and tried hard to readjust them underwater, but because his right hand was busy protecting Nene's phone, he just couldn't manage it smoothly.", ""], ["    For a teenage boy, having half of his backside exposed in front of the girl he likes is utterly mortifying. Yi’s eyes welled up with tears. Even Zhengjin didn’t know how to help salvage this awkward situation.", ""], ["    “No, well… even so, it’s pretty amazing that Naiya’s phone didn’t get wet, huh.”", ""], ["    Zhengjin said this, and Yi responded with a weak smile. At that moment, Naiya also nodded and chimed in:", ""], ["    “But you know～～my phone’s completely waterproof, so it’s totally fine even if it falls in!”", ""], ["    A single tear rolled down Yi’s cheek.", ""], ["    ◇", ""], ["    “Whew…”", ""], ["    Afterward, Zhengjin met up with the dejected Yi and Guangru, thinking to himself, “Swimming pools are really meant for groups of boys to just let loose and have fun!” He played with unprecedented enthusiasm, then collapsed onto a lounge chair to rest.", ""], ["    “No matter what, we had such a great time… I really must thank Senpai Bai Aoleite properly.”", ""], ["    He glanced at the clock—it was a little after 4:30 PM. Originally, they’d planned to disband after noon, and both physically and temporally, it was about time to wrap things up.", ""], ["    (Now all that’s left is…)", ""], ["    Just as he was thinking about his suddenly awkward partner, a voice interrupted him from the side:", ""], ["    “May I sit here?”", ""], ["    Zhengjin jumped in surprise and turned sharply to see Elisa, her expression still slightly awkward, looking down at him.", ""], ["    “Oh, uh, sure, go ahead.”", ""], ["    The unexpected appearance of Elisa in her swimsuit threw Zhengjin off balance, and he sat up straight, nodding in response. Elisa quietly took a seat on the lounge chair beside him. Then came silence.", ""], ["    “You seem to be having a really good time… don’t you?”", ""], ["    Every time Zhengjin saw Elisa, she always looked like she was having a blast playing with the other girls. Recalling this, he said this to her, and Elisa immediately pouted and turned her head away.", ""], ["    “You too.”", ""], ["    “Oh, uh… I guess so.”", ""], ["    “You were having such a great time with Masha and Naiya just now, weren’t you?”", ""], ["    “Ugh, no, uhh….”", ""], ["    To be honest, it wasn’t exactly fun—it was more like exhausting. But it wasn’t exactly appropriate to say that out loud, so Zhengjin just mumbled vaguely. At that moment, Elisa glanced sidelong at him and gave a soft laugh.", ""], ["    “I’m just kidding. You and Yi and Guangru were having a blast just now too, weren’t you?”", ""], ["    “Umm, ah… I guess so. So you’ve been watching me all along…?”", ""], ["    Thinking that his unusually boisterous, completely absorbed state had been under Elisa’s watchful eye, Zhengjin said this with a touch of embarrassment. It wasn’t meant to imply anything else, but upon hearing this, Elisa’s eyes widened slightly, and she furrowed her brow.", ""], ["    “No way! You guys were making so much noise, anyone would’ve noticed…!”", ""], ["    Elisa muttered something indistinctly, her voice growing quieter and quieter, as she averted her gaze and began fiddling with her hair. This unexpected reaction made Zhengjin blink, and suddenly he realized something.", ""], ["    (Now that I think about it, never mind Masha, I haven’t spent much time with Naiya either… Could it be that she, like me, secretly glances at me from time to time?)", ""], ["    He couldn’t recall their eyes ever truly meeting, but perhaps that was exactly what had been happening. Each one subtly noticing the other, stealing glances now and then… Thinking about it this way made Zhengjin chuckle softly.", ""], ["    “What are you laughing at…?”", ""], ["    “Oh, sorry. I was just thinking how awkward it is that we’re both so aware of each other, and it just struck me as kind of… funny.”", ""], ["    Hearing Zhengjin say this, Elisa instantly wore an expression as if she’d been struck by an icy arrow, drawing her legs up onto the lounge chair and fidgeting with her fingers. Then, wearing a slightly disgruntled look, she averted her gaze and said:", ""], ["    “Anyway… I feel like I might’ve ruined the mood a bit.”", ""], ["    “Oh no, it’s my fault entirely. You haven’t done anything wrong, Elisa…”", ""], ["    “This part, anyway… you’ve already apologized to me, haven’t you?”", ""], ["    Even as she said this, Elisa still seemed somewhat unsettled by the whole thing, and continued:", ""], ["    “But it’s not fair if only I’m left with embarrassing memories. Since you said you’d do anything to apologize, you should leave me with some embarrassing memories too…”", ""], ["    “Huh? You want me to show half my backside?”", ""], ["    “Huh?”", ""], ["    “Sorry.”", ""], ["    In a panic, Zhengjin blurted out the recent lucky pervert incident (♂), and immediately found himself pierced through by Elisa’s frigid gaze, bowing deeply in apology. Elisa glared at Zhengjin with a look that could’ve chilled even a warm swimming pool for several seconds, but then she sighed and returned to her usual tone.", ""], ["    “The embarrassing memory I’m talking about… let me see… maybe revealing some embarrassing secret? If you do that, well, I suppose I could forgive you.”", ""], ["    “An embarrassing… secret…?”", ""], ["    Zhengjin frowned, deep in thought.", ""], ["    As a perfectly healthy teenage boy, there were countless secrets that would make him blush if a girl heard them. For some reason, he felt like his little sister already knew most of them—though that was another story altogether.", ""], ["    Since those kinds of secrets were absolutely off-limits… what kind of secret would be just the right level of embarrassing, yet acceptable to Elisa?", ""], ["    “Ah.”", ""], ["    Zhengjin suddenly had an idea, letting out a small sound. Elisa, who had keen hearing, immediately pressed him:", ""], ["    “What is it?”", ""], ["    “No, this is… well, it’s a bit…”", ""], ["    “What is it? Spit it out! You’ve got some secret in mind, haven’t you?”", ""], ["    “No, no, no, wait a sec… okay?”", ""], ["    “Come on, spit it out! It’s not fair to keep it hidden now!”", ""], ["    With her eyebrows raised, Elisa closed in step by step, and Zhengjin curled up on the lounge chair, pulling his knees to his chest and burying his face behind them, turning his head away. Even so, he could still feel her gaze burning into his cheek, and finally resigned himself, maintaining this position as he began to speak.", ""], ["    “Well, actually, I already said it earlier… seriously, um, when we met at the pool today… or rather, just now too… um, your swimsuit, um, it’s super cute. Honestly, I was freaking out.”", ""], ["    The last part was still rather vague, but at this point, the meaning was clearly conveyed.", ""], ["    Zhengjin didn’t even need to look to know that Elisa beside him had widened her eyes and broken into a grin. He could sense that even as her cheeks flushed pink, Elisa wore a smug, almost sadistic smile as she slowly leaned closer.", ""], ["    “Oh～～”", ""], ["    At a distance where he could feel her breath, a voice filled with laughter reached his ear. Using this as leverage, Elisa whispered a highly provocative question into Zhengjin’s ear.", ""], ["    “Have you been staring at me with such a lewd look this whole time?”", ""], ["    “!”", ""], ["    The fact that Elisa, who was usually rather fastidious, uttered these words herself made Zhengjin’s shoulders twitch. Her slender fingers gently rested on his shoulder, and sweet whispers brushed against his ear.", ""], ["    (Illustration 023)", ""], ["    A jolt of sensation shot from his ear straight down his spine, and Zhengjin’s body jerked involuntarily.", ""], ["    He no longer dared to turn around and look at Elisa. If he did, he knew for certain he wouldn’t be able to remain a gentleman any longer. Zhengjin was absolutely convinced of this.", ""], ["    As Zhengjin simply huddled and froze, Elisa’s body drew even closer, her moist skin and damp swimsuit clinging to his side—", ""], ["    “Cold water coming at you～～!”", ""], ["    A sudden burst of cold water washed away the entire atmosphere and every sensation.", ""], ["    Zhengjin, whose bangs were dripping wet, looked up to see Yirei holding a water gun in each hand, smiling brightly as she gazed over here.", ""], ["    “That’s it for the game! Now it’s time for a merciless, ruthless water gun survival game!”", ""], ["    Looking behind Yirei, who had just announced this, he saw that everyone had somehow divided themselves into teams, just as they had for the cavalry battle, each holding a water gun and waiting for the moment to begin.", ""], ["    “Uh, Sayaka, um, if you don’t mind, please use this extra-large water gun of mine.”", ""], ["    “It’s fine. I once cleared the Death Server without taking a single hit, using only a pistol.”", ""], ["    “Umm… so it’s all about aiming for the eyes, huh?”", ""], ["    “Naiya? Normally you’re not supposed to shoot at the eyes, right?”", ""], ["    “If it gets wet, it’ll obstruct your vision… Should I take my glasses off after all?”", ""], ["    “Shu, don’t do that. It’s forbidden when big sis isn’t around.”", ""], ["    “Hey, hey! Should we add chili sauce to it?”", ""], ["    “Yeah, yeah, Ayame, there’s a difference between playing games and killing people, you know.”", ""], ["    With everyone eagerly anticipating the battle behind her, Yirei grinned broadly and handed the water gun in her left hand to Elisa.", ""], ["    “Alright, Captain! It’s time for war!”", ""], ["    Yirei invited her to the battlefield with an exceptionally radiant smile, and Elisa silently stepped forward to receive the water gun—aiming the barrel directly at Yirei’s face.", ""], ["    “Hmm?”", ""], ["    Yirei froze, her face frozen in a brilliant smile… as she was mercilessly drenched by a water gun blast from extremely close range.", ""], ["    “Aba-ba-ba-pu-pu-pu…”", ""], ["    There wasn’t even time to catch her breath; the water gun kept firing until the tank was completely empty. As a result, Yirei floated limply on the water’s surface before the battle even began. Her long side ponytail swayed gently on the water.", ""], ["    “E, Elisa?”", ""], ["    Elisa radiated an aura of majestic dominance that even Maria hesitated to approach. She turned to Zhengjin behind her and smiled.", ""], ["    “Then, let’s begin.”", ""], ["    Her partner urged her on, revealing a terrifying smile unlike anything Zhengjin had ever seen before.", ""], ["    “…Okay.”", ""], ["    Even Zhengjin could only shrink his neck and nod in response.", ""], ["    And so, Team Kujō was quickly reduced by one due to friendly fire, but the captain displayed an astonishingly fierce performance, and the water gun survival game raged on with incredible intensity. Aside from one unfortunate soul who ended up floating lifelessly, this series of events deepened the bonds of friendship within the Kujō Kuse faction, who had previously engaged in the cavalry battle.", ""]];
+const titles = {"a": "◆A brand-new short story: By the way, let’s go to the pool!", "b": "◆全新创作短篇小说 对了，去泳池吧"};
+
+// 页面标题（由后端渲染时填入，含完整层级：章节名 - 卷名 - 作品名）
+const pageTitle = "◆全新创作短篇小说 对了，去泳池吧 - 短篇集 秘闻 - 不时轻声地以俄语遮羞的邻座艾莉同学(邻座的艾琳同学偶尔会用俄语悄悄撒娇)";
+
+// 所有 DOM 元素已在 COMMON_JS 中声明，此处只定义章节专属状态变量
+// 引用 COMMON_JS 中声明的变量: content, searchInput, toggleSync, togglePrimaryDoc,
+//   toggleOrientation, positionSlider, posInput, clickActionSel, progressFill
+
+// 与状态管理器同步的变量
+let syncMode = false;
+let primaryDocIdx = 0;
+let orientation = "vertical";
+let filteredCount = pairs.length;
+let clickAction = "swap";
+let lastActivePair = null;
+const expandedPairs = {};
+const pairHeights = {};
+let pairObserver = null;
+let tempOverrideIdx = null;
+let tempOverridePrimary = null;
+let isUpdatingPositionFromScroll = false;
+let isDragging = false;
+
+// 移动端拖动检测，防止拖动时触发点击切换
+content.addEventListener("touchstart", () => {
+  isDragging = false;
+});
+
+content.addEventListener("touchmove", () => {
+  isDragging = true;
+});
+
+// 从状态管理器读取所有状态值
+const initialState = stateManager.getAll();
+syncMode = initialState.syncMode;
+primaryDocIdx = initialState.primaryDocIdx;
+// 如果用户未显式切换过方向，则使用章节模板传入的默认方向
+if (initialState.userSetOrientation) {
+  orientation = initialState.orientation;
+} else {
+  orientation = "vertical";
+}
+clickAction = initialState.clickAction;
+lastActivePair = initialState.lastActivePair;
+saveReadingProgress = initialState.saveReadingProgress;
+Object.assign(expandedPairs, initialState.perPairExpanded || {});
+
+// 应用搜索查询
+if (initialState.searchQuery) {
+  searchInput.value = initialState.searchQuery;
+  filter(initialState.searchQuery);
+}
+
+// 渲染内容
+render();
+
+// 更新页面标题
+updatePageTitle();
+
+// 恢复滚动位置
+requestAnimationFrame(() => {
+  if (initialState.panelScrollPercent > 0) {
+    goToPercent(initialState.panelScrollPercent);
+  } else if (initialState.scrollTop > 0) {
+    window.scrollTo(0, initialState.scrollTop);
+  }
+
+  // 高亮最后活跃的行
+  if (lastActivePair !== null) {
+    const p = content.querySelector(
+      `.pair-wrapper[data-pair='${lastActivePair}']`,
+    );
+    if (p) {
+      p.scrollIntoView({ behavior: "auto", block: "center" });
+      p.classList.add("highlight");
+    }
+  }
+});
+
+// ========== 章节页面专用事件处理 ==========
+if (toggleSync) {
+  toggleSync.addEventListener("click", () => {
+    syncMode = !syncMode;
+    stateManager.set("syncMode", syncMode);
+    syncStateToUI();
+    if (syncMode && tempOverrideIdx !== null) {
+      clearTempOverride();
+    }
+    render();
+  });
+}
+
+if (togglePrimaryDoc) {
+  togglePrimaryDoc.addEventListener("click", () => {
+    primaryDocIdx = 1 - primaryDocIdx;
+    stateManager.set("primaryDocIdx", primaryDocIdx);
+    syncStateToUI();
+    updatePageTitle();
+    render();
+  });
+}
+
+if (toggleOrientation) {
+  toggleOrientation.addEventListener("click", () => {
+    const currentIdx = findClosestVisibleIndexToCenter();
+    orientation = orientation === "vertical" ? "horizontal" : "vertical";
+    // 标记用户已显式切换方向，避免打开其它章节时被章节默认覆盖
+    stateManager.set("orientation", orientation);
+    stateManager.set("userSetOrientation", true);
+    Object.keys(pairHeights).forEach((k) => delete pairHeights[k]);
+    syncStateToUI();
+    render();
+
+    requestAnimationFrame(() => {
+      const targetWrapper = content.querySelector(
+        `.pair-wrapper[data-pair='${currentIdx}']`,
+      );
+      if (targetWrapper) {
+        targetWrapper.scrollIntoView({ behavior: "auto", block: "center" });
+      }
+    });
+  });
+}
+
+if (searchInput) {
+  searchInput.addEventListener("input", (e) => {
+    filter(e.target.value);
+    stateManager.set("searchQuery", e.target.value);
+  });
+}
+
+window.addEventListener("scroll", () => {
+  scrollTopBtn.classList.toggle("show", window.scrollY > 300);
+  updateProgress();
+  updatePositionFromCenter();
+  // scrollTop 的保存由 common.js 的 scroll 处理器负责
+  // 此处只需保存 panelScrollPercent（首次加载恢复位置用）
+  if (saveReadingProgress) {
+    if (window._posScrollTimer) clearTimeout(window._posScrollTimer);
+    window._posScrollTimer = setTimeout(() => {
+      const idx = findClosestVisibleIndexToCenter();
+      const pct = indexToPercent(idx);
+      stateManager.set("panelScrollPercent", pct);
+    }, 200);
+  }
+});
+
+// ========== 章节页面专用函数 ==========
+let _recomputeTimer = null;
+function scheduleRecomputeHeights() {
+  if (_recomputeTimer) clearTimeout(_recomputeTimer);
+  _recomputeTimer = setTimeout(() => {
+    Object.keys(pairHeights).forEach((k) => delete pairHeights[k]);
+    const visiblePairs = Array.from(content.querySelectorAll(".pair-wrapper"))
+      .filter((p) => p.style.display !== "none")
+      .map((p) => Number(p.dataset.pair));
+    if (visiblePairs.length) applyEqualHeightsForPairs(visiblePairs);
+  }, 150);
+}
+
+function createPair(pairIdx, textA, textB) {
+  const wrapper = document.createElement("div");
+  wrapper.className = "pair-wrapper";
+  wrapper.dataset.pair = pairIdx;
+
+  const mainBlock = document.createElement("div");
+  mainBlock.className = "block-main";
+  const mainRow = document.createElement("div");
+  mainRow.className = "row";
+  mainRow.tabIndex = 0;
+  mainRow.setAttribute("role", "button");
+  const mainLine = document.createElement("div");
+  mainLine.className = "line";
+  const mainText = document.createElement("span");
+  mainText.className = "text";
+  mainText.textContent = textA + "\n\n";
+  mainLine.appendChild(mainText);
+  mainRow.appendChild(mainLine);
+  mainBlock.appendChild(mainRow);
+
+  const sideBlock = document.createElement("div");
+  sideBlock.className = "block-side";
+  const sideRow = document.createElement("div");
+  sideRow.className = "row";
+  sideRow.tabIndex = 0;
+  sideRow.setAttribute("role", "button");
+  const sideLine = document.createElement("div");
+  sideLine.className = "line";
+  const sideText = document.createElement("span");
+  sideText.className = "text";
+  sideText.textContent = textB + "\n\n";
+  sideLine.appendChild(sideText);
+  sideRow.appendChild(sideLine);
+  sideBlock.appendChild(sideRow);
+
+  wrapper.appendChild(mainBlock);
+  wrapper.appendChild(sideBlock);
+  return wrapper;
+}
+
+function highlight(i, on) {
+  const mainBlock = content.querySelector(`[data-pair='${i}']`);
+  if (mainBlock) mainBlock.classList.toggle("highlight", on);
+}
+
+function render() {
+  content.innerHTML = "";
+  const frag = document.createDocumentFragment();
+  pairs.forEach((p, i) => {
+    const [textA, textB] = [p[0], p[1]];
+    const wrapper = createPair(i, textA, textB);
+
+    const mainBlock = wrapper.querySelector(".block-main");
+    const sideBlock = wrapper.querySelector(".block-side");
+
+    const localPrimary = getPairPrimaryIdx(i);
+    // Use innerHTML to render HTML content (like <img> tags), not just text
+    mainBlock.querySelector(".text").innerHTML =
+      pairs[i][localPrimary] + "\n\n";
+    sideBlock.querySelector(".text").innerHTML =
+      pairs[i][1 - localPrimary] + "\n\n";
+
+    wrapper.classList.toggle("horizontal", orientation === "horizontal");
+    const isExpanded = !!expandedPairs[i];
+    wrapper.classList.toggle("expanded", isExpanded);
+    if (syncMode) {
+      mainBlock.classList.remove("hidden");
+      sideBlock.classList.remove("hidden");
+      sideBlock.setAttribute("aria-hidden", "false");
+    } else {
+      mainBlock.classList.remove("hidden");
+      if (isExpanded) {
+        sideBlock.classList.remove("hidden");
+        sideBlock.setAttribute("aria-hidden", "false");
+      } else {
+        sideBlock.classList.add("hidden");
+        sideBlock.setAttribute("aria-hidden", "true");
+      }
+    }
+    wrapper.classList.toggle("swapped", localPrimary !== primaryDocIdx);
+
+    frag.appendChild(wrapper);
+  });
+  content.appendChild(frag);
+  updateProgress();
+  if (pairObserver) {
+    pairObserver.disconnect();
+    pairObserver = null;
+  }
+  if (typeof IntersectionObserver !== "undefined") {
+    pairObserver = new IntersectionObserver(
+      (entries) => {
+        const toMeasure = [];
+        entries.forEach((en) => {
+          if (en.isIntersecting) toMeasure.push(Number(en.target.dataset.pair));
+        });
+        if (toMeasure.length) applyEqualHeightsForPairs(toMeasure);
+      },
+      { root: null, rootMargin: "500px 0px" },
+    );
+    Array.from(content.querySelectorAll("[data-pair]")).forEach((n) =>
+      pairObserver.observe(n),
+    );
+  }
+  const visiblePairs = Array.from(content.querySelectorAll("[data-pair]"))
+    .filter((p) => p.style.display !== "none")
+    .map((p) => Number(p.dataset.pair));
+  if (visiblePairs.length) applyEqualHeightsForPairs(visiblePairs);
+}
+
+function filter(q) {
+  const s = q.trim().toLowerCase();
+  filteredCount = 0;
+  pairs.forEach((p, i) => {
+    const mainBlock = content.querySelector(`[data-pair='${i}']`);
+    if (!s) {
+      mainBlock.style.display = "block";
+      filteredCount++;
+      return;
+    }
+    const inA = p[0].toLowerCase().includes(s);
+    const inB = p[1].toLowerCase().includes(s);
+    const show = inA || inB;
+    mainBlock.style.display = show ? "block" : "none";
+    if (show) filteredCount++;
+  });
+  updateProgress();
+  updatePositionFromCenter(); // 更新位置滑块以反映过滤后的状态
+  scheduleRecomputeHeights();
+}
+
+function updateProgress() {
+  const visible = Array.from(document.querySelectorAll("[data-pair]")).filter(
+    (p) => p.style.display !== "none",
+  ).length;
+  const progress = visible > 0 ? (visible / filteredCount) * 100 : 0;
+  const progressFill = document.getElementById("progressFill");
+  if (progressFill) progressFill.style.width = progress + "%";
+}
+
+function getPairPrimaryIdx(i) {
+  if (
+    tempOverrideIdx === i &&
+    typeof tempOverridePrimary !== "undefined" &&
+    tempOverridePrimary !== null
+  )
+    return tempOverridePrimary;
+  return primaryDocIdx;
+}
+
+function updatePageTitle() {
+  const docLabels = ["a", "b"];
+  const displayDoc = docLabels[primaryDocIdx];
+  const langSuffix = displayDoc === "b" ? " [EN]" : "";
+  // h2 显示当前主要语言的标题，标签页显示完整层级
+  const displayTitle = titles[displayDoc] || "◆全新创作短篇小说 对了，去泳池吧";
+  const h2 = document.querySelector("h2");
+  if (h2) h2.textContent = displayTitle;
+  // 标签页使用完整页面标题（作品名 - 卷名 - 章节名）+ 语言指示
+  document.title = pageTitle + langSuffix;
+}
+
+function setTempOverride(i, primary) {
+  if (tempOverrideIdx !== null && tempOverrideIdx !== i) {
+    clearTempOverride();
+  }
+  tempOverrideIdx = i;
+  tempOverridePrimary = Number(primary);
+}
+
+function clearTempOverride() {
+  tempOverrideIdx = null;
+  tempOverridePrimary = null;
+}
+
+function renderPair(i) {
+  const wrapper = content.querySelector(`.pair-wrapper[data-pair='${i}']`);
+  if (!wrapper) return;
+  const mainBlock = wrapper.querySelector(".block-main");
+  const sideBlock = wrapper.querySelector(".block-side");
+  const localPrimary = getPairPrimaryIdx(i);
+  mainBlock.querySelector(".text").textContent =
+    pairs[i][localPrimary] + "\n\n";
+  sideBlock.querySelector(".text").textContent =
+    pairs[i][1 - localPrimary] + "\n\n";
+  wrapper.classList.toggle("horizontal", orientation === "horizontal");
+  const isExpanded = !!expandedPairs[i];
+  wrapper.classList.toggle("expanded", isExpanded);
+  if (syncMode) {
+    mainBlock.classList.remove("hidden");
+    sideBlock.classList.remove("hidden");
+    sideBlock.setAttribute("aria-hidden", "false");
+  } else {
+    mainBlock.classList.remove("hidden");
+    if (isExpanded) {
+      sideBlock.classList.remove("hidden");
+      sideBlock.setAttribute("aria-hidden", "false");
+    } else {
+      sideBlock.classList.add("hidden");
+      sideBlock.setAttribute("aria-hidden", "true");
+    }
+  }
+  wrapper.classList.toggle("swapped", localPrimary !== primaryDocIdx);
+  applyEqualHeightsForPairs([i]);
+}
+
+function applyEqualHeightsForPairs(indices) {
+  if (!Array.isArray(indices) || indices.length === 0) return;
+}
+
+function indexToPercent(idx) {
+  if (pairs.length <= 1) return 0;
+  // 当有搜索过滤时，基于可见pairs的数量进行计算
+  const visiblePairs = Array.from(
+    content.querySelectorAll(".pair-wrapper"),
+  ).filter((p) => p.style.display !== "none");
+  if (visiblePairs.length <= 1) return 0;
+  // 找到当前idx在可见pairs中的位置
+  const visibleIndices = visiblePairs
+    .map((p) => Number(p.dataset.pair))
+    .sort((a, b) => a - b);
+  const visibleIndex = visibleIndices.indexOf(idx);
+  if (visibleIndex === -1) return 0;
+  return (visibleIndex / (visibleIndices.length - 1)) * 100;
+}
+
+function percentToIndex(pct) {
+  const visiblePairs = Array.from(
+    content.querySelectorAll(".pair-wrapper"),
+  ).filter((p) => p.style.display !== "none");
+  if (visiblePairs.length === 0) return 0;
+  if (visiblePairs.length === 1) return Number(visiblePairs[0].dataset.pair);
+  // 获取可见pairs的索引数组
+  const visibleIndices = visiblePairs
+    .map((p) => Number(p.dataset.pair))
+    .sort((a, b) => a - b);
+  const v = Math.round((pct / 100) * (visibleIndices.length - 1));
+  const clampedIndex = Math.max(0, Math.min(v, visibleIndices.length - 1));
+  return visibleIndices[clampedIndex];
+}
+
+function findClosestVisibleIndexToCenter() {
+  const centerY = window.scrollY + window.innerHeight / 2;
+  let bestIdx = 0;
+  let bestDist = Infinity;
+  pairs.forEach((p, i) => {
+    const mainBlock = content.querySelector(`[data-pair='${i}']`);
+    if (!mainBlock || mainBlock.style.display === "none") return;
+    const mainRow = mainBlock.querySelector(".row");
+    if (!mainRow) return;
+    const rect = mainRow.getBoundingClientRect();
+    const top = rect.top + window.scrollY;
+    const mainCenter = top + rect.height / 2;
+    const dist = Math.abs(mainCenter - centerY);
+    if (dist < bestDist) {
+      bestDist = dist;
+      bestIdx = i;
+    }
+  });
+  return bestIdx;
+}
+
+function updatePositionFromCenter() {
+  if (!positionSlider) return;
+  if (isUpdatingPositionFromScroll) return;
+  const idx = findClosestVisibleIndexToCenter();
+  const pct = indexToPercent(idx);
+  positionSlider.value = Number(pct).toFixed(1);
+  if (posInput) posInput.value = Number(pct).toFixed(2);
+  // 同步到 stateManager，确保面板打开时 syncStateToUI 读到正确值
+  stateManager.set("panelScrollPercent", pct);
+}
+
+function goToPercent(pct) {
+  const idx = percentToIndex(pct);
+  const target = content.querySelector(`.pair-wrapper[data-pair='${idx}']`);
+  if (!target || target.style.display === "none") {
+    // 如果目标被隐藏，找到最近的可见pair
+    const visiblePairs = Array.from(
+      content.querySelectorAll(".pair-wrapper"),
+    ).filter((p) => p.style.display !== "none");
+    if (visiblePairs.length === 0) return;
+    const closestVisible = visiblePairs.reduce((closest, current) => {
+      const currentIdx = Number(current.dataset.pair);
+      const closestIdx = Number(closest.dataset.pair);
+      return Math.abs(currentIdx - idx) < Math.abs(closestIdx - idx)
+        ? current
+        : closest;
+    });
+    closestVisible.scrollIntoView({ behavior: "auto", block: "center" });
+    lastActivePair = Number(closestVisible.dataset.pair);
+  } else {
+    target.scrollIntoView({ behavior: "auto", block: "center" });
+    lastActivePair = idx;
+  }
+  if (saveReadingProgress) {
+    stateManager.set("lastActivePair", lastActivePair);
+  }
+}
+
+content.addEventListener("click", (e) => {
+  const row = e.target.closest(".row");
+  if (!row) return;
+  const pair = row.closest(".pair-wrapper");
+  if (!pair) return;
+  const idx = Number(pair.dataset.pair);
+  lastActivePair = idx;
+  if (saveReadingProgress) {
+    stateManager.set("lastActivePair", idx);
+  }
+
+  // 延迟执行切换逻辑，以检查是否有选中文本或拖动（避免在选词或拖动时触发）
+  setTimeout(() => {
+    if (isDragging) {
+      // 如果是拖动操作，则不执行切换
+      return;
+    }
+    const selection = window.getSelection();
+    if (selection.toString().trim() !== "") {
+      // 如果有选中文本（例如双击选词），则不执行切换
+      return;
+    }
+
+    if (clickAction === "swap" && !syncMode) {
+      const currPrimary = getPairPrimaryIdx(idx);
+      const newPrimary = 1 - currPrimary;
+      if (tempOverrideIdx === idx) {
+        clearTempOverride();
+      } else {
+        setTempOverride(idx, newPrimary);
+      }
+    } else if (clickAction === "expand") {
+      expandedPairs[idx] = !expandedPairs[idx];
+      stateManager.set("perPairExpanded", expandedPairs);
+    }
+    renderPair(idx);
+  }, 200); // 延迟200ms，以确保双击选词和拖动检测有足够时间
+});
+
+content.addEventListener("pointerover", (e) => {
+  const pair = e.target.closest(".pair-wrapper");
+  if (pair) {
+    highlight(pair.dataset.pair, true);
+  }
+});
+
+content.addEventListener("pointerout", (e) => {
+  const pair = e.target.closest(".pair-wrapper");
+  if (pair) {
+    highlight(pair.dataset.pair, false);
+  }
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "p" || e.key === "P") {
+    if (togglePrimaryDoc) togglePrimaryDoc.click();
+  }
+  if (e.key === "s" || e.key === "S") {
+    if (toggleSync) toggleSync.click();
+  }
+  if (e.key === "o" || e.key === "O") {
+    if (toggleOrientation) toggleOrientation.click();
+  }
+  if (e.key === "ArrowUp") {
+    e.preventDefault();
+    window.scrollBy(0, -100);
+  }
+});
+
+// clickActionSel 已在 COMMON_JS 中声明，此处直接使用
+if (clickActionSel) {
+  clickActionSel.addEventListener("change", (e) => {
+    clickAction = e.target.value;
+    stateManager.set("clickAction", clickAction);
+    clearTempOverride();
+    if (clickAction === "swap") {
+      Object.keys(expandedPairs).forEach((k) => delete expandedPairs[k]);
+    }
+    render();
+  });
+}
+
+const clearSwapsBtn = document.getElementById("clearSwaps");
+if (clearSwapsBtn) {
+  clearSwapsBtn.addEventListener("click", () => {
+    if (tempOverrideIdx !== null) {
+      const idx = tempOverrideIdx;
+      clearTempOverride();
+      renderPair(idx);
+    }
+  });
+}
+
+const clearProgressBtn = document.getElementById("clearProgress");
+if (clearProgressBtn) {
+  clearProgressBtn.addEventListener("click", () => {
+    if (confirm("Clear all reading progress for this document?")) {
+      // 清除文档特定的阅读进度状态
+      stateManager.set("scrollTop", 0);
+      stateManager.set("panelScrollPercent", 0);
+      stateManager.set("lastActivePair", null);
+      // 重新加载页面以应用更改
+      location.reload();
+    }
+  });
+}
+
+if (positionSlider) {
+  positionSlider.addEventListener("input", (e) => {
+    isUpdatingPositionFromScroll = true;
+    const p = parseFloat(e.target.value);
+    if (posInput) posInput.value = p.toFixed(2);
+    goToPercent(p);
+    if (saveReadingProgress) {
+      stateManager.set("panelScrollPercent", p);
+    }
+    setTimeout(() => {
+      isUpdatingPositionFromScroll = false;
+    }, 150);
+  });
+}
+
+// ========== 章节/卷 导航按钮逻辑（如模板提供 URL 占位符则启用）
+const prevChapterBtn = document.getElementById("prevChapterBtn");
+const nextChapterBtn = document.getElementById("nextChapterBtn");
+const prevVolumeBtn = document.getElementById("prevVolumeBtn");
+const nextVolumeBtn = document.getElementById("nextVolumeBtn");
+const indexBtn = document.getElementById("indexBtn");
+
+function setupNavBtn(btn) {
+  if (!btn) return;
+  const href = btn.dataset.href;
+  if (!href || href === "#" || href.indexOf("__") !== -1) {
+    btn.disabled = true;
+    return;
+  }
+  btn.addEventListener("click", () => {
+    window.location.href = href;
+  });
+}
+
+setupNavBtn(prevChapterBtn);
+setupNavBtn(nextChapterBtn);
+setupNavBtn(prevVolumeBtn);
+setupNavBtn(nextVolumeBtn);
+setupNavBtn(indexBtn);
+
+    </script>
+  </body>
+</html>

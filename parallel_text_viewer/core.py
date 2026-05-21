@@ -584,6 +584,10 @@ class StandardConfigGenerator(ConfigGenerator):
         work = self._add_work()
         if catalog_data and catalog_data.get("title"):
             work.title = catalog_data["title"]
+
+        # 确定图片根目录：data/images/{book_id}/
+        images_root = self._resolve_images_root(working_dir)
+
         vol_pattern = re.compile(r"vol_(\d+)")
         vol_dirs = sorted(
             [d for d in working_dir.iterdir() if d.is_dir() and vol_pattern.match(d.name)],
@@ -645,15 +649,45 @@ class StandardConfigGenerator(ConfigGenerator):
                 side_rel = str(source_file.relative_to(working_dir)) if source_file else None
 
                 if main_rel or side_rel:
-                    self._add_chapter(
+                    chapter = self._add_chapter(
                         volume, ch_id, ch_title=ch_title,
                         main_file=main_rel, side_file=side_rel
                     )
+                    # 发现该章节的插图
+                    self._discover_chapter_images(chapter, images_root, vol_dir.name, ch_id)
+
+    def _resolve_images_root(self, working_dir: Path) -> Path:
+        """从 working_dir 推断图片根目录 data/images/{book_id}/"""
+        data_root = working_dir.parent.parent
+        return data_root / "images" / self.options.book_id
+
+    def _discover_chapter_images(
+        self, chapter: Chapter, images_root: Path, vol_id: str, ch_id: str
+    ) -> None:
+        """扫描 images/{book_id}/{vol_id}/{ch_id}/ 目录，将发现图片填入 chapter.images.files
+
+        图片路径存储为相对于 data_root 的相对路径，以便后续 copy_images_from_config 正确解析。
+        """
+        img_dir = images_root / vol_id / ch_id
+        if not img_dir.is_dir():
+            return
+        # data_root = images_root.parent.parent
+        data_root = images_root.parent.parent
+        for img_file in sorted(img_dir.iterdir()):
+            if img_file.is_file():
+                try:
+                    rel = str(img_file.relative_to(data_root))
+                except ValueError:
+                    rel = str(img_file.as_posix())
+                chapter.images.files.append(
+                    ImageReference(filename=rel)
+                )
 
     def _scan_standard_structure(
         self, working_dir: Path, catalog_data: Optional[Dict] = None
     ) -> None:
         work = self._add_work()
+        images_root = self._resolve_images_root(working_dir)
         vol_pattern = re.compile(r"vol_(\d+)")
         vol_dirs = sorted(
             [d for d in working_dir.iterdir() if d.is_dir() and vol_pattern.match(d.name)],
@@ -707,15 +741,18 @@ class StandardConfigGenerator(ConfigGenerator):
                         if side_file and side_file.exists()
                         else None
                     )
-                    self._add_chapter(
+                    chapter = self._add_chapter(
                         volume, ch_id, ch_title=ch_title, main_file=main_rel, side_file=side_rel
                     )
+                    self._discover_chapter_images(chapter, images_root, vol_dir.name, ch_id)
 
     def _scan_flat_structure(self, working_dir: Path, catalog_data: Optional[Dict] = None) -> None:
         work = self._add_work()
         if catalog_data and catalog_data.get("title"):
             work.title = catalog_data["title"]
         volume = self._add_volume(work, "001", vol_title="Volume 001")
+        images_root = self._resolve_images_root(working_dir)
+        images_root = self._resolve_images_root(working_dir)
         ch_pattern = re.compile(r"ch_(\d+)_")
         ch_files = {}
         for md_file in working_dir.glob("ch_*.md"):
@@ -737,9 +774,10 @@ class StandardConfigGenerator(ConfigGenerator):
                 continue
             main_rel = str(main_file.relative_to(working_dir))
             side_rel = str(side_file.relative_to(working_dir)) if side_file else None
-            self._add_chapter(
+            chapter = self._add_chapter(
                 volume, ch_id, ch_title=main_file.stem, main_file=main_rel, side_file=side_rel
             )
+            self._discover_chapter_images(chapter, images_root, "001", ch_id)
 
 
 # ═══════════════════════════════════════════════════════════════

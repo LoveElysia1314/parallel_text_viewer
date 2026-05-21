@@ -1,0 +1,1524 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>第9话 开幕 - 第十卷 - 不时轻声地以俄语遮羞的邻座艾莉同学(邻座的艾琳同学偶尔会用俄语悄悄撒娇)</title>
+    <style>
+      :root{--bg:#0f1724;--panel:#0b1220;--fg:#e6eef8;--muted:#94a3b8;--accent:#60a5fa;--line:#111827;--font-size:16px;--spacing:1;--container-width:75%;--control-bg:#071123;--control-text:var(--fg);--control-border:rgba(255,255,255,0.06)}
+:root.light-theme{--bg:#f5f5f5;--panel:#ffffff;--fg:#1a1a1a;--muted:#666666;--accent:#2563eb;--line:#eeeeee;--control-bg:#f5f5f5;--control-text:var(--fg);--control-border:rgba(0,0,0,0.06)}
+body{font-family:Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; margin:0; padding:0; background:var(--bg); color:var(--fg); transition:background 0.3s, color 0.3s;padding-bottom:80px}
+.container{max-width:var(--container-width);margin:24px auto;padding:8px}
+@media (aspect-ratio: 1 / 1.2){.container{margin:0;padding:0}}
+.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:12px}
+.controls{display:flex;gap:8px;align-items:center}
+.search{padding:8px;border-radius:6px;border:1px solid var(--control-border);background:var(--control-bg);color:var(--control-text)}
+.footer{margin-top:20px;text-align:center;color:var(--muted);font-size:13px}
+.hide{display:none}
+.title-heading{font-size:calc(var(--font-size) * 1.25);font-weight:600;margin:0;line-height:1.3;word-break:break-word;overflow-wrap:break-word}
+.scroll-top-btn{position:fixed;bottom:20px;right:calc(clamp(32px,5dvh,52px) + clamp(8px,1.2vw + 0.8dvh,24px) + 12px);background:var(--accent);color:#fff;border:none;width:40px;height:40px;border-radius:50%;cursor:pointer;display:none;z-index:999;font-size:18px;transition:opacity 0.3s}
+.scroll-top-btn.show{display:flex;align-items:center;justify-content:center}
+
+/* ===== 控制面板 (玻璃拟态) ===== */
+.ctrl-toggle{position:fixed;right:clamp(8px,1.2vw + 0.8dvh,24px);bottom:clamp(8px,1.2vw + 0.8dvh,24px);z-index:50;width:clamp(32px,5dvh,52px);height:clamp(32px,5dvh,52px);border-radius:50%;border:1px solid rgba(255,255,255,0.12);background:rgba(11,18,32,0.7);backdrop-filter:blur(8px);cursor:pointer;font-size:clamp(16px,2.5dvh,26px);color:var(--fg);display:flex;align-items:center;justify-content:center;transition:all 0.35s cubic-bezier(0.4,0,0.2,1);box-shadow:0 4px 16px rgba(3,7,18,0.5)}
+.ctrl-toggle:hover{border-color:var(--accent);transform:scale(1.08)}
+.ctrl-toggle.active{border-color:var(--accent);background:rgba(96,165,250,0.15)}
+
+.ctrl-panel{position:fixed;right:clamp(8px,1.2vw + 0.8dvh,24px);bottom:calc(clamp(32px,5dvh,52px) + clamp(8px,1.2vw + 0.8dvh,24px) + 8px);z-index:49;min-width:200px;max-width:min(300px,calc(100vw - 32px));padding:12px 14px;background:rgba(11,18,32,0.82);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,0.08);border-radius:14px;box-shadow:0 8px 32px rgba(3,7,18,0.6);opacity:0;transform:translateY(12px) scale(0.95);pointer-events:none;transition:all 0.3s cubic-bezier(0.4,0,0.2,1);max-height:calc(100vh - 80px);overflow-y:auto}
+.ctrl-panel.open{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+
+.ctrl-panel-title{font-size:13px;font-weight:600;color:var(--muted);margin-bottom:8px;letter-spacing:0.3px}
+.ctrl-search{width:100%;box-sizing:border-box;padding:7px 10px;border-radius:8px;border:1px solid rgba(255,255,255,0.08);background:rgba(0,0,0,0.2);color:var(--fg);font-size:13px;margin-bottom:6px;outline:none;transition:border-color 0.2s}
+.ctrl-search:focus{border-color:var(--accent)}
+.ctrl-search::placeholder{color:var(--muted);opacity:0.6}
+
+.ctrl-row{display:flex;align-items:center;gap:8px;padding:5px 0;min-height:28px}
+.ctrl-label{font-size:12px;color:var(--muted);flex-shrink:0;min-width:44px}
+
+.ctrl-divider{height:1px;background:rgba(255,255,255,0.06);margin:4px 0}
+
+/* 开关滑块 */
+.ctrl-switch{position:relative;flex-shrink:0;width:clamp(24px,3.6dvh,36px);height:clamp(13px,2dvh,20px);border-radius:calc(clamp(13px,2dvh,20px) / 2);background:rgba(255,255,255,0.1);border:none;cursor:pointer;transition:background 0.25s cubic-bezier(0.4,0,0.2,1);padding:0;margin-left:auto}
+.ctrl-switch::after{content:'';position:absolute;left:2px;top:2px;height:calc(100% - 4px);aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,0.3);transition:all 0.25s cubic-bezier(0.4,0,0.2,1)}
+.ctrl-switch.on{background:rgba(96,165,250,0.3)}
+.ctrl-switch.on::after{background:var(--accent);left:calc(100% - 2px);transform:translateX(-100%);box-shadow:0 0 8px rgba(96,165,250,0.4)}
+
+/* 滑块组 */
+.ctrl-slider-group{display:flex;align-items:center;gap:6px;flex:1;min-width:0}
+.ctrl-slider{flex:1;height:4px;cursor:pointer;accent-color:var(--accent);min-width:0}
+.ctrl-slider-input{width:44px;padding:3px 4px;border:1px solid rgba(255,255,255,0.06);background:rgba(0,0,0,0.2);color:var(--fg);border-radius:4px;text-align:center;font-size:11px;flex-shrink:0;outline:none;transition:border-color 0.2s}
+.ctrl-slider-input:focus{border-color:var(--accent)}
+
+/* 下拉选择 */
+.ctrl-select{padding:4px 6px;border-radius:6px;border:1px solid rgba(255,255,255,0.08);background:rgba(0,0,0,0.2);color:var(--fg);font-size:12px;cursor:pointer;outline:none;margin-left:auto}
+.ctrl-select:focus{border-color:var(--accent)}
+
+/* 操作按钮行 */
+.ctrl-row-actions{display:flex;gap:6px;justify-content:flex-end;padding:4px 0}
+.ctrl-btn{padding:5px 10px;border-radius:6px;border:1px solid rgba(255,255,255,0.08);background:rgba(0,0,0,0.15);color:var(--fg);font-size:12px;cursor:pointer;transition:all 0.2s}
+.ctrl-btn:hover{background:rgba(96,165,250,0.1);border-color:var(--accent)}
+
+/* light-theme 适配 */
+:root.light-theme .ctrl-toggle{background:rgba(245,245,245,0.8);border-color:rgba(0,0,0,0.1)}
+:root.light-theme .ctrl-panel{background:rgba(245,245,245,0.85);border-color:rgba(0,0,0,0.08)}
+:root.light-theme .ctrl-search,:root.light-theme .ctrl-slider-input,:root.light-theme .ctrl-select,:root.light-theme .ctrl-btn{background:rgba(0,0,0,0.04);border-color:rgba(0,0,0,0.08)}
+:root.light-theme .ctrl-switch{background:rgba(0,0,0,0.1)}
+:root.light-theme .ctrl-switch.on{background:rgba(37,99,235,0.25)}
+:root.light-theme .ctrl-switch.on::after{background:var(--accent)}
+
+@media (aspect-ratio: 1 / 1.2){.ctrl-panel{max-width:calc(100vw - 32px);right:8px}}
+@media (prefers-reduced-motion: reduce){*{transition:none!important} }
+
+      .view-panel{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--font-size) * var(--spacing) * 1.8)}
+@media (aspect-ratio: 1 / 1.2){.view-panel{gap:0;grid-template-columns:1fr}}
+.col{background:var(--panel);padding:calc(var(--font-size) * var(--spacing) * 0.4) 8px;border-radius:8px;box-shadow:0 1px 0 rgba(255,255,255,0.03) inset;display:flex;flex-direction:column;gap:0}
+@media (aspect-ratio: 1 / 1.2){.col{padding:calc(var(--font-size) * var(--spacing) * 0.4) 8px;border-radius:0;box-shadow:none}}
+.pair-wrapper{display:flex;flex-direction:column;gap:0;padding:0;border-radius:6px}
+.pair-wrapper.horizontal{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;align-items:start}
+.pair-wrapper.horizontal .block-main, .pair-wrapper.horizontal .block-side{margin-bottom:0}
+.pair-wrapper.horizontal .block-side.hidden{display:none}
+.pair-wrapper.horizontal .block-main{grid-column:auto}
+.pair-wrapper.horizontal .block-side{grid-column:auto}
+.pair-wrapper.horizontal:has(.block-side.hidden) .block-main{grid-column:1/-1;margin-bottom:0}
+.block-main, .block-side{display:block}
+.block-side.hidden{display:none}
+.row{padding:0;margin:0}
+.line{padding:0 8px;padding-top:calc(var(--font-size) * max(0, min(0.25, var(--spacing) - 0.75)));padding-bottom:calc(var(--font-size) * max(0.25, var(--spacing) - 0.75));margin-top:calc(var(--font-size) * min(0, var(--spacing) - 0.75));border-radius:6px;background:transparent;white-space:pre-wrap;font-size:var(--font-size);line-height:calc(var(--spacing) + 0.5);min-height:var(--font-size)}
+.line:hover{background:rgba(96,165,250,0.06);cursor:pointer}
+.line:focus-visible{outline:2px solid rgba(96,165,250,0.8);outline-offset:2px}
+.text{display:inline}
+.block-main, .block-side{margin-bottom:0}
+.pair-wrapper.highlight .line{background:rgba(96,165,250,0.08)}
+.pair-wrapper.swapped{background:rgba(96,165,250,0.04)}
+.pair-wrapper.expanded .block-side{display:block}
+.progress-bar{width:100%;height:4px;background:var(--line);border-radius:2px;margin-top:8px;overflow:hidden}
+.progress-fill{height:100%;background:var(--accent);transition:width 0.3s}
+
+/* 图片样式 */
+.line img {
+  display: block;
+  margin: 12px auto;
+  max-width: 100%;
+  max-height: 80vh;
+  height: auto;
+  width: auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.line img:hover {
+  transform: scale(1.02);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* 仅对包含图片的行应用居中对齐 */
+.line:has(img) {
+  text-align: center;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <div>
+          <h2 id="pageTitle" class="title-heading">第9话 开幕</h2>
+          <div style="color: var(--muted); font-size: 13px">
+            218 pairs
+          </div>
+        <!-- Breadcrumb navigation -->
+        <div class="breadcrumb">
+            <a href="../index.html">Index</a> &gt;
+            <span>不时轻声地以俄语遮羞的邻座艾莉同学(邻座的艾琳同学偶尔会用俄语悄悄撒娇)</span> &gt;
+            <span>第十卷</span> &gt;
+            <span>第9话 开幕</span>
+        </div>
+        
+        </div>
+      </div>
+
+      <button class="ctrl-toggle" id="ctrlToggle">⚙</button>
+      <div class="ctrl-panel" id="ctrlPanel">
+        <div class="ctrl-panel-title">Settings</div>
+        <input id="search" class="ctrl-search" placeholder="Search…" />
+
+        <div class="ctrl-row">
+          <span class="ctrl-label">Sync</span>
+          <button class="ctrl-switch" id="toggleSync"></button>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label" id="primaryLabel">Primary A</span>
+          <button class="ctrl-switch on" id="togglePrimaryDoc"></button>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label" id="layoutLabel">Layout V</span>
+          <button class="ctrl-switch on" id="toggleOrientation"></button>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Dark</span>
+          <button class="ctrl-switch on" id="toggleTheme"></button>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Progress</span>
+          <button class="ctrl-switch on" id="toggleSaveProgress"></button>
+        </div>
+
+        <div class="ctrl-divider"></div>
+
+        <div class="ctrl-row">
+          <span class="ctrl-label">Font</span>
+          <div class="ctrl-slider-group">
+            <input
+              type="range"
+              id="fontSlider"
+              class="ctrl-slider"
+              min="12"
+              max="28"
+              value="16"
+            />
+            <input
+              type="number"
+              id="fontInput"
+              class="ctrl-slider-input"
+              min="12"
+              max="28"
+              value="16"
+            />
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Space</span>
+          <div class="ctrl-slider-group">
+            <input
+              type="range"
+              id="spaceSlider"
+              class="ctrl-slider"
+              min="0.5"
+              max="3"
+              step="0.1"
+              value="1"
+            />
+            <input
+              type="number"
+              id="spaceInput"
+              class="ctrl-slider-input"
+              min="0.5"
+              max="3"
+              step="0.1"
+              value="1"
+            />
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Width</span>
+          <div class="ctrl-slider-group">
+            <input
+              type="range"
+              id="widthSlider"
+              class="ctrl-slider"
+              min="50"
+              max="100"
+              step="1"
+              value="75"
+            />
+            <input
+              type="number"
+              id="widthInput"
+              class="ctrl-slider-input"
+              min="50"
+              max="100"
+              step="1"
+              value="75"
+            />
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Pos</span>
+          <div class="ctrl-slider-group">
+            <input
+              type="range"
+              id="positionSlider"
+              class="ctrl-slider"
+              min="0"
+              max="100"
+              step="0.1"
+              value="0"
+            />
+            <input
+              type="number"
+              id="posInput"
+              class="ctrl-slider-input"
+              min="0"
+              max="100"
+              step="0.01"
+              value="0"
+            />
+          </div>
+        </div>
+
+        <div class="ctrl-divider"></div>
+
+        <div class="ctrl-row">
+          <span class="ctrl-label">Click</span>
+          <select id="clickAction" class="ctrl-select">
+            <option value="swap">Swap</option>
+            <option value="expand">Expand</option>
+          </select>
+        </div>
+
+        <div class="ctrl-row ctrl-row-actions">
+          <button id="resetSettings" class="ctrl-btn">↻ Reset</button>
+          <button id="clearSwaps" class="ctrl-btn">✕ Swap</button>
+          <button id="clearProgress" class="ctrl-btn">🗑️ Clear</button>
+        </div>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div id="content" class="col" style="min-height: 400px"></div>
+
+      <div
+        class="chapter-nav"
+        id="chapterNav"
+        style="
+          margin-top: 12px;
+          display: flex;
+          gap: 8px;
+          justify-content: center;
+        "
+      >
+        <button
+          class="nav-btn"
+          id="prevVolumeBtn"
+          data-href="../vol_012/插图.html"
+        >
+          上一卷
+        </button>
+        <button
+          class="nav-btn"
+          id="prevChapterBtn"
+          data-href="第8话 圣母与女仆与拖鞋姊.html"
+        >
+          上一章
+        </button>
+        <button class="nav-btn" id="indexBtn" data-href="../index.html">
+          返回书目
+        </button>
+        <button
+          class="nav-btn"
+          id="nextChapterBtn"
+          data-href="第10话 女王.html"
+        >
+          下一章
+        </button>
+        <button
+          class="nav-btn"
+          id="nextVolumeBtn"
+          data-href="../vol_014/第1话.html"
+        >
+          下一卷
+        </button>
+      </div>
+
+      <div class="footer">
+        Tip: hover a line to highlight the pair. Double-click to mark the pair.
+      </div>
+    </div>
+
+    <button class="scroll-top-btn" id="scrollTopBtn">↑</button>
+
+    <script>
+      // ============= 状态管理器 =============
+// 这个模块专门负责管理所有状态的保存和加载
+
+class StateManager {
+  constructor(docId) {
+    this.docId = docId;
+    this.GLOBAL_STORAGE_KEY = 'bilingual-reader-global-settings';
+    this.DOC_STORAGE_KEY = `bilingual-reader-doc-settings-${docId}`;
+    this.isInitializing = true;
+    this.listeners = {};
+    
+    // 默认状态 - 分离全局和文档特定状态
+    this.globalState = {
+      // UI 设置
+      fontSize: 16,
+      spacing: 1,
+      containerWidth: 100,
+      
+      // 显示模式
+      syncMode: false,
+      primaryDocIdx: 0,
+      orientation: 'vertical',
+      // 标记用户是否显式切换过方向（若为 false 则可由章节默认覆盖）
+      userSetOrientation: false,
+      
+      // 外观
+      isDarkTheme: true,
+      ctrlPanelOpen: false,
+      
+      // 交互
+      clickAction: 'swap',
+      
+      // 内容过滤
+      searchQuery: '',
+      
+      // 每行对的展开/交换状态
+      perPairExpanded: {},
+      
+      // 阅读进度设置
+      saveReadingProgress: true
+    };
+    
+    this.docState = {
+      // 位置信息（文档特定）
+      scrollTop: 0,
+      panelScrollPercent: 0,
+      lastActivePair: null
+    };
+    
+    // 合并状态用于向后兼容
+    this.state = { ...this.globalState, ...this.docState };
+  }
+  
+  // 初始化：从 localStorage 加载状态
+  init() {
+    this.loadGlobal();
+    this.loadDoc();
+    this.isInitializing = false;
+  }
+  
+  // 保存状态到 localStorage
+  save() {
+    // 初始化时不保存（避免保存默认值）
+    if (this.isInitializing) return;
+    
+    this.saveGlobal();
+    this.saveDoc();
+    this.emit('save', this.state);
+  }
+  
+  // 保存全局状态
+  saveGlobal() {
+    try {
+      const data = JSON.stringify(this.globalState);
+      localStorage.setItem(this.GLOBAL_STORAGE_KEY, data);
+    } catch (e) {
+      console.warn('Failed to save global state:', e);
+      this.emit('error', { type: 'save', error: e });
+    }
+  }
+  
+  // 保存文档特定状态
+  saveDoc() {
+    try {
+      const data = JSON.stringify(this.docState);
+      localStorage.setItem(this.DOC_STORAGE_KEY, data);
+    } catch (e) {
+      console.warn('Failed to save doc state:', e);
+      this.emit('error', { type: 'save', error: e });
+    }
+  }
+  
+  // 从 localStorage 加载状态
+  load() {
+    this.loadGlobal();
+    this.loadDoc();
+  }
+  
+  // 加载全局状态
+  loadGlobal() {
+    try {
+      const saved = localStorage.getItem(this.GLOBAL_STORAGE_KEY);
+      if (!saved) {
+        // 首次加载：根据屏幕宽高比设置默认宽度
+        const isPortrait = window.innerHeight > window.innerWidth;
+        this.globalState.containerWidth = isPortrait ? 100 : 75;
+        this.emit('load', { fresh: true });
+        return;
+      }
+      
+      const data = JSON.parse(saved);
+      // 只覆盖已保存的属性，保留默认值
+      this.globalState = { ...this.globalState, ...data };
+      
+      // 兼容迁移: 旧版 panelCollapsed → ctrlPanelOpen
+      if ('panelCollapsed' in data && !('ctrlPanelOpen' in data)) {
+        this.globalState.ctrlPanelOpen = data.panelCollapsed;
+      }
+      this.emit('load', { fresh: false, data: data });
+    } catch (e) {
+      console.warn('Failed to load global state:', e);
+      this.emit('error', { type: 'load', error: e });
+    }
+  }
+  
+  // 加载文档特定状态
+  loadDoc() {
+    try {
+      const saved = localStorage.getItem(this.DOC_STORAGE_KEY);
+      if (saved) {
+        const data = JSON.parse(saved);
+        // 只覆盖已保存的属性，保留默认值
+        this.docState = { ...this.docState, ...data };
+      }
+      // 文档特定状态没有首次加载的特殊处理
+    } catch (e) {
+      console.warn('Failed to load doc state:', e);
+      this.emit('error', { type: 'load', error: e });
+    }
+    
+    // 更新合并状态
+    this.state = { ...this.globalState, ...this.docState };
+  }
+  
+  // 设置单个状态值
+  set(key, value) {
+    const old = this.state[key];
+    if (old === value) return; // 无变化则不保存
+    
+    this.state[key] = value;
+    
+    // 根据键的类型保存到对应状态对象
+    if (this.isDocSpecificKey(key)) {
+      this.docState[key] = value;
+      this.saveDoc();
+    } else {
+      this.globalState[key] = value;
+      this.saveGlobal();
+    }
+    
+    this.emit('change', { key, oldValue: old, newValue: value });
+  }
+  
+  // 判断是否为文档特定键
+  isDocSpecificKey(key) {
+    const docSpecificKeys = ['scrollTop', 'panelScrollPercent', 'lastActivePair'];
+    return docSpecificKeys.includes(key);
+  }
+  
+  // 获取状态值
+  get(key) {
+    return this.state[key];
+  }
+  
+  // 批量设置状态
+  setMany(updates) {
+    const changes = {};
+    let hasGlobalChanges = false;
+    let hasDocChanges = false;
+    
+    for (const [key, value] of Object.entries(updates)) {
+      if (this.state[key] !== value) {
+        changes[key] = { old: this.state[key], new: value };
+        this.state[key] = value;
+        
+        if (this.isDocSpecificKey(key)) {
+          this.docState[key] = value;
+          hasDocChanges = true;
+        } else {
+          this.globalState[key] = value;
+          hasGlobalChanges = true;
+        }
+      }
+    }
+    
+    if (Object.keys(changes).length > 0) {
+      this.emit('changeMany', changes);
+      if (hasGlobalChanges) this.saveGlobal();
+      if (hasDocChanges) this.saveDoc();
+    }
+  }
+  
+  // 获取所有状态
+  getAll() {
+    return { ...this.state };
+  }
+  
+  // 重置为默认值
+  reset() {
+    // 保存当前的阅读进度（文档特定状态）
+    const savedScrollTop = this.docState.scrollTop;
+    const savedPanelScrollPercent = this.docState.panelScrollPercent;
+    const savedLastActivePair = this.docState.lastActivePair;
+    
+    // 根据当前屏幕宽高比设置默认宽度
+    const isPortrait = window.innerHeight > window.innerWidth;
+    const defaultWidth = isPortrait ? 100 : 75;
+    
+    // 重置全局状态
+    this.globalState = {
+      fontSize: 16,
+      spacing: 1,
+      containerWidth: defaultWidth,
+      syncMode: false,
+      primaryDocIdx: 0,
+      orientation: 'vertical',
+      isDarkTheme: true,
+      ctrlPanelOpen: false,
+      clickAction: 'swap',
+      searchQuery: '',
+      perPairExpanded: {},
+      saveReadingProgress: true
+    };
+    
+    // 重置文档特定状态，但保留阅读进度
+    this.docState = {
+      scrollTop: savedScrollTop,
+      panelScrollPercent: savedPanelScrollPercent,
+      lastActivePair: savedLastActivePair
+    };
+    
+    // 更新合并状态
+    this.state = { ...this.globalState, ...this.docState };
+    
+    this.emit('reset');
+    this.saveGlobal(); // 只保存全局状态的重置
+  }
+  
+  // 清除 localStorage
+  clear() {
+    try {
+      localStorage.removeItem(this.GLOBAL_STORAGE_KEY);
+      localStorage.removeItem(this.DOC_STORAGE_KEY);
+      this.emit('clear');
+    } catch (e) {
+      console.warn('Failed to clear state:', e);
+    }
+  }
+  
+  // 订阅状态变化
+  on(event, callback) {
+    if (!this.listeners[event]) {
+      this.listeners[event] = [];
+    }
+    this.listeners[event].push(callback);
+  }
+  
+  // 触发事件
+  emit(event, data) {
+    if (this.listeners[event]) {
+      this.listeners[event].forEach(cb => cb(data));
+    }
+  }
+  
+  // 取消订阅
+  off(event, callback) {
+    if (this.listeners[event]) {
+      this.listeners[event] = this.listeners[event].filter(cb => cb !== callback);
+    }
+  }
+}
+
+// 创建全局状态管理器实例
+const stateManager = new StateManager('6f964f0b5f');
+
+
+// ========== 公共 DOM 元素查询 ==========
+const ctrlToggle = document.getElementById('ctrlToggle');
+const ctrlPanel = document.getElementById('ctrlPanel');
+const resetSettings = document.getElementById('resetSettings');
+const toggleTheme = document.getElementById('toggleTheme');
+const fontSlider = document.getElementById('fontSlider');
+const spaceSlider = document.getElementById('spaceSlider');
+const widthSlider = document.getElementById('widthSlider');
+const fontInput = document.getElementById('fontInput');
+const spaceInput = document.getElementById('spaceInput');
+const widthInput = document.getElementById('widthInput');
+const scrollTopBtn = document.getElementById('scrollTopBtn');
+const toggleSaveProgress = document.getElementById('toggleSaveProgress');
+const searchInput = document.getElementById('search');
+const content = document.getElementById('content');
+
+// 章节页面专属控件（在索引页面中为 null，所有引用处需判空）
+const toggleSync = document.getElementById('toggleSync');
+const togglePrimaryDoc = document.getElementById('togglePrimaryDoc');
+const toggleOrientation = document.getElementById('toggleOrientation');
+const positionSlider = document.getElementById('positionSlider');
+const posInput = document.getElementById('posInput');
+const clickActionSel = document.getElementById('clickAction');
+const progressFill = document.getElementById('progressFill');
+
+// 索引页面专属控件
+const toggleLanguage = document.getElementById('toggleLanguage');
+const langLabel = document.getElementById('langLabel');
+
+// 标签元素（用于同步开关状态）
+const primaryLabel = document.getElementById('primaryLabel');
+const layoutLabel = document.getElementById('layoutLabel');
+
+// ========== 公共变量和初始化 ==========
+let isDarkTheme = true;
+let ctrlPanelOpen = false;
+// 将保存进度状态集中在 window 对象上，避免在多个模板中重复声明
+window.saveReadingProgress = window.saveReadingProgress ?? true;
+let saveReadingProgress = window.saveReadingProgress;
+let scrollSaveTimer = null;
+
+// 初始化状态管理器
+stateManager.init();
+
+// 读取全局初始状态并应用
+const __globalInitialState = stateManager.getAll();
+isDarkTheme = __globalInitialState.isDarkTheme;
+ctrlPanelOpen = __globalInitialState.ctrlPanelOpen || false;
+window.saveReadingProgress = __globalInitialState.saveReadingProgress;
+saveReadingProgress = window.saveReadingProgress;
+
+// Apply initial settings
+document.documentElement.style.setProperty('--font-size', __globalInitialState.fontSize + 'px');
+document.documentElement.style.setProperty('--spacing', __globalInitialState.spacing);
+document.documentElement.style.setProperty('--container-width', __globalInitialState.containerWidth + '%');
+
+// ========== 事件处理 ==========
+if (toggleTheme) {
+  toggleTheme.addEventListener('click', () => {
+    isDarkTheme = !isDarkTheme;
+    stateManager.set('isDarkTheme', isDarkTheme);
+    syncStateToUI();
+  });
+}
+
+if (fontSlider) {
+  fontSlider.addEventListener('input', (e) => {
+    const size = e.target.value;
+    if (fontInput) fontInput.value = size;
+    document.documentElement.style.setProperty('--font-size', size + 'px');
+    stateManager.set('fontSize', parseInt(size));
+  });
+}
+
+if (spaceSlider) {
+  spaceSlider.addEventListener('input', (e) => {
+    const spacing = e.target.value;
+    if (spaceInput) spaceInput.value = spacing;
+    document.documentElement.style.setProperty('--spacing', spacing);
+    stateManager.set('spacing', parseFloat(spacing));
+  });
+}
+
+if (widthSlider) {
+  widthSlider.addEventListener('input', (e) => {
+    const width = e.target.value;
+    if (widthInput) widthInput.value = width;
+    document.documentElement.style.setProperty('--container-width', width + '%');
+    stateManager.set('containerWidth', parseInt(width));
+  });
+}
+
+// 数值输入框事件监听，确保与滑块同步
+if (fontInput) {
+  fontInput.addEventListener('input', (e) => {
+    const size = parseInt(e.target.value);
+    if (isNaN(size) || size < 12 || size > 28) return;
+    if (fontSlider) fontSlider.value = size;
+    document.documentElement.style.setProperty('--font-size', size + 'px');
+    stateManager.set('fontSize', size);
+  });
+}
+
+if (spaceInput) {
+  spaceInput.addEventListener('input', (e) => {
+    const spacing = parseFloat(e.target.value);
+    if (isNaN(spacing) || spacing < 0.5 || spacing > 3) return;
+    if (spaceSlider) spaceSlider.value = spacing;
+    document.documentElement.style.setProperty('--spacing', spacing);
+    stateManager.set('spacing', spacing);
+  });
+}
+
+if (widthInput) {
+  widthInput.addEventListener('input', (e) => {
+    const width = parseInt(e.target.value);
+    if (isNaN(width) || width < 50 || width > 100) return;
+    if (widthSlider) widthSlider.value = width;
+    document.documentElement.style.setProperty('--container-width', width + '%');
+    stateManager.set('containerWidth', width);
+  });
+}
+
+if (posInput) {
+  posInput.addEventListener('input', (e) => {
+    const percent = parseFloat(e.target.value);
+    if (isNaN(percent) || percent < 0 || percent > 100) return;
+    if (positionSlider) positionSlider.value = percent;
+    // goToPercent 由章节页面定义，使用 typeof 检查避免索引页面报错
+    if (typeof goToPercent === 'function') {
+      if (typeof isUpdatingPositionFromScroll !== 'undefined') {
+        isUpdatingPositionFromScroll = true;
+      }
+      goToPercent(percent);
+      if (typeof isUpdatingPositionFromScroll !== 'undefined') {
+        setTimeout(() => { isUpdatingPositionFromScroll = false; }, 150);
+      }
+    }
+    if (saveReadingProgress) {
+      stateManager.set('panelScrollPercent', percent);
+    }
+  });
+}
+
+if (ctrlToggle) {
+  ctrlToggle.addEventListener('click', (e) => {
+    e.stopPropagation();
+    ctrlPanelOpen = !ctrlPanelOpen;
+    stateManager.set('ctrlPanelOpen', ctrlPanelOpen);
+    syncStateToUI();
+  });
+}
+
+// 点击面板外自动关闭
+document.addEventListener('click', (e) => {
+  if (ctrlPanelOpen && ctrlPanel && !ctrlPanel.contains(e.target) && e.target !== ctrlToggle) {
+    ctrlPanelOpen = false;
+    stateManager.set('ctrlPanelOpen', false);
+    syncStateToUI();
+  }
+});
+
+if (resetSettings) {
+  resetSettings.addEventListener('click', () => {
+    if (confirm('Reset all settings to default?')) {
+      stateManager.reset();
+      location.reload();
+    }
+  });
+}
+
+if (toggleSaveProgress) {
+  toggleSaveProgress.addEventListener('click', () => {
+    saveReadingProgress = !saveReadingProgress;
+    stateManager.set('saveReadingProgress', saveReadingProgress);
+    syncStateToUI();
+  });
+}
+
+if (scrollTopBtn) {
+  scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+}
+
+window.addEventListener('scroll', () => {
+  if (scrollTopBtn) {
+    scrollTopBtn.classList.toggle('show', window.scrollY > 300);
+  }
+  if (saveReadingProgress) {
+    if (scrollSaveTimer) clearTimeout(scrollSaveTimer);
+    scrollSaveTimer = setTimeout(() => {
+      stateManager.set('scrollTop', Math.round(window.scrollY));
+    }, 200);
+  }
+});
+
+window.addEventListener('beforeunload', () => {
+  stateManager.save();
+});
+
+// ========== 唯一的 syncStateToUI 函数（覆盖所有控件，null-safe） ==========
+function syncStateToUI() {
+  const state = stateManager.getAll();
+
+  // 确保 saveReadingProgress 始终从 state 中同步到全局变量
+  window.saveReadingProgress = state.saveReadingProgress;
+  saveReadingProgress = window.saveReadingProgress;
+
+  // 同步面板展开状态
+  if (ctrlPanel) {
+    ctrlPanel.classList.toggle('open', state.ctrlPanelOpen);
+  }
+  if (ctrlToggle) {
+    ctrlToggle.classList.toggle('active', state.ctrlPanelOpen);
+  }
+
+  // 同步滑块和输入值
+  if (fontSlider) {
+    fontSlider.value = state.fontSize;
+    if (fontInput) fontInput.value = state.fontSize;
+    document.documentElement.style.setProperty('--font-size', state.fontSize + 'px');
+  }
+
+  if (spaceSlider) {
+    spaceSlider.value = state.spacing;
+    if (spaceInput) spaceInput.value = state.spacing;
+    document.documentElement.style.setProperty('--spacing', state.spacing);
+  }
+
+  if (widthSlider) {
+    widthSlider.value = state.containerWidth;
+    if (widthInput) widthInput.value = state.containerWidth;
+    document.documentElement.style.setProperty('--container-width', state.containerWidth + '%');
+  }
+
+  if (positionSlider) {
+    positionSlider.value = state.panelScrollPercent;
+    if (posInput) posInput.value = parseFloat(state.panelScrollPercent).toFixed(2);
+  }
+
+  // 同步开关滑块（使用 .on class）
+  if (toggleSync) {
+    toggleSync.classList.toggle('on', state.syncMode);
+  }
+
+  if (togglePrimaryDoc) {
+    togglePrimaryDoc.classList.toggle('on', state.primaryDocIdx === 0);
+    if (primaryLabel) primaryLabel.textContent = state.primaryDocIdx === 0 ? 'Primary A' : 'Primary B';
+  }
+
+  if (toggleOrientation) {
+    toggleOrientation.classList.toggle('on', state.orientation === 'vertical');
+    if (layoutLabel) layoutLabel.textContent = state.orientation === 'vertical' ? 'Layout V' : 'Layout H';
+  }
+
+  if (toggleLanguage) {
+    toggleLanguage.classList.toggle('on', state.currentLanguage === 'en');
+    if (langLabel) langLabel.textContent = state.currentLanguage === 'cn' ? 'Chinese' : 'English';
+  }
+
+  // 同步主题（用开关表示暗色/亮色）
+  if (state.isDarkTheme) {
+    document.documentElement.classList.remove('light-theme');
+  } else {
+    document.documentElement.classList.add('light-theme');
+  }
+  if (toggleTheme) {
+    toggleTheme.classList.toggle('on', state.isDarkTheme);
+  }
+
+  // 同步阅读进度保存设置
+  if (toggleSaveProgress) {
+    toggleSaveProgress.classList.toggle('on', state.saveReadingProgress);
+  }
+
+  // 同步搜索框
+  if (searchInput) {
+    searchInput.value = state.searchQuery || '';
+  }
+
+  // 同步点击行为选择器
+  if (clickActionSel) {
+    clickActionSel.value = state.clickAction || 'swap';
+  }
+}
+
+// 初始同步UI
+syncStateToUI();
+
+      // 从内联 JSON 加载章节数据
+const pairs = [["    \"The vice president of the piano club has submitted an application to the Student Council.\"", ""], ["    Shortly after the meeting began, this news revealed by Tomoya caused Masachika to frown slightly, thinking to himself, \"As expected, it's finally come.\"", ""], ["    (It's that matter Xiangxiong mentioned... He said Nonoha was secretly plotting something.)", ""], ["    Recalling Xiangxiong's baseless accusations, Masachika curled his lips in displeasure.", ""], ["    (No matter how much I dislike Nonoha, this is just too absurd... Besides, he's supposed to be Nonoha's friend, yet he comes to me with these things—it's really baffling. What on earth is going on in that guy's head?)", ""], ["    Just as Masachika was getting annoyed with Xiangxiong, Alisa asked Tomoya:", ""], ["    \"What exactly is the content?\"", ""], ["    \"Well... actually, due to insufficient members, the piano club will be downgraded to an interest group this Friday according to school regulations. And at this very moment, the light music club has submitted an application to exchange clubrooms. They hope to discuss whether this exchange should proceed at the Student Council meeting.\"", ""], ["    \"The light music club?\"", ""], ["    \"Yes... According to the rules, interest groups don't have the right to use clubrooms, and considering the number of members, the light music club's request is also quite reasonable... However, from the piano club's perspective, being forced out of a clubroom they've used for many years must be hard to accept...\"", ""], ["    Tomoya rationally understood the light music club's request, and emotionally empathized with the piano club's resistance. Precisely because of this, he crossed his arms with a troubled expression.", ""], ["    At this moment, Mousaki, sitting diagonally ahead, gently patted his arm as if to encourage him.", ""], ["    \"There's no point worrying. Since someone has already submitted an application, we just need to conduct the Student Council meeting fairly.\"", ""], ["    \"Mousaki... No, you're right.\"", ""], ["    Although Tomoya almost slipped off his chair, he nodded deeply in response to his girlfriend's concern.", ""], ["    \"I'm sorry. Mousaki's right. Regardless of the content, we just need to hold the Student Council meeting solemnly.\"", ""], ["    \"Yes.\"", ""], ["    Hearing the student council president and vice president's words, the other officers responded in unison. Tomoya, as if gaining strength from their response, perked up again and looked at the application.", ""], ["    \"Alright, the meeting will be held the day before the piano club's dissolution is confirmed... That is, this Thursday. Honestly, I wish they had applied earlier...\"", ""], ["    \"They were probably running around until the very last moment trying to save the club and avoid its dissolution. Even so, when there was nothing more they could do, they finally submitted the application.\"", ""], ["    \"Ah, I see. Indeed, as long as the number of members recovers, everything will be fine... Anyway, let's leave that aside for now. Now, regarding the division of labor...\"", ""], ["    \"Um, President, I'm sorry. Actually, I have something at home that I absolutely can't postpone...\"", ""], ["    \"Hmm, is that so?\"", ""], ["    \"I'm terribly sorry... But I can take care of making the promotional posters and making announcements during the midday broadcast.\"", ""], ["    \"That's a great help. Sorry for the short notice, but please do your best.\"", ""], ["    \"No, as long as we use the previous templates, the promotional posters can be completed quickly, so please don't worry.\"", ""], ["    Yuki smiled brightly as she accepted the task, while Masachika lightly raised his hand.", ""], ["    \"Um, President. It's a bit awkward to say this now... But I also have wind band practice that day.\"", ""], ["    \"Oh, no, I know you can't make it, so don't worry about it. In fact, since the proposing party is the piano club, and you have a history with them, not attending might actually prevent unnecessary complications.\"", ""], ["    \"Ah~~that makes sense...\"", ""], ["    It was Masachika himself who defeated Xiangxiong in that special discussion format of the piano duel, indirectly leading to the piano club's disbandment. If Masachika attended this Student Council meeting concerning the piano club's future, the proposing party—the piano club—might harbor unnecessary suspicion or resentment toward him.", ""], ["    (Um~~if Nonoha really might take some action, I think it's better to attend just in case... But if I want to avoid trouble, not attending would be safer. Besides, Senpai Erina also said the Thursday practice session will discuss the piano part, and urged me to definitely attend.)", ""], ["    Despite some unease, Masachika accepted Tomoya's reasoning and nodded in agreement.", ""], ["    \"I'm sorry, I'll do my best to assist with the preparations.\"", ""], ["    \"Ah, thank you. Are the others okay? This time, the council has designated a red-and-white voting system, not a show-of-hands vote, so we need more people than usual...\"", ""], ["    \"Oh, a red-and-white vote?\"", ""], ["    Yuki voiced her surprise, while Maria tilted her head and asked:", ""], ["    \"What's that? Is it waving flags instead of raising hands?\"", ""], ["    \"No, it's not like that... It's about distributing red and white balls to the audience beforehand, and having them drop one into the ballot box. White balls for those who support the proposal, and red balls for those who oppose it... This voting method is used when strict control over the votes is needed. After all, it takes more time than a show-of-hands vote, so it's generally not used in councils where a large number of votes are expected...\"", ""], ["    \"Wow~~I see. In other words, the proposer anticipates this will be a closely contested battle?\"", ""], ["    \"...Perhaps.\"", ""], ["    Yuki paused for a moment before nodding in agreement, but Masachika, who knew the underlying reason, silently added:", ""], ["    (Or perhaps it's a situation where the student council responsible for counting the votes isn't trusted.)", ""], ["    The show-of-hands system seems difficult to accurately count votes at first glance, so if someone really wants to manipulate the results, the student council officials in charge of counting could falsify the numbers. In this sense, this application can also be interpreted as a manifestation of distrust toward the student council by the proposing party—the piano club's vice president.", ""], ["    (Um~~it seems increasingly inappropriate for me to attend.)", ""], ["    While Masachika was pondering these thoughts, the other officers spoke up one after another.", ""], ["    \"I can participate. Is it enough to maintain order in the audience as usual?\"", ""], ["    \"Ah, thank you. As long as Mousaki is there, no students will cause trouble, which is a great help.\"", ""], ["    \"I'm also fine serving as secretary as usual.\"", ""], ["    \"Got it. Then... Kujo and Kimijima, could you please handle the voting duties? That is, managing the voting process and counting the number of voting balls.\"", ""], ["    \"President, there's also the task of distributing voting balls to attendees at the entrance of the venue.\"", ""], ["    \"Ah, you're right. Suoh, thank you for reminding me.\"", ""], ["    \"You're welcome.\"", ""], ["    \"I'm good with that.\"", ""], ["    \"Understood.\"", ""], ["    \"Wait, Tomoya. What about sound and lighting?\"", ""], ["    \"For that, please ask the drama club to send someone over. The voting duties are quite heavy, so it's better to have two people.\"", ""], ["    Things were progressing smoothly, and the responsibilities for the day were also decided without a hitch.", ""], ["    \"Alright, now regarding the preparations up to the day itself...\"", ""], ["    Just as Tomoya was about to move on to the next topic, Masachika suddenly thought:", ""], ["    (Should I tell Alisa that Nonoha might take some action...?)", ""], ["    But after thinking about it for a few seconds, Masachika immediately changed his mind.", ""], ["    (No, after all, it's just Xiangxiong's nonsense. It's better not to say such things that cast doubt on Nonoha's character to Alisa.)", ""], ["    Thinking that his partner had not yet encountered Nonoha's dangerous side, Masachika chose to remain silent... He made this decision.", ""], ["    ◇", ""], ["    \"Great, it's going smoothly, isn't it? Hmm... It'll be fine, trust me, okay? Didn't I tell you? I'm on Ayano's side... Hehe, thank you. Well then, goodbye.\"", ""], ["    Nonoha lay on her bed, speaking in an extremely gentle and kind tone, then ended the call with Ayano with a blank expression.", ""], ["    \"To be honest, the more I watch, the more I think... From an outsider's perspective, it's really creepy. I wonder how you can make that kind of voice without changing your expression.\"", ""], ["    A voice filled with a wry smile came from the center of the room, and Nonoha turned to look in that direction. Sitting in a beanbag chair and speaking to her was a girl wearing the Seirei Academy uniform. It was none other than Shikumagawa Masumi, the person who encouraged the piano club's vice president, Hiyori, to hold the Student Council meeting.", ""], ["    \"It's just a phone call, there's no need to even pretend to have an expression, right?\"", ""], ["    \"Rather than saying there's no need... generally, when you speak in a gentle voice, your expression naturally becomes softer, doesn't it?\"", ""], ["    \"Really? I'm not a normal person, so I don't know.\"", ""], ["    Nonoha said this nonchalantly, and Masumi, smiling wryly, deepened her smile and asked:", ""], ["    \"So, is that it, are we all set?\"", ""], ["    \"Yeah~~all that's left is to keep spreading rumors to prevent anyone from joining the piano club, keep a close eye on relevant people to avoid any unexpected actions, and then just wait for the day to come. Oh~~what a lot of work it is.\"", ""], ["    Nonoha said this with a relaxed expression, and Masumi gave her a slightly resentful look.", ""], ["    \"You're saying 'what a lot of work'... I'm the one who deserves to say that.\"", ""], ["    \"Huh~~?\"", ""], ["    \"'Huh~~'? Persuading the piano club's vice president, getting rid of troublesome people—all these troublesome tasks were dumped on me, and you still dare to say 'huh~~'?\"", ""], ["    Nonoha usually uses some popular, superficial followers at school to gather information or spread rumors. In addition, there's also a personal guard—or rather, four fanatical believers who consider themselves her personal guard—who appear to have no connection with her on the surface but secretly assist her. However, she—Shikumagawa Masumi—is not part of either of these groups.", ""], ["    On the surface, she was just one of Nonoha's many widely-connected friends. But in reality, she fully understood Nonoha's true nature and assisted her in achieving her schemes—truly an accomplice. In terms of understanding Masami Miyamae, she even surpassed Sayaka or Masachika. Aside from Nonoha herself, she might be the person who understood Nonoha best in this world.", ""], ["    \"Sorry, sorry—I'm truly grateful to you. I'm too conspicuous; I can't personally handle those direct negotiations.\"", ""], ["    \"I know that... though given your appearance, even disguises or makeup would have limited effect. Still, I just feel it's a bit unfair that you always push risky and labor-intensive tasks onto me...\"", ""], ["    When Nonoha plotted her schemes, she almost never acted personally. She always used sweet talk to manipulate her lackeys or friends, leaving virtually no trace of her own malice. Moreover, she provided her targets with only the bare minimum of information, so as not to let them detect her malicious intent.", ""], ["    Ayano was no exception. This time, Nonoha's instructions to Ayano were simply to prevent Masachika and Yuki from attending the Student Council meeting, and to have her and Alya serve as vote counters. That was all. As for what would happen at the Student Council meeting, or what the outcome would be, Nonoha revealed absolutely nothing specific.", ""], ["    However, Masumi was the sole exception. She knew Nonoha's entire plan and ran around everywhere to set up the stage Nonoha wanted.", ""], ["    \"So I'm really grateful to you~~... I'll repay you handsomely with my body~~\"", ""], ["    \"Did you really say that? I've worked so hard this time—I won't accept any excuses later, okay?\"", ""], ["    \"Yes, yes, let's talk about it after the Student Council meeting~~\"", ""], ["    Nonoha casually postponed the reward, a smile playing on her lips.", ""], ["    \"So... I wonder how Alya and Seishin will react... I'm so excited♡\"", ""], ["    Nonoha wore a pure smile, just like a child anticipating the results of a prank. Yet her \"prank\" was a wicked scheme that trampled Alya's dreams and plunged her into despair. Nonoha fully understood this, yet she only expressed pure anticipation... To this, Masumi spoke with a wry smile:", ""], ["    \"As long as Her Majesty is happy.\"", ""], ["    In her eyes, there appeared a complex emotion mingling pity... and respect.", ""], ["    ◇", ""], ["    On the day of the Student Council meeting, Hiyori, sitting on the right side of the stage as the proposer, felt almost crushed by tension and isolation.", ""], ["    \"So, according to the consensus between the proposer and the objector, the objector will state their argument first. Please proceed, objector.\"", ""], ["    \"Yes.\"", ""], ["    Under Tōya's chairmanship, the president of the Light Music Club stepped forward from the other side of the stage.", ""], ["    \"Um... everyone, good work. I'm Yanai, the president of the Light Music Club. Honestly, I never imagined things would escalate to this extent, so I'm incredibly nervous and don't know what to say. However, since this matter originated from my proposal to the Piano Club, I think I should explain the circumstances first. Also, well, I don't really want it to turn into a heated debate, so I'll speak first. That's all.\"", ""], ["    Yanai smiled, seemingly to mask his nervousness, and continued:", ""], ["    \"Um... first of all, we don't think this is unreasonable at all. It's simply because the Piano Club has too few members and is about to be downgraded to a hobby group, so we'd like to exchange rooms. We're not asking you to hand it over willingly, just asking if you'd be willing to exchange... You know, our room is extremely cramped. We share it with the Photography Club, and just arranging our instruments already fills it to capacity. We currently have twenty-seven members, and if we add more, we really won't have enough space. But the Piano Club only has four members now, right? Isn't it only natural for the larger group to use the bigger room?\"", ""], ["    Yanai was certainly not skilled at speaking in such settings, but his unpretentious words gradually resonated with the audience. Yanai himself also seemed to relax as he spoke, naturally concluding his remarks:", ""], ["    \"Speaking of which, although I'd rather not use school rules as an excuse, hobby groups really don't have the right to monopolize rooms, do they? So honestly, even bringing this up here feels awkward... I've never been a lead singer before, and speaking on stage with a microphone is, in a way, a valuable experience? Haha... Anyway, personally, I hope the Piano Club will readily give us their room. That's all. Yes, that concludes my statement.\"", ""], ["    After Yanai bowed, warm applause filled the auditorium, mixed with teasing cheers from the Light Music Club members. Yanai smiled sheepishly, repeatedly bowing in response, and returned to his seat on the right.", ""], ["    \"Now, it's question time. Proposer, do you have any questions?\"", ""], ["    Tōya asked, and Hiyori's body trembled in fright on her chair.", ""], ["    \"Ah, I—\"", ""], ["    Hiyori immediately tried to respond, but her constricted throat only produced a hoarse voice. Even after swallowing saliva, her mouth remained bone-dry, feeling only like she was swallowing air. However, her throat finally opened somewhat, and Hiyori managed to reply in a voice raised by an octave:", ""], ["    \"No... no.\"", ""], ["    Yes, there couldn't possibly be any questions. Because what the Light Music Club president said was entirely reasonable and utterly irrefutable.", ""], ["    \"Then, next, please state your argument, proposer... Is that alright?\"", ""], ["    \"Y-yes.\"", ""], ["    Hiyori thought she'd at least moisten her throat before going on stage, and reached for the plastic bottle on the table. But her trembling hands made it difficult even to twist off the cap, feeling as though she'd only spill the water, so she gave up after a few seconds and stood up.", ""], ["    \"Haa, haa...\"", ""], ["    Her legs were so weak from tension that she couldn't even breathe smoothly. The walk to the podium felt both long and short.", ""], ["    \"...\"", ""], ["    Hiyori stepped onto the podium and looked around the audience. Perhaps because the topic wasn't highly publicized, the audience was sparse. From the spotlight-lit podium, she couldn't even see the faces clearly—it was too dark. But... was the feeling of being surrounded by glances that were far from kind, more like watching a spectacle, just Hiyori's illusion?", ""], ["    (No, probably... not an illusion.)", ""], ["    She strongly sensed the atmosphere of being \"on away ground.\" Everyone was waiting to see what outrageous and unreasonable demands the Piano Club, whose reputation had plummeted, would make.", ""], ["    \"Haa, haa...\"", ""], ["    She felt like she was going to throw up. Despite her mouth and throat being bone-dry, she kept breaking out in cold sweat for some reason. Unable to continue staring at the audience, Hiyori buried her face on the podium... and in that position, she began her statement.", ""], ["    \"I'm... Hiyori Kurimoto, vice-president of the Piano Club...\"", ""], ["    Despite her voice faltering, Hiyori desperately continued speaking.", ""], ["    \"I... the piano currently in the Piano Club room... is the one I encountered when I was in the second year of junior high...\"", ""], ["    It was obvious without looking that confusion was spreading among the listeners. Even so, Hiyori had no choice but to do this. Logically, she couldn't possibly win against the Light Music Club's argument. So... she could only appeal to emotions. She could only frankly express her feelings and try to resonate with the audience.", ""], ["    \"Before that... I originally planned to apply to another school. But then I met that piano... truly, it felt... like my life had changed. The world was different, that's how I really felt...\"", ""], ["    Memories of him—of \"Stein-kun\"—rushed through her mind.", ""], ["    \"I studied frantically... My junior high teachers even said I was going too far, telling me so several times. But I just wanted to play that piano again, no matter what... I even sacrificed sleep just to study. It was the hardest I'd ever worked in my life. I even lost six kilograms. Truly, I poured my heart and soul into studying... And then, finally, after getting accepted, when I played that piano again...\"", ""], ["    Recalling the emotion of that moment, Hiyori naturally broke into a smile. With a smile on her face that was a mix of tension and not exactly pretty, Hiyori spoke with a heart full of tears:", ""], ["    \"I think... all the effort was worth it. Some people might think I'm exaggerating, but for me, it really was like that. For me, that piano... Stein-kun, is like a lover, even more important than a lover.\"", ""], ["    Her vision blurred. Even after blinking repeatedly, tears continued to flow incessantly, unable to stop.", ""], ["    \"I... I don't want to be separated from him. He was lent to us by a graduate of Kōkai High School. If... if the room is taken back, he'll definitely be returned... to the owner.\"", ""], ["    Just imagining this future made her tears unstoppable. Hiyori was already having trouble breathing, but she still desperately and emotionally continued speaking.", ""], ["    (I know this is really asking too much. But, but, please... please, everyone, I'm begging you.)", ""], ["    Her head, already bowed low, almost touched the podium as Hiyori pleaded earnestly.", ""], ["    \"Please... don't take him away from me...!\"", ""], ["    ◇", ""], ["    (Ah, ah~~this is really something else.)", ""], ["    As a member of the Light Music Club, Nonoha was watching the proceedings in the audience along with other club members, and she was frankly astonished by Hiyori's nearly pleading appeal and its impact.", ""], ["    Traditionally, the general impression of the Piano Club within the school was \"the piano prince and his followers.\" The Piano Club members, led by Hiyori, usually stayed hidden in their clubroom, while Yusuke, who was already quite noticeable, and his followers often hung out outside the clubroom—so it was only natural that this impression had formed. And honestly speaking, Yusuke's followers had left a rather unfavorable impression on some students—mainly those from other music clubs.", ""], ["    Their over-the-top adoration for Yusuke, their often arrogant behavior, and their frequent dismissive remarks about other male classmates had given the entire Piano Club the reputation of being \"a bunch of snobbish, annoying types.\" After the Autumn Festival, students who had long harbored grievances began complaining, \"Those guys have always been like this~~,\" further spreading this negative image throughout the school. Recently, Nonoha herself had been quietly fueling this sentiment, so the Piano Club's reputation within the school was now at an all-time low.", ""], ["    Today was no different. Before Hiyori began her statement, most of the audience had been looking at them with cold eyes, thinking, \"What outrageous demands will these high-and-mighty pianists come up with next?\"... Yet now, everyone seemed stunned, exchanging confused glances with one another.", ""], ["    \"...Does the protesting side have any questions?\"", ""], ["    \"Huh? No, not at all, yes.\"", ""], ["    Even the president of the opposing Light Music Club seemed somewhat flustered, moved by sympathy. The other Light Music Club members were the same—Tsuyoshi, sitting next to Nonoha, and Koharu, on Tsuyoshi's other side, both wore expressions of \"Huh? What should we do now?\"", ""], ["    \"Then, let's proceed to the final debate...\"", ""], ["    Tsuneyasu continued according to procedure, glanced at Hiyori on the podium, quickly looked away, and then said:", ""], ["    \"No, it seems both sides have already expressed everything they wanted to say, so we'll move directly to preparing for the vote. Please wait a moment.\"", ""], ["    After Tsuneyasu finished speaking, the podium was removed and replaced with a long table holding the ballot boxes, while the audience remained just as confused.", ""], ["    (No way~~at this rate, could it be... could the Piano Club actually win?)", ""], ["    Nonoha watched with great interest as Hiyori, through her emotional appeal, had managed to completely turn the tide of the assembly.", ""], ["    Nonoha wasn't moved by Hiyori's tears, nor did she care about the content of her speech... but the fact that Hiyori had done something completely unexpected was interesting enough for her. However...", ""], ["    (But things won't... end this easily.)", ""], ["    The very next second after Nonoha thought this, voices interrupting the audience's sympathy began to rise from various parts of the audience.", ""], ["    \"But whether the piano gets reclaimed or not has nothing to do with the clubroom, right?\"", ""], ["    \"This is entirely her personal matter, isn't it?\"", ""], ["    \"And anyway, who exactly is 'Stein-kun'?\"", ""], ["    \"It's true she's pitiful... but what about the other Piano Club members? A Piano Club that lets one girl fight alone doesn't deserve any sympathy, does it?\"", ""], ["    As if triggered by these comments, one member of the Light Music Club finally spoke up:", ""], ["    \"No, but... there are twenty-seven of us, and it's really inconvenient...\"", ""], ["    Taking this as an opportunity, the Light Music Club members cautiously began justifying their own position.", ""], ["    \"That's right... at the end of the day, it's the other side making unreasonable demands...\"", ""], ["    \"You have to admit, since they're no longer an official club, it's only natural the piano gets reclaimed, right?\"", ""], ["    \"Now that you mention it... this seems even more fundamental than the clubroom issue.\"", ""], ["    \"If we give up the clubroom, only to have the piano reclaimed anyway, wouldn't we just be the suckers?\"", ""], ["    Perhaps suddenly feeling like the bad guys, the Light Music Club members unanimously began defending themselves with the argument that \"the piano's reclamation is the Piano Club's own responsibility, not the Light Music Club delivering the final blow.\"", ""], ["    Objectively speaking, this was somewhat far-fetched, but when numbers piled up, group psychology inevitably kicked in, leading people to turn a blind eye to such strained reasoning.", ""], ["    (Actually, just having so many members gives the Light Music Club an overwhelming advantage~~though it seems a few scattered Piano Club members, including Yuko, have also shown up... but ultimately, they're outnumbered.)", ""], ["    Completely unaffected by this group psychology, Nonoha thought about it dispassionately, as if it didn't concern her at all. Tsuyoshi still seemed sympathetic toward Hiyori, glancing to his left and right.", ""], ["    \"Is that so? Huh? What should we do?\"", ""], ["    \"Umm~~...\"", ""], ["    Hearing Tsuyoshi's question, Koharu crossed her arms, looking troubled.", ""], ["    (Ah~~they're hesitating~~umm~~at this rate, these two might not be able to support either side and end up casting blank votes.)", ""], ["    Nonoha sensed this and decided to give them a little nudge, just in case. She mimicked Koharu's troubled expression, pretending to be deeply troubled.", ""], ["    \"Umm~~indeed, that vice-president does look a bit pitiful...\"", ""], ["    \"Ah, right? We don't really need the Piano Club's clubroom anyway...\"", ""], ["    Perhaps Hiyori's sympathy had finally won out deep down, Tsuyoshi looked at Nonoha as if slightly relieved. Influenced by this, other Light Music Club members who had almost been swept up by group psychology also turned to Nonoha with disappointed expressions. Sensing these gazes, Nonoha pretended to speak to Tsuyoshi, but actually spoke at a volume audible to everyone present:", ""], ["    \"But you know~~if you think about it calmly, there's no need to take this vote so seriously, right? After all, decisions made by the student council aren't necessarily mandatory.)", ""], ["    \"Huh?\"", ""], ["    \"Because that's how it is, right? The school administration will have its own judgment too. And even if we win here, it won't immediately mean 'Okay, the Piano Club must hand over the clubroom right away,' will it?\"", ""], ["    \"Ah, uh... you're right.\"", ""], ["    Nonoha's calm observation dispelled Tsuyoshi's prejudice that \"voting for the Light Music Club here is tantamount to sentencing Hiyori to death,\" and his expression became slightly more relaxed. Nonoha immediately seized the opportunity to press her advantage.", ""], ["    \"So why don't we treat this vote as deciding 'whether the Piano Club deserves to keep using the clubroom'? Whether or not to actually exchange clubrooms with the Piano Club can be discussed another time... Conversely, if we lose here, the other side might use this result as a shield to outright reject our request, right?\"", ""], ["    \"Ah... indeed.\"", ""], ["    Nonoha's words reminded Tsuyoshi once again that the Piano Club's president was \"that\" Yusuke, and his expression darkened. The other Light Music Club members were the same, casting defiant glances toward Yusuke, who sat in the front row closest to the stage.", ""], ["    Confirming that the Light Music Club members, who had almost been carried away by emotion just moments ago, had now fully regained their composure, Nonoha gave a slight shrug.", ""], ["    (Vice-president, sorry about this. If the Piano Club wins, I'll be in a tough spot.)", ""], ["    Nonoha offered a completely insincere apology in her heart. Shortly afterward, voting preparations seemed complete, and Tsuneyasu announced over the loudspeaker:", ""], ["    \"Alright, voting will now begin. Those who support the proposing side, the Piano Club, please drop a white ball; those who support the protesting side, the Light Music Club, please drop a red ball. If you support neither side, please don't drop any balls. Now, starting from the front row, please vote in order.\"", ""], ["    Following Tsuneyasu's instructions, students in the audience held the red and white resin balls, each about two centimeters in diameter, which they had received upon entering, in their hands or fists, and proceeded one by one toward the stage.", ""], ["    (Of course, I'm voting red.)", ""], ["    Nonoha also held the red ball in her right hand and slipped the white ball into her skirt pocket before heading toward the stage.", ""], ["    \"Please drop your ball here. White for the Piano Club, red for the Light Music Club. If you support neither side, please don't drop a ball. Also, after voting, please open your hand for us to confirm.\"", ""], ["    Alisa supervised the voting process in front of the ballot box, repeatedly reminding people to avoid accidental misvotes. Ayano stood nearby, counting the number of voters.", ""], ["    \"Alisa, you've worked hard~~\"", ""], ["    \"Yeah, you too, Nonoha.\"", ""], ["    When it was Nonoha's turn, she dropped the red ball into the ballot box and greeted Alisa. Alisa's gaze remained fixed on the ballot box, responding briefly with a serious expression, then requesting, \"Please open your hand.\" From her earnest expression, focused solely on fulfilling her duty, there was absolutely no sign that she had yet noticed the sinister plan aimed at sealing her future was already within reach.", ""], ["    \"Y-yes, yes, yes.\"", ""], ["    Nonoha extended her right hand toward Alya, and Alya gave a slight nod, saying, \"Then please go over there,\" while gesturing with her eyes toward the steps leading to the audience seats, before turning her gaze to the next voter. Nonoha gently waved her open right hand toward Alya, who was acting in this manner.", ""], ["    (See you later~~Alya. This is probably the last time you'll stand here as a Student Council official.)", ""], ["    Nonoha murmured inwardly, her gaze shifting toward Ayano. Ayano met Nonoha's gaze for a few seconds without expression, then gently lowered her eyes. Whether this was out of guilt for assisting Nonoha's plan or for some other reason remained unclear. Since Nonoha still couldn't read any emotion on Ayano's face, she didn't pay it much mind and simply walked away, pretending not to notice.", ""], ["    (Well, anyway, she seems to be following my instructions. But she probably doesn't realize she'll get caught up in this too.)", ""], ["    Nonoha returned to her original seat and opened her phone's messaging app to check whether any unexpected situations had arisen in the final stage.", ""], ["    (Yu has already gone home, and Seki is practicing with the wind band... Although I received intelligence that Seki had contacted Yu, making me slightly cautious, it seems everything's fine now.)", ""], ["    Even so, even if Masachika or Yuki were present, they probably wouldn't be able to handle what was about to happen.", ""], ["    Nevertheless, Nonoha quietly smiled because everything was going according to plan, waiting for the moment of vote counting.", ""], ["    Less than ten minutes later, voting was completed, and the vote-counting process began.", ""], ["    The screen on the stage displayed two counting boards with wooden frames placed on the long table beside the ballot boxes. The width of each frame was just enough to hold ten balls side by side, allowing ten votes to be counted per row. Alya and Ayano divided the work, carefully arranging the balls one by one on the counting boards.", ""], ["    The members of the Light Music Club held their breath, while Biwei watched everything with a prayerful heart. Under everyone's gaze... the result was soon revealed.", ""], ["    \"The vote count is as follows: twenty-five white balls, thirty-nine red balls, and seventeen invalid ballots... Therefore, the protesting side has won.\"", ""], ["    Tsuneyasu's announcement brought forth complex expressions on the faces of the Light Music Club members—relieved yet somewhat embarrassed. In this atmosphere, Nonoha stared intently at Biwei, who had deeply bowed her head on the right side of the stage.", ""], ["    (Well then~Vice-President, it's really all over now. To protect your most precious piano, you know what you have to do, right~?)", ""], ["    Due to the distance and Biwei's lowered head, Nonoha couldn't see her expression at all. But she clearly grasped every change in the other's emotions.", ""], ["    Despair, lamentation, anxiety, hesitation, and then—", ""], ["    Biwei, who had slightly raised her head, clenched her teeth tightly, and immediately afterward...", ""], ["    \"No... that's not right! There's something wrong with this vote!\"", ""], ["    Biwei's cry echoed throughout the auditorium.", ""]];
+const titles = {"a": "Chapter Nine: Opening", "b": "第9话 开幕"};
+
+// 页面标题（由后端渲染时填入，含完整层级：章节名 - 卷名 - 作品名）
+const pageTitle = "第9话 开幕 - 第十卷 - 不时轻声地以俄语遮羞的邻座艾莉同学(邻座的艾琳同学偶尔会用俄语悄悄撒娇)";
+
+// 所有 DOM 元素已在 COMMON_JS 中声明，此处只定义章节专属状态变量
+// 引用 COMMON_JS 中声明的变量: content, searchInput, toggleSync, togglePrimaryDoc,
+//   toggleOrientation, positionSlider, posInput, clickActionSel, progressFill
+
+// 与状态管理器同步的变量
+let syncMode = false;
+let primaryDocIdx = 0;
+let orientation = "vertical";
+let filteredCount = pairs.length;
+let clickAction = "swap";
+let lastActivePair = null;
+const expandedPairs = {};
+const pairHeights = {};
+let pairObserver = null;
+let tempOverrideIdx = null;
+let tempOverridePrimary = null;
+let isUpdatingPositionFromScroll = false;
+let isDragging = false;
+
+// 移动端拖动检测，防止拖动时触发点击切换
+content.addEventListener("touchstart", () => {
+  isDragging = false;
+});
+
+content.addEventListener("touchmove", () => {
+  isDragging = true;
+});
+
+// 从状态管理器读取所有状态值
+const initialState = stateManager.getAll();
+syncMode = initialState.syncMode;
+primaryDocIdx = initialState.primaryDocIdx;
+// 如果用户未显式切换过方向，则使用章节模板传入的默认方向
+if (initialState.userSetOrientation) {
+  orientation = initialState.orientation;
+} else {
+  orientation = "vertical";
+}
+clickAction = initialState.clickAction;
+lastActivePair = initialState.lastActivePair;
+saveReadingProgress = initialState.saveReadingProgress;
+Object.assign(expandedPairs, initialState.perPairExpanded || {});
+
+// 应用搜索查询
+if (initialState.searchQuery) {
+  searchInput.value = initialState.searchQuery;
+  filter(initialState.searchQuery);
+}
+
+// 渲染内容
+render();
+
+// 更新页面标题
+updatePageTitle();
+
+// 恢复滚动位置
+requestAnimationFrame(() => {
+  if (initialState.panelScrollPercent > 0) {
+    goToPercent(initialState.panelScrollPercent);
+  } else if (initialState.scrollTop > 0) {
+    window.scrollTo(0, initialState.scrollTop);
+  }
+
+  // 高亮最后活跃的行
+  if (lastActivePair !== null) {
+    const p = content.querySelector(
+      `.pair-wrapper[data-pair='${lastActivePair}']`,
+    );
+    if (p) {
+      p.scrollIntoView({ behavior: "auto", block: "center" });
+      p.classList.add("highlight");
+    }
+  }
+});
+
+// ========== 章节页面专用事件处理 ==========
+if (toggleSync) {
+  toggleSync.addEventListener("click", () => {
+    syncMode = !syncMode;
+    stateManager.set("syncMode", syncMode);
+    syncStateToUI();
+    if (syncMode && tempOverrideIdx !== null) {
+      clearTempOverride();
+    }
+    render();
+  });
+}
+
+if (togglePrimaryDoc) {
+  togglePrimaryDoc.addEventListener("click", () => {
+    primaryDocIdx = 1 - primaryDocIdx;
+    stateManager.set("primaryDocIdx", primaryDocIdx);
+    syncStateToUI();
+    updatePageTitle();
+    render();
+  });
+}
+
+if (toggleOrientation) {
+  toggleOrientation.addEventListener("click", () => {
+    const currentIdx = findClosestVisibleIndexToCenter();
+    orientation = orientation === "vertical" ? "horizontal" : "vertical";
+    // 标记用户已显式切换方向，避免打开其它章节时被章节默认覆盖
+    stateManager.set("orientation", orientation);
+    stateManager.set("userSetOrientation", true);
+    Object.keys(pairHeights).forEach((k) => delete pairHeights[k]);
+    syncStateToUI();
+    render();
+
+    requestAnimationFrame(() => {
+      const targetWrapper = content.querySelector(
+        `.pair-wrapper[data-pair='${currentIdx}']`,
+      );
+      if (targetWrapper) {
+        targetWrapper.scrollIntoView({ behavior: "auto", block: "center" });
+      }
+    });
+  });
+}
+
+if (searchInput) {
+  searchInput.addEventListener("input", (e) => {
+    filter(e.target.value);
+    stateManager.set("searchQuery", e.target.value);
+  });
+}
+
+window.addEventListener("scroll", () => {
+  scrollTopBtn.classList.toggle("show", window.scrollY > 300);
+  updateProgress();
+  updatePositionFromCenter();
+  // scrollTop 的保存由 common.js 的 scroll 处理器负责
+  // 此处只需保存 panelScrollPercent（首次加载恢复位置用）
+  if (saveReadingProgress) {
+    if (window._posScrollTimer) clearTimeout(window._posScrollTimer);
+    window._posScrollTimer = setTimeout(() => {
+      const idx = findClosestVisibleIndexToCenter();
+      const pct = indexToPercent(idx);
+      stateManager.set("panelScrollPercent", pct);
+    }, 200);
+  }
+});
+
+// ========== 章节页面专用函数 ==========
+let _recomputeTimer = null;
+function scheduleRecomputeHeights() {
+  if (_recomputeTimer) clearTimeout(_recomputeTimer);
+  _recomputeTimer = setTimeout(() => {
+    Object.keys(pairHeights).forEach((k) => delete pairHeights[k]);
+    const visiblePairs = Array.from(content.querySelectorAll(".pair-wrapper"))
+      .filter((p) => p.style.display !== "none")
+      .map((p) => Number(p.dataset.pair));
+    if (visiblePairs.length) applyEqualHeightsForPairs(visiblePairs);
+  }, 150);
+}
+
+function createPair(pairIdx, textA, textB) {
+  const wrapper = document.createElement("div");
+  wrapper.className = "pair-wrapper";
+  wrapper.dataset.pair = pairIdx;
+
+  const mainBlock = document.createElement("div");
+  mainBlock.className = "block-main";
+  const mainRow = document.createElement("div");
+  mainRow.className = "row";
+  mainRow.tabIndex = 0;
+  mainRow.setAttribute("role", "button");
+  const mainLine = document.createElement("div");
+  mainLine.className = "line";
+  const mainText = document.createElement("span");
+  mainText.className = "text";
+  mainText.textContent = textA + "\n\n";
+  mainLine.appendChild(mainText);
+  mainRow.appendChild(mainLine);
+  mainBlock.appendChild(mainRow);
+
+  const sideBlock = document.createElement("div");
+  sideBlock.className = "block-side";
+  const sideRow = document.createElement("div");
+  sideRow.className = "row";
+  sideRow.tabIndex = 0;
+  sideRow.setAttribute("role", "button");
+  const sideLine = document.createElement("div");
+  sideLine.className = "line";
+  const sideText = document.createElement("span");
+  sideText.className = "text";
+  sideText.textContent = textB + "\n\n";
+  sideLine.appendChild(sideText);
+  sideRow.appendChild(sideLine);
+  sideBlock.appendChild(sideRow);
+
+  wrapper.appendChild(mainBlock);
+  wrapper.appendChild(sideBlock);
+  return wrapper;
+}
+
+function highlight(i, on) {
+  const mainBlock = content.querySelector(`[data-pair='${i}']`);
+  if (mainBlock) mainBlock.classList.toggle("highlight", on);
+}
+
+function render() {
+  content.innerHTML = "";
+  const frag = document.createDocumentFragment();
+  pairs.forEach((p, i) => {
+    const [textA, textB] = [p[0], p[1]];
+    const wrapper = createPair(i, textA, textB);
+
+    const mainBlock = wrapper.querySelector(".block-main");
+    const sideBlock = wrapper.querySelector(".block-side");
+
+    const localPrimary = getPairPrimaryIdx(i);
+    // Use innerHTML to render HTML content (like <img> tags), not just text
+    mainBlock.querySelector(".text").innerHTML =
+      pairs[i][localPrimary] + "\n\n";
+    sideBlock.querySelector(".text").innerHTML =
+      pairs[i][1 - localPrimary] + "\n\n";
+
+    wrapper.classList.toggle("horizontal", orientation === "horizontal");
+    const isExpanded = !!expandedPairs[i];
+    wrapper.classList.toggle("expanded", isExpanded);
+    if (syncMode) {
+      mainBlock.classList.remove("hidden");
+      sideBlock.classList.remove("hidden");
+      sideBlock.setAttribute("aria-hidden", "false");
+    } else {
+      mainBlock.classList.remove("hidden");
+      if (isExpanded) {
+        sideBlock.classList.remove("hidden");
+        sideBlock.setAttribute("aria-hidden", "false");
+      } else {
+        sideBlock.classList.add("hidden");
+        sideBlock.setAttribute("aria-hidden", "true");
+      }
+    }
+    wrapper.classList.toggle("swapped", localPrimary !== primaryDocIdx);
+
+    frag.appendChild(wrapper);
+  });
+  content.appendChild(frag);
+  updateProgress();
+  if (pairObserver) {
+    pairObserver.disconnect();
+    pairObserver = null;
+  }
+  if (typeof IntersectionObserver !== "undefined") {
+    pairObserver = new IntersectionObserver(
+      (entries) => {
+        const toMeasure = [];
+        entries.forEach((en) => {
+          if (en.isIntersecting) toMeasure.push(Number(en.target.dataset.pair));
+        });
+        if (toMeasure.length) applyEqualHeightsForPairs(toMeasure);
+      },
+      { root: null, rootMargin: "500px 0px" },
+    );
+    Array.from(content.querySelectorAll("[data-pair]")).forEach((n) =>
+      pairObserver.observe(n),
+    );
+  }
+  const visiblePairs = Array.from(content.querySelectorAll("[data-pair]"))
+    .filter((p) => p.style.display !== "none")
+    .map((p) => Number(p.dataset.pair));
+  if (visiblePairs.length) applyEqualHeightsForPairs(visiblePairs);
+}
+
+function filter(q) {
+  const s = q.trim().toLowerCase();
+  filteredCount = 0;
+  pairs.forEach((p, i) => {
+    const mainBlock = content.querySelector(`[data-pair='${i}']`);
+    if (!s) {
+      mainBlock.style.display = "block";
+      filteredCount++;
+      return;
+    }
+    const inA = p[0].toLowerCase().includes(s);
+    const inB = p[1].toLowerCase().includes(s);
+    const show = inA || inB;
+    mainBlock.style.display = show ? "block" : "none";
+    if (show) filteredCount++;
+  });
+  updateProgress();
+  updatePositionFromCenter(); // 更新位置滑块以反映过滤后的状态
+  scheduleRecomputeHeights();
+}
+
+function updateProgress() {
+  const visible = Array.from(document.querySelectorAll("[data-pair]")).filter(
+    (p) => p.style.display !== "none",
+  ).length;
+  const progress = visible > 0 ? (visible / filteredCount) * 100 : 0;
+  const progressFill = document.getElementById("progressFill");
+  if (progressFill) progressFill.style.width = progress + "%";
+}
+
+function getPairPrimaryIdx(i) {
+  if (
+    tempOverrideIdx === i &&
+    typeof tempOverridePrimary !== "undefined" &&
+    tempOverridePrimary !== null
+  )
+    return tempOverridePrimary;
+  return primaryDocIdx;
+}
+
+function updatePageTitle() {
+  const docLabels = ["a", "b"];
+  const displayDoc = docLabels[primaryDocIdx];
+  const langSuffix = displayDoc === "b" ? " [EN]" : "";
+  // h2 显示当前主要语言的标题，标签页显示完整层级
+  const displayTitle = titles[displayDoc] || "第9话 开幕";
+  const h2 = document.querySelector("h2");
+  if (h2) h2.textContent = displayTitle;
+  // 标签页使用完整页面标题（作品名 - 卷名 - 章节名）+ 语言指示
+  document.title = pageTitle + langSuffix;
+}
+
+function setTempOverride(i, primary) {
+  if (tempOverrideIdx !== null && tempOverrideIdx !== i) {
+    clearTempOverride();
+  }
+  tempOverrideIdx = i;
+  tempOverridePrimary = Number(primary);
+}
+
+function clearTempOverride() {
+  tempOverrideIdx = null;
+  tempOverridePrimary = null;
+}
+
+function renderPair(i) {
+  const wrapper = content.querySelector(`.pair-wrapper[data-pair='${i}']`);
+  if (!wrapper) return;
+  const mainBlock = wrapper.querySelector(".block-main");
+  const sideBlock = wrapper.querySelector(".block-side");
+  const localPrimary = getPairPrimaryIdx(i);
+  mainBlock.querySelector(".text").textContent =
+    pairs[i][localPrimary] + "\n\n";
+  sideBlock.querySelector(".text").textContent =
+    pairs[i][1 - localPrimary] + "\n\n";
+  wrapper.classList.toggle("horizontal", orientation === "horizontal");
+  const isExpanded = !!expandedPairs[i];
+  wrapper.classList.toggle("expanded", isExpanded);
+  if (syncMode) {
+    mainBlock.classList.remove("hidden");
+    sideBlock.classList.remove("hidden");
+    sideBlock.setAttribute("aria-hidden", "false");
+  } else {
+    mainBlock.classList.remove("hidden");
+    if (isExpanded) {
+      sideBlock.classList.remove("hidden");
+      sideBlock.setAttribute("aria-hidden", "false");
+    } else {
+      sideBlock.classList.add("hidden");
+      sideBlock.setAttribute("aria-hidden", "true");
+    }
+  }
+  wrapper.classList.toggle("swapped", localPrimary !== primaryDocIdx);
+  applyEqualHeightsForPairs([i]);
+}
+
+function applyEqualHeightsForPairs(indices) {
+  if (!Array.isArray(indices) || indices.length === 0) return;
+}
+
+function indexToPercent(idx) {
+  if (pairs.length <= 1) return 0;
+  // 当有搜索过滤时，基于可见pairs的数量进行计算
+  const visiblePairs = Array.from(
+    content.querySelectorAll(".pair-wrapper"),
+  ).filter((p) => p.style.display !== "none");
+  if (visiblePairs.length <= 1) return 0;
+  // 找到当前idx在可见pairs中的位置
+  const visibleIndices = visiblePairs
+    .map((p) => Number(p.dataset.pair))
+    .sort((a, b) => a - b);
+  const visibleIndex = visibleIndices.indexOf(idx);
+  if (visibleIndex === -1) return 0;
+  return (visibleIndex / (visibleIndices.length - 1)) * 100;
+}
+
+function percentToIndex(pct) {
+  const visiblePairs = Array.from(
+    content.querySelectorAll(".pair-wrapper"),
+  ).filter((p) => p.style.display !== "none");
+  if (visiblePairs.length === 0) return 0;
+  if (visiblePairs.length === 1) return Number(visiblePairs[0].dataset.pair);
+  // 获取可见pairs的索引数组
+  const visibleIndices = visiblePairs
+    .map((p) => Number(p.dataset.pair))
+    .sort((a, b) => a - b);
+  const v = Math.round((pct / 100) * (visibleIndices.length - 1));
+  const clampedIndex = Math.max(0, Math.min(v, visibleIndices.length - 1));
+  return visibleIndices[clampedIndex];
+}
+
+function findClosestVisibleIndexToCenter() {
+  const centerY = window.scrollY + window.innerHeight / 2;
+  let bestIdx = 0;
+  let bestDist = Infinity;
+  pairs.forEach((p, i) => {
+    const mainBlock = content.querySelector(`[data-pair='${i}']`);
+    if (!mainBlock || mainBlock.style.display === "none") return;
+    const mainRow = mainBlock.querySelector(".row");
+    if (!mainRow) return;
+    const rect = mainRow.getBoundingClientRect();
+    const top = rect.top + window.scrollY;
+    const mainCenter = top + rect.height / 2;
+    const dist = Math.abs(mainCenter - centerY);
+    if (dist < bestDist) {
+      bestDist = dist;
+      bestIdx = i;
+    }
+  });
+  return bestIdx;
+}
+
+function updatePositionFromCenter() {
+  if (!positionSlider) return;
+  if (isUpdatingPositionFromScroll) return;
+  const idx = findClosestVisibleIndexToCenter();
+  const pct = indexToPercent(idx);
+  positionSlider.value = Number(pct).toFixed(1);
+  if (posInput) posInput.value = Number(pct).toFixed(2);
+  // 同步到 stateManager，确保面板打开时 syncStateToUI 读到正确值
+  stateManager.set("panelScrollPercent", pct);
+}
+
+function goToPercent(pct) {
+  const idx = percentToIndex(pct);
+  const target = content.querySelector(`.pair-wrapper[data-pair='${idx}']`);
+  if (!target || target.style.display === "none") {
+    // 如果目标被隐藏，找到最近的可见pair
+    const visiblePairs = Array.from(
+      content.querySelectorAll(".pair-wrapper"),
+    ).filter((p) => p.style.display !== "none");
+    if (visiblePairs.length === 0) return;
+    const closestVisible = visiblePairs.reduce((closest, current) => {
+      const currentIdx = Number(current.dataset.pair);
+      const closestIdx = Number(closest.dataset.pair);
+      return Math.abs(currentIdx - idx) < Math.abs(closestIdx - idx)
+        ? current
+        : closest;
+    });
+    closestVisible.scrollIntoView({ behavior: "auto", block: "center" });
+    lastActivePair = Number(closestVisible.dataset.pair);
+  } else {
+    target.scrollIntoView({ behavior: "auto", block: "center" });
+    lastActivePair = idx;
+  }
+  if (saveReadingProgress) {
+    stateManager.set("lastActivePair", lastActivePair);
+  }
+}
+
+content.addEventListener("click", (e) => {
+  const row = e.target.closest(".row");
+  if (!row) return;
+  const pair = row.closest(".pair-wrapper");
+  if (!pair) return;
+  const idx = Number(pair.dataset.pair);
+  lastActivePair = idx;
+  if (saveReadingProgress) {
+    stateManager.set("lastActivePair", idx);
+  }
+
+  // 延迟执行切换逻辑，以检查是否有选中文本或拖动（避免在选词或拖动时触发）
+  setTimeout(() => {
+    if (isDragging) {
+      // 如果是拖动操作，则不执行切换
+      return;
+    }
+    const selection = window.getSelection();
+    if (selection.toString().trim() !== "") {
+      // 如果有选中文本（例如双击选词），则不执行切换
+      return;
+    }
+
+    if (clickAction === "swap" && !syncMode) {
+      const currPrimary = getPairPrimaryIdx(idx);
+      const newPrimary = 1 - currPrimary;
+      if (tempOverrideIdx === idx) {
+        clearTempOverride();
+      } else {
+        setTempOverride(idx, newPrimary);
+      }
+    } else if (clickAction === "expand") {
+      expandedPairs[idx] = !expandedPairs[idx];
+      stateManager.set("perPairExpanded", expandedPairs);
+    }
+    renderPair(idx);
+  }, 200); // 延迟200ms，以确保双击选词和拖动检测有足够时间
+});
+
+content.addEventListener("pointerover", (e) => {
+  const pair = e.target.closest(".pair-wrapper");
+  if (pair) {
+    highlight(pair.dataset.pair, true);
+  }
+});
+
+content.addEventListener("pointerout", (e) => {
+  const pair = e.target.closest(".pair-wrapper");
+  if (pair) {
+    highlight(pair.dataset.pair, false);
+  }
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "p" || e.key === "P") {
+    if (togglePrimaryDoc) togglePrimaryDoc.click();
+  }
+  if (e.key === "s" || e.key === "S") {
+    if (toggleSync) toggleSync.click();
+  }
+  if (e.key === "o" || e.key === "O") {
+    if (toggleOrientation) toggleOrientation.click();
+  }
+  if (e.key === "ArrowUp") {
+    e.preventDefault();
+    window.scrollBy(0, -100);
+  }
+});
+
+// clickActionSel 已在 COMMON_JS 中声明，此处直接使用
+if (clickActionSel) {
+  clickActionSel.addEventListener("change", (e) => {
+    clickAction = e.target.value;
+    stateManager.set("clickAction", clickAction);
+    clearTempOverride();
+    if (clickAction === "swap") {
+      Object.keys(expandedPairs).forEach((k) => delete expandedPairs[k]);
+    }
+    render();
+  });
+}
+
+const clearSwapsBtn = document.getElementById("clearSwaps");
+if (clearSwapsBtn) {
+  clearSwapsBtn.addEventListener("click", () => {
+    if (tempOverrideIdx !== null) {
+      const idx = tempOverrideIdx;
+      clearTempOverride();
+      renderPair(idx);
+    }
+  });
+}
+
+const clearProgressBtn = document.getElementById("clearProgress");
+if (clearProgressBtn) {
+  clearProgressBtn.addEventListener("click", () => {
+    if (confirm("Clear all reading progress for this document?")) {
+      // 清除文档特定的阅读进度状态
+      stateManager.set("scrollTop", 0);
+      stateManager.set("panelScrollPercent", 0);
+      stateManager.set("lastActivePair", null);
+      // 重新加载页面以应用更改
+      location.reload();
+    }
+  });
+}
+
+if (positionSlider) {
+  positionSlider.addEventListener("input", (e) => {
+    isUpdatingPositionFromScroll = true;
+    const p = parseFloat(e.target.value);
+    if (posInput) posInput.value = p.toFixed(2);
+    goToPercent(p);
+    if (saveReadingProgress) {
+      stateManager.set("panelScrollPercent", p);
+    }
+    setTimeout(() => {
+      isUpdatingPositionFromScroll = false;
+    }, 150);
+  });
+}
+
+// ========== 章节/卷 导航按钮逻辑（如模板提供 URL 占位符则启用）
+const prevChapterBtn = document.getElementById("prevChapterBtn");
+const nextChapterBtn = document.getElementById("nextChapterBtn");
+const prevVolumeBtn = document.getElementById("prevVolumeBtn");
+const nextVolumeBtn = document.getElementById("nextVolumeBtn");
+const indexBtn = document.getElementById("indexBtn");
+
+function setupNavBtn(btn) {
+  if (!btn) return;
+  const href = btn.dataset.href;
+  if (!href || href === "#" || href.indexOf("__") !== -1) {
+    btn.disabled = true;
+    return;
+  }
+  btn.addEventListener("click", () => {
+    window.location.href = href;
+  });
+}
+
+setupNavBtn(prevChapterBtn);
+setupNavBtn(nextChapterBtn);
+setupNavBtn(prevVolumeBtn);
+setupNavBtn(nextVolumeBtn);
+setupNavBtn(indexBtn);
+
+    </script>
+  </body>
+</html>

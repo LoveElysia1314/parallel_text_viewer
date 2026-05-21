@@ -72,20 +72,20 @@ data/
 
 以下需求来自 [REQUIREMENTS_FOR_VIEWER_INTEGRATION.md]，当前均由 `BilingualRanobeReader` 实现：
 
-| 需求 | 状态 | 实现位置 |
-|------|------|----------|
-| Catalog 字段标准化 (author/description/cover/tags) | ✅ | `models.py` + `fetch_book_metadata()` |
-| Catalog 版本号 + `status_fields` | ✅ | `models.py` v2.0 |
-| 批量对齐进度报告 | ✅ | `batch_align_all_volumes()` in `pipeline_service.py` |
-| 对齐报告聚合 | ✅ | `aggregate_alignment_reports()` in `pipeline_service.py` |
-| 对齐后自动更新 catalog | ✅ | `batch_align_chapter()` 自动设 status[2] |
-| 一键构建阅读器 | ✅ | `build_viewer()` in `pipeline_service.py` |
-| GUI 一键生成 + 单本选择 | ✅ | `FileTreeWindow.generate_all_viewers()` |
-| 卷层级批量操作 | ✅ | `batch_align_all_volumes()` |
-| 全自动管线 | ✅ | `scripts/pipeline_one_shot.py` |
-| 本地预览服务器 | ✅ | `scripts/serve_output.py` |
-| 书页元数据提取 (作者/简介) | ✅ | `WenKu8Crawler.fetch_book_metadata()` |
-| 独立元数据更新脚本 | ✅ | `scripts/fetch_metadata.py` |
+| 需求                                               | 状态 | 实现位置                                                 |
+| -------------------------------------------------- | ---- | -------------------------------------------------------- |
+| Catalog 字段标准化 (author/description/cover/tags) | ✅   | `models.py` + `fetch_book_metadata()`                    |
+| Catalog 版本号 + `status_fields`                   | ✅   | `models.py` v2.0                                         |
+| 批量对齐进度报告                                   | ✅   | `batch_align_all_volumes()` in `pipeline_service.py`     |
+| 对齐报告聚合                                       | ✅   | `aggregate_alignment_reports()` in `pipeline_service.py` |
+| 对齐后自动更新 catalog                             | ✅   | `batch_align_chapter()` 自动设 status[2]                 |
+| 一键构建阅读器                                     | ✅   | `build_viewer()` in `pipeline_service.py`                |
+| GUI 一键生成 + 单本选择                            | ✅   | `FileTreeWindow.generate_all_viewers()`                  |
+| 卷层级批量操作                                     | ✅   | `batch_align_all_volumes()`                              |
+| 全自动管线                                         | ✅   | `scripts/pipeline_one_shot.py`                           |
+| 本地预览服务器                                     | ✅   | `scripts/serve_output.py`                                |
+| 书页元数据提取 (作者/简介)                         | ✅   | `WenKu8Crawler.fetch_book_metadata()`                    |
+| 独立元数据更新脚本                                 | ✅   | `scripts/fetch_metadata.py`                              |
 
 ---
 
@@ -132,16 +132,16 @@ python -m parallel_text_viewer book_index \
 
 ### `BuildOptions` 参数
 
-| 参数 | 类型 | 默认 | 说明 |
-|------|------|------|------|
-| `data_root` | Path | (必填) | 数据根目录（含 chapters/, catalogs/, images/） |
-| `output_dir` | Path | (必填) | HTML 输出目录 |
-| `book_id` | str | (必填) | 作品 ID |
-| `title` | str | `""` | 作品标题（留空则从 catalog 自动读取） |
-| `validate_config` | bool | True | 构建前校验配置文件 |
-| `copy_images` | bool | True | 复制插图到输出目录 |
-| `preserve_image_structure` | bool | True | 保留插图目录结构 |
-| `search_recursive_images` | bool | False | 递归搜索插图 |
+| 参数                       | 类型 | 默认   | 说明                                           |
+| -------------------------- | ---- | ------ | ---------------------------------------------- |
+| `data_root`                | Path | (必填) | 数据根目录（含 chapters/, catalogs/, images/） |
+| `output_dir`               | Path | (必填) | HTML 输出目录                                  |
+| `book_id`                  | str  | (必填) | 作品 ID                                        |
+| `title`                    | str  | `""`   | 作品标题（留空则从 catalog 自动读取）          |
+| `validate_config`          | bool | True   | 构建前校验配置文件                             |
+| `copy_images`              | bool | True   | 复制插图到输出目录                             |
+| `preserve_image_structure` | bool | True   | 保留插图目录结构                               |
+| `search_recursive_images`  | bool | False  | 递归搜索插图                                   |
 
 ### `_scan_repaired_structure()` 扫描逻辑
 
@@ -162,6 +162,7 @@ python -m parallel_text_viewer book_index \
 卷缺少 `repaired/` 目录。阅读器只消费对齐后的文件，未对齐的卷（仅有 `raw/` 无 `repaired/`）会被静默跳过。
 
 **解决**：在 `BilingualRanobeReader` 中对缺失的卷执行对齐：
+
 ```bash
 python -m sentence_aligner --project data --novel 2930
 ```
@@ -175,16 +176,17 @@ python -m sentence_aligner --project data --novel 2930
 ```bash
 python scripts/pipeline_one_shot.py 2930
 ```
+
 等效于：爬取 → 翻译 → 对齐 → 生成阅读器。
 
 ---
 
 ## 版本兼容性
 
-| BilingualRanobeReader 版本 | parallel-text-viewer 版本 | 兼容性 |
-|---------------------------|--------------------------|--------|
-| ≥ 0.6.0                   | 0.7.0                    | ✅ 完整兼容 |
-| 0.5.x                     | 0.6.x                    | ⚠️ 需迁移 catalog 格式 |
+| BilingualRanobeReader 版本 | parallel-text-viewer 版本 | 兼容性                 |
+| -------------------------- | ------------------------- | ---------------------- |
+| ≥ 0.6.0                    | 0.7.0                     | ✅ 完整兼容            |
+| 0.5.x                      | 0.6.x                     | ⚠️ 需迁移 catalog 格式 |
 
 当前 `parallel_text_viewer` 已安装为 git 链接（`pip install -e`），更新方式：
 
