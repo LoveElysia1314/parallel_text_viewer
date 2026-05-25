@@ -5,12 +5,11 @@
 """
 
 import json
-import csv
 import re
 import logging
 from dataclasses import dataclass, field, asdict
 from pathlib import Path
-from typing import Optional, List, Tuple, Dict, Any, Callable
+from typing import Optional, List, Tuple, Dict, Any
 from abc import ABC, abstractmethod
 
 logger = logging.getLogger(__name__)
@@ -380,6 +379,10 @@ def parse_lines(path: Path, ignore_empty: bool = True) -> List[str]:
 def parse_md_lines(
     path: Path, ignore_empty: bool = True, base_path: Optional[Path] = None
 ) -> Tuple[Optional[str], List[str]]:
+    """
+    解析 Markdown 文件。
+    图片以 {IMG:chapterId_seq} 占位符形式存在，由后续步骤统一解析。
+    """
     s = path.read_text(encoding="utf-8")
     lines = s.splitlines()
 
@@ -392,14 +395,7 @@ def parse_md_lines(
 
     processed_lines = []
     for line in lines:
-
-        def replace_image(match):
-            alt_text = match.group(1)
-            img_path = match.group(2).strip()
-            img_basename = Path(img_path).name
-            return f'<img src="{img_basename}" alt="{alt_text}">'
-
-        line = re.sub(r"!\[([^\]]*)\]\(([^)]+)\)", replace_image, line)
+        # 保留原始文本，包括 {IMG:xxx} 占位符
         processed_lines.append(line)
 
     if ignore_empty:
@@ -421,13 +417,12 @@ def validate_line_counts(
         m_id = main_identifier or "<main>"
         s_id = side_identifier or "<side>"
         print(
-            f"Warning: different line counts: main={len(filtered_main)} side={len(filtered_side)} file_main={m_id} file_side={s_id}"
+            f"Warning: line count mismatch ({m_id}: {len(filtered_main)} vs {s_id}: {len(filtered_side)})"
         )
         if len(filtered_main) < len(filtered_side):
             main_lines += [""] * (len(filtered_side) - len(filtered_main))
         else:
             side_lines += [""] * (len(filtered_main) - len(filtered_side))
-        print(f"Padded to {len(main_lines)} lines (identifiers: {m_id}, {s_id}).")
     return main_lines, side_lines
 
 
@@ -528,10 +523,24 @@ class StandardConfigGenerator(ConfigGenerator):
         config = self._create_base_config(options)
         working_dir = Path(options.working_dir)
         catalog_data = self._load_catalog(options.book_id, working_dir)
+
+        # 从 catalog 获取真实标题和作者信息
+        if catalog_data:
+            if catalog_data.get("title"):
+                config.meta.title = catalog_data["title"]
+            if catalog_data.get("author"):
+                config.meta.authors = (
+                    [catalog_data["author"]]
+                    if isinstance(catalog_data["author"], str)
+                    else catalog_data["author"]
+                )
+
         structure_type = self._detect_structure_type(working_dir)
         config.meta.structure.type = structure_type
         if structure_type == "standard":
             self._scan_standard_structure(working_dir, catalog_data)
+        elif structure_type == "repaired":
+            self._scan_repaired_structure(working_dir, catalog_data)
         elif structure_type == "flat":
             self._scan_flat_structure(working_dir, catalog_data)
         return config
@@ -552,22 +561,138 @@ class StandardConfigGenerator(ConfigGenerator):
         if vol_dirs:
             for vol_dir in vol_dirs:
                 lang_dirs = list(vol_dir.glob("*"))
-                if any(d.is_dir() and d.name in ["cn", "en", "zh", "en-US"] for d in lang_dirs):
+                lang_names = [d.name for d in lang_dirs if d.is_dir()]
+                if any(name in ["cn", "en", "zh", "en-US"] for name in lang_names):
                     return "standard"
+                if "repaired" in lang_names:
+                    return "repaired"
         flat_files = list(working_dir.glob("ch_*_*.md"))
         if flat_files:
             return "flat"
         return "standard"
 
-    def _scan_standard_structure(
+    def _scan_repaired_structure(
         self, working_dir: Path, catalog_data: Optional[Dict] = None
     ) -> None:
+        """扫描 repaired 结构：vol_XXX/repaired/*.{target,source}.md
+
+        管线产出两种文件：
+          - *.target.md = 中文（译文）
+          - *.source.md = 英文（原文）
+        只使用 repaired/ 目录（raw/ 是对齐前文本，不用于生成阅读器）
+        """
         work = self._add_work()
+        if catalog_data and catalog_data.get("title"):
+            work.title = catalog_data["title"]
+
+        # 确定图片根目录：data/images/{book_id}/
+        images_root = self._resolve_images_root(working_dir)
+
         vol_pattern = re.compile(r"vol_(\d+)")
         vol_dirs = sorted(
             [d for d in working_dir.iterdir() if d.is_dir() and vol_pattern.match(d.name)],
             key=lambda d: int(vol_pattern.match(d.name).group(1)),
         )
+        catalog_map = {}
+        if catalog_data:
+            for vol_idx, vol_info in enumerate(catalog_data.get("volumes", [])):
+                vol_idx_padded = str(vol_idx + 1).zfill(3)
+                catalog_map[vol_idx_padded] = {}
+                for ch_info in vol_info.get("chapters", []):
+                    url = ch_info.get("url", "")
+                    ch_id_match = re.search(r"/(\d+)\.htm", url)
+                    if ch_id_match:
+                        ch_id = ch_id_match.group(1)
+                        catalog_map[vol_idx_padded][ch_id] = {
+                            "name": ch_info.get("chapter_name", ""),
+                            "vol_name": vol_info.get("volume_name", f"Volume {vol_idx + 1}"),
+                        }
+        for vol_dir in vol_dirs:
+            vol_match = vol_pattern.match(vol_dir.name)
+            vol_num = int(vol_match.group(1))
+            vol_id = str(vol_num).zfill(3)
+            vol_title = vol_dir.name
+            if vol_id in catalog_map and catalog_map[vol_id]:
+                first_val = next(iter(catalog_map[vol_id].values()))
+                if "vol_name" in first_val:
+                    vol_title = first_val["vol_name"]
+            volume = self._add_volume(work, vol_id, vol_title=vol_title)
+
+            # 只使用 repaired/ 目录
+            repaired_dir = vol_dir / "repaired"
+            if not repaired_dir.is_dir():
+                # 无 repaired/ 目录的卷跳过（raw/ 是对齐前文本，不使用）
+                continue
+
+            # 收集所有配对文件
+            target_files = {}
+            source_files = {}
+            for f in repaired_dir.glob("*.target.md"):
+                ch_match = re.match(r"(\d+)", f.stem)  # stem = "107321.target"
+                if ch_match:
+                    target_files[ch_match.group(1)] = f
+            for f in repaired_dir.glob("*.source.md"):
+                ch_match = re.match(r"(\d+)", f.stem)
+                if ch_match:
+                    source_files[ch_match.group(1)] = f
+
+            all_ids = sorted(set(target_files.keys()) | set(source_files.keys()), key=int)
+            for ch_id in all_ids:
+                target_file = target_files.get(ch_id)
+                source_file = source_files.get(ch_id)
+
+                ch_title = ch_id
+                if vol_id in catalog_map and ch_id in catalog_map[vol_id]:
+                    ch_title = catalog_map[vol_id][ch_id].get("name", ch_title)
+
+                main_rel = str(target_file.relative_to(working_dir)) if target_file else None
+                side_rel = str(source_file.relative_to(working_dir)) if source_file else None
+
+                if main_rel or side_rel:
+                    chapter = self._add_chapter(
+                        volume, ch_id, ch_title=ch_title, main_file=main_rel, side_file=side_rel
+                    )
+                    # 发现该章节的插图
+                    self._discover_chapter_images(chapter, images_root, vol_dir.name, ch_id)
+
+    def _resolve_images_root(self, working_dir: Path) -> Path:
+        """从 working_dir 推断图片根目录 data/images/{book_id}/"""
+        data_root = working_dir.parent.parent
+        return data_root / "images" / self.options.book_id
+
+    def _discover_chapter_images(
+        self, chapter: Chapter, images_root: Path, vol_id: str, ch_id: str
+    ) -> None:
+        """扫描 images/{book_id}/{vol_id}/{ch_id}/ 目录，将发现图片填入 chapter.images.files
+
+        图片路径存储为相对于 data_root 的相对路径，以便后续 copy_images_from_config 正确解析。
+        """
+        img_dir = images_root / vol_id / ch_id
+        if not img_dir.is_dir():
+            return
+        # data_root = images_root.parent.parent
+        data_root = images_root.parent.parent
+        for img_file in sorted(img_dir.iterdir()):
+            if img_file.is_file():
+                try:
+                    rel = str(img_file.relative_to(data_root))
+                except ValueError:
+                    rel = str(img_file.as_posix())
+                chapter.images.files.append(ImageReference(filename=rel))
+
+    def _scan_standard_structure(
+        self, working_dir: Path, catalog_data: Optional[Dict] = None
+    ) -> None:
+        work = self._add_work()
+        images_root = self._resolve_images_root(working_dir)
+        vol_pattern = re.compile(r"vol_(\d+)")
+        vol_dirs = sorted(
+            [d for d in working_dir.iterdir() if d.is_dir() and vol_pattern.match(d.name)],
+            key=lambda d: int(vol_pattern.match(d.name).group(1)),
+        )
+        # 使用 catalog 的真实标题作为作品名
+        if catalog_data and catalog_data.get("title"):
+            work.title = catalog_data["title"]
         catalog_map = {}
         if catalog_data:
             for vol_idx, vol_info in enumerate(catalog_data.get("volumes", [])):
@@ -613,13 +738,18 @@ class StandardConfigGenerator(ConfigGenerator):
                         if side_file and side_file.exists()
                         else None
                     )
-                    self._add_chapter(
+                    chapter = self._add_chapter(
                         volume, ch_id, ch_title=ch_title, main_file=main_rel, side_file=side_rel
                     )
+                    self._discover_chapter_images(chapter, images_root, vol_dir.name, ch_id)
 
     def _scan_flat_structure(self, working_dir: Path, catalog_data: Optional[Dict] = None) -> None:
         work = self._add_work()
+        if catalog_data and catalog_data.get("title"):
+            work.title = catalog_data["title"]
         volume = self._add_volume(work, "001", vol_title="Volume 001")
+        images_root = self._resolve_images_root(working_dir)
+        images_root = self._resolve_images_root(working_dir)
         ch_pattern = re.compile(r"ch_(\d+)_")
         ch_files = {}
         for md_file in working_dir.glob("ch_*.md"):
@@ -641,42 +771,10 @@ class StandardConfigGenerator(ConfigGenerator):
                 continue
             main_rel = str(main_file.relative_to(working_dir))
             side_rel = str(side_file.relative_to(working_dir)) if side_file else None
-            self._add_chapter(
+            chapter = self._add_chapter(
                 volume, ch_id, ch_title=main_file.stem, main_file=main_rel, side_file=side_rel
             )
-
-
-class CrawlerOutputGenerator(ConfigGenerator):
-    """爬虫输出生成器 - 从爬虫 JSON 生成 config"""
-
-    def generate(self, options: GeneratorOptions, crawler_json: Path = None) -> ConfigV2:
-        if not crawler_json:
-            raise ValueError("crawler_json path is required")
-        return self.generate_from_crawler_json(options, crawler_json)
-
-    def generate_from_crawler_json(self, options: GeneratorOptions, crawler_json: Path) -> ConfigV2:
-        config = self._create_base_config(options)
-        with open(crawler_json, "r", encoding="utf-8") as f:
-            crawler_data = json.load(f)
-        config.meta.title = crawler_data.get("title", options.title)
-        work = self._add_work(title=crawler_data.get("title", options.title))
-        for vol_data in crawler_data.get("volumes", []):
-            vol_id = vol_data.get("id", "001").zfill(3)
-            volume = self._add_volume(
-                work, vol_id, vol_title=vol_data.get("title", f"Volume {vol_id}")
-            )
-            for ch_data in vol_data.get("chapters", []):
-                ch_id = ch_data.get("id", "").zfill(3)
-                chapter = self._add_chapter(
-                    volume,
-                    ch_id,
-                    ch_title=ch_data.get("title", f"Chapter {ch_id}"),
-                    main_file=ch_data.get("main_file"),
-                    side_file=ch_data.get("side_file"),
-                )
-                for idx, img_name in enumerate(ch_data.get("images", [])):
-                    chapter.images.files.append(ImageReference(filename=img_name))
-        return config
+            self._discover_chapter_images(chapter, images_root, "001", ch_id)
 
 
 # ═══════════════════════════════════════════════════════════════
@@ -763,12 +861,6 @@ class BuildExecutor:
 
     def execute(self) -> BuildResult:
         result = BuildResult(success=False, output_dir=self.options.output_dir)
-        logger.info("=" * 70)
-        logger.info("开始构建流程")
-        logger.info("=" * 70)
-        logger.info(f"数据根目录: {self.options.data_root.absolute()}")
-        logger.info(f"输出目录: {self.options.output_dir.absolute()}")
-        logger.info(f"书籍 ID: {self.options.book_id}")
 
         if not self._step_find_working_dir(result):
             return result
@@ -781,22 +873,19 @@ class BuildExecutor:
             return result
         if self.options.copy_images:
             if not self._step_copy_images(result):
-                logger.warning("[WARN] 图片复制步骤出错，但继续处理")
+                logger.warning("图片复制步骤出错，但继续处理")
 
         result.success = True
-        logger.info("\n" + "=" * 70)
-        logger.info("[OK] 构建完成！")
-        logger.info("=" * 70)
+        logger.info(f"构建完成: {self.options.output_dir}")
         return result
 
     def _step_find_working_dir(self, result: BuildResult) -> bool:
-        logger.info("\n步骤 1: 发现工作目录")
         from .utils import find_working_directory
 
         try:
             if not self.options.data_root.exists():
                 msg = f"数据根目录不存在: {self.options.data_root}"
-                logger.error(f"[ERROR] {msg}")
+                logger.error(msg)
                 result.errors.append(msg)
                 return False
             working_dir = find_working_directory(
@@ -806,7 +895,7 @@ class BuildExecutor:
             )
             if not working_dir:
                 msg = f"无法找到工作目录（book_id={self.options.book_id}）"
-                logger.error(f"[ERROR] {msg}")
+                logger.error(msg)
                 result.errors.append(msg)
                 return False
             self.working_dir = working_dir
@@ -815,12 +904,11 @@ class BuildExecutor:
             return True
         except Exception as e:
             msg = f"发现工作目录时出错: {e}"
-            logger.error(f"[ERROR] {msg}")
+            logger.error(msg)
             result.errors.append(msg)
             return False
 
     def _step_generate_config(self, result: BuildResult) -> bool:
-        logger.info("\n步骤 2: 生成配置文件")
         try:
             working_dir_abs = self.working_dir.resolve()
             config_file = self.options.output_dir / "config.json"
@@ -837,11 +925,10 @@ class BuildExecutor:
             self.dispatcher.dispatch(config_dict)
             self.config = ConfigLoader.load_file(config_file)
             result.config_file = config_file
-            logger.info(f"[OK] Config 已生成: {config_file}")
             return True
         except Exception as e:
             msg = f"生成配置文件时出错: {e}"
-            logger.error(f"[ERROR] {msg}")
+            logger.error(msg)
             import traceback
 
             traceback.print_exc()
@@ -849,26 +936,23 @@ class BuildExecutor:
             return False
 
     def _step_validate_config(self, result: BuildResult) -> bool:
-        logger.info("\n步骤 3: 验证配置文件")
         try:
             is_valid, errors = ConfigLoader.validate(self.config, self.working_dir)
             if is_valid:
-                logger.info("[OK] Config 验证通过")
                 return True
-            logger.error("[ERROR] Config 验证失败:")
             for error in errors:
-                logger.error(f"  - {error}")
+                logger.error(error)
                 result.errors.append(error)
             return False
         except Exception as e:
             msg = f"验证配置文件时出错: {e}"
-            logger.error(f"[ERROR] {msg}")
+            logger.error(msg)
             result.errors.append(msg)
             return False
 
     def _step_generate_html(self, result: BuildResult) -> bool:
-        logger.info("\n步骤 4: 生成 HTML 输出")
         try:
+            # 1. 生成书目 + 章节
             self.dispatcher.dispatch(
                 {
                     "mode": "book_index",
@@ -876,11 +960,30 @@ class BuildExecutor:
                     "output_dir": str(self.options.output_dir),
                 }
             )
-            logger.info(f"[OK] HTML 已生成: {self.options.output_dir}")
+
+            # 2. 生成书页（如果 catalog 存在）
+            try:
+                from .generators import BookPageGenerator
+
+                catalog_path = self.options.data_root / "catalogs" / f"{self.options.book_id}.json"
+                catalog_data = None
+                if catalog_path.exists():
+                    with open(catalog_path, "r", encoding="utf-8") as f:
+                        catalog_data = json.load(f)
+
+                book_gen = BookPageGenerator(
+                    result.config_file,
+                    catalog_data=catalog_data,
+                    data_root=self.options.data_root,
+                )
+                book_gen.generate(self.options.output_dir)
+            except Exception as e:
+                logger.warning(f"书页生成跳过（非必要）: {e}")
+
             return True
         except Exception as e:
             msg = f"生成 HTML 时出错: {e}"
-            logger.error(f"[ERROR] {msg}")
+            logger.error(msg)
             import traceback
 
             traceback.print_exc()
@@ -888,7 +991,6 @@ class BuildExecutor:
             return False
 
     def _step_copy_images(self, result: BuildResult) -> bool:
-        logger.info("\n步骤 5: 复制图片文件")
         from .utils import copy_images_from_config
 
         try:

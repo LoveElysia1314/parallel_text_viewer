@@ -1,0 +1,1524 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>第6话 游戏 - 第八卷 - 不时轻声地以俄语遮羞的邻座艾莉同学(邻座的艾琳同学偶尔会用俄语悄悄撒娇)</title>
+    <style>
+      :root{--bg:#0f1724;--panel:#0b1220;--fg:#e6eef8;--muted:#94a3b8;--accent:#60a5fa;--line:#111827;--font-size:16px;--spacing:1;--container-width:75%;--control-bg:#071123;--control-text:var(--fg);--control-border:rgba(255,255,255,0.06)}
+:root.light-theme{--bg:#f5f5f5;--panel:#ffffff;--fg:#1a1a1a;--muted:#666666;--accent:#2563eb;--line:#eeeeee;--control-bg:#f5f5f5;--control-text:var(--fg);--control-border:rgba(0,0,0,0.06)}
+body{font-family:Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; margin:0; padding:0; background:var(--bg); color:var(--fg); transition:background 0.3s, color 0.3s;padding-bottom:80px}
+.container{max-width:var(--container-width);margin:24px auto;padding:8px}
+@media (aspect-ratio: 1 / 1.2){.container{margin:0;padding:0}}
+.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:12px}
+.controls{display:flex;gap:8px;align-items:center}
+.search{padding:8px;border-radius:6px;border:1px solid var(--control-border);background:var(--control-bg);color:var(--control-text)}
+.footer{margin-top:20px;text-align:center;color:var(--muted);font-size:13px}
+.hide{display:none}
+.title-heading{font-size:calc(var(--font-size) * 1.25);font-weight:600;margin:0;line-height:1.3;word-break:break-word;overflow-wrap:break-word}
+.scroll-top-btn{position:fixed;bottom:20px;right:calc(clamp(32px,5dvh,52px) + clamp(8px,1.2vw + 0.8dvh,24px) + 12px);background:var(--accent);color:#fff;border:none;width:40px;height:40px;border-radius:50%;cursor:pointer;display:none;z-index:999;font-size:18px;transition:opacity 0.3s}
+.scroll-top-btn.show{display:flex;align-items:center;justify-content:center}
+
+/* ===== 控制面板 (玻璃拟态) ===== */
+.ctrl-toggle{position:fixed;right:clamp(8px,1.2vw + 0.8dvh,24px);bottom:clamp(8px,1.2vw + 0.8dvh,24px);z-index:50;width:clamp(32px,5dvh,52px);height:clamp(32px,5dvh,52px);border-radius:50%;border:1px solid rgba(255,255,255,0.12);background:rgba(11,18,32,0.7);backdrop-filter:blur(8px);cursor:pointer;font-size:clamp(16px,2.5dvh,26px);color:var(--fg);display:flex;align-items:center;justify-content:center;transition:all 0.35s cubic-bezier(0.4,0,0.2,1);box-shadow:0 4px 16px rgba(3,7,18,0.5)}
+.ctrl-toggle:hover{border-color:var(--accent);transform:scale(1.08)}
+.ctrl-toggle.active{border-color:var(--accent);background:rgba(96,165,250,0.15)}
+
+.ctrl-panel{position:fixed;right:clamp(8px,1.2vw + 0.8dvh,24px);bottom:calc(clamp(32px,5dvh,52px) + clamp(8px,1.2vw + 0.8dvh,24px) + 8px);z-index:49;min-width:200px;max-width:min(300px,calc(100vw - 32px));padding:12px 14px;background:rgba(11,18,32,0.82);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,0.08);border-radius:14px;box-shadow:0 8px 32px rgba(3,7,18,0.6);opacity:0;transform:translateY(12px) scale(0.95);pointer-events:none;transition:all 0.3s cubic-bezier(0.4,0,0.2,1);max-height:calc(100vh - 80px);overflow-y:auto}
+.ctrl-panel.open{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+
+.ctrl-panel-title{font-size:13px;font-weight:600;color:var(--muted);margin-bottom:8px;letter-spacing:0.3px}
+.ctrl-search{width:100%;box-sizing:border-box;padding:7px 10px;border-radius:8px;border:1px solid rgba(255,255,255,0.08);background:rgba(0,0,0,0.2);color:var(--fg);font-size:13px;margin-bottom:6px;outline:none;transition:border-color 0.2s}
+.ctrl-search:focus{border-color:var(--accent)}
+.ctrl-search::placeholder{color:var(--muted);opacity:0.6}
+
+.ctrl-row{display:flex;align-items:center;gap:8px;padding:5px 0;min-height:28px}
+.ctrl-label{font-size:12px;color:var(--muted);flex-shrink:0;min-width:44px}
+
+.ctrl-divider{height:1px;background:rgba(255,255,255,0.06);margin:4px 0}
+
+/* 开关滑块 */
+.ctrl-switch{position:relative;flex-shrink:0;width:clamp(24px,3.6dvh,36px);height:clamp(13px,2dvh,20px);border-radius:calc(clamp(13px,2dvh,20px) / 2);background:rgba(255,255,255,0.1);border:none;cursor:pointer;transition:background 0.25s cubic-bezier(0.4,0,0.2,1);padding:0;margin-left:auto}
+.ctrl-switch::after{content:'';position:absolute;left:2px;top:2px;height:calc(100% - 4px);aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,0.3);transition:all 0.25s cubic-bezier(0.4,0,0.2,1)}
+.ctrl-switch.on{background:rgba(96,165,250,0.3)}
+.ctrl-switch.on::after{background:var(--accent);left:calc(100% - 2px);transform:translateX(-100%);box-shadow:0 0 8px rgba(96,165,250,0.4)}
+
+/* 滑块组 */
+.ctrl-slider-group{display:flex;align-items:center;gap:6px;flex:1;min-width:0}
+.ctrl-slider{flex:1;height:4px;cursor:pointer;accent-color:var(--accent);min-width:0}
+.ctrl-slider-input{width:44px;padding:3px 4px;border:1px solid rgba(255,255,255,0.06);background:rgba(0,0,0,0.2);color:var(--fg);border-radius:4px;text-align:center;font-size:11px;flex-shrink:0;outline:none;transition:border-color 0.2s}
+.ctrl-slider-input:focus{border-color:var(--accent)}
+
+/* 下拉选择 */
+.ctrl-select{padding:4px 6px;border-radius:6px;border:1px solid rgba(255,255,255,0.08);background:rgba(0,0,0,0.2);color:var(--fg);font-size:12px;cursor:pointer;outline:none;margin-left:auto}
+.ctrl-select:focus{border-color:var(--accent)}
+
+/* 操作按钮行 */
+.ctrl-row-actions{display:flex;gap:6px;justify-content:flex-end;padding:4px 0}
+.ctrl-btn{padding:5px 10px;border-radius:6px;border:1px solid rgba(255,255,255,0.08);background:rgba(0,0,0,0.15);color:var(--fg);font-size:12px;cursor:pointer;transition:all 0.2s}
+.ctrl-btn:hover{background:rgba(96,165,250,0.1);border-color:var(--accent)}
+
+/* light-theme 适配 */
+:root.light-theme .ctrl-toggle{background:rgba(245,245,245,0.8);border-color:rgba(0,0,0,0.1)}
+:root.light-theme .ctrl-panel{background:rgba(245,245,245,0.85);border-color:rgba(0,0,0,0.08)}
+:root.light-theme .ctrl-search,:root.light-theme .ctrl-slider-input,:root.light-theme .ctrl-select,:root.light-theme .ctrl-btn{background:rgba(0,0,0,0.04);border-color:rgba(0,0,0,0.08)}
+:root.light-theme .ctrl-switch{background:rgba(0,0,0,0.1)}
+:root.light-theme .ctrl-switch.on{background:rgba(37,99,235,0.25)}
+:root.light-theme .ctrl-switch.on::after{background:var(--accent)}
+
+@media (aspect-ratio: 1 / 1.2){.ctrl-panel{max-width:calc(100vw - 32px);right:8px}}
+@media (prefers-reduced-motion: reduce){*{transition:none!important} }
+
+      .view-panel{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--font-size) * var(--spacing) * 1.8)}
+@media (aspect-ratio: 1 / 1.2){.view-panel{gap:0;grid-template-columns:1fr}}
+.col{background:var(--panel);padding:calc(var(--font-size) * var(--spacing) * 0.4) 8px;border-radius:8px;box-shadow:0 1px 0 rgba(255,255,255,0.03) inset;display:flex;flex-direction:column;gap:0}
+@media (aspect-ratio: 1 / 1.2){.col{padding:calc(var(--font-size) * var(--spacing) * 0.4) 8px;border-radius:0;box-shadow:none}}
+.pair-wrapper{display:flex;flex-direction:column;gap:0;padding:0;border-radius:6px}
+.pair-wrapper.horizontal{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;align-items:start}
+.pair-wrapper.horizontal .block-main, .pair-wrapper.horizontal .block-side{margin-bottom:0}
+.pair-wrapper.horizontal .block-side.hidden{display:none}
+.pair-wrapper.horizontal .block-main{grid-column:auto}
+.pair-wrapper.horizontal .block-side{grid-column:auto}
+.pair-wrapper.horizontal:has(.block-side.hidden) .block-main{grid-column:1/-1;margin-bottom:0}
+.block-main, .block-side{display:block}
+.block-side.hidden{display:none}
+.row{padding:0;margin:0}
+.line{padding:0 8px;padding-top:calc(var(--font-size) * max(0, min(0.25, var(--spacing) - 0.75)));padding-bottom:calc(var(--font-size) * max(0.25, var(--spacing) - 0.75));margin-top:calc(var(--font-size) * min(0, var(--spacing) - 0.75));border-radius:6px;background:transparent;white-space:pre-wrap;font-size:var(--font-size);line-height:calc(var(--spacing) + 0.5);min-height:var(--font-size)}
+.line:hover{background:rgba(96,165,250,0.06);cursor:pointer}
+.line:focus-visible{outline:2px solid rgba(96,165,250,0.8);outline-offset:2px}
+.text{display:inline}
+.block-main, .block-side{margin-bottom:0}
+.pair-wrapper.highlight .line{background:rgba(96,165,250,0.08)}
+.pair-wrapper.swapped{background:rgba(96,165,250,0.04)}
+.pair-wrapper.expanded .block-side{display:block}
+.progress-bar{width:100%;height:4px;background:var(--line);border-radius:2px;margin-top:8px;overflow:hidden}
+.progress-fill{height:100%;background:var(--accent);transition:width 0.3s}
+
+/* 图片样式 */
+.line img {
+  display: block;
+  margin: 12px auto;
+  max-width: 100%;
+  max-height: 80vh;
+  height: auto;
+  width: auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.line img:hover {
+  transform: scale(1.02);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* 仅对包含图片的行应用居中对齐 */
+.line:has(img) {
+  text-align: center;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <div>
+          <h2 id="pageTitle" class="title-heading">第6话 游戏</h2>
+          <div style="color: var(--muted); font-size: 13px">
+            585 pairs
+          </div>
+        <!-- Breadcrumb navigation -->
+        <div class="breadcrumb">
+            <a href="../index.html">Index</a> &gt;
+            <span>不时轻声地以俄语遮羞的邻座艾莉同学(邻座的艾琳同学偶尔会用俄语悄悄撒娇)</span> &gt;
+            <span>第八卷</span> &gt;
+            <span>第6话 游戏</span>
+        </div>
+        
+        </div>
+      </div>
+
+      <button class="ctrl-toggle" id="ctrlToggle">⚙</button>
+      <div class="ctrl-panel" id="ctrlPanel">
+        <div class="ctrl-panel-title">Settings</div>
+        <input id="search" class="ctrl-search" placeholder="Search…" />
+
+        <div class="ctrl-row">
+          <span class="ctrl-label">Sync</span>
+          <button class="ctrl-switch" id="toggleSync"></button>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label" id="primaryLabel">Primary A</span>
+          <button class="ctrl-switch on" id="togglePrimaryDoc"></button>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label" id="layoutLabel">Layout V</span>
+          <button class="ctrl-switch on" id="toggleOrientation"></button>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Dark</span>
+          <button class="ctrl-switch on" id="toggleTheme"></button>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Progress</span>
+          <button class="ctrl-switch on" id="toggleSaveProgress"></button>
+        </div>
+
+        <div class="ctrl-divider"></div>
+
+        <div class="ctrl-row">
+          <span class="ctrl-label">Font</span>
+          <div class="ctrl-slider-group">
+            <input
+              type="range"
+              id="fontSlider"
+              class="ctrl-slider"
+              min="12"
+              max="28"
+              value="16"
+            />
+            <input
+              type="number"
+              id="fontInput"
+              class="ctrl-slider-input"
+              min="12"
+              max="28"
+              value="16"
+            />
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Space</span>
+          <div class="ctrl-slider-group">
+            <input
+              type="range"
+              id="spaceSlider"
+              class="ctrl-slider"
+              min="0.5"
+              max="3"
+              step="0.1"
+              value="1"
+            />
+            <input
+              type="number"
+              id="spaceInput"
+              class="ctrl-slider-input"
+              min="0.5"
+              max="3"
+              step="0.1"
+              value="1"
+            />
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Width</span>
+          <div class="ctrl-slider-group">
+            <input
+              type="range"
+              id="widthSlider"
+              class="ctrl-slider"
+              min="50"
+              max="100"
+              step="1"
+              value="75"
+            />
+            <input
+              type="number"
+              id="widthInput"
+              class="ctrl-slider-input"
+              min="50"
+              max="100"
+              step="1"
+              value="75"
+            />
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Pos</span>
+          <div class="ctrl-slider-group">
+            <input
+              type="range"
+              id="positionSlider"
+              class="ctrl-slider"
+              min="0"
+              max="100"
+              step="0.1"
+              value="0"
+            />
+            <input
+              type="number"
+              id="posInput"
+              class="ctrl-slider-input"
+              min="0"
+              max="100"
+              step="0.01"
+              value="0"
+            />
+          </div>
+        </div>
+
+        <div class="ctrl-divider"></div>
+
+        <div class="ctrl-row">
+          <span class="ctrl-label">Click</span>
+          <select id="clickAction" class="ctrl-select">
+            <option value="swap">Swap</option>
+            <option value="expand">Expand</option>
+          </select>
+        </div>
+
+        <div class="ctrl-row ctrl-row-actions">
+          <button id="resetSettings" class="ctrl-btn">↻ Reset</button>
+          <button id="clearSwaps" class="ctrl-btn">✕ Swap</button>
+          <button id="clearProgress" class="ctrl-btn">🗑️ Clear</button>
+        </div>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div id="content" class="col" style="min-height: 400px"></div>
+
+      <div
+        class="chapter-nav"
+        id="chapterNav"
+        style="
+          margin-top: 12px;
+          display: flex;
+          gap: 8px;
+          justify-content: center;
+        "
+      >
+        <button
+          class="nav-btn"
+          id="prevVolumeBtn"
+          data-href="../vol_008/插图.html"
+        >
+          上一卷
+        </button>
+        <button
+          class="nav-btn"
+          id="prevChapterBtn"
+          data-href="第5话 慌乱.html"
+        >
+          上一章
+        </button>
+        <button class="nav-btn" id="indexBtn" data-href="../index.html">
+          返回书目
+        </button>
+        <button
+          class="nav-btn"
+          id="nextChapterBtn"
+          data-href="第7话 音乐.html"
+        >
+          下一章
+        </button>
+        <button
+          class="nav-btn"
+          id="nextVolumeBtn"
+          data-href="../vol_010/画集短篇后来被弄得乱七八糟.html"
+        >
+          下一卷
+        </button>
+      </div>
+
+      <div class="footer">
+        Tip: hover a line to highlight the pair. Double-click to mark the pair.
+      </div>
+    </div>
+
+    <button class="scroll-top-btn" id="scrollTopBtn">↑</button>
+
+    <script>
+      // ============= 状态管理器 =============
+// 这个模块专门负责管理所有状态的保存和加载
+
+class StateManager {
+  constructor(docId) {
+    this.docId = docId;
+    this.GLOBAL_STORAGE_KEY = 'bilingual-reader-global-settings';
+    this.DOC_STORAGE_KEY = `bilingual-reader-doc-settings-${docId}`;
+    this.isInitializing = true;
+    this.listeners = {};
+    
+    // 默认状态 - 分离全局和文档特定状态
+    this.globalState = {
+      // UI 设置
+      fontSize: 16,
+      spacing: 1,
+      containerWidth: 100,
+      
+      // 显示模式
+      syncMode: false,
+      primaryDocIdx: 0,
+      orientation: 'vertical',
+      // 标记用户是否显式切换过方向（若为 false 则可由章节默认覆盖）
+      userSetOrientation: false,
+      
+      // 外观
+      isDarkTheme: true,
+      ctrlPanelOpen: false,
+      
+      // 交互
+      clickAction: 'swap',
+      
+      // 内容过滤
+      searchQuery: '',
+      
+      // 每行对的展开/交换状态
+      perPairExpanded: {},
+      
+      // 阅读进度设置
+      saveReadingProgress: true
+    };
+    
+    this.docState = {
+      // 位置信息（文档特定）
+      scrollTop: 0,
+      panelScrollPercent: 0,
+      lastActivePair: null
+    };
+    
+    // 合并状态用于向后兼容
+    this.state = { ...this.globalState, ...this.docState };
+  }
+  
+  // 初始化：从 localStorage 加载状态
+  init() {
+    this.loadGlobal();
+    this.loadDoc();
+    this.isInitializing = false;
+  }
+  
+  // 保存状态到 localStorage
+  save() {
+    // 初始化时不保存（避免保存默认值）
+    if (this.isInitializing) return;
+    
+    this.saveGlobal();
+    this.saveDoc();
+    this.emit('save', this.state);
+  }
+  
+  // 保存全局状态
+  saveGlobal() {
+    try {
+      const data = JSON.stringify(this.globalState);
+      localStorage.setItem(this.GLOBAL_STORAGE_KEY, data);
+    } catch (e) {
+      console.warn('Failed to save global state:', e);
+      this.emit('error', { type: 'save', error: e });
+    }
+  }
+  
+  // 保存文档特定状态
+  saveDoc() {
+    try {
+      const data = JSON.stringify(this.docState);
+      localStorage.setItem(this.DOC_STORAGE_KEY, data);
+    } catch (e) {
+      console.warn('Failed to save doc state:', e);
+      this.emit('error', { type: 'save', error: e });
+    }
+  }
+  
+  // 从 localStorage 加载状态
+  load() {
+    this.loadGlobal();
+    this.loadDoc();
+  }
+  
+  // 加载全局状态
+  loadGlobal() {
+    try {
+      const saved = localStorage.getItem(this.GLOBAL_STORAGE_KEY);
+      if (!saved) {
+        // 首次加载：根据屏幕宽高比设置默认宽度
+        const isPortrait = window.innerHeight > window.innerWidth;
+        this.globalState.containerWidth = isPortrait ? 100 : 75;
+        this.emit('load', { fresh: true });
+        return;
+      }
+      
+      const data = JSON.parse(saved);
+      // 只覆盖已保存的属性，保留默认值
+      this.globalState = { ...this.globalState, ...data };
+      
+      // 兼容迁移: 旧版 panelCollapsed → ctrlPanelOpen
+      if ('panelCollapsed' in data && !('ctrlPanelOpen' in data)) {
+        this.globalState.ctrlPanelOpen = data.panelCollapsed;
+      }
+      this.emit('load', { fresh: false, data: data });
+    } catch (e) {
+      console.warn('Failed to load global state:', e);
+      this.emit('error', { type: 'load', error: e });
+    }
+  }
+  
+  // 加载文档特定状态
+  loadDoc() {
+    try {
+      const saved = localStorage.getItem(this.DOC_STORAGE_KEY);
+      if (saved) {
+        const data = JSON.parse(saved);
+        // 只覆盖已保存的属性，保留默认值
+        this.docState = { ...this.docState, ...data };
+      }
+      // 文档特定状态没有首次加载的特殊处理
+    } catch (e) {
+      console.warn('Failed to load doc state:', e);
+      this.emit('error', { type: 'load', error: e });
+    }
+    
+    // 更新合并状态
+    this.state = { ...this.globalState, ...this.docState };
+  }
+  
+  // 设置单个状态值
+  set(key, value) {
+    const old = this.state[key];
+    if (old === value) return; // 无变化则不保存
+    
+    this.state[key] = value;
+    
+    // 根据键的类型保存到对应状态对象
+    if (this.isDocSpecificKey(key)) {
+      this.docState[key] = value;
+      this.saveDoc();
+    } else {
+      this.globalState[key] = value;
+      this.saveGlobal();
+    }
+    
+    this.emit('change', { key, oldValue: old, newValue: value });
+  }
+  
+  // 判断是否为文档特定键
+  isDocSpecificKey(key) {
+    const docSpecificKeys = ['scrollTop', 'panelScrollPercent', 'lastActivePair'];
+    return docSpecificKeys.includes(key);
+  }
+  
+  // 获取状态值
+  get(key) {
+    return this.state[key];
+  }
+  
+  // 批量设置状态
+  setMany(updates) {
+    const changes = {};
+    let hasGlobalChanges = false;
+    let hasDocChanges = false;
+    
+    for (const [key, value] of Object.entries(updates)) {
+      if (this.state[key] !== value) {
+        changes[key] = { old: this.state[key], new: value };
+        this.state[key] = value;
+        
+        if (this.isDocSpecificKey(key)) {
+          this.docState[key] = value;
+          hasDocChanges = true;
+        } else {
+          this.globalState[key] = value;
+          hasGlobalChanges = true;
+        }
+      }
+    }
+    
+    if (Object.keys(changes).length > 0) {
+      this.emit('changeMany', changes);
+      if (hasGlobalChanges) this.saveGlobal();
+      if (hasDocChanges) this.saveDoc();
+    }
+  }
+  
+  // 获取所有状态
+  getAll() {
+    return { ...this.state };
+  }
+  
+  // 重置为默认值
+  reset() {
+    // 保存当前的阅读进度（文档特定状态）
+    const savedScrollTop = this.docState.scrollTop;
+    const savedPanelScrollPercent = this.docState.panelScrollPercent;
+    const savedLastActivePair = this.docState.lastActivePair;
+    
+    // 根据当前屏幕宽高比设置默认宽度
+    const isPortrait = window.innerHeight > window.innerWidth;
+    const defaultWidth = isPortrait ? 100 : 75;
+    
+    // 重置全局状态
+    this.globalState = {
+      fontSize: 16,
+      spacing: 1,
+      containerWidth: defaultWidth,
+      syncMode: false,
+      primaryDocIdx: 0,
+      orientation: 'vertical',
+      isDarkTheme: true,
+      ctrlPanelOpen: false,
+      clickAction: 'swap',
+      searchQuery: '',
+      perPairExpanded: {},
+      saveReadingProgress: true
+    };
+    
+    // 重置文档特定状态，但保留阅读进度
+    this.docState = {
+      scrollTop: savedScrollTop,
+      panelScrollPercent: savedPanelScrollPercent,
+      lastActivePair: savedLastActivePair
+    };
+    
+    // 更新合并状态
+    this.state = { ...this.globalState, ...this.docState };
+    
+    this.emit('reset');
+    this.saveGlobal(); // 只保存全局状态的重置
+  }
+  
+  // 清除 localStorage
+  clear() {
+    try {
+      localStorage.removeItem(this.GLOBAL_STORAGE_KEY);
+      localStorage.removeItem(this.DOC_STORAGE_KEY);
+      this.emit('clear');
+    } catch (e) {
+      console.warn('Failed to clear state:', e);
+    }
+  }
+  
+  // 订阅状态变化
+  on(event, callback) {
+    if (!this.listeners[event]) {
+      this.listeners[event] = [];
+    }
+    this.listeners[event].push(callback);
+  }
+  
+  // 触发事件
+  emit(event, data) {
+    if (this.listeners[event]) {
+      this.listeners[event].forEach(cb => cb(data));
+    }
+  }
+  
+  // 取消订阅
+  off(event, callback) {
+    if (this.listeners[event]) {
+      this.listeners[event] = this.listeners[event].filter(cb => cb !== callback);
+    }
+  }
+}
+
+// 创建全局状态管理器实例
+const stateManager = new StateManager('cc45238d5c');
+
+
+// ========== 公共 DOM 元素查询 ==========
+const ctrlToggle = document.getElementById('ctrlToggle');
+const ctrlPanel = document.getElementById('ctrlPanel');
+const resetSettings = document.getElementById('resetSettings');
+const toggleTheme = document.getElementById('toggleTheme');
+const fontSlider = document.getElementById('fontSlider');
+const spaceSlider = document.getElementById('spaceSlider');
+const widthSlider = document.getElementById('widthSlider');
+const fontInput = document.getElementById('fontInput');
+const spaceInput = document.getElementById('spaceInput');
+const widthInput = document.getElementById('widthInput');
+const scrollTopBtn = document.getElementById('scrollTopBtn');
+const toggleSaveProgress = document.getElementById('toggleSaveProgress');
+const searchInput = document.getElementById('search');
+const content = document.getElementById('content');
+
+// 章节页面专属控件（在索引页面中为 null，所有引用处需判空）
+const toggleSync = document.getElementById('toggleSync');
+const togglePrimaryDoc = document.getElementById('togglePrimaryDoc');
+const toggleOrientation = document.getElementById('toggleOrientation');
+const positionSlider = document.getElementById('positionSlider');
+const posInput = document.getElementById('posInput');
+const clickActionSel = document.getElementById('clickAction');
+const progressFill = document.getElementById('progressFill');
+
+// 索引页面专属控件
+const toggleLanguage = document.getElementById('toggleLanguage');
+const langLabel = document.getElementById('langLabel');
+
+// 标签元素（用于同步开关状态）
+const primaryLabel = document.getElementById('primaryLabel');
+const layoutLabel = document.getElementById('layoutLabel');
+
+// ========== 公共变量和初始化 ==========
+let isDarkTheme = true;
+let ctrlPanelOpen = false;
+// 将保存进度状态集中在 window 对象上，避免在多个模板中重复声明
+window.saveReadingProgress = window.saveReadingProgress ?? true;
+let saveReadingProgress = window.saveReadingProgress;
+let scrollSaveTimer = null;
+
+// 初始化状态管理器
+stateManager.init();
+
+// 读取全局初始状态并应用
+const __globalInitialState = stateManager.getAll();
+isDarkTheme = __globalInitialState.isDarkTheme;
+ctrlPanelOpen = __globalInitialState.ctrlPanelOpen || false;
+window.saveReadingProgress = __globalInitialState.saveReadingProgress;
+saveReadingProgress = window.saveReadingProgress;
+
+// Apply initial settings
+document.documentElement.style.setProperty('--font-size', __globalInitialState.fontSize + 'px');
+document.documentElement.style.setProperty('--spacing', __globalInitialState.spacing);
+document.documentElement.style.setProperty('--container-width', __globalInitialState.containerWidth + '%');
+
+// ========== 事件处理 ==========
+if (toggleTheme) {
+  toggleTheme.addEventListener('click', () => {
+    isDarkTheme = !isDarkTheme;
+    stateManager.set('isDarkTheme', isDarkTheme);
+    syncStateToUI();
+  });
+}
+
+if (fontSlider) {
+  fontSlider.addEventListener('input', (e) => {
+    const size = e.target.value;
+    if (fontInput) fontInput.value = size;
+    document.documentElement.style.setProperty('--font-size', size + 'px');
+    stateManager.set('fontSize', parseInt(size));
+  });
+}
+
+if (spaceSlider) {
+  spaceSlider.addEventListener('input', (e) => {
+    const spacing = e.target.value;
+    if (spaceInput) spaceInput.value = spacing;
+    document.documentElement.style.setProperty('--spacing', spacing);
+    stateManager.set('spacing', parseFloat(spacing));
+  });
+}
+
+if (widthSlider) {
+  widthSlider.addEventListener('input', (e) => {
+    const width = e.target.value;
+    if (widthInput) widthInput.value = width;
+    document.documentElement.style.setProperty('--container-width', width + '%');
+    stateManager.set('containerWidth', parseInt(width));
+  });
+}
+
+// 数值输入框事件监听，确保与滑块同步
+if (fontInput) {
+  fontInput.addEventListener('input', (e) => {
+    const size = parseInt(e.target.value);
+    if (isNaN(size) || size < 12 || size > 28) return;
+    if (fontSlider) fontSlider.value = size;
+    document.documentElement.style.setProperty('--font-size', size + 'px');
+    stateManager.set('fontSize', size);
+  });
+}
+
+if (spaceInput) {
+  spaceInput.addEventListener('input', (e) => {
+    const spacing = parseFloat(e.target.value);
+    if (isNaN(spacing) || spacing < 0.5 || spacing > 3) return;
+    if (spaceSlider) spaceSlider.value = spacing;
+    document.documentElement.style.setProperty('--spacing', spacing);
+    stateManager.set('spacing', spacing);
+  });
+}
+
+if (widthInput) {
+  widthInput.addEventListener('input', (e) => {
+    const width = parseInt(e.target.value);
+    if (isNaN(width) || width < 50 || width > 100) return;
+    if (widthSlider) widthSlider.value = width;
+    document.documentElement.style.setProperty('--container-width', width + '%');
+    stateManager.set('containerWidth', width);
+  });
+}
+
+if (posInput) {
+  posInput.addEventListener('input', (e) => {
+    const percent = parseFloat(e.target.value);
+    if (isNaN(percent) || percent < 0 || percent > 100) return;
+    if (positionSlider) positionSlider.value = percent;
+    // goToPercent 由章节页面定义，使用 typeof 检查避免索引页面报错
+    if (typeof goToPercent === 'function') {
+      if (typeof isUpdatingPositionFromScroll !== 'undefined') {
+        isUpdatingPositionFromScroll = true;
+      }
+      goToPercent(percent);
+      if (typeof isUpdatingPositionFromScroll !== 'undefined') {
+        setTimeout(() => { isUpdatingPositionFromScroll = false; }, 150);
+      }
+    }
+    if (saveReadingProgress) {
+      stateManager.set('panelScrollPercent', percent);
+    }
+  });
+}
+
+if (ctrlToggle) {
+  ctrlToggle.addEventListener('click', (e) => {
+    e.stopPropagation();
+    ctrlPanelOpen = !ctrlPanelOpen;
+    stateManager.set('ctrlPanelOpen', ctrlPanelOpen);
+    syncStateToUI();
+  });
+}
+
+// 点击面板外自动关闭
+document.addEventListener('click', (e) => {
+  if (ctrlPanelOpen && ctrlPanel && !ctrlPanel.contains(e.target) && e.target !== ctrlToggle) {
+    ctrlPanelOpen = false;
+    stateManager.set('ctrlPanelOpen', false);
+    syncStateToUI();
+  }
+});
+
+if (resetSettings) {
+  resetSettings.addEventListener('click', () => {
+    if (confirm('Reset all settings to default?')) {
+      stateManager.reset();
+      location.reload();
+    }
+  });
+}
+
+if (toggleSaveProgress) {
+  toggleSaveProgress.addEventListener('click', () => {
+    saveReadingProgress = !saveReadingProgress;
+    stateManager.set('saveReadingProgress', saveReadingProgress);
+    syncStateToUI();
+  });
+}
+
+if (scrollTopBtn) {
+  scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+}
+
+window.addEventListener('scroll', () => {
+  if (scrollTopBtn) {
+    scrollTopBtn.classList.toggle('show', window.scrollY > 300);
+  }
+  if (saveReadingProgress) {
+    if (scrollSaveTimer) clearTimeout(scrollSaveTimer);
+    scrollSaveTimer = setTimeout(() => {
+      stateManager.set('scrollTop', Math.round(window.scrollY));
+    }, 200);
+  }
+});
+
+window.addEventListener('beforeunload', () => {
+  stateManager.save();
+});
+
+// ========== 唯一的 syncStateToUI 函数（覆盖所有控件，null-safe） ==========
+function syncStateToUI() {
+  const state = stateManager.getAll();
+
+  // 确保 saveReadingProgress 始终从 state 中同步到全局变量
+  window.saveReadingProgress = state.saveReadingProgress;
+  saveReadingProgress = window.saveReadingProgress;
+
+  // 同步面板展开状态
+  if (ctrlPanel) {
+    ctrlPanel.classList.toggle('open', state.ctrlPanelOpen);
+  }
+  if (ctrlToggle) {
+    ctrlToggle.classList.toggle('active', state.ctrlPanelOpen);
+  }
+
+  // 同步滑块和输入值
+  if (fontSlider) {
+    fontSlider.value = state.fontSize;
+    if (fontInput) fontInput.value = state.fontSize;
+    document.documentElement.style.setProperty('--font-size', state.fontSize + 'px');
+  }
+
+  if (spaceSlider) {
+    spaceSlider.value = state.spacing;
+    if (spaceInput) spaceInput.value = state.spacing;
+    document.documentElement.style.setProperty('--spacing', state.spacing);
+  }
+
+  if (widthSlider) {
+    widthSlider.value = state.containerWidth;
+    if (widthInput) widthInput.value = state.containerWidth;
+    document.documentElement.style.setProperty('--container-width', state.containerWidth + '%');
+  }
+
+  if (positionSlider) {
+    positionSlider.value = state.panelScrollPercent;
+    if (posInput) posInput.value = parseFloat(state.panelScrollPercent).toFixed(2);
+  }
+
+  // 同步开关滑块（使用 .on class）
+  if (toggleSync) {
+    toggleSync.classList.toggle('on', state.syncMode);
+  }
+
+  if (togglePrimaryDoc) {
+    togglePrimaryDoc.classList.toggle('on', state.primaryDocIdx === 0);
+    if (primaryLabel) primaryLabel.textContent = state.primaryDocIdx === 0 ? 'Primary A' : 'Primary B';
+  }
+
+  if (toggleOrientation) {
+    toggleOrientation.classList.toggle('on', state.orientation === 'vertical');
+    if (layoutLabel) layoutLabel.textContent = state.orientation === 'vertical' ? 'Layout V' : 'Layout H';
+  }
+
+  if (toggleLanguage) {
+    toggleLanguage.classList.toggle('on', state.currentLanguage === 'en');
+    if (langLabel) langLabel.textContent = state.currentLanguage === 'cn' ? 'Chinese' : 'English';
+  }
+
+  // 同步主题（用开关表示暗色/亮色）
+  if (state.isDarkTheme) {
+    document.documentElement.classList.remove('light-theme');
+  } else {
+    document.documentElement.classList.add('light-theme');
+  }
+  if (toggleTheme) {
+    toggleTheme.classList.toggle('on', state.isDarkTheme);
+  }
+
+  // 同步阅读进度保存设置
+  if (toggleSaveProgress) {
+    toggleSaveProgress.classList.toggle('on', state.saveReadingProgress);
+  }
+
+  // 同步搜索框
+  if (searchInput) {
+    searchInput.value = state.searchQuery || '';
+  }
+
+  // 同步点击行为选择器
+  if (clickActionSel) {
+    clickActionSel.value = state.clickAction || 'swap';
+  }
+}
+
+// 初始同步UI
+syncStateToUI();
+
+      // 从内联 JSON 加载章节数据
+const pairs = [["    The day after Maria's drunken rampage, the Student Council officers gathered in the Student Council room.", ""], ["    On the left side of the long table, starting from the entrance, were Ayano, Yuki, Chisaki, and Tsuyoshi. On the right side were Masachika, Alya, Maria, and the illegal girl... Erina.", ""], ["    \"Halloween candy or a trick!\"", ""], ["    \"But it's already November...\"", ""], ["    Drawing on yesterday's lessons, and completely eliminating any alcohol content, Erina's sports day celebration (revised version) began. However, contrary to its name, Erina somehow remained in a Halloween mood, prompting Masachika to offer a sarcastic remark. Then, just as yesterday, Erina continued to wear her illegal girl... correction, magical girl outfit, gently waving her magic wand as she spoke.", ""], ["    \"Masachika-kun, you're dressed up too—what are you saying now?\"", ""], ["    \"I didn't choose this outfit—I was forced into it! I was suddenly dragged away by the crafts club!\"", ""], ["    Masachika shouted this, wearing a priest's robe adorned with a creepy emblem featuring eyeballs. In his hand, he held not a holy book, but rather a forbidden tome, resembling a cult scripture. After school, as Masachika was about to enter the Student Council room, he was suddenly seized by members of the crafts club and compelled to dress in this bizarre attire.", ""], ["    \"Come to think of it, wasn't this all orchestrated by Erina-senpai?\"", ""], ["    \"I'm the only one left with embarrassing memories—I think that's unfair!\"", ""], ["    \"Can you please stop dragging everyone else down with you?\"", ""], ["    Senpai had arbitrarily donned a rather unsightly costume and was now trying to involve others, prompting Masachika to protest. But...", ""], ["    \"Oh~~... Masachika-kun, do you really have the right to say that?\"", ""], ["    \"What are you talking about? I've been in high spirits ever since earlier! Halloween is the best!\"", ""], ["    Receiving a scornful glance from Erina, the junior who had labeled his senpai as \"the person who brought the stinkiest durian cake to the Student Council room\" just yesterday, underwent a dramatic 180-degree transformation in attitude.", ""], ["    \"Masachika-kun, Erina-senpai, did something happen?\"", ""], ["    \"No, nothing happened, Masha-chan.\"", ""], ["    Dressed as a demon, Maria tilted her head slightly, and Masachika quickly replied, staring straight ahead. Keep your gaze fixed forward! Look firmly ahead!", ""], ["    Because of yesterday's incident, and because Maria's outfit accentuated her fierce figure by closely following her body's curves, Masachika found it difficult to look at her directly.", ""], ["    \"Masachika-kun...?\"", ""], ["    Masachika stared straight ahead as if frozen, while Alya cast a puzzled glance at him. As for Alya's costume, it matched her campaign partner's theme, so it was a nun's habit.", ""], ["    But whether such an outfit could be considered reassuring was another matter entirely. Whether it incorporated elements of a cult nun or was simply the creator's personal preference, it was not only shoulder-baring and cleavage-revealing, but also exposed the thighs to the point where one could almost see her underwear, making one wonder, \"How can you possibly serve as a religious figure like this?\" Her eyes, too, didn't know where to rest.", ""], ["    Thus, Masachika avoided looking at the beautiful sisters on his right, whose beauty was harmful to his eyes, keeping his gaze fixed on the opposite side and changing the subject.", ""], ["    \"By the way, wasn't there a regular witch costume available?\"", ""], ["    His gaze fell upon Yuki, dressed as a little witch. She wore a black dress, a black robe, and a pointed hat—a costume that exuded pure witchcraft. Comparing this outfit to Erina's, one couldn't help but tilt one's head and wonder, \"Why did it turn out like this?\"", ""], ["    Incidentally, Ayano next to Yuki was probably playing the role of the witch's familiar, hence her black cat (?). The question mark was added because the only elements resembling a costume were the cat ears and tail, while the rest of her outfit was still a black dress. It gave the impression not of a simple black cat, but rather a black cat transformed into a human by magic.", ""], ["    \"...That size of witch costume was perfectly normal... but once the size increased, it suddenly became like that.\"", ""], ["    Erina said this, gazing into the distance, prompting Masachika to tilt his head and ask.", ""], ["    \"What do you mean 'like that'? Besides that illegal girl outfit, are there other styles available?\"", ""], ["    \"Don't call it an illegal girl outfit! I protested about that too! But then... they brought out a dress with a slit reaching up to the top of the thigh, so what could I do?\"", ""], ["    \"Is that really a witch's costume?\"", ""], ["    Perhaps it was simply called a \"witch,\" but in reality, it was more like a \"demoness.\" As Masachika pondered this, Maria, sitting next to Erina, nodded repeatedly.", ""], ["    \"Oh yeah, that one~~ I've worn it too, and it's really revealing~~\"", ""], ["    \"You've worn it?\"", ""], ["    \"Yeah, but the crafts club members said, 'This one won't do—it'll cause casualties,' so they switched me to this one instead~~\"", ""], ["    \"...\"", ""], ["    Just how scandalous was that costume? While Masachika was very curious, if Maria had come wearing that outfit, he would likely have become the first victim, reliving yesterday's events in his mind. So perhaps switching costumes was for the best. No, but even this outfit is pretty daring!", ""], ["    (By the way, Erina-senpai's current outfit also exposes a lot of cleavage... is that okay?)", ""], ["    Masachika avoided direct eye contact while harboring this simple question.", ""], ["    Although it was jokingly referred to as an illegal girl outfit, objectively speaking, Erina's costume was quite revealing. In fact, a calm comparison revealed that Erina took first place in terms of cleavage exposure. It was so boldly exposed that one might think, \"If she jumps, her breasts will pop right out of her clothes!\" Even taking this into account, however, the overall level of indecency clearly outweighed the level of sexiness (※this is a personal opinion).", ""], ["    \"Speaking of which, the president and vice-president are...\"", ""], ["    Masachika looked at Tsuyoshi and Chisaki, who had been taking pictures of each other since earlier, and his expression became somewhat ambiguous.", ""], ["    Only these two wore costumes that were noticeably different from everyone else's...", ""], ["    \"It's not nice to say, but aren't they too plain?\"", ""], ["    Masachika deliberately described it as \"plain,\" but to put it bluntly, it was clearly lacking in effort. Tsuyoshi merely wore a headpiece with a huge screw head and tail on either side, and swapped his uniform jacket for a rough overcoat. As for Chisaki, she simply draped a blood-stained white robe over her uniform.", ""], ["    \"It's Frankenstein from 'Frankenstein'... isn't it? It must be.\"", ""], ["    Alya said this, looking at the huge screw that seemed to pierce through Tsuyoshi's head. Hearing this, Maria and Yuki also chimed in.", ""], ["    \"Since the president and Chisaki are paired together...\"", ""], ["    \"It must be a combination of 'the monster' and 'the doctor who created the monster.'\"", ""], ["    \"So this side is Frankenstein, then? It's easy to get confused.\"", ""], ["    Masachika said this, looking at Chisaki, and Alya beside him immediately tilted her head.", ""], ["    \"Hmm? What do you mean?\"", ""], ["    \"Oh, nothing. People often get it wrong—the one with the screw in his head is the nameless monster, and Dr. Frankenstein is the doctor who created the monster.\"", ""], ["    \"Huh, is that so?\"", ""], ["    As Masachika explained this to Alya, Erina answered Masachika's question.", ""], ["    \"Tsuyoshi and Chisaki, just by themselves, the crafts club members couldn't possibly drag them away.\"", ""], ["    \"Is it purely a matter of strength?\"", ""], ["    \"Especially Chisaki, who usually easily subdues the unruly crafts club members...\"", ""], ["    \"Oh~~ right.\"", ""], ["    So they quietly had Chisaki put on the white robe and quickly retreated. The attackers who enthusiastically grabbed Masachika and the others acted like thieves when facing Tsuyoshi and Chisaki—thinking about this, it was quite an amusing sight in a certain sense.", ""], ["    \"But because they had to suddenly give them clothes to wear, it seems like two or three people were subdued this time as well.\"", ""], ["    \"That's way too much murderous intent, Senpai!\"", ""], ["    Hearing Masachika's serious rebuke, Chisaki, who was taking pictures of Tsuyoshi, raised one eyebrow.", ""], ["    \"Huh? No, it's just... they suddenly approached from behind, you see?\"", ""], ["    \"Even if you ask for permission, a normal person can't react if someone approaches from behind.\"", ""], ["    \"Isn't it more about reflexively striking before reacting?\"", ""], ["    \"I'll be careful not to stand behind Senpai from now on.\"", ""], ["    Masachika announced this, trembling slightly at the thought of a senpai who might be even more dangerous than an assassin. Then, Tsuyoshi, with a nostalgic expression, nodded repeatedly.", ""], ["    \"When I was newly dating and feeling elated, I once spontaneously decided to play 'Guess Who I Am?' and the next thing I knew, my jaw was hit hard.\"", ""], ["    \"You didn't break up at that moment, though.\"", ""], ["    \"Tsuyoshi actually fainted at that moment and didn't resume the first date until the next day.\"", ""], ["    \"And it was the first date?\"", ""], ["    \"As a result, I've been calling her normally ever since... but someday, I'll definitely try again.\"", ""], ["    \"Tsuyoshi...\"", ""], ["    \"Wishing you both happiness!\"", ""], ["    Tsuyoshi showed a strange persistence when it came to \"Guess Who I Am?\" Kusaki gazed warmly at Tsuyoshi, while Masachika resigned himself and said this. At that moment, Erina, holding a paper cup filled with a drink, spoke up loudly.", ""], ["    \"Alright, let's get started!\"", ""], ["    In response to her call, everyone else also picked up their paper cups. After confirming that everyone was ready, Erina raised her cup high.", ""], ["    \"Let's toast to the successful conclusion of the sports festival—Cheers!\"", ""], ["    \"Cheers! Cheers! Cheers! Cheers! Cheers! Cheers! Cheers!\"", ""], ["    Just as the paper cups lightly clinked together, and everyone was about to reach for the snacks nearby—", ""], ["    \"Wait a minute!\"", ""], ["    Eri stopped them all in mid-motion. As everyone turned to her with puzzled expressions, Erina shook her head with a fearless smile.", ""], ["    \"Oh dear, did you really think you could just eat these snacks so easily? How naive, how incredibly naive, my junior students!\"", ""], ["    Looking at Erina, who was pretending to widen her eyes dramatically... Masachika clasped his hands together.", ""], ["    \"I'm going to dig in now—\"", ""], ["    \"Wait! You over there, don't ignore me!\"", ""], ["    \"Huh? Isn't the proper thing to say 'I'm going to dig in now' first?\"", ""], ["    \"It's not like some kids' TV show, you know!\"", ""], ["    Eri delivered her line with genuine expression, clearing her throat. Then she stood up again with her fearless smile, scanned all the Student Council members, and quickly reached out.", ""], ["    \"Next, I'm going to have you play a game with these snacks as stakes! And furthermore! You have no right to refuse!\"", ""], ["    \"Is this some kids' TV show?\"", ""], ["    \"The singing big sister... no, wait, this must be the painful big sister?\"", ""], ["    The magical girl (of pain) delivered her punchline with the tone of a death game, and Masachika's deadpan remark and Yuki's emotionless thought struck her deeply.", ""], ["    \"Wait, Yuki-san? Did you just blurt out something really harsh?\"", ""], ["    Yuki's merciless whisper caused Erina to let out a half-sob. But...", ""], ["    \"Huh? What did you say?\"", ""], ["    Yuki wore a sculpted smile laced with confusion. It was so natural, so utterly natural that one might momentarily think, \"Huh? Did I mishear?\" causing Erina to blink timidly.", ""], ["    \"That's weird, didn't you just say I was painful...\"", ""], ["    \"Huh, is it painful?\"", ""], ["    \"Oh, uh, never mind...\"", ""], ["    Brushed off so neatly, Erina, though still puzzled, simply gave up and shook her head. Then she rallied herself once more and quickly reached out again.", ""], ["    \"Let me say it again, next I'm going to have you play a game with these snacks as stakes! That's right, the ultimate battle of wits game I've prepared...\"", ""], ["    Eri let out a sinister giggle, and Masachika calmly spoke to her.", ""], ["    \"I'm not playing mahjong.\"", ""], ["    \"Tsuyoshi~? What did you just say to your juniors~?\"", ""], ["    \"I haven't been in the Student Council long before being thoroughly thrashed by the seniors in a rigged mahjong game—I didn't say a thing about that.\"", ""], ["    \"That's everything! You said it all!\"", ""], ["    \"No, because that's a tradition of the Student Council...\"", ""], ["    \"Of course that's a lie!\"", ""], ["    \"Really... huh, then why was I thrashed so badly?\"", ""], ["    \"So, the game we're going to play next is...\"", ""], ["    \"Vice President?\"", ""], ["    Eri elegantly ignored Tsuyoshi's question, built up suspense, and then announced:", ""], ["    \"The trick-or-treat game.\"", ""], ["    Hearing the name of the game, Masachika and the others exchanged glances and then tilted their heads together.", ""], ["    \"I've never heard of a trick-or-treat game...\"", ""], ["    \"Because I invented it.\"", ""], ["    \"Really?\"", ""], ["    Can such a game even work?", ""], ["    Ignoring Masachika and the others' concerns, Eri took four cards out of her bag. The backs were adorned with illustrations of pumpkin monsters, handmade yet carefully laminated, making them quite authentic game cards.", ""], ["    Eri flipped the cards over, revealing three cards with the word \"Treat\" and images of sweets, and one card with the word \"Trick\" and an image of a demon. Then Eri took out another set of identical cards, holding four in each hand, and began explaining.", ""], ["    \"You'll use these four cards for one-on-one matches. First, decide who goes first and second by playing rock-paper-scissors. The player going first chooses one of these four cards and places it face down on the table.\"", ""], ["    As she spoke, Eri took one card from her hand and placed it face down on the table.", ""], ["    \"In response, the defending player going second has two options: either offer a treat or not.\"", ""], ["    \"A treat... could it be these?\"", ""], ["    Masachika pointed to the individually wrapped muffins, financiers, and madeleines on the paper plate beside him, and Eri nodded.", ""], ["    \"That's right, choose one of these three treats and place it on the table, or choose not to offer a treat and ignore it. This round will be set as not offering a treat... and once the choice is made, flip the card at this point.\"", ""], ["    Eri flipped over the covered card, revealing the word \"Treat\" on the front.", ""], ["    \"If it's a Treat card, you can claim the treat if one is on the table. If, like this time, no treat was offered, the attack fails. The used card is set aside, and the opponent gets to attack next.\"", ""], ["    Eri slid the Treat card to the side and instead took out the Trick card.", ""], ["    \"Conversely, if it's a Trick card, the attack fails if a treat is on the table. But if no treat is on the table, the attack succeeds. The player who successfully plays a Trick wins this game and can play a Trick, or prank, on the losing player.\"", ""], ["    \"Is it okay to do something like this within the school?\"", ""], ["    The word \"prank\" carried a somewhat dangerous aura, prompting Masachika to ask. Eri immediately turned to Kusaki and said,", ""], ["    \"In any case, if necessary, the Discipline Committee Chair will step in to stop it...\"", ""], ["    \"Ah, I see, that puts my mind at ease.\"", ""], ["    Receiving Eri's gaze, Kusaki clenched her fist as if to say, \"Leave it to me!\" Seeing this, Masachika nodded with a serious expression.", ""], ["    \"To summarize, the attacking player places either a Treat card or a Trick card on the table. The defending player offers a treat if they think the card is a Trick card, and ignores it if they think it's a Treat card. Each round, the roles switch, and the game ends when both players run out of cards. If there's no winner, each player takes back all their cards, swaps attack and defense, and starts the next round, continuing until there's a winner.\"", ""], ["    After listening to Eri's explanation, everyone pondered for a moment, then Yuki raised her hand and said, \"Yes.\"", ""], ["    \"The only way to determine a winner is by successfully playing a Trick card?\"", ""], ["    \"That's right. Even if you run out of treats, the player who successfully plays a Trick card wins at that moment.\"", ""], ["    \"I have another question... what happens to the treats after winning the game?\"", ""], ["    \"When a Trick is played successfully, the treats don't move, so all the treats you have at that moment belong to you. Winning the game doesn't mean you can take all the opponent's treats.\"", ""], ["    \"...I understand.\"", ""], ["    Yuki nodded repeatedly and stepped back, and then it was Masachika's turn to ask Eri.", ""], ["    \"Each player only has one Trick card, so when both players have used their Trick cards, the remaining rounds won't affect the outcome, right?\"", ""], ["    \"Yes. In this case, the remaining rounds are skipped and the game moves to the next round.\"", ""], ["    \"By the way, if the first player successfully plays a Trick, does the second player get a turn?\"", ""], ["    \"No, so there won't be a tie.\"", ""], ["    \"I see, I understand.\"", ""], ["    \"Huh, huh, wait a minute~! Why are the two of you understanding this so quickly~?\"", ""], ["    Maria seemed unable to keep up, letting out a sympathetic sound as she looked around. Seeing not only Masachika and Yuki, but also others reacting with \"Hmm~ so that's how it is,\" Maria let out a pitiful \"Huh~?\"", ""], ["    However, Ayano remained expressionless, and Kusaki had been nodding throughout the explanation.", ""], ["    Even so, Maria still felt as if she was the only one left behind, frantically counting on her fingers, unsure what she was counting.", ""], ["    \"Wait, wait, um, let me think... I have four cards, one Trick card and three Treat cards. If I successfully play this one Trick card, I win, right? And I need to use a treat to defend against this Trick card... but if it's a Treat card, the treat gets taken away, so I have to offer a treat only when I think my opponent played a Trick card, and conversely, the attacking player has to play a Trick card when they think the opponent isn't offering a treat... We take turns playing cards, and when we run out, we collect the cards and start over...\"", ""], ["    As if confirming each fact one by one, bending her fingers one by one, when she had used all her fingers...", ""], ["    \"?\"", ""], ["    Maria tilted her head.", ""], ["    At the same time, Kusaki, who had been nodding earnestly until now, also tilted her head slightly.", ""], ["    (Still don't get it? And you've never understood it all along?)", ""], ["    Masachika couldn't help but mutter inwardly, and Eri also did a bit of a variety show fall, speaking with a half-smile.", ""], ["    \"Alright... okay, okay, I'll demonstrate it for you first. The format is a one-on-one elimination tournament, and we'll keep playing until we determine the champion! The champion will...\"", ""], ["    At this moment, Erina grabbed the stem of the pumpkin monster placed in the center of the bench and pulled upward with all her might.", ""], ["    The area around the stem immediately opened up, revealing a yellow pudding inside.", ""], ["    \"You'll win this prize! A massive two-kilogram pumpkin pudding!\"", ""], ["    \"Huh? I don't want it.\"", ""], ["    \"No way you can say no!\"", ""], ["    Masachika blurted out his true feelings, angering Erina, but something you don't need is something you don't need. Besides, at this quantity, even if you divided it among the eight people present, it still might not be enough to finish.", ""], ["    (No, I take back what I said. I think someone here could actually finish it.)", ""], ["    That someone was Alya right next to him, and Maria right next to Alya. By the way, Ayano directly across from him also had sparkling eyes, making Masachika squint and think, \"Really now...\"", ""], ["    (By the way, yesterday's text message instructing me to 'also put the pumpkin monster in the fridge'—was that what it meant...?)", ""], ["    It felt strangely heavy at the time, and I did notice the stem part was a lid, but I never imagined it would be filled with pudding. I'd assumed it would at most contain a mix of various sweets. No, wait—there wasn't even a sound when I tilted it, so it had always seemed odd.", ""], ["    \"So, let's use the 'ghost leg' method to decide the match pairings!\"", ""], ["    \"You're really thorough, aren't you?\"", ""], ["    Upon closer inspection, he saw that the whiteboard already had the ghost leg drawn on it, prompting Masachika to give a wry smile. And so, as everyone took turns drawing lines to determine the match pairings...", ""], ["    ◇", ""], ["    Preliminary Round, Match 1: \"Outlaw Girl\" Erina vs. \"Cult Priest\" Masachika", ""], ["    \"Outlaw Girl has become an official title... Oh well, whatever.\"", ""], ["    Looking at the matchup chart Yuki had written on the whiteboard, Erina wore a subtle expression at the nickname written there. But she took a light breath, regained her composure, and gave Masachika a fearless smile.", ""], ["    \"Hohoho, who would've thought my first opponent would be junior Kuse... To run into me right at the start—just hate your own bad luck, won't you?\"", ""], ["    \"True enough. After all, that huge pumpkin pudding that's such a pain to carry home—I get to get one step closer ahead of everyone else, don't I?\"", ""], ["    Masachika and Erina exchanged barbs as they moved to the sofa seats and sat facing each other.", ""], ["    \"Oh, to prevent cheating, audience members please watch from positions where you can't see either player's hand?\"", ""], ["    Following Erina's instructions, the other six members sat on chairs arranged on both sides of the table by the sofa seats.", ""], ["    Erina nodded in satisfaction, then cast a provocative gaze at Masachika.", ""], ["    \"Well, I'm the game's designer, so why don't you go first? After all, only then can we finally call it even.\"", ""], ["    \"Is that okay? Your penalty points for losing are accumulating nicely, senpai.\"", ""], ["    \"Aha, if I lose, I'll act just like a defeated magical girl and lift my skirt to announce my defeat.\"", ""], ["    \"...Is that really okay? I have absolutely no interest in Erina senpai's underwear, but since you've made such a bold statement, please follow through, okay?\"", ""], ["    \"This junior's being awfully rude!\"", ""], ["    Even though she was furious, Masachika really wasn't interested, so there was nothing he could do about it. Besides, at this point, Erina's voluptuous chest was already on full display, yet Masachika didn't feel a thing, which even surprised himself.", ""], ["    (Why is that? It's really strange, considering she's such a beautiful woman... Could it be because her aura of unattainable beauty is too strong?)", ""], ["    \"You seem to be thinking something very rude...\"", ""], ["    Erina, with her keen mind-reading abilities, stiffened her cheeks, and Masachika curled his lips as if scoffing, \"Hmph.\"", ""], ["    Seeing this, Erina's cheeks became increasingly stiff, and she gave a terrifying smile before speaking.", ""], ["    \"I'll definitely make you cry...!\"", ""], ["    \"I won't cry, no matter how badly I lose. As for Erina senpai, I don't know about her.\"", ""], ["    In any case, as the preliminary skirmish ended with this feeling, Masachika shifted his thoughts.", ""], ["    (So, in this game... first I have to consider one thing.)", ""], ["    That is, whether the opponent's goal is to win the game or to get the sweets.", ""], ["    If it's the latter, the opponent's strategy is obvious.", ""], ["    They won't offer any sweets at all, continuously play Treat cards, and concede at the appropriate moment. That's the only possible strategy. And if the opponent intends to do that, all we have to do is play a Trick card at the start to easily win.", ""], ["    (But this time, it probably won't be like that. Since she's making such big boasts and provoking me so much, she definitely wants to beat me no matter what.)", ""], ["    Actually, even the previous skirmish was to clarify this very point.", ""], ["    Therefore, if the opponent purely wants to win, playing a Trick card at the start is actually dangerous. If it fails, the remaining rounds can only be defensive, and moreover, playing a Trick card at the start also means giving up on getting sweets in this round.", ""], ["    In this game, once you've lost all your sweets, you can't defend against the opponent's Trick cards, so sweets are like your remaining lives.", ""], ["    If you're only thinking about winning this particular match, fine, but considering the next match after winning, the best course of action is to get as many sweets as possible.", ""], ["    (However, precisely because there's such a high-risk tactic, it's possible to unexpectedly defeat the opponent... Anyway, let's observe the situation for now.)", ""], ["    Masachika calmly made this judgment and placed a Treat card face down on the table.", ""], ["    \"Oh, you've decided... Then I'll play too.\"", ""], ["    After Erina finished speaking, she placed her financier on a paper plate in the center of the table.", ""], ["    \"Ah, ah? You made such big boasts, yet you're being so cautious? Defending so rigorously right from the start?\"", ""], ["    \"I need to observe the situation first. In other words, this is a sacrificial pawn.\"", ""], ["    Hearing Masachika's provocation, Erina responded with a fearless smile. With both sides ready, Masachika reached out to take the card he had covered...", ""], ["    \"Oh, when flipping the cards, we should shout 'Trick or treat!' together.\"", ""], ["    \"...\"", ""], ["    Hearing this somewhat embarrassing request, Masachika's shoulders shook slightly. But he figured it was worth it to liven up the atmosphere, and shouted simultaneously with Erina.", ""], ["    \"Trick or treat!\"", ""], ["    Under the gaze of everyone present, the Treat card was flipped over. Then the audience exclaimed, \"Ohhh~,\" and Masachika picked up the financier Erina had offered.", ""], ["    \"The Treat card activated successfully, right? I'm taking the sweet.\"", ""], ["    \"Go ahead, go ahead.\"", ""], ["    Erina looked completely unfazed, even wearing a composed smile. This demeanor made Masachika raise one eyebrow slightly and test the waters again.", ""], ["    \"Ah, ah, is that okay? Erina senpai, you've already lost one life early on. Even if you win this match, the next one will be tough, won't it?\"", ""], ["    \"Hahaha, this level of handicap is just right.\"", ""], ["    Erina remained consistently composed, while Masachika quietly narrowed his eyes beneath his provocative expression.", ""], ["    (It seems this person...)", ""], ["    As Masachika gradually confirmed his suspicion, Erina grinned.", ""], ["    \"Well then, it's my turn.\"", ""], ["    Then, without much hesitation, she covered a card and provocatively looked at Masachika.", ""], ["    \"So, what will you do? Will you defend, or won't you?\"", ""], ["    \"I won't defend.\"", ""], ["    Hearing Masachika's immediate reply, Erina blinked in surprise, clearly caught off guard.", ""], ["    \"...Is that okay? The outcome might be decided right at the start, you know?\"", ""], ["    \"I'll just leave the field defeated with four sweets.\"", ""], ["    Masachika shrugged and said this, and Erina, looking somewhat disappointed, reached for the card she had covered.", ""], ["    \"Then let's begin...\"", ""], ["    And she grinned again as she said this.", ""], ["    \"Trick or treat!\"", ""], ["    The card was flipped over...", ""], ["    \"Ah!\"", ""], ["    \"!\"", ""], ["    \"Oh!\"", ""], ["    \"Oh dear...\"", ""], ["    Amidst the exclamations of the Student Council members watching nearby, the card turned face up revealed... an image of a demon and the word \"Trick.\"", ""], ["    \"Aha~ too bad, junior Kuse.\"", ""], ["    Erina picked up the Trick card and let out a triumphant cry. Masachika, unfazed, quickly snatched the card from Erina's hand.", ""], ["    \"Ahh--\"", ""], ["    Taken by surprise, Erina stood there with her mouth agape. The members other than Yuki blinked, not knowing what was happening. Under their gaze... something lightly floated down from the surface of the card Masachika had snatched.", ""], ["    This thing that landed on the table was a transparent film, except for the demon image and the word \"Trick.\" Masachika held up the Treat card that appeared from beneath the film and smiled.", ""], ["    \"What's this?\"", ""], ["    \"Ah, um, that...\"", ""], ["    \"Cheating...?\"", ""], ["    \"Vice-president...\"", ""], ["    Erina, visibly shifting her gaze upon hearing Masachika's question, was painfully pierced by Kusaki's sharp gaze and Tomoya's stunned stare. Alisa and Ayano, finally grasping the situation after hearing these two, also quietly cast cold glances at Erina. As if unable to bear these gazes, Erina looked aside and murmured softly.", ""], ["    \"Teaching juniors about adult shenanigans is also a senior's duty...\"", ""], ["    \"Even if you're eighteen and technically an adult, pretending to act like one is just...\"", ""], ["    Masachika said this with a cold look, then sighed.", ""], ["    \"Sigh... I figured it'd be something like this when you suddenly became so full of yourself. The trick of layering a thin film over a Treat card to disguise it as a Trick card... If I played a Treat, you'd flip your card, dragging it to the edge of the table, letting only the film fall off at the edge, right?\"", ""], ["    \"Hmm...\"", ""], ["    \"Well, an outsider might fall for it... but you picked the wrong opponent.\"", ""], ["    Masachika finished speaking with a triumphant smile, lightly flicking the thin film on the table toward Erina.", ""], ["    As an otaku, Masachika was always prepared to be drawn into life-or-death games at any moment. For him, this level of cheating was well within expectations.", ""], ["    \"So... please fulfill your promise?\"", ""], ["    \"Gah!\"", ""], ["    Seeing Masachika's cruel smile, Erina, though looking frightened, still gathered her skirt and stood up.", ""], ["    \"W-w-will I really have to do this?\"", ""], ["    Erina raised her eyes, and Masachika, gripping the strange emblem hanging around his neck, spoke with a serious expression.", ""], ["    \"I must confess my sins and seek forgiveness from God.\"", ""], ["    \"You're a cultist—don't pretend to be a priest!\"", ""], ["    \"A cultist? Are you insulting my god, who forgives everything with just a single pair of panties?\"", ""], ["    \"That's a demon god!\"", ""], ["    \"That's what my god says... 'Certain nutrients can only be obtained from the shameful, distorted sight of a confident, beautiful girl's face.'\"", ""], ["    \"That's a demon god!\"", ""], ["    After being stopped mid-performance by Erina's retort, Masachika gave her a dismissive glare.", ""], ["    \"Alright, alright, at least properly keep your promise, okay? Remember, you should be grateful just for not having your sweets confiscated. Don't worry, the president and I will turn our backs.\"", ""], ["    \"Waaahhhhh~\"", ""], ["    Seeing Masachika's gaze, Tomoya also turned around.", ""], ["    Even so, proactively lifting her skirt in front of her underclassmen seemed unbearably embarrassing, and Erina was almost in tears.", ""], ["    \"Um... Erina-senpai? You don't have to force yourself...\"", ""], ["    \"No, no, no, Mashya-senpai, it's a promise. Let her, as a great senior, fully demonstrate her word-is-law nature!\"", ""], ["    \"Waaahhhhh~\"", ""], ["    Maria tried to intervene with drooping eyebrows, but Yuki stopped her with a firm, ladylike smile. Alisa and Kusaki wore indescribable expressions, but both disliked cheating and quietly observed. Tomoya, who had been cared for in every way by Erina during her first year, remained silent. Ayano was practically invisible.", ""], ["    With no one left to support her, Erina, as if finally making up her mind, revealed a fearless smile and spoke.", ""], ["    \"Heh, hehe... Fine... Let me show you the carefree side of the former vice-president...!\"", ""], ["    Then she quickly lifted her skirt, her face flushed red, and said with a strange smile.", ""], ["    \"I... I am a loser who cheated and still miserably lost. Please... please enjoy the sight of this loser... humiliating herself!\"", ""], ["    \"Truly well-trained...\"", ""], ["    Masachika turned around, slightly impressed by Erina's words, then suddenly thought of something and murmured.", ""], ["    \"Is it okay to play a prank in this very situation?\"", ""], ["    \"Are you a ghost...?\"", ""], ["    Hearing Masachika's devilish remark, not only Tomoya but also the female members gave him cold stares. Feeling these gazes on his back and cheeks, Masachika cringed.", ""], ["    (Illustration 011)", ""], ["    Winner of the first preliminary match: \"Cult Priest\" Masachika (with four sweets), prank: running fingertips down the spine.", ""], ["    ◇", ""], ["    Second preliminary match: \"Mad Scientist\" Kusaki vs. \"Holy Demon\" Maria", ""], ["    \"Aha ha, I'm a loser... a scumbag loser...\"", ""], ["    Erina hung a hollow smile in the corner of the Student Council room, and Masachika, casting a sympathetic glance, looked at the whiteboard and asked.", ""], ["    \"What's a 'Holy Demon'?\"", ""], ["    \"Because she's both a virgin and a demon...\"", ""], ["    \"It sounds like a nickname that'd get a kuso-nii excited.\"", ""], ["    After exchanging these words with Yuki, Masachika shifted his gaze to the next match.", ""], ["    Kusaki went first. After playing her card, Kusaki observed Maria's reaction. However...", ""], ["    \"Hmm... I'll ignore it.\"", ""], ["    \"!\"", ""], ["    To choose such an open strategy right from the start surprised Masachika greatly.", ""], ["    Masachika wasn't the only one with this impression; Kusaki, her opponent, and the other spectators were all equally astonished. And then...", ""], ["    \"Trick or Treat!\"", ""], ["    Kusaki's card turned out to be a Treat card. Kusaki's attack missed, and Maria's ignore succeeded.", ""], ["    \"Well then, it's my turn now~\"", ""], ["    Maria immediately adopted a bold tactic, prompting Kusaki to raise her guard slightly and hesitate before placing a madeleine in front of Maria's card.", ""], ["    \"Trick or Treat!\"", ""], ["    Under everyone's watchful eyes, Maria played a Treat card. Kusaki's madeleine was accepted by Maria.", ""], ["    \"Great~\"", ""], ["    Maria wore a light, innocent smile and laughed genuinely. In terms of outcome, this exchange was a complete victory for Maria. Masachika frowned at this unexpected development.", ""], ["    (Really... Is Mashya surprisingly good at gambling...?)", ""], ["    Looking at Maria's innocent smile, Masachika, who had initially judged her as no strong opponent, revised his assessment. But after the same scenario played out again, Masachika realized:", ""], ["    \"No, it seems Mashya simply wants sweets!\"", ""], ["    Watching Maria smile happily in front of five sweets, Masachika's once-updated assessment of Maria plummeted. Judging from this expression, Maria didn't care about winning or losing the game. Her goal wasn't to win the game, but to get sweets. Kusaki seemed to have come to the same conclusion, quietly narrowing her eyes and casually playing her next card. Masachika instinctively sensed it was a Trick card.", ""], ["    (Anyway, since the other party doesn't want to offer sweets, playing a Trick card early is correct... actually, it's the only way.)", ""], ["    Masachika inwardly agreed with Kusaki's tactic.", ""], ["    \"Then, defense! I'll play Kusaki's muffin from earlier~\"", ""], ["    \"?\"", ""], ["    Masachika was shocked and widened his eyes at Maria's unexpected response. Kusaki was equally stunned.", ""], ["    (What... Didn't she already give up on winning? Could all this have been an act to lure the other party into playing a Trick card...?)", ""], ["    While Masachika was panicking, Kusaki flipped over her covered card. Perhaps unsurprisingly, it was a Trick card. This meant Kusaki had lost her attacking option in this round. Not only that...", ""], ["    (Oh no... With only one sweet left, one of the remaining two rounds won't be able to defend against a Trick card.)", ""], ["    This would make the probability a simple one in two... or so one might think, but it wasn't. If purely considering the game's outcome, the probability was indeed one in two. But...", ""], ["    (Suppose you lose... there are two ways for Mashya to lose.)", ""], ["    That's either a complete defeat, losing all sweets, or a partial defeat, leaving one sweet behind. There are these two ways to lose. And to avoid a complete defeat, Kusaki could only choose \"no defense\" in the next round. This would at least prevent a complete defeat in this round. Kusaki probably understood this too. Yet...", ""], ["    \"...Defense!\"", ""], ["    (To understand yet still go for the win... So like Mashya's style.)", ""], ["    A tactic to counter the guess that \"she'd surely play safe to avoid a complete defeat.\" Faced with Kusaki's continued pursuit of victory even in this situation, Maria played the card—", ""], ["    \"Treat card. Sorry, Kusaki.\"", ""], ["    She succeeded in getting Treats three times in a row. Kusaki's last sweet fell into Maria's hands, and Maria secured a complete victory at this moment.", ""], ["    Winner of the second preliminary match: \"Holy Demon\" Maria (with six sweets), prank: tickling the side of the abdomen.", ""], ["    ◇", ""], ["    Third preliminary match: \"Monster with a Name\" Tomoya vs. \"Little Witch\" Yuki", ""], ["    \"Guh, kill me...!\"", ""], ["    His girlfriend, flushed red from laughing too hard and gasping for breath, uttered these words, prompting Tomoya to think, \"How adorable,\" as he shifted his gaze to the whiteboard.", ""], ["    \"Say, isn't my nickname a bit much?\"", ""], ["    \"Is it? But it's the only one that came to mind...\"", ""], ["    \"...Oh, never mind.\"", ""], ["    Faced with Yuki's impassive, sculpted smile, Tomoya wore an expression of speechless helplessness, glancing down at the cards in his hand.", ""], ["    (\"Watching Kusaki's match made it clear... in this game, sweets are far more important than I'd imagined.\")", ""], ["    As the first player, Yuki was selecting her cards, and Tomoya watched this scene out of the corner of his eye, thinking to himself.", ""], ["    (\"Even with three left, using them recklessly is dangerous. If there's a gap in the number of sweets, you'll fall into psychological distress, gradually losing your ability to think clearly and inching closer to defeat.\")", ""], ["    As Tomoya analyzed the three sweets in his hand, Yuki placed a card face down on the table.", ""], ["    \"President, please.\"", ""], ["    \"Hmm...\"", ""], ["    Tomoya understood that his pace in the game wasn't as fast as Masachika's. But thanks to watching the previous match, his understanding of the game had now deepened to a level comparable to Masachika's. In other words, he knew players fell into two categories: those who wanted to win and those who wanted sweets. Playing a prank card at the start was highly effective against the latter but extremely risky for the former. Yet...", ""], ["    (\"Suoh couldn't have failed to notice this...\")", ""], ["    After spending so much time together in the Student Council, Tomoya had come to realize this.", ""], ["    Even among this year's exceptionally talented Student Council members, Yuki and Masachika, who had both served as president and vice-president in the junior high school Student Council, clearly stood out for their exceptional quick-wittedness. What Tomoya was just beginning to understand, Yuki had undoubtedly already grasped long ago. Precisely because of this...", ""], ["    (\"She must also understand the danger of playing a prank card at the start. Ignore it now!\")", ""], ["    Tomoya made this decision and shook his head.", ""], ["    \"I won't defend. Ignore it.\"", ""], ["    \"Oh, really? Then...\"", ""], ["    Yuki maintained her ladylike smile as she reached for the face-down card. And then...", ""], ["    \"TRICK OR TREAT!\"", ""], ["    With this cry, Yuki flipped over the card. What she played was... a prank card.", ""], ["    \"Huh?\"", ""], ["    \"Hehe, sorry about that. Looks like I win.\"", ""], ["    Winner of the third match: \"Little Witch\" Yuki (with three sweets remaining), prank: touching the lenses.", ""], ["    \"This is the kind of behavior that would make a glasses-wearing character furious...\"", ""], ["    \"Hehe.\"", ""], ["    ◇", ""], ["    Fourth match: \"Apostate Saintess\" Alisa vs. \"Familiar\" Ayano", ""], ["    \"Wait, Alisa-san's nickname is so cool!\"", ""], ["    \"It's exactly the kind of thing a 'kuso-ni' would love...\"", ""], ["    Kusaki and Masachika chatted like this, glancing sideways at Alisa, who sat on the sofa.", ""], ["    \"Alisa-san, please treat me well.\"", ""], ["    \"Alright.\"", ""], ["    Ayano bowed respectfully and sat down on the opposite sofa, only to find her tail squashed underneath, so she slightly lifted herself up and pulled her tail out from beneath her bottom. Alisa smiled at this endearing sight and, at this very moment, arrived at a conclusion similar to Tomoya's.", ""], ["    (Illustration 012)", ""], ["    (\"I should avoid playing a sweet. If my sweets decrease, I'll be pushed further into a corner... Moreover, the most miserable way to lose—losing both sweets and victory—is the outcome I must avoid above all else.\")", ""], ["    The thoroughly competitive Alisa calmly thought this through. At the same time...", ""], ["    (\"Most importantly, these sweets look so delicious—I simply must have all three!\")", ""], ["    The sweet-lover passionately considered this. Then she shook her head slightly and delved deeper into the details.", ""], ["    (\"That said, I should also avoid losing right from the start. I'm sorry, President, but feeling completely out of it just now was embarrassing...\")", ""], ["    Considering all of the above, Alisa reached her conclusion.", ""], ["    (\"I can't let the situation influence my judgment on the spot; I should decide in advance where to go all-out. Defend in the first round, then don't defend in the second!\")", ""], ["    Having made this decision, Alisa placed a madeleine in front of Ayano's face-down card.", ""], ["    \"TRICK OR TREAT!\"", ""], ["    And the result was...", ""], ["    \"A treat card. I'll take the sweets.\"", ""], ["    \"Hmm, yes.\"", ""], ["    Though a little reluctant, this was within her calculations, so she didn't panic. Next was Alisa's turn.", ""], ["    (\"Playing a prank card at the start is indeed risky... Most importantly, even if the prank succeeds this time, the madeleine I just used won't come back...\")", ""], ["    Alisa glanced at the madeleine that had fallen into Ayano's hands and played a treat card.", ""], ["    \"Ayano-san, please.\"", ""], ["    \"Alright.\"", ""], ["    Then, carefully concealing her tension, Alisa fixed her gaze on Ayano's expressionless face. And then... Ayano placed the madeleine she had just snatched from Alisa.", ""], ["    \"I'll defend. So...\"", ""], ["    \"Alright, let's begin.\"", ""], ["    Alisa gave a slight smile and reached for her cards.", ""], ["    \"TRICK OR TREAT!\"", ""], ["    Holding the flipped-over treat card, she smiled contentedly.", ""], ["    \"Treat successful. Please return my sweets.\"", ""], ["    \"Alright.\"", ""], ["    Even now, Ayano's expression remained unchanged. Alisa found her somewhat difficult to deal with, but her plan remained unchanged.", ""], ["    (\"Alright, I've got my sweets back. Let's go all-out at this point, as planned!\")", ""], ["    (—\"That's probably what she's thinking.\")", ""], ["    In front of Alisa, who was secretly gathering her strength, Ayano quietly thought to herself.", ""], ["    (\"Alisa-san, who's both competitive and loves sweets, surely wants to keep as many sweets as possible and win. Even so, to avoid being helpless and losing in the first round, she'll defend at the start. The sweets lost in the first round, we can simply return them in the next round...\")", ""], ["    \"I'll ignore it.\"", ""], ["    (\"Alisa-san will definitely go all-out.\")", ""], ["    Facing Alisa's assertive expression, Ayano remained completely expressionless and reached for her face-down card.", ""], ["    \"TRICK OR TREAT!\"", ""], ["    And then, seeing the flipped-over card...", ""], ["    \"Huh?\"", ""], ["    Alisa wore a shocked expression.", ""], ["    (\"...Prank successful. I've won.\")", ""], ["    Winner of the third preliminary match: \"Familiar\" Ayano (with three sweets remaining), prank: blowing into the ear.", ""], ["    ◇", ""], ["    First semifinal match: \"Cult Priest\" Masachika vs. \"Holy Demon\" Maria", ""], ["    \"Woof woof...\"", ""], ["    \"Are you okay?\"", ""], ["    \"I'm so frustrated... Where did I go wrong...?\"", ""], ["    \"Hmm... Anyway, I'll get revenge for you.\"", ""], ["    Alisa pressed her ear, stung by Ayano's breath, wearing a frustrated expression, and Masachika, after saying this, tensed up.", ""], ["    (\"Alright... Now's the crucial moment.\")", ""], ["    Her opponent was Maria, who had achieved a complete victory against Kusaki in the first match. She didn't know how meticulously calculated that victory had been, but regardless, she was undoubtedly a formidable opponent.", ""], ["    (\"Most importantly... the difference in the number of sweets is already two... Although a single successful treat can equalize the score, just having six sweets is already a major threat...\")", ""], ["    Masachika thought this as he walked toward the sofa seat, then looked at Maria, sitting directly opposite him, with a gaze full of caution.", ""], ["    (\"Ah, no. It reminds me of yesterday's incident.\")", ""], ["    Masachika looked at Maria dressed as a demon, quickly averted his gaze, casually glanced toward the cards, and also checked each other's sweets.", ""], ["    (\"I have four, and Mashya has six... pieces...?\")", ""], ["    ...Huh? Did I misread?", ""], ["    Masachika blinked, reconfirmed that there were only three sweets there, and then peeked at Maria...", ""], ["    (\"...Hehe♪ I ate it.\")", ""], ["    (\"You ate it~~\")", ""], ["    Maria had actually eaten the remaining sweets while waiting.", ""], ["    (\"Mashya...\")", ""], ["    (\"No, it's not forbidden... But Maria-chan...\")", ""], ["    (\"Mashya, you're too casual, aren't you?\")", ""], ["    Alisa pressed her forehead in pain, Erina gave a wry smile, and Kusaki frowned and teased. Facing cold stares from all directions, Maria waved her hands and said, \"Because~~it looks so delicious~~.\" This overly relaxed demeanor drained Masachika's tense nerves.", ""], ["    (\"No, seriously, how much of this is genuine...?\")", ""], ["    Did she really want to win this match? Masachika couldn't even see through that, and anyway, he picked up his cards.", ""], ["    \"Ready, rock-paper-scissors~~\"", ""], ["    (\"Scissors!\")", ""], ["    Masachika instinctively saw that his opponent was going to play rock, so he played scissors. Then he held up four cards and sighed softly.", ""], ["    (\"Well... now that things have come to this, let's try playing a prank card right at the start to test the waters. I need to see whether her blocking Mashya's prank earlier was just a coincidence... Luckily, even if I can only defend later, I still have enough remaining sweets to hold out.\")", ""], ["    He felt too lazy to think about complicated strategies, so Masachika casually played a prank card based on a rather casual idea.", ""], ["    (\"Mashya, please go ahead.\")", ""], ["    To avoid having his expression interpreted... and also to avoid looking directly at Maria's face, Masachika urged her with a glance at his hand.", ""], ["    (\"Hmm~~... Then I'll ignore it.\")", ""], ["    (\"Huh?\")", ""], ["    When he heard these words, Masachika almost twitched his eyebrows. He quietly raised his gaze and saw Maria wearing her usual smile.", ""], ["    (\"Huh? Wait... Was that just a coincidence? I don't get it...\")", ""], ["    Masachika tilted his head in confusion internally and reached for the card he had played.", ""], ["    (\"Trick or treat!\")", ""], ["    And then, Masachika successfully played his prank without hesitation. Maria immediately jumped up and ran to Kusaki, crying.", ""], ["    (\"Waaah~~Kusaki, I lost~~\")", ""], ["    (\"Oh dear... Well, there's nothing we can do about it.\")", ""], ["    (\"Hmm... Oh, here, I'm giving you your snack back~~\")", ""], ["    After saying this, Maria gestured with her eyes toward the three remaining snacks... A moment later, Masachika's eyes widened.", ""], ["    (\"Could it be... that she planned this all along?\")", ""], ["    She never wanted to win against Masachika from the start, and deliberately didn't defend herself in order to return the snack to Kusaki...? Just how much of this was carefully calculated, and how much was just sheer clumsiness...", ""], ["    (\"I don't feel like I've really won at all...\")", ""], ["    Masachika thought to himself as he watched Maria handing the snack to Kusaki.", ""], ["    Semi-final match one winner: \"Cult Priest\" Masachika (advancing with four snacks), prank content: clapping right in front of the opponent's face.", ""], ["    (\"Gege... I feel like you're being biased?\")", ""], ["    (\"Shut up.\")", ""], ["    ◇", ""], ["    Semi-final match two: \"Little Witch\" Yuki vs. \"Familiar\" Ayano", ""], ["    (\"Hehe, even if it's me, don't hold back, Ayano.\")", ""], ["    (\"Yes. Please allow me to challenge you with a learning mindset.\")", ""], ["    The master and servant faced each other. This was the first time such a pairing had ever competed against each other, and Masachika watched with deep interest.", ""], ["    (\"Alright... This match is worth watching.\")", ""], ["    A duel where both sides held three snacks each. Normally, Yuki would have the upper hand in terms of mental strength, but her opponent was Ayano, who was skilled at reading Yuki's thoughts. Could Yuki successfully deceive her, or could Ayano completely read her mind? As Masachika watched with anticipation... Yuki, who had won rock-paper-scissors, slowly covered her cards, shuffled them randomly, laid them out in a row on the table, and then smiled at Ayano.", ""], ["    (\"Hehehe, I'm not going to try to read your mind, Ayano. From now on, I'll keep my cards face down and play them randomly.\")", ""], ["    If she knew her thoughts would be read, she might as well leave it all to chance. Watching Yuki announce this, Masachika sensed something.", ""], ["    (\"This is a lie.\")", ""], ["    What appeared to be a random shuffle was actually Yuki precisely controlling the position of the prank card. Masachika instinctively felt this to be true.", ""], ["    It was a sleight of hand. There was no point in bluffing and emphasizing mind-reading; she intended to wait for the perfect moment to play the prank card.", ""], ["    (\"Well... I wonder if it will work on Ayano.\")", ""], ["    Ayano always maintained a blank expression, and Masachika couldn't easily read her mind. But Masachika vaguely felt... if he noticed this, Ayano might notice it too.", ""], ["    Perhaps Masachika's prediction was correct, as this match wasn't decided in just the first round. Both sides successfully defended against each other's prank cards twice, leading to the second round, which was being played for the first time today.", ""], ["    (\"Hehehe, as expected of Ayano... You actually guessed my strategy.\")", ""], ["    (\"Not at all.\")", ""], ["    The audience's excitement soared with the intense battle, and the second round began in this atmosphere. Ayano went first, playing a card, and Yuki ignored the attack, skillfully dodging Ayano's trick card.", ""], ["    Now it was Yuki's turn. One would expect her to shuffle again and place the cards on the table...", ""], ["    (\"This is the only trick... I didn't want to use it.\")", ""], ["    (\"?\")", ""], ["    Yuki said softly, then gave Ayano, who was raising a question mark, a sweet smile.", ""], ["    (\"Ah, Ayano. When facing an opponent who can read minds, do you know what the most effective countermeasure is?\")", ""], ["    (\"...I don't know.\")", ""], ["    Ayano shook her head, and Yuki deepened her smile and continued.", ""], ["    (\"The method is to have two minds, so the other side can't read you.\")", ""], ["    Hearing Yuki say this, the spectators thought, \"What is she talking about?\" and tilted their heads.", ""], ["    (\"Could it be...\")", ""], ["    Masachika felt a bad premonition and his cheeks froze... At this moment, Yuki's lips silently formed words.", ""], ["    ──Angel Mode...", ""], ["    She uttered it silently.", ""], ["    (\"Activate!\")", ""], ["    At that instant, the expression on Yuki's face quickly vanished... and after a few seconds, she suddenly wore a sweet, innocent smile.", ""], ["    (\"Alright~~then it's my turn!\")", ""], ["    (\"「「「「?」」」」\")", ""], ["    Yuki suddenly changed her appearance, shocking the five people other than Masachika and Ayano. Even Ayano's shoulders were trembling in surprise, when Yuki picked up a card.", ""], ["    (\"Then I'll choose this demon card!\")", ""], ["    (\"This... this trick...\")", ""], ["    Even as she said this, Ayano's gaze and hands clearly wandered, hesitating repeatedly before placing the madeleine in front of her. And then...", ""], ["    (\"Trick or treat!\")", ""], ["    The card turned over revealed... a trick card.", ""], ["    (\"Hehehe, just kidding~♪ I'm taking the snack~~?\")", ""], ["    Yuki stuck out her tongue like a mischievous child and snatched Ayano's madeleine. The student council room erupted in uproar.", ""], ["    As a result, Ayano completely lost her rhythm, probably eager to win, and played a prank card in the next round, failing miserably. She then fell for another trick card, and when only one snack remained, she guessed wrong in the final two-choice decision, losing the game in one fell swoop.", ""], ["    (\"Great, I won~~♪\")", ""], ["    Dressed in a little witch costume, Yuki was as happy as a child, while Kusaki seemed a bit at a loss.", ""], ["    (\"Yu... Yuki-chan, are you okay? Is it better to reset her like this?\")", ""], ["    (\"It's fine not to reset her; she's just regressing into childhood through self-hypnosis.\")", ""], ["    (\"Is that really okay...?\")", ""], ["    Under the worried watch of the senior students, Masachika strode toward Yuki and grabbed her shoulders, shaking her vigorously.", ""], ["    (\"Alright, come back to normal.\")", ""], ["    (\"...Ah, thank you, Masachika-kun.\")", ""], ["    (\"「「「「So is that really okay?」」」」\")", ""], ["    Semi-final match two winner: \"Little Witch\" Yuki (advancing with five snacks), prank content: continuously tickling until the blank face contorts.", ""], ["    (\"Huff, huff...\")", ""], ["    (\"You know, you've been revealing your nasty personality through your pranks since earlier.\")", ""], ["    (\"Oh really? Hehe.\")", ""], ["    ◇", ""], ["    Final: \"Cult Priest\" Masachika vs. \"Little Witch\" Yuki", ""], ["    (\"So it's us...\")", ""], ["    (\"Yeah, I thought it would turn out this way too.\")", ""], ["    Masachika shrugged, and Yuki gave a meaningful smile. Under the watchful eyes of others, Yuki calmly extended her hand toward Masachika.", ""], ["    (\"Then please go first? After all, I have more snacks.\")", ""], ["    (\"Oh, is that okay?\")", ""], ["    (\"Yes, anyway, it's hard to guess the outcome of rock-paper-scissors...\")", ""], ["    Yuki paused here, giving a provocative smile.", ""], ["    (\"After all, I don't think the first round will easily decide the winner.\")", ""], ["    (\"Hahaha, I see.\")", ""], ["    To this, Masachika responded with a fearless smile... and the sibling showdown began.", ""], ["    And now, it's the sixth round.", ""], ["    (\"Hehehe, we still haven't decided a winner.\")", ""], ["    (\"Well, that's within expectations. If you're tired, you can give up too, you know?\")", ""], ["    (\"No way. But if we keep going like this, it'll just drag on forever... How about this? From now on, let's change the rules so that each player can only defend once per round.\")", ""], ["    Yuki's proposal caused a stir among the spectators. But Masachika seemed unfazed, simply nodding with a smile.", ""], ["    (\"Sounds good. I was just about to make the same proposal.\")", ""], ["    (\"Then──\")", ""], ["    And so, the match continued under this restricted rule... reaching the tenth round.", ""], ["    (\"No, this is too long! It's just too long!\")", ""], ["    (\"I'm amazed you can all guess so accurately...\")", ""], ["    Erina shouted impatiently, while Kusaki was both impressed and dumbfounded.", ""], ["    Watching the audience's mood shift from excitement to boredom, Masachika said,", ""], ["    (\"Someone's complaining it's taking too long. How about this, Yuki, should we remove the defense restriction and switch to a quick match where each move is limited to five seconds?\")", ""], ["    (\"Hehe, I don't mind at all.\")", ""], ["    (\"That sounds just like something a shogi master would say...\")", ""], ["    Erina said weakly, and the match changed rules again and continued... reaching the thirteenth round, finally deciding the winner.", ""], ["    (\"Prank successful... I win.\")", ""], ["    Final winner: \"Little Witch\" Yuki (winning with three snacks).", ""], ["    ◇", ""], ["    (\"Congratulations~~\")", ""], ["    Masachika clapped along with the spectators to offer his congratulations. Yuki, feigning a smile, asked Masachika, who had managed to snatch two snacks but inexplicably failed in defense.", ""], ["    \"Did you purposely lose?\"", ""], ["    \"No, not at all!\"", ""], ["    Masachika answered immediately with unnaturally quick reflexes, his expression completely unchanged. As Yuki's smile deepened, he quietly turned his head, handing the snack he'd just won from Erina back to Erina, and the one he'd won from Yuki to Ayano.", ""], ["    \"Here, I'm returning these to you.\"", ""], ["    \"Huh?\"", ""], ["    \"Master Masachika?\"", ""], ["    \"No big deal. Look, after all, Mashaa-san returned hers to Kekka-sensei too. Now everyone has three.\"", ""], ["    Hearing this, Erina quickly checked the snacks in everyone's hands. At that moment, Yuki, still smiling, spoke sarcastically.", ""], ["    \"You really love showing off, don't you?\"", ""], ["    \"I'm just emulating my respected senior.\"", ""], ["    After Masachika finished speaking, he shrugged his shoulders. Yuki, beaming with delight, went around the table and sat beside Masachika.", ""], ["    \"By the way, I haven't played a prank yet, have I?\"", ""], ["    Then she quietly leaned forward, bringing her mouth close to Masachika's ear.", ""], ["    \"What's up? Want me to blow in your ear—\"", ""], ["    \"Whoa!!\"", ""], ["    \"You...! What are you kidding me!\"", ""], ["    Startled by the sudden shout near his ear, Masachika couldn't help but fall onto the sofa. He pressed his ringing ears, forcing a stiff smile as he looked up at Yuki.", ""], ["    \"You little devil... Watch out, or I'll put you, you witch, on trial for heresy.\"", ""], ["    \"Oh ho ho, I'll take your life instead, you priest of the evil god.\"", ""], ["    As the siblings exchanged fake smiles, nearly on the verge of conflict, Erina, for some reason, covered half her right face with her right hand and let out an eerie laugh.", ""], ["    \"Hu hu hu... You dared to defy my will as the game's master, even though I forced players to snatch snacks from each other... Excellent, absolutely excellent, junior Kuse.\"", ""], ["    \"Did she say something?\"", ""], ["    \"Weren't you just making a declaration of defeat earlier?\"", ""], ["    \"Gugugu!\"", ""], ["    Masachika and Kusaki said mercilessly, causing Erina to clutch her chest and stagger. But she quickly regained her composure, once again displaying a fearless smile.", ""], ["    \"Hu, hu hu, you've beautifully surpassed the game master's predictions, so you deserve a reward... So...\"", ""], ["    At this moment, Erina slammed a pumpkin monster onto the table beside the sofa seat and announced loudly,", ""], ["    \"This extra-large pumpkin pudding will be equally shared between junior Yuki and junior Masachika!\"", ""], ["    Eagerly reaching forward, Erina wore a smug expression as if to say, \"It's done!\" Masachika and Yuki simultaneously responded in front of her.", ""], ["    \"Huh, I don't want it.\"", ""], ["    \"No refusing!\"", ""], ["    ——In the end, the extra-large pumpkin pudding was shared among eight people. And about forty percent of it disappeared into the bellies of the Kujo Sisters.", ""]];
+const titles = {"a": "Chapter 6: Game", "b": "第6话 游戏"};
+
+// 页面标题（由后端渲染时填入，含完整层级：章节名 - 卷名 - 作品名）
+const pageTitle = "第6话 游戏 - 第八卷 - 不时轻声地以俄语遮羞的邻座艾莉同学(邻座的艾琳同学偶尔会用俄语悄悄撒娇)";
+
+// 所有 DOM 元素已在 COMMON_JS 中声明，此处只定义章节专属状态变量
+// 引用 COMMON_JS 中声明的变量: content, searchInput, toggleSync, togglePrimaryDoc,
+//   toggleOrientation, positionSlider, posInput, clickActionSel, progressFill
+
+// 与状态管理器同步的变量
+let syncMode = false;
+let primaryDocIdx = 0;
+let orientation = "vertical";
+let filteredCount = pairs.length;
+let clickAction = "swap";
+let lastActivePair = null;
+const expandedPairs = {};
+const pairHeights = {};
+let pairObserver = null;
+let tempOverrideIdx = null;
+let tempOverridePrimary = null;
+let isUpdatingPositionFromScroll = false;
+let isDragging = false;
+
+// 移动端拖动检测，防止拖动时触发点击切换
+content.addEventListener("touchstart", () => {
+  isDragging = false;
+});
+
+content.addEventListener("touchmove", () => {
+  isDragging = true;
+});
+
+// 从状态管理器读取所有状态值
+const initialState = stateManager.getAll();
+syncMode = initialState.syncMode;
+primaryDocIdx = initialState.primaryDocIdx;
+// 如果用户未显式切换过方向，则使用章节模板传入的默认方向
+if (initialState.userSetOrientation) {
+  orientation = initialState.orientation;
+} else {
+  orientation = "vertical";
+}
+clickAction = initialState.clickAction;
+lastActivePair = initialState.lastActivePair;
+saveReadingProgress = initialState.saveReadingProgress;
+Object.assign(expandedPairs, initialState.perPairExpanded || {});
+
+// 应用搜索查询
+if (initialState.searchQuery) {
+  searchInput.value = initialState.searchQuery;
+  filter(initialState.searchQuery);
+}
+
+// 渲染内容
+render();
+
+// 更新页面标题
+updatePageTitle();
+
+// 恢复滚动位置
+requestAnimationFrame(() => {
+  if (initialState.panelScrollPercent > 0) {
+    goToPercent(initialState.panelScrollPercent);
+  } else if (initialState.scrollTop > 0) {
+    window.scrollTo(0, initialState.scrollTop);
+  }
+
+  // 高亮最后活跃的行
+  if (lastActivePair !== null) {
+    const p = content.querySelector(
+      `.pair-wrapper[data-pair='${lastActivePair}']`,
+    );
+    if (p) {
+      p.scrollIntoView({ behavior: "auto", block: "center" });
+      p.classList.add("highlight");
+    }
+  }
+});
+
+// ========== 章节页面专用事件处理 ==========
+if (toggleSync) {
+  toggleSync.addEventListener("click", () => {
+    syncMode = !syncMode;
+    stateManager.set("syncMode", syncMode);
+    syncStateToUI();
+    if (syncMode && tempOverrideIdx !== null) {
+      clearTempOverride();
+    }
+    render();
+  });
+}
+
+if (togglePrimaryDoc) {
+  togglePrimaryDoc.addEventListener("click", () => {
+    primaryDocIdx = 1 - primaryDocIdx;
+    stateManager.set("primaryDocIdx", primaryDocIdx);
+    syncStateToUI();
+    updatePageTitle();
+    render();
+  });
+}
+
+if (toggleOrientation) {
+  toggleOrientation.addEventListener("click", () => {
+    const currentIdx = findClosestVisibleIndexToCenter();
+    orientation = orientation === "vertical" ? "horizontal" : "vertical";
+    // 标记用户已显式切换方向，避免打开其它章节时被章节默认覆盖
+    stateManager.set("orientation", orientation);
+    stateManager.set("userSetOrientation", true);
+    Object.keys(pairHeights).forEach((k) => delete pairHeights[k]);
+    syncStateToUI();
+    render();
+
+    requestAnimationFrame(() => {
+      const targetWrapper = content.querySelector(
+        `.pair-wrapper[data-pair='${currentIdx}']`,
+      );
+      if (targetWrapper) {
+        targetWrapper.scrollIntoView({ behavior: "auto", block: "center" });
+      }
+    });
+  });
+}
+
+if (searchInput) {
+  searchInput.addEventListener("input", (e) => {
+    filter(e.target.value);
+    stateManager.set("searchQuery", e.target.value);
+  });
+}
+
+window.addEventListener("scroll", () => {
+  scrollTopBtn.classList.toggle("show", window.scrollY > 300);
+  updateProgress();
+  updatePositionFromCenter();
+  // scrollTop 的保存由 common.js 的 scroll 处理器负责
+  // 此处只需保存 panelScrollPercent（首次加载恢复位置用）
+  if (saveReadingProgress) {
+    if (window._posScrollTimer) clearTimeout(window._posScrollTimer);
+    window._posScrollTimer = setTimeout(() => {
+      const idx = findClosestVisibleIndexToCenter();
+      const pct = indexToPercent(idx);
+      stateManager.set("panelScrollPercent", pct);
+    }, 200);
+  }
+});
+
+// ========== 章节页面专用函数 ==========
+let _recomputeTimer = null;
+function scheduleRecomputeHeights() {
+  if (_recomputeTimer) clearTimeout(_recomputeTimer);
+  _recomputeTimer = setTimeout(() => {
+    Object.keys(pairHeights).forEach((k) => delete pairHeights[k]);
+    const visiblePairs = Array.from(content.querySelectorAll(".pair-wrapper"))
+      .filter((p) => p.style.display !== "none")
+      .map((p) => Number(p.dataset.pair));
+    if (visiblePairs.length) applyEqualHeightsForPairs(visiblePairs);
+  }, 150);
+}
+
+function createPair(pairIdx, textA, textB) {
+  const wrapper = document.createElement("div");
+  wrapper.className = "pair-wrapper";
+  wrapper.dataset.pair = pairIdx;
+
+  const mainBlock = document.createElement("div");
+  mainBlock.className = "block-main";
+  const mainRow = document.createElement("div");
+  mainRow.className = "row";
+  mainRow.tabIndex = 0;
+  mainRow.setAttribute("role", "button");
+  const mainLine = document.createElement("div");
+  mainLine.className = "line";
+  const mainText = document.createElement("span");
+  mainText.className = "text";
+  mainText.textContent = textA + "\n\n";
+  mainLine.appendChild(mainText);
+  mainRow.appendChild(mainLine);
+  mainBlock.appendChild(mainRow);
+
+  const sideBlock = document.createElement("div");
+  sideBlock.className = "block-side";
+  const sideRow = document.createElement("div");
+  sideRow.className = "row";
+  sideRow.tabIndex = 0;
+  sideRow.setAttribute("role", "button");
+  const sideLine = document.createElement("div");
+  sideLine.className = "line";
+  const sideText = document.createElement("span");
+  sideText.className = "text";
+  sideText.textContent = textB + "\n\n";
+  sideLine.appendChild(sideText);
+  sideRow.appendChild(sideLine);
+  sideBlock.appendChild(sideRow);
+
+  wrapper.appendChild(mainBlock);
+  wrapper.appendChild(sideBlock);
+  return wrapper;
+}
+
+function highlight(i, on) {
+  const mainBlock = content.querySelector(`[data-pair='${i}']`);
+  if (mainBlock) mainBlock.classList.toggle("highlight", on);
+}
+
+function render() {
+  content.innerHTML = "";
+  const frag = document.createDocumentFragment();
+  pairs.forEach((p, i) => {
+    const [textA, textB] = [p[0], p[1]];
+    const wrapper = createPair(i, textA, textB);
+
+    const mainBlock = wrapper.querySelector(".block-main");
+    const sideBlock = wrapper.querySelector(".block-side");
+
+    const localPrimary = getPairPrimaryIdx(i);
+    // Use innerHTML to render HTML content (like <img> tags), not just text
+    mainBlock.querySelector(".text").innerHTML =
+      pairs[i][localPrimary] + "\n\n";
+    sideBlock.querySelector(".text").innerHTML =
+      pairs[i][1 - localPrimary] + "\n\n";
+
+    wrapper.classList.toggle("horizontal", orientation === "horizontal");
+    const isExpanded = !!expandedPairs[i];
+    wrapper.classList.toggle("expanded", isExpanded);
+    if (syncMode) {
+      mainBlock.classList.remove("hidden");
+      sideBlock.classList.remove("hidden");
+      sideBlock.setAttribute("aria-hidden", "false");
+    } else {
+      mainBlock.classList.remove("hidden");
+      if (isExpanded) {
+        sideBlock.classList.remove("hidden");
+        sideBlock.setAttribute("aria-hidden", "false");
+      } else {
+        sideBlock.classList.add("hidden");
+        sideBlock.setAttribute("aria-hidden", "true");
+      }
+    }
+    wrapper.classList.toggle("swapped", localPrimary !== primaryDocIdx);
+
+    frag.appendChild(wrapper);
+  });
+  content.appendChild(frag);
+  updateProgress();
+  if (pairObserver) {
+    pairObserver.disconnect();
+    pairObserver = null;
+  }
+  if (typeof IntersectionObserver !== "undefined") {
+    pairObserver = new IntersectionObserver(
+      (entries) => {
+        const toMeasure = [];
+        entries.forEach((en) => {
+          if (en.isIntersecting) toMeasure.push(Number(en.target.dataset.pair));
+        });
+        if (toMeasure.length) applyEqualHeightsForPairs(toMeasure);
+      },
+      { root: null, rootMargin: "500px 0px" },
+    );
+    Array.from(content.querySelectorAll("[data-pair]")).forEach((n) =>
+      pairObserver.observe(n),
+    );
+  }
+  const visiblePairs = Array.from(content.querySelectorAll("[data-pair]"))
+    .filter((p) => p.style.display !== "none")
+    .map((p) => Number(p.dataset.pair));
+  if (visiblePairs.length) applyEqualHeightsForPairs(visiblePairs);
+}
+
+function filter(q) {
+  const s = q.trim().toLowerCase();
+  filteredCount = 0;
+  pairs.forEach((p, i) => {
+    const mainBlock = content.querySelector(`[data-pair='${i}']`);
+    if (!s) {
+      mainBlock.style.display = "block";
+      filteredCount++;
+      return;
+    }
+    const inA = p[0].toLowerCase().includes(s);
+    const inB = p[1].toLowerCase().includes(s);
+    const show = inA || inB;
+    mainBlock.style.display = show ? "block" : "none";
+    if (show) filteredCount++;
+  });
+  updateProgress();
+  updatePositionFromCenter(); // 更新位置滑块以反映过滤后的状态
+  scheduleRecomputeHeights();
+}
+
+function updateProgress() {
+  const visible = Array.from(document.querySelectorAll("[data-pair]")).filter(
+    (p) => p.style.display !== "none",
+  ).length;
+  const progress = visible > 0 ? (visible / filteredCount) * 100 : 0;
+  const progressFill = document.getElementById("progressFill");
+  if (progressFill) progressFill.style.width = progress + "%";
+}
+
+function getPairPrimaryIdx(i) {
+  if (
+    tempOverrideIdx === i &&
+    typeof tempOverridePrimary !== "undefined" &&
+    tempOverridePrimary !== null
+  )
+    return tempOverridePrimary;
+  return primaryDocIdx;
+}
+
+function updatePageTitle() {
+  const docLabels = ["a", "b"];
+  const displayDoc = docLabels[primaryDocIdx];
+  const langSuffix = displayDoc === "b" ? " [EN]" : "";
+  // h2 显示当前主要语言的标题，标签页显示完整层级
+  const displayTitle = titles[displayDoc] || "第6话 游戏";
+  const h2 = document.querySelector("h2");
+  if (h2) h2.textContent = displayTitle;
+  // 标签页使用完整页面标题（作品名 - 卷名 - 章节名）+ 语言指示
+  document.title = pageTitle + langSuffix;
+}
+
+function setTempOverride(i, primary) {
+  if (tempOverrideIdx !== null && tempOverrideIdx !== i) {
+    clearTempOverride();
+  }
+  tempOverrideIdx = i;
+  tempOverridePrimary = Number(primary);
+}
+
+function clearTempOverride() {
+  tempOverrideIdx = null;
+  tempOverridePrimary = null;
+}
+
+function renderPair(i) {
+  const wrapper = content.querySelector(`.pair-wrapper[data-pair='${i}']`);
+  if (!wrapper) return;
+  const mainBlock = wrapper.querySelector(".block-main");
+  const sideBlock = wrapper.querySelector(".block-side");
+  const localPrimary = getPairPrimaryIdx(i);
+  mainBlock.querySelector(".text").textContent =
+    pairs[i][localPrimary] + "\n\n";
+  sideBlock.querySelector(".text").textContent =
+    pairs[i][1 - localPrimary] + "\n\n";
+  wrapper.classList.toggle("horizontal", orientation === "horizontal");
+  const isExpanded = !!expandedPairs[i];
+  wrapper.classList.toggle("expanded", isExpanded);
+  if (syncMode) {
+    mainBlock.classList.remove("hidden");
+    sideBlock.classList.remove("hidden");
+    sideBlock.setAttribute("aria-hidden", "false");
+  } else {
+    mainBlock.classList.remove("hidden");
+    if (isExpanded) {
+      sideBlock.classList.remove("hidden");
+      sideBlock.setAttribute("aria-hidden", "false");
+    } else {
+      sideBlock.classList.add("hidden");
+      sideBlock.setAttribute("aria-hidden", "true");
+    }
+  }
+  wrapper.classList.toggle("swapped", localPrimary !== primaryDocIdx);
+  applyEqualHeightsForPairs([i]);
+}
+
+function applyEqualHeightsForPairs(indices) {
+  if (!Array.isArray(indices) || indices.length === 0) return;
+}
+
+function indexToPercent(idx) {
+  if (pairs.length <= 1) return 0;
+  // 当有搜索过滤时，基于可见pairs的数量进行计算
+  const visiblePairs = Array.from(
+    content.querySelectorAll(".pair-wrapper"),
+  ).filter((p) => p.style.display !== "none");
+  if (visiblePairs.length <= 1) return 0;
+  // 找到当前idx在可见pairs中的位置
+  const visibleIndices = visiblePairs
+    .map((p) => Number(p.dataset.pair))
+    .sort((a, b) => a - b);
+  const visibleIndex = visibleIndices.indexOf(idx);
+  if (visibleIndex === -1) return 0;
+  return (visibleIndex / (visibleIndices.length - 1)) * 100;
+}
+
+function percentToIndex(pct) {
+  const visiblePairs = Array.from(
+    content.querySelectorAll(".pair-wrapper"),
+  ).filter((p) => p.style.display !== "none");
+  if (visiblePairs.length === 0) return 0;
+  if (visiblePairs.length === 1) return Number(visiblePairs[0].dataset.pair);
+  // 获取可见pairs的索引数组
+  const visibleIndices = visiblePairs
+    .map((p) => Number(p.dataset.pair))
+    .sort((a, b) => a - b);
+  const v = Math.round((pct / 100) * (visibleIndices.length - 1));
+  const clampedIndex = Math.max(0, Math.min(v, visibleIndices.length - 1));
+  return visibleIndices[clampedIndex];
+}
+
+function findClosestVisibleIndexToCenter() {
+  const centerY = window.scrollY + window.innerHeight / 2;
+  let bestIdx = 0;
+  let bestDist = Infinity;
+  pairs.forEach((p, i) => {
+    const mainBlock = content.querySelector(`[data-pair='${i}']`);
+    if (!mainBlock || mainBlock.style.display === "none") return;
+    const mainRow = mainBlock.querySelector(".row");
+    if (!mainRow) return;
+    const rect = mainRow.getBoundingClientRect();
+    const top = rect.top + window.scrollY;
+    const mainCenter = top + rect.height / 2;
+    const dist = Math.abs(mainCenter - centerY);
+    if (dist < bestDist) {
+      bestDist = dist;
+      bestIdx = i;
+    }
+  });
+  return bestIdx;
+}
+
+function updatePositionFromCenter() {
+  if (!positionSlider) return;
+  if (isUpdatingPositionFromScroll) return;
+  const idx = findClosestVisibleIndexToCenter();
+  const pct = indexToPercent(idx);
+  positionSlider.value = Number(pct).toFixed(1);
+  if (posInput) posInput.value = Number(pct).toFixed(2);
+  // 同步到 stateManager，确保面板打开时 syncStateToUI 读到正确值
+  stateManager.set("panelScrollPercent", pct);
+}
+
+function goToPercent(pct) {
+  const idx = percentToIndex(pct);
+  const target = content.querySelector(`.pair-wrapper[data-pair='${idx}']`);
+  if (!target || target.style.display === "none") {
+    // 如果目标被隐藏，找到最近的可见pair
+    const visiblePairs = Array.from(
+      content.querySelectorAll(".pair-wrapper"),
+    ).filter((p) => p.style.display !== "none");
+    if (visiblePairs.length === 0) return;
+    const closestVisible = visiblePairs.reduce((closest, current) => {
+      const currentIdx = Number(current.dataset.pair);
+      const closestIdx = Number(closest.dataset.pair);
+      return Math.abs(currentIdx - idx) < Math.abs(closestIdx - idx)
+        ? current
+        : closest;
+    });
+    closestVisible.scrollIntoView({ behavior: "auto", block: "center" });
+    lastActivePair = Number(closestVisible.dataset.pair);
+  } else {
+    target.scrollIntoView({ behavior: "auto", block: "center" });
+    lastActivePair = idx;
+  }
+  if (saveReadingProgress) {
+    stateManager.set("lastActivePair", lastActivePair);
+  }
+}
+
+content.addEventListener("click", (e) => {
+  const row = e.target.closest(".row");
+  if (!row) return;
+  const pair = row.closest(".pair-wrapper");
+  if (!pair) return;
+  const idx = Number(pair.dataset.pair);
+  lastActivePair = idx;
+  if (saveReadingProgress) {
+    stateManager.set("lastActivePair", idx);
+  }
+
+  // 延迟执行切换逻辑，以检查是否有选中文本或拖动（避免在选词或拖动时触发）
+  setTimeout(() => {
+    if (isDragging) {
+      // 如果是拖动操作，则不执行切换
+      return;
+    }
+    const selection = window.getSelection();
+    if (selection.toString().trim() !== "") {
+      // 如果有选中文本（例如双击选词），则不执行切换
+      return;
+    }
+
+    if (clickAction === "swap" && !syncMode) {
+      const currPrimary = getPairPrimaryIdx(idx);
+      const newPrimary = 1 - currPrimary;
+      if (tempOverrideIdx === idx) {
+        clearTempOverride();
+      } else {
+        setTempOverride(idx, newPrimary);
+      }
+    } else if (clickAction === "expand") {
+      expandedPairs[idx] = !expandedPairs[idx];
+      stateManager.set("perPairExpanded", expandedPairs);
+    }
+    renderPair(idx);
+  }, 200); // 延迟200ms，以确保双击选词和拖动检测有足够时间
+});
+
+content.addEventListener("pointerover", (e) => {
+  const pair = e.target.closest(".pair-wrapper");
+  if (pair) {
+    highlight(pair.dataset.pair, true);
+  }
+});
+
+content.addEventListener("pointerout", (e) => {
+  const pair = e.target.closest(".pair-wrapper");
+  if (pair) {
+    highlight(pair.dataset.pair, false);
+  }
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "p" || e.key === "P") {
+    if (togglePrimaryDoc) togglePrimaryDoc.click();
+  }
+  if (e.key === "s" || e.key === "S") {
+    if (toggleSync) toggleSync.click();
+  }
+  if (e.key === "o" || e.key === "O") {
+    if (toggleOrientation) toggleOrientation.click();
+  }
+  if (e.key === "ArrowUp") {
+    e.preventDefault();
+    window.scrollBy(0, -100);
+  }
+});
+
+// clickActionSel 已在 COMMON_JS 中声明，此处直接使用
+if (clickActionSel) {
+  clickActionSel.addEventListener("change", (e) => {
+    clickAction = e.target.value;
+    stateManager.set("clickAction", clickAction);
+    clearTempOverride();
+    if (clickAction === "swap") {
+      Object.keys(expandedPairs).forEach((k) => delete expandedPairs[k]);
+    }
+    render();
+  });
+}
+
+const clearSwapsBtn = document.getElementById("clearSwaps");
+if (clearSwapsBtn) {
+  clearSwapsBtn.addEventListener("click", () => {
+    if (tempOverrideIdx !== null) {
+      const idx = tempOverrideIdx;
+      clearTempOverride();
+      renderPair(idx);
+    }
+  });
+}
+
+const clearProgressBtn = document.getElementById("clearProgress");
+if (clearProgressBtn) {
+  clearProgressBtn.addEventListener("click", () => {
+    if (confirm("Clear all reading progress for this document?")) {
+      // 清除文档特定的阅读进度状态
+      stateManager.set("scrollTop", 0);
+      stateManager.set("panelScrollPercent", 0);
+      stateManager.set("lastActivePair", null);
+      // 重新加载页面以应用更改
+      location.reload();
+    }
+  });
+}
+
+if (positionSlider) {
+  positionSlider.addEventListener("input", (e) => {
+    isUpdatingPositionFromScroll = true;
+    const p = parseFloat(e.target.value);
+    if (posInput) posInput.value = p.toFixed(2);
+    goToPercent(p);
+    if (saveReadingProgress) {
+      stateManager.set("panelScrollPercent", p);
+    }
+    setTimeout(() => {
+      isUpdatingPositionFromScroll = false;
+    }, 150);
+  });
+}
+
+// ========== 章节/卷 导航按钮逻辑（如模板提供 URL 占位符则启用）
+const prevChapterBtn = document.getElementById("prevChapterBtn");
+const nextChapterBtn = document.getElementById("nextChapterBtn");
+const prevVolumeBtn = document.getElementById("prevVolumeBtn");
+const nextVolumeBtn = document.getElementById("nextVolumeBtn");
+const indexBtn = document.getElementById("indexBtn");
+
+function setupNavBtn(btn) {
+  if (!btn) return;
+  const href = btn.dataset.href;
+  if (!href || href === "#" || href.indexOf("__") !== -1) {
+    btn.disabled = true;
+    return;
+  }
+  btn.addEventListener("click", () => {
+    window.location.href = href;
+  });
+}
+
+setupNavBtn(prevChapterBtn);
+setupNavBtn(nextChapterBtn);
+setupNavBtn(prevVolumeBtn);
+setupNavBtn(nextVolumeBtn);
+setupNavBtn(indexBtn);
+
+    </script>
+  </body>
+</html>

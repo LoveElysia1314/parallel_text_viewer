@@ -1,0 +1,1524 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>第1话 没听说过什么恋腹癖 - 第四卷 - 不时轻声地以俄语遮羞的邻座艾莉同学(邻座的艾琳同学偶尔会用俄语悄悄撒娇)</title>
+    <style>
+      :root{--bg:#0f1724;--panel:#0b1220;--fg:#e6eef8;--muted:#94a3b8;--accent:#60a5fa;--line:#111827;--font-size:16px;--spacing:1;--container-width:75%;--control-bg:#071123;--control-text:var(--fg);--control-border:rgba(255,255,255,0.06)}
+:root.light-theme{--bg:#f5f5f5;--panel:#ffffff;--fg:#1a1a1a;--muted:#666666;--accent:#2563eb;--line:#eeeeee;--control-bg:#f5f5f5;--control-text:var(--fg);--control-border:rgba(0,0,0,0.06)}
+body{font-family:Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; margin:0; padding:0; background:var(--bg); color:var(--fg); transition:background 0.3s, color 0.3s;padding-bottom:80px}
+.container{max-width:var(--container-width);margin:24px auto;padding:8px}
+@media (aspect-ratio: 1 / 1.2){.container{margin:0;padding:0}}
+.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:12px}
+.controls{display:flex;gap:8px;align-items:center}
+.search{padding:8px;border-radius:6px;border:1px solid var(--control-border);background:var(--control-bg);color:var(--control-text)}
+.footer{margin-top:20px;text-align:center;color:var(--muted);font-size:13px}
+.hide{display:none}
+.title-heading{font-size:calc(var(--font-size) * 1.25);font-weight:600;margin:0;line-height:1.3;word-break:break-word;overflow-wrap:break-word}
+.scroll-top-btn{position:fixed;bottom:20px;right:calc(clamp(32px,5dvh,52px) + clamp(8px,1.2vw + 0.8dvh,24px) + 12px);background:var(--accent);color:#fff;border:none;width:40px;height:40px;border-radius:50%;cursor:pointer;display:none;z-index:999;font-size:18px;transition:opacity 0.3s}
+.scroll-top-btn.show{display:flex;align-items:center;justify-content:center}
+
+/* ===== 控制面板 (玻璃拟态) ===== */
+.ctrl-toggle{position:fixed;right:clamp(8px,1.2vw + 0.8dvh,24px);bottom:clamp(8px,1.2vw + 0.8dvh,24px);z-index:50;width:clamp(32px,5dvh,52px);height:clamp(32px,5dvh,52px);border-radius:50%;border:1px solid rgba(255,255,255,0.12);background:rgba(11,18,32,0.7);backdrop-filter:blur(8px);cursor:pointer;font-size:clamp(16px,2.5dvh,26px);color:var(--fg);display:flex;align-items:center;justify-content:center;transition:all 0.35s cubic-bezier(0.4,0,0.2,1);box-shadow:0 4px 16px rgba(3,7,18,0.5)}
+.ctrl-toggle:hover{border-color:var(--accent);transform:scale(1.08)}
+.ctrl-toggle.active{border-color:var(--accent);background:rgba(96,165,250,0.15)}
+
+.ctrl-panel{position:fixed;right:clamp(8px,1.2vw + 0.8dvh,24px);bottom:calc(clamp(32px,5dvh,52px) + clamp(8px,1.2vw + 0.8dvh,24px) + 8px);z-index:49;min-width:200px;max-width:min(300px,calc(100vw - 32px));padding:12px 14px;background:rgba(11,18,32,0.82);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,0.08);border-radius:14px;box-shadow:0 8px 32px rgba(3,7,18,0.6);opacity:0;transform:translateY(12px) scale(0.95);pointer-events:none;transition:all 0.3s cubic-bezier(0.4,0,0.2,1);max-height:calc(100vh - 80px);overflow-y:auto}
+.ctrl-panel.open{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+
+.ctrl-panel-title{font-size:13px;font-weight:600;color:var(--muted);margin-bottom:8px;letter-spacing:0.3px}
+.ctrl-search{width:100%;box-sizing:border-box;padding:7px 10px;border-radius:8px;border:1px solid rgba(255,255,255,0.08);background:rgba(0,0,0,0.2);color:var(--fg);font-size:13px;margin-bottom:6px;outline:none;transition:border-color 0.2s}
+.ctrl-search:focus{border-color:var(--accent)}
+.ctrl-search::placeholder{color:var(--muted);opacity:0.6}
+
+.ctrl-row{display:flex;align-items:center;gap:8px;padding:5px 0;min-height:28px}
+.ctrl-label{font-size:12px;color:var(--muted);flex-shrink:0;min-width:44px}
+
+.ctrl-divider{height:1px;background:rgba(255,255,255,0.06);margin:4px 0}
+
+/* 开关滑块 */
+.ctrl-switch{position:relative;flex-shrink:0;width:clamp(24px,3.6dvh,36px);height:clamp(13px,2dvh,20px);border-radius:calc(clamp(13px,2dvh,20px) / 2);background:rgba(255,255,255,0.1);border:none;cursor:pointer;transition:background 0.25s cubic-bezier(0.4,0,0.2,1);padding:0;margin-left:auto}
+.ctrl-switch::after{content:'';position:absolute;left:2px;top:2px;height:calc(100% - 4px);aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,0.3);transition:all 0.25s cubic-bezier(0.4,0,0.2,1)}
+.ctrl-switch.on{background:rgba(96,165,250,0.3)}
+.ctrl-switch.on::after{background:var(--accent);left:calc(100% - 2px);transform:translateX(-100%);box-shadow:0 0 8px rgba(96,165,250,0.4)}
+
+/* 滑块组 */
+.ctrl-slider-group{display:flex;align-items:center;gap:6px;flex:1;min-width:0}
+.ctrl-slider{flex:1;height:4px;cursor:pointer;accent-color:var(--accent);min-width:0}
+.ctrl-slider-input{width:44px;padding:3px 4px;border:1px solid rgba(255,255,255,0.06);background:rgba(0,0,0,0.2);color:var(--fg);border-radius:4px;text-align:center;font-size:11px;flex-shrink:0;outline:none;transition:border-color 0.2s}
+.ctrl-slider-input:focus{border-color:var(--accent)}
+
+/* 下拉选择 */
+.ctrl-select{padding:4px 6px;border-radius:6px;border:1px solid rgba(255,255,255,0.08);background:rgba(0,0,0,0.2);color:var(--fg);font-size:12px;cursor:pointer;outline:none;margin-left:auto}
+.ctrl-select:focus{border-color:var(--accent)}
+
+/* 操作按钮行 */
+.ctrl-row-actions{display:flex;gap:6px;justify-content:flex-end;padding:4px 0}
+.ctrl-btn{padding:5px 10px;border-radius:6px;border:1px solid rgba(255,255,255,0.08);background:rgba(0,0,0,0.15);color:var(--fg);font-size:12px;cursor:pointer;transition:all 0.2s}
+.ctrl-btn:hover{background:rgba(96,165,250,0.1);border-color:var(--accent)}
+
+/* light-theme 适配 */
+:root.light-theme .ctrl-toggle{background:rgba(245,245,245,0.8);border-color:rgba(0,0,0,0.1)}
+:root.light-theme .ctrl-panel{background:rgba(245,245,245,0.85);border-color:rgba(0,0,0,0.08)}
+:root.light-theme .ctrl-search,:root.light-theme .ctrl-slider-input,:root.light-theme .ctrl-select,:root.light-theme .ctrl-btn{background:rgba(0,0,0,0.04);border-color:rgba(0,0,0,0.08)}
+:root.light-theme .ctrl-switch{background:rgba(0,0,0,0.1)}
+:root.light-theme .ctrl-switch.on{background:rgba(37,99,235,0.25)}
+:root.light-theme .ctrl-switch.on::after{background:var(--accent)}
+
+@media (aspect-ratio: 1 / 1.2){.ctrl-panel{max-width:calc(100vw - 32px);right:8px}}
+@media (prefers-reduced-motion: reduce){*{transition:none!important} }
+
+      .view-panel{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--font-size) * var(--spacing) * 1.8)}
+@media (aspect-ratio: 1 / 1.2){.view-panel{gap:0;grid-template-columns:1fr}}
+.col{background:var(--panel);padding:calc(var(--font-size) * var(--spacing) * 0.4) 8px;border-radius:8px;box-shadow:0 1px 0 rgba(255,255,255,0.03) inset;display:flex;flex-direction:column;gap:0}
+@media (aspect-ratio: 1 / 1.2){.col{padding:calc(var(--font-size) * var(--spacing) * 0.4) 8px;border-radius:0;box-shadow:none}}
+.pair-wrapper{display:flex;flex-direction:column;gap:0;padding:0;border-radius:6px}
+.pair-wrapper.horizontal{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;align-items:start}
+.pair-wrapper.horizontal .block-main, .pair-wrapper.horizontal .block-side{margin-bottom:0}
+.pair-wrapper.horizontal .block-side.hidden{display:none}
+.pair-wrapper.horizontal .block-main{grid-column:auto}
+.pair-wrapper.horizontal .block-side{grid-column:auto}
+.pair-wrapper.horizontal:has(.block-side.hidden) .block-main{grid-column:1/-1;margin-bottom:0}
+.block-main, .block-side{display:block}
+.block-side.hidden{display:none}
+.row{padding:0;margin:0}
+.line{padding:0 8px;padding-top:calc(var(--font-size) * max(0, min(0.25, var(--spacing) - 0.75)));padding-bottom:calc(var(--font-size) * max(0.25, var(--spacing) - 0.75));margin-top:calc(var(--font-size) * min(0, var(--spacing) - 0.75));border-radius:6px;background:transparent;white-space:pre-wrap;font-size:var(--font-size);line-height:calc(var(--spacing) + 0.5);min-height:var(--font-size)}
+.line:hover{background:rgba(96,165,250,0.06);cursor:pointer}
+.line:focus-visible{outline:2px solid rgba(96,165,250,0.8);outline-offset:2px}
+.text{display:inline}
+.block-main, .block-side{margin-bottom:0}
+.pair-wrapper.highlight .line{background:rgba(96,165,250,0.08)}
+.pair-wrapper.swapped{background:rgba(96,165,250,0.04)}
+.pair-wrapper.expanded .block-side{display:block}
+.progress-bar{width:100%;height:4px;background:var(--line);border-radius:2px;margin-top:8px;overflow:hidden}
+.progress-fill{height:100%;background:var(--accent);transition:width 0.3s}
+
+/* 图片样式 */
+.line img {
+  display: block;
+  margin: 12px auto;
+  max-width: 100%;
+  max-height: 80vh;
+  height: auto;
+  width: auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.line img:hover {
+  transform: scale(1.02);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* 仅对包含图片的行应用居中对齐 */
+.line:has(img) {
+  text-align: center;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <div>
+          <h2 id="pageTitle" class="title-heading">第1话 没听说过什么恋腹癖</h2>
+          <div style="color: var(--muted); font-size: 13px">
+            359 pairs
+          </div>
+        <!-- Breadcrumb navigation -->
+        <div class="breadcrumb">
+            <a href="../index.html">Index</a> &gt;
+            <span>不时轻声地以俄语遮羞的邻座艾莉同学(邻座的艾琳同学偶尔会用俄语悄悄撒娇)</span> &gt;
+            <span>第四卷</span> &gt;
+            <span>第1话 没听说过什么恋腹癖</span>
+        </div>
+        
+        </div>
+      </div>
+
+      <button class="ctrl-toggle" id="ctrlToggle">⚙</button>
+      <div class="ctrl-panel" id="ctrlPanel">
+        <div class="ctrl-panel-title">Settings</div>
+        <input id="search" class="ctrl-search" placeholder="Search…" />
+
+        <div class="ctrl-row">
+          <span class="ctrl-label">Sync</span>
+          <button class="ctrl-switch" id="toggleSync"></button>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label" id="primaryLabel">Primary A</span>
+          <button class="ctrl-switch on" id="togglePrimaryDoc"></button>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label" id="layoutLabel">Layout V</span>
+          <button class="ctrl-switch on" id="toggleOrientation"></button>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Dark</span>
+          <button class="ctrl-switch on" id="toggleTheme"></button>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Progress</span>
+          <button class="ctrl-switch on" id="toggleSaveProgress"></button>
+        </div>
+
+        <div class="ctrl-divider"></div>
+
+        <div class="ctrl-row">
+          <span class="ctrl-label">Font</span>
+          <div class="ctrl-slider-group">
+            <input
+              type="range"
+              id="fontSlider"
+              class="ctrl-slider"
+              min="12"
+              max="28"
+              value="16"
+            />
+            <input
+              type="number"
+              id="fontInput"
+              class="ctrl-slider-input"
+              min="12"
+              max="28"
+              value="16"
+            />
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Space</span>
+          <div class="ctrl-slider-group">
+            <input
+              type="range"
+              id="spaceSlider"
+              class="ctrl-slider"
+              min="0.5"
+              max="3"
+              step="0.1"
+              value="1"
+            />
+            <input
+              type="number"
+              id="spaceInput"
+              class="ctrl-slider-input"
+              min="0.5"
+              max="3"
+              step="0.1"
+              value="1"
+            />
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Width</span>
+          <div class="ctrl-slider-group">
+            <input
+              type="range"
+              id="widthSlider"
+              class="ctrl-slider"
+              min="50"
+              max="100"
+              step="1"
+              value="75"
+            />
+            <input
+              type="number"
+              id="widthInput"
+              class="ctrl-slider-input"
+              min="50"
+              max="100"
+              step="1"
+              value="75"
+            />
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Pos</span>
+          <div class="ctrl-slider-group">
+            <input
+              type="range"
+              id="positionSlider"
+              class="ctrl-slider"
+              min="0"
+              max="100"
+              step="0.1"
+              value="0"
+            />
+            <input
+              type="number"
+              id="posInput"
+              class="ctrl-slider-input"
+              min="0"
+              max="100"
+              step="0.01"
+              value="0"
+            />
+          </div>
+        </div>
+
+        <div class="ctrl-divider"></div>
+
+        <div class="ctrl-row">
+          <span class="ctrl-label">Click</span>
+          <select id="clickAction" class="ctrl-select">
+            <option value="swap">Swap</option>
+            <option value="expand">Expand</option>
+          </select>
+        </div>
+
+        <div class="ctrl-row ctrl-row-actions">
+          <button id="resetSettings" class="ctrl-btn">↻ Reset</button>
+          <button id="clearSwaps" class="ctrl-btn">✕ Swap</button>
+          <button id="clearProgress" class="ctrl-btn">🗑️ Clear</button>
+        </div>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div id="content" class="col" style="min-height: 400px"></div>
+
+      <div
+        class="chapter-nav"
+        id="chapterNav"
+        style="
+          margin-top: 12px;
+          display: flex;
+          gap: 8px;
+          justify-content: center;
+        "
+      >
+        <button
+          class="nav-btn"
+          id="prevVolumeBtn"
+          data-href="../vol_003/插图.html"
+        >
+          上一卷
+        </button>
+        <button
+          class="nav-btn"
+          id="prevChapterBtn"
+          data-href="序章 想遗忘的过去.html"
+        >
+          上一章
+        </button>
+        <button class="nav-btn" id="indexBtn" data-href="../index.html">
+          返回书目
+        </button>
+        <button
+          class="nav-btn"
+          id="nextChapterBtn"
+          data-href="第2话 阿宅这种生物好麻烦.html"
+        >
+          下一章
+        </button>
+        <button
+          class="nav-btn"
+          id="nextVolumeBtn"
+          data-href="../vol_005/第1话 蔷薇与百合.html"
+        >
+          下一卷
+        </button>
+      </div>
+
+      <div class="footer">
+        Tip: hover a line to highlight the pair. Double-click to mark the pair.
+      </div>
+    </div>
+
+    <button class="scroll-top-btn" id="scrollTopBtn">↑</button>
+
+    <script>
+      // ============= 状态管理器 =============
+// 这个模块专门负责管理所有状态的保存和加载
+
+class StateManager {
+  constructor(docId) {
+    this.docId = docId;
+    this.GLOBAL_STORAGE_KEY = 'bilingual-reader-global-settings';
+    this.DOC_STORAGE_KEY = `bilingual-reader-doc-settings-${docId}`;
+    this.isInitializing = true;
+    this.listeners = {};
+    
+    // 默认状态 - 分离全局和文档特定状态
+    this.globalState = {
+      // UI 设置
+      fontSize: 16,
+      spacing: 1,
+      containerWidth: 100,
+      
+      // 显示模式
+      syncMode: false,
+      primaryDocIdx: 0,
+      orientation: 'vertical',
+      // 标记用户是否显式切换过方向（若为 false 则可由章节默认覆盖）
+      userSetOrientation: false,
+      
+      // 外观
+      isDarkTheme: true,
+      ctrlPanelOpen: false,
+      
+      // 交互
+      clickAction: 'swap',
+      
+      // 内容过滤
+      searchQuery: '',
+      
+      // 每行对的展开/交换状态
+      perPairExpanded: {},
+      
+      // 阅读进度设置
+      saveReadingProgress: true
+    };
+    
+    this.docState = {
+      // 位置信息（文档特定）
+      scrollTop: 0,
+      panelScrollPercent: 0,
+      lastActivePair: null
+    };
+    
+    // 合并状态用于向后兼容
+    this.state = { ...this.globalState, ...this.docState };
+  }
+  
+  // 初始化：从 localStorage 加载状态
+  init() {
+    this.loadGlobal();
+    this.loadDoc();
+    this.isInitializing = false;
+  }
+  
+  // 保存状态到 localStorage
+  save() {
+    // 初始化时不保存（避免保存默认值）
+    if (this.isInitializing) return;
+    
+    this.saveGlobal();
+    this.saveDoc();
+    this.emit('save', this.state);
+  }
+  
+  // 保存全局状态
+  saveGlobal() {
+    try {
+      const data = JSON.stringify(this.globalState);
+      localStorage.setItem(this.GLOBAL_STORAGE_KEY, data);
+    } catch (e) {
+      console.warn('Failed to save global state:', e);
+      this.emit('error', { type: 'save', error: e });
+    }
+  }
+  
+  // 保存文档特定状态
+  saveDoc() {
+    try {
+      const data = JSON.stringify(this.docState);
+      localStorage.setItem(this.DOC_STORAGE_KEY, data);
+    } catch (e) {
+      console.warn('Failed to save doc state:', e);
+      this.emit('error', { type: 'save', error: e });
+    }
+  }
+  
+  // 从 localStorage 加载状态
+  load() {
+    this.loadGlobal();
+    this.loadDoc();
+  }
+  
+  // 加载全局状态
+  loadGlobal() {
+    try {
+      const saved = localStorage.getItem(this.GLOBAL_STORAGE_KEY);
+      if (!saved) {
+        // 首次加载：根据屏幕宽高比设置默认宽度
+        const isPortrait = window.innerHeight > window.innerWidth;
+        this.globalState.containerWidth = isPortrait ? 100 : 75;
+        this.emit('load', { fresh: true });
+        return;
+      }
+      
+      const data = JSON.parse(saved);
+      // 只覆盖已保存的属性，保留默认值
+      this.globalState = { ...this.globalState, ...data };
+      
+      // 兼容迁移: 旧版 panelCollapsed → ctrlPanelOpen
+      if ('panelCollapsed' in data && !('ctrlPanelOpen' in data)) {
+        this.globalState.ctrlPanelOpen = data.panelCollapsed;
+      }
+      this.emit('load', { fresh: false, data: data });
+    } catch (e) {
+      console.warn('Failed to load global state:', e);
+      this.emit('error', { type: 'load', error: e });
+    }
+  }
+  
+  // 加载文档特定状态
+  loadDoc() {
+    try {
+      const saved = localStorage.getItem(this.DOC_STORAGE_KEY);
+      if (saved) {
+        const data = JSON.parse(saved);
+        // 只覆盖已保存的属性，保留默认值
+        this.docState = { ...this.docState, ...data };
+      }
+      // 文档特定状态没有首次加载的特殊处理
+    } catch (e) {
+      console.warn('Failed to load doc state:', e);
+      this.emit('error', { type: 'load', error: e });
+    }
+    
+    // 更新合并状态
+    this.state = { ...this.globalState, ...this.docState };
+  }
+  
+  // 设置单个状态值
+  set(key, value) {
+    const old = this.state[key];
+    if (old === value) return; // 无变化则不保存
+    
+    this.state[key] = value;
+    
+    // 根据键的类型保存到对应状态对象
+    if (this.isDocSpecificKey(key)) {
+      this.docState[key] = value;
+      this.saveDoc();
+    } else {
+      this.globalState[key] = value;
+      this.saveGlobal();
+    }
+    
+    this.emit('change', { key, oldValue: old, newValue: value });
+  }
+  
+  // 判断是否为文档特定键
+  isDocSpecificKey(key) {
+    const docSpecificKeys = ['scrollTop', 'panelScrollPercent', 'lastActivePair'];
+    return docSpecificKeys.includes(key);
+  }
+  
+  // 获取状态值
+  get(key) {
+    return this.state[key];
+  }
+  
+  // 批量设置状态
+  setMany(updates) {
+    const changes = {};
+    let hasGlobalChanges = false;
+    let hasDocChanges = false;
+    
+    for (const [key, value] of Object.entries(updates)) {
+      if (this.state[key] !== value) {
+        changes[key] = { old: this.state[key], new: value };
+        this.state[key] = value;
+        
+        if (this.isDocSpecificKey(key)) {
+          this.docState[key] = value;
+          hasDocChanges = true;
+        } else {
+          this.globalState[key] = value;
+          hasGlobalChanges = true;
+        }
+      }
+    }
+    
+    if (Object.keys(changes).length > 0) {
+      this.emit('changeMany', changes);
+      if (hasGlobalChanges) this.saveGlobal();
+      if (hasDocChanges) this.saveDoc();
+    }
+  }
+  
+  // 获取所有状态
+  getAll() {
+    return { ...this.state };
+  }
+  
+  // 重置为默认值
+  reset() {
+    // 保存当前的阅读进度（文档特定状态）
+    const savedScrollTop = this.docState.scrollTop;
+    const savedPanelScrollPercent = this.docState.panelScrollPercent;
+    const savedLastActivePair = this.docState.lastActivePair;
+    
+    // 根据当前屏幕宽高比设置默认宽度
+    const isPortrait = window.innerHeight > window.innerWidth;
+    const defaultWidth = isPortrait ? 100 : 75;
+    
+    // 重置全局状态
+    this.globalState = {
+      fontSize: 16,
+      spacing: 1,
+      containerWidth: defaultWidth,
+      syncMode: false,
+      primaryDocIdx: 0,
+      orientation: 'vertical',
+      isDarkTheme: true,
+      ctrlPanelOpen: false,
+      clickAction: 'swap',
+      searchQuery: '',
+      perPairExpanded: {},
+      saveReadingProgress: true
+    };
+    
+    // 重置文档特定状态，但保留阅读进度
+    this.docState = {
+      scrollTop: savedScrollTop,
+      panelScrollPercent: savedPanelScrollPercent,
+      lastActivePair: savedLastActivePair
+    };
+    
+    // 更新合并状态
+    this.state = { ...this.globalState, ...this.docState };
+    
+    this.emit('reset');
+    this.saveGlobal(); // 只保存全局状态的重置
+  }
+  
+  // 清除 localStorage
+  clear() {
+    try {
+      localStorage.removeItem(this.GLOBAL_STORAGE_KEY);
+      localStorage.removeItem(this.DOC_STORAGE_KEY);
+      this.emit('clear');
+    } catch (e) {
+      console.warn('Failed to clear state:', e);
+    }
+  }
+  
+  // 订阅状态变化
+  on(event, callback) {
+    if (!this.listeners[event]) {
+      this.listeners[event] = [];
+    }
+    this.listeners[event].push(callback);
+  }
+  
+  // 触发事件
+  emit(event, data) {
+    if (this.listeners[event]) {
+      this.listeners[event].forEach(cb => cb(data));
+    }
+  }
+  
+  // 取消订阅
+  off(event, callback) {
+    if (this.listeners[event]) {
+      this.listeners[event] = this.listeners[event].filter(cb => cb !== callback);
+    }
+  }
+}
+
+// 创建全局状态管理器实例
+const stateManager = new StateManager('bc3e33c382');
+
+
+// ========== 公共 DOM 元素查询 ==========
+const ctrlToggle = document.getElementById('ctrlToggle');
+const ctrlPanel = document.getElementById('ctrlPanel');
+const resetSettings = document.getElementById('resetSettings');
+const toggleTheme = document.getElementById('toggleTheme');
+const fontSlider = document.getElementById('fontSlider');
+const spaceSlider = document.getElementById('spaceSlider');
+const widthSlider = document.getElementById('widthSlider');
+const fontInput = document.getElementById('fontInput');
+const spaceInput = document.getElementById('spaceInput');
+const widthInput = document.getElementById('widthInput');
+const scrollTopBtn = document.getElementById('scrollTopBtn');
+const toggleSaveProgress = document.getElementById('toggleSaveProgress');
+const searchInput = document.getElementById('search');
+const content = document.getElementById('content');
+
+// 章节页面专属控件（在索引页面中为 null，所有引用处需判空）
+const toggleSync = document.getElementById('toggleSync');
+const togglePrimaryDoc = document.getElementById('togglePrimaryDoc');
+const toggleOrientation = document.getElementById('toggleOrientation');
+const positionSlider = document.getElementById('positionSlider');
+const posInput = document.getElementById('posInput');
+const clickActionSel = document.getElementById('clickAction');
+const progressFill = document.getElementById('progressFill');
+
+// 索引页面专属控件
+const toggleLanguage = document.getElementById('toggleLanguage');
+const langLabel = document.getElementById('langLabel');
+
+// 标签元素（用于同步开关状态）
+const primaryLabel = document.getElementById('primaryLabel');
+const layoutLabel = document.getElementById('layoutLabel');
+
+// ========== 公共变量和初始化 ==========
+let isDarkTheme = true;
+let ctrlPanelOpen = false;
+// 将保存进度状态集中在 window 对象上，避免在多个模板中重复声明
+window.saveReadingProgress = window.saveReadingProgress ?? true;
+let saveReadingProgress = window.saveReadingProgress;
+let scrollSaveTimer = null;
+
+// 初始化状态管理器
+stateManager.init();
+
+// 读取全局初始状态并应用
+const __globalInitialState = stateManager.getAll();
+isDarkTheme = __globalInitialState.isDarkTheme;
+ctrlPanelOpen = __globalInitialState.ctrlPanelOpen || false;
+window.saveReadingProgress = __globalInitialState.saveReadingProgress;
+saveReadingProgress = window.saveReadingProgress;
+
+// Apply initial settings
+document.documentElement.style.setProperty('--font-size', __globalInitialState.fontSize + 'px');
+document.documentElement.style.setProperty('--spacing', __globalInitialState.spacing);
+document.documentElement.style.setProperty('--container-width', __globalInitialState.containerWidth + '%');
+
+// ========== 事件处理 ==========
+if (toggleTheme) {
+  toggleTheme.addEventListener('click', () => {
+    isDarkTheme = !isDarkTheme;
+    stateManager.set('isDarkTheme', isDarkTheme);
+    syncStateToUI();
+  });
+}
+
+if (fontSlider) {
+  fontSlider.addEventListener('input', (e) => {
+    const size = e.target.value;
+    if (fontInput) fontInput.value = size;
+    document.documentElement.style.setProperty('--font-size', size + 'px');
+    stateManager.set('fontSize', parseInt(size));
+  });
+}
+
+if (spaceSlider) {
+  spaceSlider.addEventListener('input', (e) => {
+    const spacing = e.target.value;
+    if (spaceInput) spaceInput.value = spacing;
+    document.documentElement.style.setProperty('--spacing', spacing);
+    stateManager.set('spacing', parseFloat(spacing));
+  });
+}
+
+if (widthSlider) {
+  widthSlider.addEventListener('input', (e) => {
+    const width = e.target.value;
+    if (widthInput) widthInput.value = width;
+    document.documentElement.style.setProperty('--container-width', width + '%');
+    stateManager.set('containerWidth', parseInt(width));
+  });
+}
+
+// 数值输入框事件监听，确保与滑块同步
+if (fontInput) {
+  fontInput.addEventListener('input', (e) => {
+    const size = parseInt(e.target.value);
+    if (isNaN(size) || size < 12 || size > 28) return;
+    if (fontSlider) fontSlider.value = size;
+    document.documentElement.style.setProperty('--font-size', size + 'px');
+    stateManager.set('fontSize', size);
+  });
+}
+
+if (spaceInput) {
+  spaceInput.addEventListener('input', (e) => {
+    const spacing = parseFloat(e.target.value);
+    if (isNaN(spacing) || spacing < 0.5 || spacing > 3) return;
+    if (spaceSlider) spaceSlider.value = spacing;
+    document.documentElement.style.setProperty('--spacing', spacing);
+    stateManager.set('spacing', spacing);
+  });
+}
+
+if (widthInput) {
+  widthInput.addEventListener('input', (e) => {
+    const width = parseInt(e.target.value);
+    if (isNaN(width) || width < 50 || width > 100) return;
+    if (widthSlider) widthSlider.value = width;
+    document.documentElement.style.setProperty('--container-width', width + '%');
+    stateManager.set('containerWidth', width);
+  });
+}
+
+if (posInput) {
+  posInput.addEventListener('input', (e) => {
+    const percent = parseFloat(e.target.value);
+    if (isNaN(percent) || percent < 0 || percent > 100) return;
+    if (positionSlider) positionSlider.value = percent;
+    // goToPercent 由章节页面定义，使用 typeof 检查避免索引页面报错
+    if (typeof goToPercent === 'function') {
+      if (typeof isUpdatingPositionFromScroll !== 'undefined') {
+        isUpdatingPositionFromScroll = true;
+      }
+      goToPercent(percent);
+      if (typeof isUpdatingPositionFromScroll !== 'undefined') {
+        setTimeout(() => { isUpdatingPositionFromScroll = false; }, 150);
+      }
+    }
+    if (saveReadingProgress) {
+      stateManager.set('panelScrollPercent', percent);
+    }
+  });
+}
+
+if (ctrlToggle) {
+  ctrlToggle.addEventListener('click', (e) => {
+    e.stopPropagation();
+    ctrlPanelOpen = !ctrlPanelOpen;
+    stateManager.set('ctrlPanelOpen', ctrlPanelOpen);
+    syncStateToUI();
+  });
+}
+
+// 点击面板外自动关闭
+document.addEventListener('click', (e) => {
+  if (ctrlPanelOpen && ctrlPanel && !ctrlPanel.contains(e.target) && e.target !== ctrlToggle) {
+    ctrlPanelOpen = false;
+    stateManager.set('ctrlPanelOpen', false);
+    syncStateToUI();
+  }
+});
+
+if (resetSettings) {
+  resetSettings.addEventListener('click', () => {
+    if (confirm('Reset all settings to default?')) {
+      stateManager.reset();
+      location.reload();
+    }
+  });
+}
+
+if (toggleSaveProgress) {
+  toggleSaveProgress.addEventListener('click', () => {
+    saveReadingProgress = !saveReadingProgress;
+    stateManager.set('saveReadingProgress', saveReadingProgress);
+    syncStateToUI();
+  });
+}
+
+if (scrollTopBtn) {
+  scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+}
+
+window.addEventListener('scroll', () => {
+  if (scrollTopBtn) {
+    scrollTopBtn.classList.toggle('show', window.scrollY > 300);
+  }
+  if (saveReadingProgress) {
+    if (scrollSaveTimer) clearTimeout(scrollSaveTimer);
+    scrollSaveTimer = setTimeout(() => {
+      stateManager.set('scrollTop', Math.round(window.scrollY));
+    }, 200);
+  }
+});
+
+window.addEventListener('beforeunload', () => {
+  stateManager.save();
+});
+
+// ========== 唯一的 syncStateToUI 函数（覆盖所有控件，null-safe） ==========
+function syncStateToUI() {
+  const state = stateManager.getAll();
+
+  // 确保 saveReadingProgress 始终从 state 中同步到全局变量
+  window.saveReadingProgress = state.saveReadingProgress;
+  saveReadingProgress = window.saveReadingProgress;
+
+  // 同步面板展开状态
+  if (ctrlPanel) {
+    ctrlPanel.classList.toggle('open', state.ctrlPanelOpen);
+  }
+  if (ctrlToggle) {
+    ctrlToggle.classList.toggle('active', state.ctrlPanelOpen);
+  }
+
+  // 同步滑块和输入值
+  if (fontSlider) {
+    fontSlider.value = state.fontSize;
+    if (fontInput) fontInput.value = state.fontSize;
+    document.documentElement.style.setProperty('--font-size', state.fontSize + 'px');
+  }
+
+  if (spaceSlider) {
+    spaceSlider.value = state.spacing;
+    if (spaceInput) spaceInput.value = state.spacing;
+    document.documentElement.style.setProperty('--spacing', state.spacing);
+  }
+
+  if (widthSlider) {
+    widthSlider.value = state.containerWidth;
+    if (widthInput) widthInput.value = state.containerWidth;
+    document.documentElement.style.setProperty('--container-width', state.containerWidth + '%');
+  }
+
+  if (positionSlider) {
+    positionSlider.value = state.panelScrollPercent;
+    if (posInput) posInput.value = parseFloat(state.panelScrollPercent).toFixed(2);
+  }
+
+  // 同步开关滑块（使用 .on class）
+  if (toggleSync) {
+    toggleSync.classList.toggle('on', state.syncMode);
+  }
+
+  if (togglePrimaryDoc) {
+    togglePrimaryDoc.classList.toggle('on', state.primaryDocIdx === 0);
+    if (primaryLabel) primaryLabel.textContent = state.primaryDocIdx === 0 ? 'Primary A' : 'Primary B';
+  }
+
+  if (toggleOrientation) {
+    toggleOrientation.classList.toggle('on', state.orientation === 'vertical');
+    if (layoutLabel) layoutLabel.textContent = state.orientation === 'vertical' ? 'Layout V' : 'Layout H';
+  }
+
+  if (toggleLanguage) {
+    toggleLanguage.classList.toggle('on', state.currentLanguage === 'en');
+    if (langLabel) langLabel.textContent = state.currentLanguage === 'cn' ? 'Chinese' : 'English';
+  }
+
+  // 同步主题（用开关表示暗色/亮色）
+  if (state.isDarkTheme) {
+    document.documentElement.classList.remove('light-theme');
+  } else {
+    document.documentElement.classList.add('light-theme');
+  }
+  if (toggleTheme) {
+    toggleTheme.classList.toggle('on', state.isDarkTheme);
+  }
+
+  // 同步阅读进度保存设置
+  if (toggleSaveProgress) {
+    toggleSaveProgress.classList.toggle('on', state.saveReadingProgress);
+  }
+
+  // 同步搜索框
+  if (searchInput) {
+    searchInput.value = state.searchQuery || '';
+  }
+
+  // 同步点击行为选择器
+  if (clickActionSel) {
+    clickActionSel.value = state.clickAction || 'swap';
+  }
+}
+
+// 初始同步UI
+syncStateToUI();
+
+      // 从内联 JSON 加载章节数据
+const pairs = [["    \"Onii-chan, wake up already?\"", ""], ["    This was a quiet, dimly lit room, filled only with the faint chirping of cicadas and the hum of the air conditioner. Yet, the otherwise calm atmosphere was suddenly disturbed by the girl's sweet, pleading voice.", ""], ["    However, the boy addressed by this gentle voice merely closed his eyes tighter, furrowed his brow slightly, and shifted restlessly in bed.", ""], ["    \"If you don't get up now... I'm going to kiss you!\"", ""], ["    This delicate, teasing voice, far from sounding irritated, carried a hint of amusement as it echoed once more through the silent room.", ""], ["    Still, the boy showed no sign of waking up. At this, the girl's faint smile—soft and innocent just moments ago—transformed into a mischievous grin, and she let out a delighted cry from the bottom of her heart:", ""], ["    \"Time's up! Here I come—I'm biting you—!\"", ""], ["    \"Ow! That hurts!\"", ""], ["    A sudden sharp pain shot through his neck, and the boy—Masachika Kuse—couldn't help but jolt upright.", ""], ["    \"Oh, you're awake now.\"", ""], ["    \"What are you saying? What were you even doing just now?\"", ""], ["    Kuse leapt up, clutching his neck, and glared at the girl crouching by the bed—his younger sister, Yuki Suoh. But Yuki showed no fear; instead, she wore a smug, almost taunting smile as she replied:", ""], ["    \"I told you, didn't I? If you didn't wake up, I'd kiss you.\"", ""], ["    \"How was I supposed to know? And anyway, what part of that was even a 'kiss'?\"", ""], ["    \"It was more like a gentle nibble, didn't you know?\"", ""], ["    \"Gentle nibble my foot! You practically took a full bite!\"", ""], ["    Kuse retorted with mock indignation, and Yuki raised one eyebrow in surprise, responding:", ""], ["    \"Oh, so you want a proper kiss, huh? Well, too bad... But your mouth's probably filthy right after waking up, so let me at least rinse it out first, okay?\"", ""], ["    \"What kind of firey kiss are you even aiming for? I don't need it.\"", ""], ["    \"Don't be so stubborn. We used to play 'kissing games' all the time when we were kids, didn't we?\"", ""], ["    \"I don't remember any of that.\"", ""], ["    \"Come on, that's just too sad! You've forgotten all about kissing me? Fine then... I'll just have to remind you myself.\"", ""], ["    Yuki pretended to unbutton her shirt... but since there were no buttons, she simply used her fingers to pull down the neckline of her T-shirt and began climbing onto the bed. Her younger sister approached with a feral grin, as if to say, \"I'm so irresistible,\" and Kuse...", ""], ["    \"No, you're not coming over here.\"", ""], ["    \"Ugh!\"", ""], ["    Kuse rolled up the cooling blanket and pressed it against Yuki's face, causing her to tumble off the bed, muffled by the fabric. Then, she stretched out her legs pitifully, wrapped herself in the blanket, covered her mouth with its corner, and struck a dramatically tearful pose.", ""], ["    \"How cruel! You stole my first kiss!\"", ""], ["    \"...Even if I concede, just for argument's sake, that this is true, isn't it me who had my first kiss stolen?\"", ""], ["    Yuki exuded an air of tragic victimhood, as if she'd been toyed with and discarded by a scoundrel, and Kuse gave her a withering glare. But Yuki remained completely unfazed, continuing her act unabated.", ""], ["    \"So you're trying to pin everything on me, huh... Men are always so selfish.\"", ""], ["    \"You don't know enough men to make such a sweeping judgment.\"", ""], ["    \"That's right, you're the only one I know... the only one!\"", ""], ["    \"This is driving me crazy~~\"", ""], ["    \"But... so you weren't the only one...\"", ""], ["    \"What are you talking about?\"", ""], ["    Kuse wore a haggard expression, while Yuki glared fiercely at him. Taken aback by this sudden, intense gaze, Kuse instinctively flinched.", ""], ["    \"Trying to play dumb? I know all about it! You brought another woman home!\"", ""], ["    \"!\"", ""], ["    Hearing this, Kuse, who had his suspicions, instantly tensed up.", ""], ["    (How does she know...? No, she must be fishing for information. There's no way she actually knows. If I show even a hint of panic, I'm done for!)", ""], ["    Kuse quickly made this assessment, suppressing his anxiety inwardly and putting on a blank expression.", ""], ["    \"Tell me, how much longer are you going to keep up this little drama?\"", ""], ["    \"Trying to brush it off?\"", ""], ["    \"No, brushing it off...?\"", ""], ["    \"What else would you call it?\"", ""], ["    Yuki shouted, reaching out her hand. Between her thumb and forefinger... she held a strand of hair, slightly whitish, glistening brilliantly in the sunlight streaming through the curtain gap.", ""], ["    Kuse broke out in a cold sweat.", ""], ["    \"It's that woman, isn't it...? I found this next to my pillow just now! What were you doing with someone other than me in bed? Disgusting!\"", ""], ["    \"No... no, that's impossible! She never even entered the room!\"", ""], ["    \"Oh really~~ So you admit she came inside the house?\"", ""], ["    \"Huh?\"", ""], ["    Yuki abruptly stopped acting, her gaze turning suddenly cold, startling Kuse. Then, with a teasing smile, she swiftly extended the strand of hair she held in her hand right in front of Kuse's eyes.", ""], ["    \"Look closely... This is Grandpa's hair!\"", ""], ["    \"Eek!\"", ""], ["    \"Hahaha! Gotcha, hehe~~ Let's call it even on that deal from the closing ceremony!\"", ""], ["    Yuki wore a triumphant grin, and Kuse, grimacing, tried desperately to retort.", ""], ["    \"Saying it's a debt... You set the whole thing up first, didn't you? Using vicious psychological tactics against Alya and drugging me—how dare you say something like that?\"", ""], ["    \"It's a showdown, after all! No matter who the opponent is, I'm not holding back, you know? And...\"", ""], ["    \"And?\"", ""], ["    At this moment, Yuki suddenly adopted a serious expression and sat up straight on the bed, prompting Kuse to sit up a bit straighter as well.", ""], ["    \"Onii-sama, there's actually something I've realized recently.\"", ""], ["    \"What is it?\"", ""], ["    \"Well...\"", ""], ["    Yuki spoke in an unexpectedly solemn tone, her gaze suddenly fixed on some distant point.", ""], ["    \"Maybe... I'm the villainous young lady.\"", ""], ["    \"...Alright. Let's hear the rest of it first.\"", ""], ["    Kuse's gaze immediately turned cold, but he still urged her to continue.", ""], ["    \"Looking at it objectively... I'm a young lady from a prestigious family, known throughout the school as the epitome of refinement, and I even have Ayano as my maid.\"", ""], ["    \"Mm-hmm.\"", ""], ["    \"In contrast, Alya is a transfer student from a commoner background. Though academically outstanding, she's not particularly well-liked by her peers.\"", ""], ["    \"...I suppose so?\"", ""], ["    \"And yet, here I am, facing Alya in the arena of an election campaign.\"", ""], ["    \"...Mm-hmm.\"", ""], ["    At this point, Yuki raised one eyebrow and stared intently at Kuse.", ""], ["    \"...\"", ""], ["    \"...No, even if you give me that 'right?' look, I still don't know what to say.\"", ""], ["    \"If you just look at our positions, I'm totally the villainous young lady, aren't I?\"", ""], ["    \"...Well, I can kind of see that.\"", ""], ["    \"If things continue smoothly, at the graduation ceremony next March, Onii-sama will expose my misconduct during the election and announce that he's cutting ties with me, kicking me out of school.\"", ""], ["    \"Ah, so I'm cast as the clueless prince.\"", ""], ["    \"And the Suoh family will disown me too, leaving me and Ayano penniless and homeless.\"", ""], ["    \"Oh, so that's when you bring Ayano along.\"", ""], ["    \"Then I'll be recruited by the student council president of Hachioji Imperial Academy, becoming the vice-president of Imperial Academy.\"", ""], ["    \"What academy's student council president are you talking about?\"", ""], ["    \"Working together with President Hachioji, I'll absorb and swallow Seirei Academy!\"", ""], ["    \"No way, does the student council really have that much power? And what happens to Alya and me then?\"", ""], ["    \"Huh? We'll become representatives of the defeated school and be executed.\"", ""], ["    \"That's too ruthless, it's hilarious.\"", ""], ["    \"But! Evil has not been vanquished! Yes, all of this has been secretly orchestrated by Ayano!\"", ""], ["    \"What... did you say~~!\"", ""], ["    \"And now! Chapter Two, 'The Kimijima Rebellion,' begins! A massive conspiracy spanning all of Japan is set in motion!\"", ""], ["    \"There it is, this is truly an unbelievable twist!\"", ""], ["    \"So, I've decided to fully embrace my role as the villainous young lady and win this election by any means necessary!\"", ""], ["    \"Wa~~papapa~~\"", ""], ["    Kuse clapped enthusiastically in a monotone reading style, while Yuki, pumping her fists toward the ceiling, gave him a meaningful glance.", ""], ["    \"Anyway, jokes aside... thanks to my strategy, Onii-sama has been able to receive all sorts of care from Ayano, so it's actually a win for you, isn't it?\"", ""], ["    \"Don't talk in riddles. Nothing strange has happened.\"", ""], ["    \"That seems to be the case, yes. Honestly, why on earth would you refuse such a wonderful young lady who's willing to scrub your back or even sleep beside you? Are you even a man?\"", ""], ["    \"Why are you scolding me? I think I deserve a pat on the back for being a gentleman!\"", ""], ["    \"To refuse meat handed right to your mouth—that's a man's shame... And Ayano's summer maid uniform is pretty revealing, too! It's designed so perfectly that you can slip your hand right into the cleavage through the bow at the chest!\"", ""], ["    \"...Have you done that?\"", ""], ["    \"I sure have! It's so warm and soft, absolutely amazing.\"", ""], ["    Yuki confessed candidly to her harassing behavior, causing Kuse's gaze to turn icy cold, but Yuki seemed completely unfazed by his stare, shaking her head with a sigh: \"Whew~~ Oh my goodness.\"", ""], ["    \"After all, you could've explained that your impaired judgment was due to a fever—after all, you had this golden ticket of an excuse! And you could've trotted out that bizarre theory about catching a cold being cured by infecting someone else—truly the perfect opportunity for intimate physical contact under the guise of healing! Yet you didn't even dare to touch her breasts—what a disappointment you are!\"", ""], ["    \"It's your words that disappoint me.\"", ""], ["    \"...That's what I thought at first, but wait a minute~~? Who would've guessed you'd actually bring Alya into the house~~? You're quite the character, aren't you~~?\"", ""], ["    Her younger sister suddenly broke into a sly grin and slowly edged closer, causing Masachika to awkwardly avert his gaze.", ""], ["    \"...We didn't do anything extraordinary.\"", ""], ["    \"Come now~~ when a young man and woman share a roof without any other family members around, how can you possibly claim nothing happened?\"", ""], ["    \"No, really, we didn't do anything. It's just...\"", ""], ["    \"Just...?\"", ""], ["    \"Just... doing summer homework...\"", ""], ["    \"Huh?\"", ""], ["    Upon hearing Masachika's explanation, Yuki's expression instantly turned serious. She sat up straight, then tilted her head sharply, her eyes never blinking.", ""], ["    \"...Doing homework? And you specifically invited Alya over to your home?\"", ""], ["    \"...Yes.\"", ""], ["    \"During this summer vacation? During this very summer vacation when so many students are celebrating their youth as freshmen?\"", ""], ["    \"............Yes.\"", ""], ["    \"...And it wasn't just once, was it?\"", ""], ["    \"...Three times, I think.\"", ""], ["    \"Hey, are you some kind of idiot~~!\"", ""], ["    Faced with Yuki's earnest, furious outburst, Masachika turned away, unable to retort. Actually... to be honest, Masachika himself found it rather strange too. After the closing ceremony, Masachika had arranged to meet Alya during summer vacation on his way home, but when the time came, he couldn't come up with an excuse to see her... Even so, if he kept making excuses, it was easy to imagine he'd miss the chance altogether. And he couldn't rely on Alya to take the initiative... In the end, Masachika's solution was to simply ask, \"Want to do summer homework together?\"", ""], ["    For three days in a row, the two quietly focused on their homework at the Kuse residence. No romantic-comedy-like incidents occurred, which helped them power through their summer assignments at an astonishing pace. But on the other hand, perhaps it was just Masachika's imagination, but Alya's demeanor seemed to grow stiffer day by day.", ""], ["    \"Unbelievable... And since you didn't bring her into your room, you must've been studying in the living room, right?\"", ""], ["    \"...I guess so.\"", ""], ["    Masachika nodded vaguely, and Yuki's eyes shot wide open as she slapped her palm onto the bed.", ""], ["    \"You idiot! The basic rule for having a study session at home is to use a low table in your own room!\"", ""], ["    \"No, that's only true if Mom and Dad are home...\"", ""], ["    \"Even if they're not home, you should still bring her into your room! Besides, the moment Alya casually bends over and her cleavage peeks out ever so slightly, it sets your chest on fire! And the curve of her rear as she kneels down—it sets your lower body ablaze!\"", ""], ["    \"Stop talking about setting my lower body on fire.\"", ""], ["    \"And then there's spilling barley tea, making her clothes translucent, and rushing to dry them off, leading naturally to physical contact! And next comes borrowing the bathroom and dryer to provide a men's shirt! Seeing Alya, fresh from her bath, wearing your shirt—it makes your heart race and your... well, you know—it gets rock-hard—\"", ""], ["    \"Take this!\"", ""], ["    \"Gyaa!\"", ""], ["    Masachika hurled a pillow at his sister, who had been trying to shock him since early morning. Then he quietly approached Yuki, who had been knocked backward by the pillow, grabbed the cooling blanket beside her, tied it into a knot, and neatly wrapped her up before tossing her onto the bed. Having thus forcibly calmed his sister, he yawned and left the bedroom. At that moment, Masachika met Ayano's gaze as she wiped the table in the living room, still dressed in her maid uniform. Since it was summer vacation, both Yuki and Ayano had been staying at the Kuse residence since yesterday.", ""], ["    \"Good morning, Master Masachika.\"", ""], ["    \"Oh... Good morning.\"", ""], ["    Ayano straightened her posture and bowed, prompting Masachika to raise one eyebrow slightly.", ""], ["    \"Did you change your clothes specially? You're about to go out—you could've just worn casual clothes.\"", ""], ["    Today, at Yuki's request, they were heading to an amusement park. They planned to leave in the morning, so Masachika thought casual clothes would suffice before going out, but Ayano replied matter-of-factly.", ""], ["    \"No, one must wear formal attire when doing housework.\"", ""], ["    \"...I see.\"", ""], ["    From Masachika's perspective, it seemed unnecessary, but Ayano insisted that fixing her hair and putting on the maid uniform activated her \"maid mode,\" so Masachika said nothing further and simply nodded. Honestly, unlike Yuki, who entered \"sister mode\" when she tied her hair into a ponytail, Ayano's demeanor didn't seem to change much even when she styled her hair for maid mode... Perhaps it was just a way for her to psych herself up, known only to herself. Masachika consoled himself thus, and headed to the restroom first.", ""], ["    After using the restroom, he washed and rinsed his mouth at the washbasin, splashed water on his face to chase away sleepiness, returned to the bedroom, and changed clothes. Then...", ""], ["    \"Hoo...\"", ""], ["    \"You're practically invincible, aren't you?\"", ""], ["    Yuki continued to lie fast asleep on the bed, wrapped in a straw mat... no, corrected herself, wrapped in a cooling blanket (pretending). Masachika raised his leg and delivered a downward kick to her. But in reality, he didn't strike with his ankle; he gently pressed his thigh against her stomach. Instantly, Yuki opened one eye with a \"Hm?\" and let out a big yawn.", ""], ["    \"What's wrong? Is it breakfast time?\"", ""], ["    \"This guy's a brazen brute, imprisoned yet shameless.\"", ""], ["    \"I say, guard, do you have any alcohol?\"", ""], ["    \"Ah, this guy's the type who slowly reveals information.\"", ""], ["    \"Oh dear... How shall I put it? I've forgotten what happened back then.\"", ""], ["    \"But he won't say it outright.\"", ""], ["    \"The bar that guy frequents. Let's investigate the second floor there. Maybe something interesting will turn up?\"", ""], ["    \"But as soon as you pretend to get angry and leave, he spills the beans—this is all pretty standard stuff.\"", ""], ["    \"Heh...\"", ""], ["    Yuki wore a satisfied smile in response to her brother's teasing, stretched out her arms, and tried to break free from the cooling blanket... tried to break free... ...", ""], ["    \"Ugh! Ugh~~!\"", ""], ["    \"...\"", ""], ["    Oh dear, she just couldn't break free. Yuki lay there, bound by the cooling blanket, tilting backward, her legs flailing wildly. Masachika watched this scene with a cold gaze for a while, then finally squatted down with a dumbfounded expression and untied the knot of the cooling blanket. Immediately afterward, Yuki curled her lips into a smile, rotated her neck, and stood up.", ""], ["    \"Honestly... is it finally here? Well~~it's about time I made my move.\"", ""], ["    \"And with the help of his subordinate, he escapes from prison, transforming from a supporting role into a formidable opponent... Wait, what kind of short play is this?\"", ""], ["    Masachika, looking exhausted, finished speaking, helped Yuki off the bed, and then lay down on the bed himself.", ""], ["    \"Hey, hey, hey, already tired this early in the morning? Your mood's way too gloomy!\"", ""], ["    \"I'd rather ask you why your mood's so high...\"", ""], ["    \"Don't make it so obvious... I think Onii-sama had a nightmare, so I wanted to comfort him, that's all.\"", ""], ["    \"Huh? A nightmare?\"", ""], ["    Yuki's words caused Masachika to roll onto his back, searching his memory, and he suddenly remembered that he had indeed dreamed about the past. Masachika reflexively lifted his face, and Yuki placed her hand on her chest, giving him a meaningful glance and saying:", ""], ["    \"When you're really feeling down, you can just fall into my arms and cry...?\"", ""], ["    Behind her sister's half-joking words lay genuine concern, which Masachika felt both grateful for and somewhat embarrassed by. Yuki had originally come knocking on the door with Ayano precisely because she cared about her brother, who was essentially living alone. Although she claimed, \"I'm just lonely!\" deep down, she was actually more worried about her brother feeling lonely.", ""], ["    (But dragging Ayano into bed with me—I think that went too far...)", ""], ["    Masachika recalled last night's interaction with a wry smile, teasing Yuki about her half-hearted attitude.", ""], ["    \"A chest this flat, even if I borrowed it...\"", ""], ["    \"At least it's enough for you to squeeze, you pig! Or what? You don't consider breasts breasts unless you can grab and squeeze them?\"", ""], ["    Facing Masachika's cold gaze, Yuki cupped her breasts and lifted them higher. This unappealing gesture caused Masachika's eyes to narrow even further as he corrected her misunderstanding.", ""], ["    \"No, if you can grab and squeeze it, it's already quite substantial... That's not what I meant. Before even talking about size, your whole body is rather lean, and you can feel your ribs.\"", ""], ["    \"Or would you like to try it? Indulge in my maternal instincts! Oh dear—!\"", ""], ["    \"Ugh!\"", ""], ["    Before Yuki could finish speaking, she climbed onto Masachika, wrapping her arms around his head and pressing it firmly against her chest. Masachika's face was enveloped in a soft, slightly elastic texture, while his nose encountered... the firm feel of her ribs.", ""], ["    \"Hehe, how's it feel? Can you feel my maternal instincts?\"", ""], ["    \"I'm feeling paternal instincts. You need to eat more.\"", ""], ["    \"I am eating! But I still haven't gained any weight!\"", ""], ["    Yuki angrily released Masachika's head, sprang up, straddled his stomach, placed her hand on her forehead, and shook her head in exasperation.", ""], ["    \"Haa... I see. It seems headlamps really can't compete with the Kujo Sisters...\"", ""], ["    \"Don't you dare mention headlamps.\"", ""], ["    \"Even so, it's tough to compete with bottoms or legs... And speaking of bottoms and legs, there's also Nonoha as a dark horse...\"", ""], ["    \"No, I had no idea.\"", ""], ["    \"You didn't know about her mesmerizing bottom? Tsk, that's why milk-heads are truly...\"", ""], ["    \"Sigh, is this going to go on forever? If it is, could you finish talking before waking me up?\"", ""], ["    Thus, Masachika, being straddled by his sister, casually prepared to take another nap, while Yuki still rested her hand on her forehead, letting out an empty laugh with a \"huh.\"", ""], ["    \"Don't jump to conclusions so quickly, my brother... Neither breasts, nor bottoms, nor legs can compare to those three with foreign blood. So...\"", ""], ["    Then, Yuki slowly lifted her top, revealing her adorable navel and faintly visible ribs, and said with a smug expression:", ""], ["    \"I've decided to focus on my abdomen.\"", ""], ["    (Illustration 007)", ""], ["    \"Oh, the abdomen...\"", ""], ["    \"Hehe, how's it look? Look at this smooth and tender belly—doesn't it just beg to be rubbed against your cheek?\"", ""], ["    \"No, not really...\"", ""], ["    \"Hehe, don't lie... It feels like a new door is about to open, doesn't it?\"", ""], ["    \"Unfortunately, not only is the door not opening, but the very existence of a 'belly fetish' door is nonexistent.\"", ""], ["    \"If it doesn't exist, then let's create it—the 'belly fetish' door!\"", ""], ["    \"What kind of haiku is this? It's completely nonsensical!\"", ""], ["    \"Hey, did you just casually dismiss it as garbage?\"", ""], ["    \"You're surprisingly perceptive.\"", ""], ["    \"I get it, because our thought processes are very similar. Plus, once you enter otaku mode, everything becomes easy to understand.\"", ""], ["    \"Yeah, that's true.\"", ""], ["    In fact, Masachika could also understand Yuki's thoughts to a certain extent, so he understood this feeling. However, Yuki's overly eccentric behavior was unpredictable, and her sensitivity toward Masachika's otaku mindset was on a superhuman level.", ""], ["    \"So, what do you think?\"", ""], ["    \"What do you mean, 'what do you think'?\"", ""], ["    \"Is your belly fetish about to awaken?\"", ""], ["    \"No, not at all.\"", ""], ["    \"Tsk, so it's all about breasts after all? Are breasts better? Look—this is the Southern Hemisphere, you know!\"", ""], ["    Yuki continued to lift her top with a mischievous grin, twisting her upper body from side to side. Faced with this scene that would leave most male students in school with bloodshot eyes, Masachika simply...", ""], ["    \"Haa...\"", ""], ["    \"Hey, don't pretend to sleep! I'm having a fire-sale special—no bra on, you jerk!\"", ""], ["    \"...\"", ""], ["    \"What's wrong~ I'm being so sexy~\"", ""], ["    Yuki pouted and raised her phone, adjusting her butt position while looking at the screen, then snapped a selfie. The photo she took—a selfie of herself sitting astride Masachika's lower abdomen with her top rolled up to her midriff—made Yuki swallow hard after she checked it.", ""], ["    \"This... it's all in there.\"", ""], ["    \"Hey, you idiot, what are you saying?\"", ""], ["    \"Alright, let's send this to Alya. Let me think... how about 'Masachika-kun is full of energy first thing in the morning today too'?\"", ""], ["    \"Are you the devil?\"", ""], ["    \"Ah! Or should we pretend to send it to the wrong person and use 'Masachika-kun, you were amazing yesterday' instead?\"", ""], ["    \"Deal!\"", ""], ["    Masachika quickly sat up, snatched the phone from Yuki's hand, and wrapped her up again in the cooling blanket. It took exactly four seconds, and his movements were astonishingly swift.", ""], ["    \"Now, delete, delete.\"", ""], ["    \"Ahh~! Wait, it's terrible to mess around with your sister's phone without permission~!\"", ""], ["    Masachika ignored Yuki's protests and deleted the photo she had just taken.", ""], ["    \"So rough~! I strongly protest~!\"", ""], ["    Then, Masachika gently picked up his sister, who was writhing and screaming like a bagworm...", ""], ["    \"Alright, alright, time to go back under the bed.\"", ""], ["    With a gentle voice, as if returning a baby animal to nature, he slowly tucked Yuki under the bed.", ""], ["    \"Ah, wait, it's so narrow—\"", ""], ["    \"Alright, alright, let's tuck the noisy sister under the bed~!\"", ""], ["    \"Wait, it's really tight! With an extra cooling blanket, it's even more, crammed, in~!\"", ""], ["    \"You're welcome... You do like tight spaces, don't you?\"", ""], ["    Masachika ignored Yuki's cries and forcefully shoved her under the bed. At that moment, Yuki suddenly began making a seductive sound.", ""], ["    \"Brother, please don't do this! It hurts! It really hurts~! Don't shove me in like this! I... I can't go any further~!\"", ""], ["    \"...\"", ""], ["    \"Huh? Ah, you're actually ignoring me? It's... really painful—Ayano, save me~!\"", ""], ["    \"Miss Yuki, did you call for me?\"", ""], ["    \"No weapons allowed, absolutely not!\"", ""], ["    Ayano rushed into the room, her right hand equipped with three exceptionally sharp, metallic-colored mechanical pencils, and blinked slowly upon seeing the situation inside. Yuki, wrapped in a cooling blanket, her right side stuffed under the bed; Masachika, squatting beside her. Faced with this utterly perplexing situation, Ayano tilted her head blankly... and then quickly returned her head to its original position after a few seconds.", ""], ["    \"...Ah, you can't get out? Masachika-sama, I'll help.\"", ""], ["    Ayano said this, squatted beside Masachika, and began pulling Yuki out.", ""], ["    \"I now clearly understand how Ayano sees me.\"", ""], ["    \"That reflects your usual behavior, doesn't it?\"", ""], ["    Misunderstood by her most trusted attendant as voluntarily crawling under the bed, Yuki looked into the distance as the two pulled her out.", ""], ["    ◇", ""], ["    \"...So, what's with this outfit?\"", ""], ["    \"It's a disguise, big brother.\"", ""], ["    Facing Masachika's skeptical glare, Yuki raised her hat brim and answered without changing her expression. After finishing the breakfast made by Ayano, the three of them each prepared to go out and gathered again in the living room... But when it came to Yuki's appearance, she wore a T-shirt printed with a high school girl anime character playing bass, capri-length suspenders, her long black hair tied into twin tails and topped with a beret, and large sunglasses... Coupled with her petite frame, she didn't look like a high schooler at all—she looked more like a middle schooler... maybe even a slightly precocious elementary schooler.", ""], ["    However, she herself seemed unconcerned about this, wearing a self-admiring smile and casually touching the brim of her beret.", ""], ["    \"Huh, even in disguise, my mouth-love can't be hidden...\"", ""], ["    \"Not cute, but mouth-love?\"", ""], ["    \"Definitely mouth-love.\"", ""], ["    Yuki made a victory sign, pressing it against her chin, and looked up with a smug \"Hmm~,\" prompting Masachika to secretly think, \"This kid has such a strong brat vibe,\" as he scratched his head.", ""], ["    \"No, speaking of which... why bother disguising yourself?\"", ""], ["    \"Just like when we ran into Alya before, there's still a chance we might run into someone we know, isn't there? We're election rivals now, so I'm disguising myself to avoid unnecessary speculation.\"", ""], ["    \"No, that part doesn't matter, does it? Everyone already knows we've been best friends since we were kids.\"", ""], ["    \"In any case, we should be prepared for anything. Better not stir up trouble unnecessarily.\"", ""], ["    \"Hmm...\"", ""], ["    Masachika thought, \"If we disguise ourselves and get caught, won't it just make things more complicated?\" but didn't bother voicing it, merely nodding vaguely. Then he shifted his gaze to Yuki's side... standing there was a girl brimming with landmine vibes, utterly uncool. Of course, it was Ayano. A gaudy top, a gaudy skirt. Her lush black hair, which she had neatly pinned up in maid mode just moments ago, now hung loose as if trying to cover her face, further obscured by large glasses. It was the quintessential \"actually beautiful girl, but dressed like a country bumpkin.\"", ""], ["    \"...Ayano.\"", ""], ["    \"Yes, Masachika-sama.\"", ""], ["    \"I won't say anything harsh, but please go change your clothes.\"", ""], ["    \"But...\"", ""], ["    \"Don't say another word. A beautiful high school girl shouldn't deliberately dress like this when going out.\"", ""], ["    \"...\"", ""], ["    Hearing Masachika's words, Ayano hesitantly shifted her gaze, observing Yuki's reaction. Masachika, of course, had known this would happen, so he also urged Yuki to change her mind.", ""], ["    \"It's your freedom to disguise yourself, but this is just too much. A beautiful girl shouldn't be dressed like this.\"", ""], ["    \"No, rather, if Ayano weren't beautiful, it would just be an accident...\"", ""], ["    \"Apologize to all the modest women across the country.\"", ""], ["    Masachika gave Yuki a scornful look and threw down these words, then turned to Ayano.", ""], ["    \"Beautiful girl...\"", ""], ["    \"?\"", ""], ["    Then, Ayano simply pressed her cheeks with both hands, expressionless. She inadvertently felt her cheeks growing warmer. But as soon as Ayano noticed Masachika's puzzled gaze, she quietly lowered her hands and straightened her posture.", ""], ["    \"There's no choice. Ayano, please go change your clothes.\"", ""], ["    \"Yes, sir.\"", ""], ["    After hearing Yuki's command, she bowed in response, put down her bag, and headed to Yuki's room. Masachika watched her back for a few seconds, then let out an \"Ah.\"", ""], ["    \"Was she... shy just now?\"", ""], ["    \"It sure looked like she was shy, little brother.\"", ""], ["    \"No... I never imagined Ayano would be shy when I complimented her.\"", ""], ["    \"Hmm... yeah, you're right.\"", ""], ["    Masachika, who had expected Ayano to remain expressionless and pretend not to hear, was puzzled by her girlish reaction and hesitantly asked Yuki, who nodded as if understanding exactly how he felt.", ""], ["    \"Say... does Ayano have absolutely no romantic feelings for me?\"", ""], ["    \"Huh? Didn't she herself say so?\"", ""], ["    \"I guess so too...\"", ""], ["    Ayano's feelings toward Masachika and Yuki were those of a loyal servant toward her master. She herself said so, and Masachika accepted it as such. Moreover, Ayano devoted herself wholeheartedly to serving the two of them precisely because she wished to serve her masters as their attendant. Masachika thought that if that was the case, he should gladly accept it.", ""], ["    However... if there was even a trace of something akin to romantic feelings involved, Masachika, given his position, would have to consider how to respond. Ayano treated the two siblings essentially equally, never sensing any gender-based differential treatment. Precisely because of this, Masachika recognized Ayano's words as true... yet seeing her display that kind of attitude, doubts inevitably arose within him.", ""], ["    \"Lord Brother, are you concerned about this?\"", ""], ["    \"Well... yes, actually. After all, someone who's practically family with us wouldn't normally feel shy even when complimented on her appearance...\"", ""], ["    \"Hmm~~... yeah, you're right.\"", ""], ["    Hearing Masachika say this, Yuki also stroked her chin in deep thought... then suddenly wore an expression as if something had occurred to her.", ""], ["    \"Then let's confirm it.\"", ""], ["    \"Huh? How do we do that?\"", ""], ["    \"Like this.\"", ""], ["    The mischievous grin on her younger sister's face gave Masachika a bad feeling. But before he could stop her based on that premonition, Yuki raised both hands like a megaphone and called out toward her own room.", ""], ["    \"Ayano~~! There's something urgent here, come quickly~~! Hurry up, hurry up! Just come out like this!\"", ""], ["    Immediately after Yuki called out, the sound of a door opening and closing rang out, followed by the sound of hurried footsteps approaching. Then, the door to the living room opened—", ""], ["    \"Lady Yuki, did you call for me?\"", ""], ["    \"Ptooey!\"", ""], ["    The sight of Ayano rushing into the living room made Masachika's eyes widen and caused him to gasp.", ""], ["    Because Ayano was wearing nothing but pale purple underwear. And rather than calling it underwear, it was more accurate to describe it as close-fitting garments—more stylish and sexy than one might imagine. Her breasts clearly defined beneath the lingerie, her waist so slender it seemed almost breakable, her hips small, her legs long and shapely. Though not to Yuki's extent, Ayano overall had a delicate build, yet an exceptionally beautiful figure. Her luxuriant black hair cascading over her fair skin was so captivating that even Masachika couldn't help but gasp.", ""], ["    \"OK, Ayano, you've come at just the right time.\"", ""], ["    \"What do you mean 'just the right time'! For heaven's sake, Ayano, cover yourself up!\"", ""], ["    \"There's nothing for me to hide in front of Lord Masachika and Lady Yuki.\"", ""], ["    \"There's always something to hide, normally!\"", ""], ["    Masachika cried out half in despair and turned away. Even though they were practically family, Ayano's half-naked form, delicate yet undeniably feminine, still made Masachika unable to conceal his embarrassment. This was different from Yuki's complete nudity!", ""], ["    In contrast, Yuki herself walked over to Ayano and spoke to Masachika behind her back.", ""], ["    \"Brother, look, Ayano has a mole right here, so sexy~~\"", ""], ["    \"I don't know what you're pointing at, but anyway, Ayano, please go change your clothes.\"", ""], ["    \"Lady Yuki...\"", ""], ["    \"Hmm~~... well, forget it. Sorry for calling you over suddenly. It's alright, you can go change now.\"", ""], ["    \"It's alright... then, I'll take my leave.\"", ""], ["    The sound of the door opening and closing rang out, and Masachika finally turned his face forward again, glaring fiercely at Yuki.", ""], ["    \"So? What's the meaning of this?\"", ""], ["    \"Huh? It's to confirm whether Ayano sees brother as a man. Think about it, after all, someone once said that if a girl doesn't see the other person as a man, she won't feel shy even if she's seen in her underwear.\"", ""], ["    \"Ah... I see...\"", ""], ["    Yuki responded with this reason, which was even more pertinent than expected, and Masachika couldn't help but accept it. Indeed, since they were practically family, this aspect of modesty was relatively weak, and Masachika could understand that.", ""], ["    \"So, what's the result?\"", ""], ["    \"Huh? I don't know.\"", ""], ["    \"What?!\"", ""], ["    \"She seems a bit shy, but her expression hasn't changed, so whether it's reached the point of regarding you as the opposite sex is a bit ambiguous?\"", ""], ["    \"Give me back my admiration.\"", ""], ["    Masachika rolled his eyes, but Yuki returned a look full of hidden meaning.", ""], ["    \"In short? Now I understand that brother really does see Ayano as a girl.\"", ""], ["    \"...\"", ""], ["    Yuki's remark left Masachika speechless. In fact, Masachika himself felt a sexual attraction toward Ayano's appearance in just her underwear, so he couldn't say anything. Yuki looked at the silent Masachika with smiling eyes, then suddenly wore a comforting smile.", ""], ["    \"By the way, although I love brother more than anyone else in the world, it's still a familial affection, a sibling bond, so even if brother sees me naked, I'm com-pletely not shy. Sorry, okay? I'm not the kind of sister who screams and throws things when brother catches her changing clothes.\"", ""], ["    \"I don't know what you're apologizing for, but shouldn't there at least be a minimum level of modesty in this regard? Not feeling the slightest bit shy in this situation is very strange for a teenage girl.\"", ""], ["    \"Hey, hey, hey... do you think a normal high school girl would go out dressed like this~~?\"", ""], ["    \"You're not allowed to say it so openly! By the way, did you know yourself that this is crazy?\"", ""], ["    \"Brother... to be honest? At fifteen, tying pigtails is already quite a stretch.\"", ""], ["    \"I can only wholeheartedly agree.\"", ""], ["    Masachika replied seriously, and Yuki wore a slightly melancholy smile, gazing into the distance.", ""], ["    \"But... when I looked in the mirror, I trembled... thinking, 'Is this really me? It suits me perfectly!'\"", ""], ["    \"It's painful to admit, but I can't deny it.\"", ""], ["    \"Even saying that, you don't react at all? Is it really only a regular ponytail that works?\"", ""], ["    \"Why is it like this?\"", ""], ["    \"Huh? Because brother likes ponytails, right?\"", ""], ["    \"Hmm... anyway, I won't deny that part, but sister, you're a bit naive.\"", ""], ["    \"What? What do you mean?\"", ""], ["    Masachika adopted an inexplicably affected attitude, and Yuki immediately matched it. Facing her sister, who frowned deeply and showed a troubled expression, Masachika smiled softly and explained.", ""], ["    \"Of course, ponytails are great... but the real beauty lies in the contrast when someone who usually wears their hair down lets it loose...\"", ""], ["    \"Oh~~, we should make it to the 25-minute train. By the way, don't you think the train transfer guidance looks down on human walking speed?\"", ""], ["    \"You're not allowed to clearly lose interest! Besides, shouldn't the transfer guidance be based on the walking speed of elderly people?\"", ""], ["    \"There aren't any elderly people who need eight minutes to change platforms...?\"", ""], ["    \"Hmm, that's because you're using our overly energetic grandparents as the benchmark. Ordinary elderly people in society can't catch their runaway dogs even after chasing them for over two hundred meters, you know?\"", ""], ["    \"That's true, most people ride bicycles.\"", ""], ["    \"I'm not talking about that. Oh, wait, that's exactly what I'm saying.\"", ""], ["    Masachika, somewhat exhausted from pondering how to retort, caught sight of Ayano, who had somehow changed back into her clothes and quietly tied her hair into a ponytail.", ""], ["    \"...\"", ""], ["    \"Ah~~Ayano? Why are you tying your hair in a ponytail?\"", ""], ["    \"Huh? At the amusement park, long hair might get a warning about potential danger, so I thought I'd tie it up simply as a precaution.\"", ""], ["    \"Huh, oh, I see...\"", ""], ["    \"?\"", ""], ["    \"Ugh~~Brother, you're being too self-conscious~~! So embarrassing~~!\"", ""], ["    \"Shut up!\"", ""], ["    Yuki immediately pointed both hands at Masachika's face in mockery, and Masachika shouted as if to hide his inner embarrassment. Ayano tilted her head, expressionless.", ""], ["    As a result, various things happened afterward, and naturally, they didn't make the 25-minute train.", ""]];
+const titles = {"a": "Chapter 1: Never Heard of Anyone with a Love for Stomachs", "b": "第1话 没听说过什么恋腹癖"};
+
+// 页面标题（由后端渲染时填入，含完整层级：章节名 - 卷名 - 作品名）
+const pageTitle = "第1话 没听说过什么恋腹癖 - 第四卷 - 不时轻声地以俄语遮羞的邻座艾莉同学(邻座的艾琳同学偶尔会用俄语悄悄撒娇)";
+
+// 所有 DOM 元素已在 COMMON_JS 中声明，此处只定义章节专属状态变量
+// 引用 COMMON_JS 中声明的变量: content, searchInput, toggleSync, togglePrimaryDoc,
+//   toggleOrientation, positionSlider, posInput, clickActionSel, progressFill
+
+// 与状态管理器同步的变量
+let syncMode = false;
+let primaryDocIdx = 0;
+let orientation = "vertical";
+let filteredCount = pairs.length;
+let clickAction = "swap";
+let lastActivePair = null;
+const expandedPairs = {};
+const pairHeights = {};
+let pairObserver = null;
+let tempOverrideIdx = null;
+let tempOverridePrimary = null;
+let isUpdatingPositionFromScroll = false;
+let isDragging = false;
+
+// 移动端拖动检测，防止拖动时触发点击切换
+content.addEventListener("touchstart", () => {
+  isDragging = false;
+});
+
+content.addEventListener("touchmove", () => {
+  isDragging = true;
+});
+
+// 从状态管理器读取所有状态值
+const initialState = stateManager.getAll();
+syncMode = initialState.syncMode;
+primaryDocIdx = initialState.primaryDocIdx;
+// 如果用户未显式切换过方向，则使用章节模板传入的默认方向
+if (initialState.userSetOrientation) {
+  orientation = initialState.orientation;
+} else {
+  orientation = "vertical";
+}
+clickAction = initialState.clickAction;
+lastActivePair = initialState.lastActivePair;
+saveReadingProgress = initialState.saveReadingProgress;
+Object.assign(expandedPairs, initialState.perPairExpanded || {});
+
+// 应用搜索查询
+if (initialState.searchQuery) {
+  searchInput.value = initialState.searchQuery;
+  filter(initialState.searchQuery);
+}
+
+// 渲染内容
+render();
+
+// 更新页面标题
+updatePageTitle();
+
+// 恢复滚动位置
+requestAnimationFrame(() => {
+  if (initialState.panelScrollPercent > 0) {
+    goToPercent(initialState.panelScrollPercent);
+  } else if (initialState.scrollTop > 0) {
+    window.scrollTo(0, initialState.scrollTop);
+  }
+
+  // 高亮最后活跃的行
+  if (lastActivePair !== null) {
+    const p = content.querySelector(
+      `.pair-wrapper[data-pair='${lastActivePair}']`,
+    );
+    if (p) {
+      p.scrollIntoView({ behavior: "auto", block: "center" });
+      p.classList.add("highlight");
+    }
+  }
+});
+
+// ========== 章节页面专用事件处理 ==========
+if (toggleSync) {
+  toggleSync.addEventListener("click", () => {
+    syncMode = !syncMode;
+    stateManager.set("syncMode", syncMode);
+    syncStateToUI();
+    if (syncMode && tempOverrideIdx !== null) {
+      clearTempOverride();
+    }
+    render();
+  });
+}
+
+if (togglePrimaryDoc) {
+  togglePrimaryDoc.addEventListener("click", () => {
+    primaryDocIdx = 1 - primaryDocIdx;
+    stateManager.set("primaryDocIdx", primaryDocIdx);
+    syncStateToUI();
+    updatePageTitle();
+    render();
+  });
+}
+
+if (toggleOrientation) {
+  toggleOrientation.addEventListener("click", () => {
+    const currentIdx = findClosestVisibleIndexToCenter();
+    orientation = orientation === "vertical" ? "horizontal" : "vertical";
+    // 标记用户已显式切换方向，避免打开其它章节时被章节默认覆盖
+    stateManager.set("orientation", orientation);
+    stateManager.set("userSetOrientation", true);
+    Object.keys(pairHeights).forEach((k) => delete pairHeights[k]);
+    syncStateToUI();
+    render();
+
+    requestAnimationFrame(() => {
+      const targetWrapper = content.querySelector(
+        `.pair-wrapper[data-pair='${currentIdx}']`,
+      );
+      if (targetWrapper) {
+        targetWrapper.scrollIntoView({ behavior: "auto", block: "center" });
+      }
+    });
+  });
+}
+
+if (searchInput) {
+  searchInput.addEventListener("input", (e) => {
+    filter(e.target.value);
+    stateManager.set("searchQuery", e.target.value);
+  });
+}
+
+window.addEventListener("scroll", () => {
+  scrollTopBtn.classList.toggle("show", window.scrollY > 300);
+  updateProgress();
+  updatePositionFromCenter();
+  // scrollTop 的保存由 common.js 的 scroll 处理器负责
+  // 此处只需保存 panelScrollPercent（首次加载恢复位置用）
+  if (saveReadingProgress) {
+    if (window._posScrollTimer) clearTimeout(window._posScrollTimer);
+    window._posScrollTimer = setTimeout(() => {
+      const idx = findClosestVisibleIndexToCenter();
+      const pct = indexToPercent(idx);
+      stateManager.set("panelScrollPercent", pct);
+    }, 200);
+  }
+});
+
+// ========== 章节页面专用函数 ==========
+let _recomputeTimer = null;
+function scheduleRecomputeHeights() {
+  if (_recomputeTimer) clearTimeout(_recomputeTimer);
+  _recomputeTimer = setTimeout(() => {
+    Object.keys(pairHeights).forEach((k) => delete pairHeights[k]);
+    const visiblePairs = Array.from(content.querySelectorAll(".pair-wrapper"))
+      .filter((p) => p.style.display !== "none")
+      .map((p) => Number(p.dataset.pair));
+    if (visiblePairs.length) applyEqualHeightsForPairs(visiblePairs);
+  }, 150);
+}
+
+function createPair(pairIdx, textA, textB) {
+  const wrapper = document.createElement("div");
+  wrapper.className = "pair-wrapper";
+  wrapper.dataset.pair = pairIdx;
+
+  const mainBlock = document.createElement("div");
+  mainBlock.className = "block-main";
+  const mainRow = document.createElement("div");
+  mainRow.className = "row";
+  mainRow.tabIndex = 0;
+  mainRow.setAttribute("role", "button");
+  const mainLine = document.createElement("div");
+  mainLine.className = "line";
+  const mainText = document.createElement("span");
+  mainText.className = "text";
+  mainText.textContent = textA + "\n\n";
+  mainLine.appendChild(mainText);
+  mainRow.appendChild(mainLine);
+  mainBlock.appendChild(mainRow);
+
+  const sideBlock = document.createElement("div");
+  sideBlock.className = "block-side";
+  const sideRow = document.createElement("div");
+  sideRow.className = "row";
+  sideRow.tabIndex = 0;
+  sideRow.setAttribute("role", "button");
+  const sideLine = document.createElement("div");
+  sideLine.className = "line";
+  const sideText = document.createElement("span");
+  sideText.className = "text";
+  sideText.textContent = textB + "\n\n";
+  sideLine.appendChild(sideText);
+  sideRow.appendChild(sideLine);
+  sideBlock.appendChild(sideRow);
+
+  wrapper.appendChild(mainBlock);
+  wrapper.appendChild(sideBlock);
+  return wrapper;
+}
+
+function highlight(i, on) {
+  const mainBlock = content.querySelector(`[data-pair='${i}']`);
+  if (mainBlock) mainBlock.classList.toggle("highlight", on);
+}
+
+function render() {
+  content.innerHTML = "";
+  const frag = document.createDocumentFragment();
+  pairs.forEach((p, i) => {
+    const [textA, textB] = [p[0], p[1]];
+    const wrapper = createPair(i, textA, textB);
+
+    const mainBlock = wrapper.querySelector(".block-main");
+    const sideBlock = wrapper.querySelector(".block-side");
+
+    const localPrimary = getPairPrimaryIdx(i);
+    // Use innerHTML to render HTML content (like <img> tags), not just text
+    mainBlock.querySelector(".text").innerHTML =
+      pairs[i][localPrimary] + "\n\n";
+    sideBlock.querySelector(".text").innerHTML =
+      pairs[i][1 - localPrimary] + "\n\n";
+
+    wrapper.classList.toggle("horizontal", orientation === "horizontal");
+    const isExpanded = !!expandedPairs[i];
+    wrapper.classList.toggle("expanded", isExpanded);
+    if (syncMode) {
+      mainBlock.classList.remove("hidden");
+      sideBlock.classList.remove("hidden");
+      sideBlock.setAttribute("aria-hidden", "false");
+    } else {
+      mainBlock.classList.remove("hidden");
+      if (isExpanded) {
+        sideBlock.classList.remove("hidden");
+        sideBlock.setAttribute("aria-hidden", "false");
+      } else {
+        sideBlock.classList.add("hidden");
+        sideBlock.setAttribute("aria-hidden", "true");
+      }
+    }
+    wrapper.classList.toggle("swapped", localPrimary !== primaryDocIdx);
+
+    frag.appendChild(wrapper);
+  });
+  content.appendChild(frag);
+  updateProgress();
+  if (pairObserver) {
+    pairObserver.disconnect();
+    pairObserver = null;
+  }
+  if (typeof IntersectionObserver !== "undefined") {
+    pairObserver = new IntersectionObserver(
+      (entries) => {
+        const toMeasure = [];
+        entries.forEach((en) => {
+          if (en.isIntersecting) toMeasure.push(Number(en.target.dataset.pair));
+        });
+        if (toMeasure.length) applyEqualHeightsForPairs(toMeasure);
+      },
+      { root: null, rootMargin: "500px 0px" },
+    );
+    Array.from(content.querySelectorAll("[data-pair]")).forEach((n) =>
+      pairObserver.observe(n),
+    );
+  }
+  const visiblePairs = Array.from(content.querySelectorAll("[data-pair]"))
+    .filter((p) => p.style.display !== "none")
+    .map((p) => Number(p.dataset.pair));
+  if (visiblePairs.length) applyEqualHeightsForPairs(visiblePairs);
+}
+
+function filter(q) {
+  const s = q.trim().toLowerCase();
+  filteredCount = 0;
+  pairs.forEach((p, i) => {
+    const mainBlock = content.querySelector(`[data-pair='${i}']`);
+    if (!s) {
+      mainBlock.style.display = "block";
+      filteredCount++;
+      return;
+    }
+    const inA = p[0].toLowerCase().includes(s);
+    const inB = p[1].toLowerCase().includes(s);
+    const show = inA || inB;
+    mainBlock.style.display = show ? "block" : "none";
+    if (show) filteredCount++;
+  });
+  updateProgress();
+  updatePositionFromCenter(); // 更新位置滑块以反映过滤后的状态
+  scheduleRecomputeHeights();
+}
+
+function updateProgress() {
+  const visible = Array.from(document.querySelectorAll("[data-pair]")).filter(
+    (p) => p.style.display !== "none",
+  ).length;
+  const progress = visible > 0 ? (visible / filteredCount) * 100 : 0;
+  const progressFill = document.getElementById("progressFill");
+  if (progressFill) progressFill.style.width = progress + "%";
+}
+
+function getPairPrimaryIdx(i) {
+  if (
+    tempOverrideIdx === i &&
+    typeof tempOverridePrimary !== "undefined" &&
+    tempOverridePrimary !== null
+  )
+    return tempOverridePrimary;
+  return primaryDocIdx;
+}
+
+function updatePageTitle() {
+  const docLabels = ["a", "b"];
+  const displayDoc = docLabels[primaryDocIdx];
+  const langSuffix = displayDoc === "b" ? " [EN]" : "";
+  // h2 显示当前主要语言的标题，标签页显示完整层级
+  const displayTitle = titles[displayDoc] || "第1话 没听说过什么恋腹癖";
+  const h2 = document.querySelector("h2");
+  if (h2) h2.textContent = displayTitle;
+  // 标签页使用完整页面标题（作品名 - 卷名 - 章节名）+ 语言指示
+  document.title = pageTitle + langSuffix;
+}
+
+function setTempOverride(i, primary) {
+  if (tempOverrideIdx !== null && tempOverrideIdx !== i) {
+    clearTempOverride();
+  }
+  tempOverrideIdx = i;
+  tempOverridePrimary = Number(primary);
+}
+
+function clearTempOverride() {
+  tempOverrideIdx = null;
+  tempOverridePrimary = null;
+}
+
+function renderPair(i) {
+  const wrapper = content.querySelector(`.pair-wrapper[data-pair='${i}']`);
+  if (!wrapper) return;
+  const mainBlock = wrapper.querySelector(".block-main");
+  const sideBlock = wrapper.querySelector(".block-side");
+  const localPrimary = getPairPrimaryIdx(i);
+  mainBlock.querySelector(".text").textContent =
+    pairs[i][localPrimary] + "\n\n";
+  sideBlock.querySelector(".text").textContent =
+    pairs[i][1 - localPrimary] + "\n\n";
+  wrapper.classList.toggle("horizontal", orientation === "horizontal");
+  const isExpanded = !!expandedPairs[i];
+  wrapper.classList.toggle("expanded", isExpanded);
+  if (syncMode) {
+    mainBlock.classList.remove("hidden");
+    sideBlock.classList.remove("hidden");
+    sideBlock.setAttribute("aria-hidden", "false");
+  } else {
+    mainBlock.classList.remove("hidden");
+    if (isExpanded) {
+      sideBlock.classList.remove("hidden");
+      sideBlock.setAttribute("aria-hidden", "false");
+    } else {
+      sideBlock.classList.add("hidden");
+      sideBlock.setAttribute("aria-hidden", "true");
+    }
+  }
+  wrapper.classList.toggle("swapped", localPrimary !== primaryDocIdx);
+  applyEqualHeightsForPairs([i]);
+}
+
+function applyEqualHeightsForPairs(indices) {
+  if (!Array.isArray(indices) || indices.length === 0) return;
+}
+
+function indexToPercent(idx) {
+  if (pairs.length <= 1) return 0;
+  // 当有搜索过滤时，基于可见pairs的数量进行计算
+  const visiblePairs = Array.from(
+    content.querySelectorAll(".pair-wrapper"),
+  ).filter((p) => p.style.display !== "none");
+  if (visiblePairs.length <= 1) return 0;
+  // 找到当前idx在可见pairs中的位置
+  const visibleIndices = visiblePairs
+    .map((p) => Number(p.dataset.pair))
+    .sort((a, b) => a - b);
+  const visibleIndex = visibleIndices.indexOf(idx);
+  if (visibleIndex === -1) return 0;
+  return (visibleIndex / (visibleIndices.length - 1)) * 100;
+}
+
+function percentToIndex(pct) {
+  const visiblePairs = Array.from(
+    content.querySelectorAll(".pair-wrapper"),
+  ).filter((p) => p.style.display !== "none");
+  if (visiblePairs.length === 0) return 0;
+  if (visiblePairs.length === 1) return Number(visiblePairs[0].dataset.pair);
+  // 获取可见pairs的索引数组
+  const visibleIndices = visiblePairs
+    .map((p) => Number(p.dataset.pair))
+    .sort((a, b) => a - b);
+  const v = Math.round((pct / 100) * (visibleIndices.length - 1));
+  const clampedIndex = Math.max(0, Math.min(v, visibleIndices.length - 1));
+  return visibleIndices[clampedIndex];
+}
+
+function findClosestVisibleIndexToCenter() {
+  const centerY = window.scrollY + window.innerHeight / 2;
+  let bestIdx = 0;
+  let bestDist = Infinity;
+  pairs.forEach((p, i) => {
+    const mainBlock = content.querySelector(`[data-pair='${i}']`);
+    if (!mainBlock || mainBlock.style.display === "none") return;
+    const mainRow = mainBlock.querySelector(".row");
+    if (!mainRow) return;
+    const rect = mainRow.getBoundingClientRect();
+    const top = rect.top + window.scrollY;
+    const mainCenter = top + rect.height / 2;
+    const dist = Math.abs(mainCenter - centerY);
+    if (dist < bestDist) {
+      bestDist = dist;
+      bestIdx = i;
+    }
+  });
+  return bestIdx;
+}
+
+function updatePositionFromCenter() {
+  if (!positionSlider) return;
+  if (isUpdatingPositionFromScroll) return;
+  const idx = findClosestVisibleIndexToCenter();
+  const pct = indexToPercent(idx);
+  positionSlider.value = Number(pct).toFixed(1);
+  if (posInput) posInput.value = Number(pct).toFixed(2);
+  // 同步到 stateManager，确保面板打开时 syncStateToUI 读到正确值
+  stateManager.set("panelScrollPercent", pct);
+}
+
+function goToPercent(pct) {
+  const idx = percentToIndex(pct);
+  const target = content.querySelector(`.pair-wrapper[data-pair='${idx}']`);
+  if (!target || target.style.display === "none") {
+    // 如果目标被隐藏，找到最近的可见pair
+    const visiblePairs = Array.from(
+      content.querySelectorAll(".pair-wrapper"),
+    ).filter((p) => p.style.display !== "none");
+    if (visiblePairs.length === 0) return;
+    const closestVisible = visiblePairs.reduce((closest, current) => {
+      const currentIdx = Number(current.dataset.pair);
+      const closestIdx = Number(closest.dataset.pair);
+      return Math.abs(currentIdx - idx) < Math.abs(closestIdx - idx)
+        ? current
+        : closest;
+    });
+    closestVisible.scrollIntoView({ behavior: "auto", block: "center" });
+    lastActivePair = Number(closestVisible.dataset.pair);
+  } else {
+    target.scrollIntoView({ behavior: "auto", block: "center" });
+    lastActivePair = idx;
+  }
+  if (saveReadingProgress) {
+    stateManager.set("lastActivePair", lastActivePair);
+  }
+}
+
+content.addEventListener("click", (e) => {
+  const row = e.target.closest(".row");
+  if (!row) return;
+  const pair = row.closest(".pair-wrapper");
+  if (!pair) return;
+  const idx = Number(pair.dataset.pair);
+  lastActivePair = idx;
+  if (saveReadingProgress) {
+    stateManager.set("lastActivePair", idx);
+  }
+
+  // 延迟执行切换逻辑，以检查是否有选中文本或拖动（避免在选词或拖动时触发）
+  setTimeout(() => {
+    if (isDragging) {
+      // 如果是拖动操作，则不执行切换
+      return;
+    }
+    const selection = window.getSelection();
+    if (selection.toString().trim() !== "") {
+      // 如果有选中文本（例如双击选词），则不执行切换
+      return;
+    }
+
+    if (clickAction === "swap" && !syncMode) {
+      const currPrimary = getPairPrimaryIdx(idx);
+      const newPrimary = 1 - currPrimary;
+      if (tempOverrideIdx === idx) {
+        clearTempOverride();
+      } else {
+        setTempOverride(idx, newPrimary);
+      }
+    } else if (clickAction === "expand") {
+      expandedPairs[idx] = !expandedPairs[idx];
+      stateManager.set("perPairExpanded", expandedPairs);
+    }
+    renderPair(idx);
+  }, 200); // 延迟200ms，以确保双击选词和拖动检测有足够时间
+});
+
+content.addEventListener("pointerover", (e) => {
+  const pair = e.target.closest(".pair-wrapper");
+  if (pair) {
+    highlight(pair.dataset.pair, true);
+  }
+});
+
+content.addEventListener("pointerout", (e) => {
+  const pair = e.target.closest(".pair-wrapper");
+  if (pair) {
+    highlight(pair.dataset.pair, false);
+  }
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "p" || e.key === "P") {
+    if (togglePrimaryDoc) togglePrimaryDoc.click();
+  }
+  if (e.key === "s" || e.key === "S") {
+    if (toggleSync) toggleSync.click();
+  }
+  if (e.key === "o" || e.key === "O") {
+    if (toggleOrientation) toggleOrientation.click();
+  }
+  if (e.key === "ArrowUp") {
+    e.preventDefault();
+    window.scrollBy(0, -100);
+  }
+});
+
+// clickActionSel 已在 COMMON_JS 中声明，此处直接使用
+if (clickActionSel) {
+  clickActionSel.addEventListener("change", (e) => {
+    clickAction = e.target.value;
+    stateManager.set("clickAction", clickAction);
+    clearTempOverride();
+    if (clickAction === "swap") {
+      Object.keys(expandedPairs).forEach((k) => delete expandedPairs[k]);
+    }
+    render();
+  });
+}
+
+const clearSwapsBtn = document.getElementById("clearSwaps");
+if (clearSwapsBtn) {
+  clearSwapsBtn.addEventListener("click", () => {
+    if (tempOverrideIdx !== null) {
+      const idx = tempOverrideIdx;
+      clearTempOverride();
+      renderPair(idx);
+    }
+  });
+}
+
+const clearProgressBtn = document.getElementById("clearProgress");
+if (clearProgressBtn) {
+  clearProgressBtn.addEventListener("click", () => {
+    if (confirm("Clear all reading progress for this document?")) {
+      // 清除文档特定的阅读进度状态
+      stateManager.set("scrollTop", 0);
+      stateManager.set("panelScrollPercent", 0);
+      stateManager.set("lastActivePair", null);
+      // 重新加载页面以应用更改
+      location.reload();
+    }
+  });
+}
+
+if (positionSlider) {
+  positionSlider.addEventListener("input", (e) => {
+    isUpdatingPositionFromScroll = true;
+    const p = parseFloat(e.target.value);
+    if (posInput) posInput.value = p.toFixed(2);
+    goToPercent(p);
+    if (saveReadingProgress) {
+      stateManager.set("panelScrollPercent", p);
+    }
+    setTimeout(() => {
+      isUpdatingPositionFromScroll = false;
+    }, 150);
+  });
+}
+
+// ========== 章节/卷 导航按钮逻辑（如模板提供 URL 占位符则启用）
+const prevChapterBtn = document.getElementById("prevChapterBtn");
+const nextChapterBtn = document.getElementById("nextChapterBtn");
+const prevVolumeBtn = document.getElementById("prevVolumeBtn");
+const nextVolumeBtn = document.getElementById("nextVolumeBtn");
+const indexBtn = document.getElementById("indexBtn");
+
+function setupNavBtn(btn) {
+  if (!btn) return;
+  const href = btn.dataset.href;
+  if (!href || href === "#" || href.indexOf("__") !== -1) {
+    btn.disabled = true;
+    return;
+  }
+  btn.addEventListener("click", () => {
+    window.location.href = href;
+  });
+}
+
+setupNavBtn(prevChapterBtn);
+setupNavBtn(nextChapterBtn);
+setupNavBtn(prevVolumeBtn);
+setupNavBtn(nextVolumeBtn);
+setupNavBtn(indexBtn);
+
+    </script>
+  </body>
+</html>

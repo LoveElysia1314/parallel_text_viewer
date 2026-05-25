@@ -1,0 +1,1524 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>第5话 - BD特典 - 不时轻声地以俄语遮羞的邻座艾莉同学(邻座的艾琳同学偶尔会用俄语悄悄撒娇)</title>
+    <style>
+      :root{--bg:#0f1724;--panel:#0b1220;--fg:#e6eef8;--muted:#94a3b8;--accent:#60a5fa;--line:#111827;--font-size:16px;--spacing:1;--container-width:75%;--control-bg:#071123;--control-text:var(--fg);--control-border:rgba(255,255,255,0.06)}
+:root.light-theme{--bg:#f5f5f5;--panel:#ffffff;--fg:#1a1a1a;--muted:#666666;--accent:#2563eb;--line:#eeeeee;--control-bg:#f5f5f5;--control-text:var(--fg);--control-border:rgba(0,0,0,0.06)}
+body{font-family:Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; margin:0; padding:0; background:var(--bg); color:var(--fg); transition:background 0.3s, color 0.3s;padding-bottom:80px}
+.container{max-width:var(--container-width);margin:24px auto;padding:8px}
+@media (aspect-ratio: 1 / 1.2){.container{margin:0;padding:0}}
+.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:12px}
+.controls{display:flex;gap:8px;align-items:center}
+.search{padding:8px;border-radius:6px;border:1px solid var(--control-border);background:var(--control-bg);color:var(--control-text)}
+.footer{margin-top:20px;text-align:center;color:var(--muted);font-size:13px}
+.hide{display:none}
+.title-heading{font-size:calc(var(--font-size) * 1.25);font-weight:600;margin:0;line-height:1.3;word-break:break-word;overflow-wrap:break-word}
+.scroll-top-btn{position:fixed;bottom:20px;right:calc(clamp(32px,5dvh,52px) + clamp(8px,1.2vw + 0.8dvh,24px) + 12px);background:var(--accent);color:#fff;border:none;width:40px;height:40px;border-radius:50%;cursor:pointer;display:none;z-index:999;font-size:18px;transition:opacity 0.3s}
+.scroll-top-btn.show{display:flex;align-items:center;justify-content:center}
+
+/* ===== 控制面板 (玻璃拟态) ===== */
+.ctrl-toggle{position:fixed;right:clamp(8px,1.2vw + 0.8dvh,24px);bottom:clamp(8px,1.2vw + 0.8dvh,24px);z-index:50;width:clamp(32px,5dvh,52px);height:clamp(32px,5dvh,52px);border-radius:50%;border:1px solid rgba(255,255,255,0.12);background:rgba(11,18,32,0.7);backdrop-filter:blur(8px);cursor:pointer;font-size:clamp(16px,2.5dvh,26px);color:var(--fg);display:flex;align-items:center;justify-content:center;transition:all 0.35s cubic-bezier(0.4,0,0.2,1);box-shadow:0 4px 16px rgba(3,7,18,0.5)}
+.ctrl-toggle:hover{border-color:var(--accent);transform:scale(1.08)}
+.ctrl-toggle.active{border-color:var(--accent);background:rgba(96,165,250,0.15)}
+
+.ctrl-panel{position:fixed;right:clamp(8px,1.2vw + 0.8dvh,24px);bottom:calc(clamp(32px,5dvh,52px) + clamp(8px,1.2vw + 0.8dvh,24px) + 8px);z-index:49;min-width:200px;max-width:min(300px,calc(100vw - 32px));padding:12px 14px;background:rgba(11,18,32,0.82);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,0.08);border-radius:14px;box-shadow:0 8px 32px rgba(3,7,18,0.6);opacity:0;transform:translateY(12px) scale(0.95);pointer-events:none;transition:all 0.3s cubic-bezier(0.4,0,0.2,1);max-height:calc(100vh - 80px);overflow-y:auto}
+.ctrl-panel.open{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+
+.ctrl-panel-title{font-size:13px;font-weight:600;color:var(--muted);margin-bottom:8px;letter-spacing:0.3px}
+.ctrl-search{width:100%;box-sizing:border-box;padding:7px 10px;border-radius:8px;border:1px solid rgba(255,255,255,0.08);background:rgba(0,0,0,0.2);color:var(--fg);font-size:13px;margin-bottom:6px;outline:none;transition:border-color 0.2s}
+.ctrl-search:focus{border-color:var(--accent)}
+.ctrl-search::placeholder{color:var(--muted);opacity:0.6}
+
+.ctrl-row{display:flex;align-items:center;gap:8px;padding:5px 0;min-height:28px}
+.ctrl-label{font-size:12px;color:var(--muted);flex-shrink:0;min-width:44px}
+
+.ctrl-divider{height:1px;background:rgba(255,255,255,0.06);margin:4px 0}
+
+/* 开关滑块 */
+.ctrl-switch{position:relative;flex-shrink:0;width:clamp(24px,3.6dvh,36px);height:clamp(13px,2dvh,20px);border-radius:calc(clamp(13px,2dvh,20px) / 2);background:rgba(255,255,255,0.1);border:none;cursor:pointer;transition:background 0.25s cubic-bezier(0.4,0,0.2,1);padding:0;margin-left:auto}
+.ctrl-switch::after{content:'';position:absolute;left:2px;top:2px;height:calc(100% - 4px);aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,0.3);transition:all 0.25s cubic-bezier(0.4,0,0.2,1)}
+.ctrl-switch.on{background:rgba(96,165,250,0.3)}
+.ctrl-switch.on::after{background:var(--accent);left:calc(100% - 2px);transform:translateX(-100%);box-shadow:0 0 8px rgba(96,165,250,0.4)}
+
+/* 滑块组 */
+.ctrl-slider-group{display:flex;align-items:center;gap:6px;flex:1;min-width:0}
+.ctrl-slider{flex:1;height:4px;cursor:pointer;accent-color:var(--accent);min-width:0}
+.ctrl-slider-input{width:44px;padding:3px 4px;border:1px solid rgba(255,255,255,0.06);background:rgba(0,0,0,0.2);color:var(--fg);border-radius:4px;text-align:center;font-size:11px;flex-shrink:0;outline:none;transition:border-color 0.2s}
+.ctrl-slider-input:focus{border-color:var(--accent)}
+
+/* 下拉选择 */
+.ctrl-select{padding:4px 6px;border-radius:6px;border:1px solid rgba(255,255,255,0.08);background:rgba(0,0,0,0.2);color:var(--fg);font-size:12px;cursor:pointer;outline:none;margin-left:auto}
+.ctrl-select:focus{border-color:var(--accent)}
+
+/* 操作按钮行 */
+.ctrl-row-actions{display:flex;gap:6px;justify-content:flex-end;padding:4px 0}
+.ctrl-btn{padding:5px 10px;border-radius:6px;border:1px solid rgba(255,255,255,0.08);background:rgba(0,0,0,0.15);color:var(--fg);font-size:12px;cursor:pointer;transition:all 0.2s}
+.ctrl-btn:hover{background:rgba(96,165,250,0.1);border-color:var(--accent)}
+
+/* light-theme 适配 */
+:root.light-theme .ctrl-toggle{background:rgba(245,245,245,0.8);border-color:rgba(0,0,0,0.1)}
+:root.light-theme .ctrl-panel{background:rgba(245,245,245,0.85);border-color:rgba(0,0,0,0.08)}
+:root.light-theme .ctrl-search,:root.light-theme .ctrl-slider-input,:root.light-theme .ctrl-select,:root.light-theme .ctrl-btn{background:rgba(0,0,0,0.04);border-color:rgba(0,0,0,0.08)}
+:root.light-theme .ctrl-switch{background:rgba(0,0,0,0.1)}
+:root.light-theme .ctrl-switch.on{background:rgba(37,99,235,0.25)}
+:root.light-theme .ctrl-switch.on::after{background:var(--accent)}
+
+@media (aspect-ratio: 1 / 1.2){.ctrl-panel{max-width:calc(100vw - 32px);right:8px}}
+@media (prefers-reduced-motion: reduce){*{transition:none!important} }
+
+      .view-panel{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--font-size) * var(--spacing) * 1.8)}
+@media (aspect-ratio: 1 / 1.2){.view-panel{gap:0;grid-template-columns:1fr}}
+.col{background:var(--panel);padding:calc(var(--font-size) * var(--spacing) * 0.4) 8px;border-radius:8px;box-shadow:0 1px 0 rgba(255,255,255,0.03) inset;display:flex;flex-direction:column;gap:0}
+@media (aspect-ratio: 1 / 1.2){.col{padding:calc(var(--font-size) * var(--spacing) * 0.4) 8px;border-radius:0;box-shadow:none}}
+.pair-wrapper{display:flex;flex-direction:column;gap:0;padding:0;border-radius:6px}
+.pair-wrapper.horizontal{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;align-items:start}
+.pair-wrapper.horizontal .block-main, .pair-wrapper.horizontal .block-side{margin-bottom:0}
+.pair-wrapper.horizontal .block-side.hidden{display:none}
+.pair-wrapper.horizontal .block-main{grid-column:auto}
+.pair-wrapper.horizontal .block-side{grid-column:auto}
+.pair-wrapper.horizontal:has(.block-side.hidden) .block-main{grid-column:1/-1;margin-bottom:0}
+.block-main, .block-side{display:block}
+.block-side.hidden{display:none}
+.row{padding:0;margin:0}
+.line{padding:0 8px;padding-top:calc(var(--font-size) * max(0, min(0.25, var(--spacing) - 0.75)));padding-bottom:calc(var(--font-size) * max(0.25, var(--spacing) - 0.75));margin-top:calc(var(--font-size) * min(0, var(--spacing) - 0.75));border-radius:6px;background:transparent;white-space:pre-wrap;font-size:var(--font-size);line-height:calc(var(--spacing) + 0.5);min-height:var(--font-size)}
+.line:hover{background:rgba(96,165,250,0.06);cursor:pointer}
+.line:focus-visible{outline:2px solid rgba(96,165,250,0.8);outline-offset:2px}
+.text{display:inline}
+.block-main, .block-side{margin-bottom:0}
+.pair-wrapper.highlight .line{background:rgba(96,165,250,0.08)}
+.pair-wrapper.swapped{background:rgba(96,165,250,0.04)}
+.pair-wrapper.expanded .block-side{display:block}
+.progress-bar{width:100%;height:4px;background:var(--line);border-radius:2px;margin-top:8px;overflow:hidden}
+.progress-fill{height:100%;background:var(--accent);transition:width 0.3s}
+
+/* 图片样式 */
+.line img {
+  display: block;
+  margin: 12px auto;
+  max-width: 100%;
+  max-height: 80vh;
+  height: auto;
+  width: auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.line img:hover {
+  transform: scale(1.02);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* 仅对包含图片的行应用居中对齐 */
+.line:has(img) {
+  text-align: center;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <div>
+          <h2 id="pageTitle" class="title-heading">第5话</h2>
+          <div style="color: var(--muted); font-size: 13px">
+            863 pairs
+          </div>
+        <!-- Breadcrumb navigation -->
+        <div class="breadcrumb">
+            <a href="../index.html">Index</a> &gt;
+            <span>不时轻声地以俄语遮羞的邻座艾莉同学(邻座的艾琳同学偶尔会用俄语悄悄撒娇)</span> &gt;
+            <span>BD特典</span> &gt;
+            <span>第5话</span>
+        </div>
+        
+        </div>
+      </div>
+
+      <button class="ctrl-toggle" id="ctrlToggle">⚙</button>
+      <div class="ctrl-panel" id="ctrlPanel">
+        <div class="ctrl-panel-title">Settings</div>
+        <input id="search" class="ctrl-search" placeholder="Search…" />
+
+        <div class="ctrl-row">
+          <span class="ctrl-label">Sync</span>
+          <button class="ctrl-switch" id="toggleSync"></button>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label" id="primaryLabel">Primary A</span>
+          <button class="ctrl-switch on" id="togglePrimaryDoc"></button>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label" id="layoutLabel">Layout V</span>
+          <button class="ctrl-switch on" id="toggleOrientation"></button>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Dark</span>
+          <button class="ctrl-switch on" id="toggleTheme"></button>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Progress</span>
+          <button class="ctrl-switch on" id="toggleSaveProgress"></button>
+        </div>
+
+        <div class="ctrl-divider"></div>
+
+        <div class="ctrl-row">
+          <span class="ctrl-label">Font</span>
+          <div class="ctrl-slider-group">
+            <input
+              type="range"
+              id="fontSlider"
+              class="ctrl-slider"
+              min="12"
+              max="28"
+              value="16"
+            />
+            <input
+              type="number"
+              id="fontInput"
+              class="ctrl-slider-input"
+              min="12"
+              max="28"
+              value="16"
+            />
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Space</span>
+          <div class="ctrl-slider-group">
+            <input
+              type="range"
+              id="spaceSlider"
+              class="ctrl-slider"
+              min="0.5"
+              max="3"
+              step="0.1"
+              value="1"
+            />
+            <input
+              type="number"
+              id="spaceInput"
+              class="ctrl-slider-input"
+              min="0.5"
+              max="3"
+              step="0.1"
+              value="1"
+            />
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Width</span>
+          <div class="ctrl-slider-group">
+            <input
+              type="range"
+              id="widthSlider"
+              class="ctrl-slider"
+              min="50"
+              max="100"
+              step="1"
+              value="75"
+            />
+            <input
+              type="number"
+              id="widthInput"
+              class="ctrl-slider-input"
+              min="50"
+              max="100"
+              step="1"
+              value="75"
+            />
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Pos</span>
+          <div class="ctrl-slider-group">
+            <input
+              type="range"
+              id="positionSlider"
+              class="ctrl-slider"
+              min="0"
+              max="100"
+              step="0.1"
+              value="0"
+            />
+            <input
+              type="number"
+              id="posInput"
+              class="ctrl-slider-input"
+              min="0"
+              max="100"
+              step="0.01"
+              value="0"
+            />
+          </div>
+        </div>
+
+        <div class="ctrl-divider"></div>
+
+        <div class="ctrl-row">
+          <span class="ctrl-label">Click</span>
+          <select id="clickAction" class="ctrl-select">
+            <option value="swap">Swap</option>
+            <option value="expand">Expand</option>
+          </select>
+        </div>
+
+        <div class="ctrl-row ctrl-row-actions">
+          <button id="resetSettings" class="ctrl-btn">↻ Reset</button>
+          <button id="clearSwaps" class="ctrl-btn">✕ Swap</button>
+          <button id="clearProgress" class="ctrl-btn">🗑️ Clear</button>
+        </div>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div id="content" class="col" style="min-height: 400px"></div>
+
+      <div
+        class="chapter-nav"
+        id="chapterNav"
+        style="
+          margin-top: 12px;
+          display: flex;
+          gap: 8px;
+          justify-content: center;
+        "
+      >
+        <button
+          class="nav-btn"
+          id="prevVolumeBtn"
+          data-href="../vol_013/插图.html"
+        >
+          上一卷
+        </button>
+        <button
+          class="nav-btn"
+          id="prevChapterBtn"
+          data-href="第4话.html"
+        >
+          上一章
+        </button>
+        <button class="nav-btn" id="indexBtn" data-href="../index.html">
+          返回书目
+        </button>
+        <button
+          class="nav-btn"
+          id="nextChapterBtn"
+          data-href="第6话.html"
+        >
+          下一章
+        </button>
+        <button
+          class="nav-btn"
+          id="nextVolumeBtn"
+          data-href="../vol_015/序章 共同战线.html"
+        >
+          下一卷
+        </button>
+      </div>
+
+      <div class="footer">
+        Tip: hover a line to highlight the pair. Double-click to mark the pair.
+      </div>
+    </div>
+
+    <button class="scroll-top-btn" id="scrollTopBtn">↑</button>
+
+    <script>
+      // ============= 状态管理器 =============
+// 这个模块专门负责管理所有状态的保存和加载
+
+class StateManager {
+  constructor(docId) {
+    this.docId = docId;
+    this.GLOBAL_STORAGE_KEY = 'bilingual-reader-global-settings';
+    this.DOC_STORAGE_KEY = `bilingual-reader-doc-settings-${docId}`;
+    this.isInitializing = true;
+    this.listeners = {};
+    
+    // 默认状态 - 分离全局和文档特定状态
+    this.globalState = {
+      // UI 设置
+      fontSize: 16,
+      spacing: 1,
+      containerWidth: 100,
+      
+      // 显示模式
+      syncMode: false,
+      primaryDocIdx: 0,
+      orientation: 'vertical',
+      // 标记用户是否显式切换过方向（若为 false 则可由章节默认覆盖）
+      userSetOrientation: false,
+      
+      // 外观
+      isDarkTheme: true,
+      ctrlPanelOpen: false,
+      
+      // 交互
+      clickAction: 'swap',
+      
+      // 内容过滤
+      searchQuery: '',
+      
+      // 每行对的展开/交换状态
+      perPairExpanded: {},
+      
+      // 阅读进度设置
+      saveReadingProgress: true
+    };
+    
+    this.docState = {
+      // 位置信息（文档特定）
+      scrollTop: 0,
+      panelScrollPercent: 0,
+      lastActivePair: null
+    };
+    
+    // 合并状态用于向后兼容
+    this.state = { ...this.globalState, ...this.docState };
+  }
+  
+  // 初始化：从 localStorage 加载状态
+  init() {
+    this.loadGlobal();
+    this.loadDoc();
+    this.isInitializing = false;
+  }
+  
+  // 保存状态到 localStorage
+  save() {
+    // 初始化时不保存（避免保存默认值）
+    if (this.isInitializing) return;
+    
+    this.saveGlobal();
+    this.saveDoc();
+    this.emit('save', this.state);
+  }
+  
+  // 保存全局状态
+  saveGlobal() {
+    try {
+      const data = JSON.stringify(this.globalState);
+      localStorage.setItem(this.GLOBAL_STORAGE_KEY, data);
+    } catch (e) {
+      console.warn('Failed to save global state:', e);
+      this.emit('error', { type: 'save', error: e });
+    }
+  }
+  
+  // 保存文档特定状态
+  saveDoc() {
+    try {
+      const data = JSON.stringify(this.docState);
+      localStorage.setItem(this.DOC_STORAGE_KEY, data);
+    } catch (e) {
+      console.warn('Failed to save doc state:', e);
+      this.emit('error', { type: 'save', error: e });
+    }
+  }
+  
+  // 从 localStorage 加载状态
+  load() {
+    this.loadGlobal();
+    this.loadDoc();
+  }
+  
+  // 加载全局状态
+  loadGlobal() {
+    try {
+      const saved = localStorage.getItem(this.GLOBAL_STORAGE_KEY);
+      if (!saved) {
+        // 首次加载：根据屏幕宽高比设置默认宽度
+        const isPortrait = window.innerHeight > window.innerWidth;
+        this.globalState.containerWidth = isPortrait ? 100 : 75;
+        this.emit('load', { fresh: true });
+        return;
+      }
+      
+      const data = JSON.parse(saved);
+      // 只覆盖已保存的属性，保留默认值
+      this.globalState = { ...this.globalState, ...data };
+      
+      // 兼容迁移: 旧版 panelCollapsed → ctrlPanelOpen
+      if ('panelCollapsed' in data && !('ctrlPanelOpen' in data)) {
+        this.globalState.ctrlPanelOpen = data.panelCollapsed;
+      }
+      this.emit('load', { fresh: false, data: data });
+    } catch (e) {
+      console.warn('Failed to load global state:', e);
+      this.emit('error', { type: 'load', error: e });
+    }
+  }
+  
+  // 加载文档特定状态
+  loadDoc() {
+    try {
+      const saved = localStorage.getItem(this.DOC_STORAGE_KEY);
+      if (saved) {
+        const data = JSON.parse(saved);
+        // 只覆盖已保存的属性，保留默认值
+        this.docState = { ...this.docState, ...data };
+      }
+      // 文档特定状态没有首次加载的特殊处理
+    } catch (e) {
+      console.warn('Failed to load doc state:', e);
+      this.emit('error', { type: 'load', error: e });
+    }
+    
+    // 更新合并状态
+    this.state = { ...this.globalState, ...this.docState };
+  }
+  
+  // 设置单个状态值
+  set(key, value) {
+    const old = this.state[key];
+    if (old === value) return; // 无变化则不保存
+    
+    this.state[key] = value;
+    
+    // 根据键的类型保存到对应状态对象
+    if (this.isDocSpecificKey(key)) {
+      this.docState[key] = value;
+      this.saveDoc();
+    } else {
+      this.globalState[key] = value;
+      this.saveGlobal();
+    }
+    
+    this.emit('change', { key, oldValue: old, newValue: value });
+  }
+  
+  // 判断是否为文档特定键
+  isDocSpecificKey(key) {
+    const docSpecificKeys = ['scrollTop', 'panelScrollPercent', 'lastActivePair'];
+    return docSpecificKeys.includes(key);
+  }
+  
+  // 获取状态值
+  get(key) {
+    return this.state[key];
+  }
+  
+  // 批量设置状态
+  setMany(updates) {
+    const changes = {};
+    let hasGlobalChanges = false;
+    let hasDocChanges = false;
+    
+    for (const [key, value] of Object.entries(updates)) {
+      if (this.state[key] !== value) {
+        changes[key] = { old: this.state[key], new: value };
+        this.state[key] = value;
+        
+        if (this.isDocSpecificKey(key)) {
+          this.docState[key] = value;
+          hasDocChanges = true;
+        } else {
+          this.globalState[key] = value;
+          hasGlobalChanges = true;
+        }
+      }
+    }
+    
+    if (Object.keys(changes).length > 0) {
+      this.emit('changeMany', changes);
+      if (hasGlobalChanges) this.saveGlobal();
+      if (hasDocChanges) this.saveDoc();
+    }
+  }
+  
+  // 获取所有状态
+  getAll() {
+    return { ...this.state };
+  }
+  
+  // 重置为默认值
+  reset() {
+    // 保存当前的阅读进度（文档特定状态）
+    const savedScrollTop = this.docState.scrollTop;
+    const savedPanelScrollPercent = this.docState.panelScrollPercent;
+    const savedLastActivePair = this.docState.lastActivePair;
+    
+    // 根据当前屏幕宽高比设置默认宽度
+    const isPortrait = window.innerHeight > window.innerWidth;
+    const defaultWidth = isPortrait ? 100 : 75;
+    
+    // 重置全局状态
+    this.globalState = {
+      fontSize: 16,
+      spacing: 1,
+      containerWidth: defaultWidth,
+      syncMode: false,
+      primaryDocIdx: 0,
+      orientation: 'vertical',
+      isDarkTheme: true,
+      ctrlPanelOpen: false,
+      clickAction: 'swap',
+      searchQuery: '',
+      perPairExpanded: {},
+      saveReadingProgress: true
+    };
+    
+    // 重置文档特定状态，但保留阅读进度
+    this.docState = {
+      scrollTop: savedScrollTop,
+      panelScrollPercent: savedPanelScrollPercent,
+      lastActivePair: savedLastActivePair
+    };
+    
+    // 更新合并状态
+    this.state = { ...this.globalState, ...this.docState };
+    
+    this.emit('reset');
+    this.saveGlobal(); // 只保存全局状态的重置
+  }
+  
+  // 清除 localStorage
+  clear() {
+    try {
+      localStorage.removeItem(this.GLOBAL_STORAGE_KEY);
+      localStorage.removeItem(this.DOC_STORAGE_KEY);
+      this.emit('clear');
+    } catch (e) {
+      console.warn('Failed to clear state:', e);
+    }
+  }
+  
+  // 订阅状态变化
+  on(event, callback) {
+    if (!this.listeners[event]) {
+      this.listeners[event] = [];
+    }
+    this.listeners[event].push(callback);
+  }
+  
+  // 触发事件
+  emit(event, data) {
+    if (this.listeners[event]) {
+      this.listeners[event].forEach(cb => cb(data));
+    }
+  }
+  
+  // 取消订阅
+  off(event, callback) {
+    if (this.listeners[event]) {
+      this.listeners[event] = this.listeners[event].filter(cb => cb !== callback);
+    }
+  }
+}
+
+// 创建全局状态管理器实例
+const stateManager = new StateManager('8bc01f3665');
+
+
+// ========== 公共 DOM 元素查询 ==========
+const ctrlToggle = document.getElementById('ctrlToggle');
+const ctrlPanel = document.getElementById('ctrlPanel');
+const resetSettings = document.getElementById('resetSettings');
+const toggleTheme = document.getElementById('toggleTheme');
+const fontSlider = document.getElementById('fontSlider');
+const spaceSlider = document.getElementById('spaceSlider');
+const widthSlider = document.getElementById('widthSlider');
+const fontInput = document.getElementById('fontInput');
+const spaceInput = document.getElementById('spaceInput');
+const widthInput = document.getElementById('widthInput');
+const scrollTopBtn = document.getElementById('scrollTopBtn');
+const toggleSaveProgress = document.getElementById('toggleSaveProgress');
+const searchInput = document.getElementById('search');
+const content = document.getElementById('content');
+
+// 章节页面专属控件（在索引页面中为 null，所有引用处需判空）
+const toggleSync = document.getElementById('toggleSync');
+const togglePrimaryDoc = document.getElementById('togglePrimaryDoc');
+const toggleOrientation = document.getElementById('toggleOrientation');
+const positionSlider = document.getElementById('positionSlider');
+const posInput = document.getElementById('posInput');
+const clickActionSel = document.getElementById('clickAction');
+const progressFill = document.getElementById('progressFill');
+
+// 索引页面专属控件
+const toggleLanguage = document.getElementById('toggleLanguage');
+const langLabel = document.getElementById('langLabel');
+
+// 标签元素（用于同步开关状态）
+const primaryLabel = document.getElementById('primaryLabel');
+const layoutLabel = document.getElementById('layoutLabel');
+
+// ========== 公共变量和初始化 ==========
+let isDarkTheme = true;
+let ctrlPanelOpen = false;
+// 将保存进度状态集中在 window 对象上，避免在多个模板中重复声明
+window.saveReadingProgress = window.saveReadingProgress ?? true;
+let saveReadingProgress = window.saveReadingProgress;
+let scrollSaveTimer = null;
+
+// 初始化状态管理器
+stateManager.init();
+
+// 读取全局初始状态并应用
+const __globalInitialState = stateManager.getAll();
+isDarkTheme = __globalInitialState.isDarkTheme;
+ctrlPanelOpen = __globalInitialState.ctrlPanelOpen || false;
+window.saveReadingProgress = __globalInitialState.saveReadingProgress;
+saveReadingProgress = window.saveReadingProgress;
+
+// Apply initial settings
+document.documentElement.style.setProperty('--font-size', __globalInitialState.fontSize + 'px');
+document.documentElement.style.setProperty('--spacing', __globalInitialState.spacing);
+document.documentElement.style.setProperty('--container-width', __globalInitialState.containerWidth + '%');
+
+// ========== 事件处理 ==========
+if (toggleTheme) {
+  toggleTheme.addEventListener('click', () => {
+    isDarkTheme = !isDarkTheme;
+    stateManager.set('isDarkTheme', isDarkTheme);
+    syncStateToUI();
+  });
+}
+
+if (fontSlider) {
+  fontSlider.addEventListener('input', (e) => {
+    const size = e.target.value;
+    if (fontInput) fontInput.value = size;
+    document.documentElement.style.setProperty('--font-size', size + 'px');
+    stateManager.set('fontSize', parseInt(size));
+  });
+}
+
+if (spaceSlider) {
+  spaceSlider.addEventListener('input', (e) => {
+    const spacing = e.target.value;
+    if (spaceInput) spaceInput.value = spacing;
+    document.documentElement.style.setProperty('--spacing', spacing);
+    stateManager.set('spacing', parseFloat(spacing));
+  });
+}
+
+if (widthSlider) {
+  widthSlider.addEventListener('input', (e) => {
+    const width = e.target.value;
+    if (widthInput) widthInput.value = width;
+    document.documentElement.style.setProperty('--container-width', width + '%');
+    stateManager.set('containerWidth', parseInt(width));
+  });
+}
+
+// 数值输入框事件监听，确保与滑块同步
+if (fontInput) {
+  fontInput.addEventListener('input', (e) => {
+    const size = parseInt(e.target.value);
+    if (isNaN(size) || size < 12 || size > 28) return;
+    if (fontSlider) fontSlider.value = size;
+    document.documentElement.style.setProperty('--font-size', size + 'px');
+    stateManager.set('fontSize', size);
+  });
+}
+
+if (spaceInput) {
+  spaceInput.addEventListener('input', (e) => {
+    const spacing = parseFloat(e.target.value);
+    if (isNaN(spacing) || spacing < 0.5 || spacing > 3) return;
+    if (spaceSlider) spaceSlider.value = spacing;
+    document.documentElement.style.setProperty('--spacing', spacing);
+    stateManager.set('spacing', spacing);
+  });
+}
+
+if (widthInput) {
+  widthInput.addEventListener('input', (e) => {
+    const width = parseInt(e.target.value);
+    if (isNaN(width) || width < 50 || width > 100) return;
+    if (widthSlider) widthSlider.value = width;
+    document.documentElement.style.setProperty('--container-width', width + '%');
+    stateManager.set('containerWidth', width);
+  });
+}
+
+if (posInput) {
+  posInput.addEventListener('input', (e) => {
+    const percent = parseFloat(e.target.value);
+    if (isNaN(percent) || percent < 0 || percent > 100) return;
+    if (positionSlider) positionSlider.value = percent;
+    // goToPercent 由章节页面定义，使用 typeof 检查避免索引页面报错
+    if (typeof goToPercent === 'function') {
+      if (typeof isUpdatingPositionFromScroll !== 'undefined') {
+        isUpdatingPositionFromScroll = true;
+      }
+      goToPercent(percent);
+      if (typeof isUpdatingPositionFromScroll !== 'undefined') {
+        setTimeout(() => { isUpdatingPositionFromScroll = false; }, 150);
+      }
+    }
+    if (saveReadingProgress) {
+      stateManager.set('panelScrollPercent', percent);
+    }
+  });
+}
+
+if (ctrlToggle) {
+  ctrlToggle.addEventListener('click', (e) => {
+    e.stopPropagation();
+    ctrlPanelOpen = !ctrlPanelOpen;
+    stateManager.set('ctrlPanelOpen', ctrlPanelOpen);
+    syncStateToUI();
+  });
+}
+
+// 点击面板外自动关闭
+document.addEventListener('click', (e) => {
+  if (ctrlPanelOpen && ctrlPanel && !ctrlPanel.contains(e.target) && e.target !== ctrlToggle) {
+    ctrlPanelOpen = false;
+    stateManager.set('ctrlPanelOpen', false);
+    syncStateToUI();
+  }
+});
+
+if (resetSettings) {
+  resetSettings.addEventListener('click', () => {
+    if (confirm('Reset all settings to default?')) {
+      stateManager.reset();
+      location.reload();
+    }
+  });
+}
+
+if (toggleSaveProgress) {
+  toggleSaveProgress.addEventListener('click', () => {
+    saveReadingProgress = !saveReadingProgress;
+    stateManager.set('saveReadingProgress', saveReadingProgress);
+    syncStateToUI();
+  });
+}
+
+if (scrollTopBtn) {
+  scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+}
+
+window.addEventListener('scroll', () => {
+  if (scrollTopBtn) {
+    scrollTopBtn.classList.toggle('show', window.scrollY > 300);
+  }
+  if (saveReadingProgress) {
+    if (scrollSaveTimer) clearTimeout(scrollSaveTimer);
+    scrollSaveTimer = setTimeout(() => {
+      stateManager.set('scrollTop', Math.round(window.scrollY));
+    }, 200);
+  }
+});
+
+window.addEventListener('beforeunload', () => {
+  stateManager.save();
+});
+
+// ========== 唯一的 syncStateToUI 函数（覆盖所有控件，null-safe） ==========
+function syncStateToUI() {
+  const state = stateManager.getAll();
+
+  // 确保 saveReadingProgress 始终从 state 中同步到全局变量
+  window.saveReadingProgress = state.saveReadingProgress;
+  saveReadingProgress = window.saveReadingProgress;
+
+  // 同步面板展开状态
+  if (ctrlPanel) {
+    ctrlPanel.classList.toggle('open', state.ctrlPanelOpen);
+  }
+  if (ctrlToggle) {
+    ctrlToggle.classList.toggle('active', state.ctrlPanelOpen);
+  }
+
+  // 同步滑块和输入值
+  if (fontSlider) {
+    fontSlider.value = state.fontSize;
+    if (fontInput) fontInput.value = state.fontSize;
+    document.documentElement.style.setProperty('--font-size', state.fontSize + 'px');
+  }
+
+  if (spaceSlider) {
+    spaceSlider.value = state.spacing;
+    if (spaceInput) spaceInput.value = state.spacing;
+    document.documentElement.style.setProperty('--spacing', state.spacing);
+  }
+
+  if (widthSlider) {
+    widthSlider.value = state.containerWidth;
+    if (widthInput) widthInput.value = state.containerWidth;
+    document.documentElement.style.setProperty('--container-width', state.containerWidth + '%');
+  }
+
+  if (positionSlider) {
+    positionSlider.value = state.panelScrollPercent;
+    if (posInput) posInput.value = parseFloat(state.panelScrollPercent).toFixed(2);
+  }
+
+  // 同步开关滑块（使用 .on class）
+  if (toggleSync) {
+    toggleSync.classList.toggle('on', state.syncMode);
+  }
+
+  if (togglePrimaryDoc) {
+    togglePrimaryDoc.classList.toggle('on', state.primaryDocIdx === 0);
+    if (primaryLabel) primaryLabel.textContent = state.primaryDocIdx === 0 ? 'Primary A' : 'Primary B';
+  }
+
+  if (toggleOrientation) {
+    toggleOrientation.classList.toggle('on', state.orientation === 'vertical');
+    if (layoutLabel) layoutLabel.textContent = state.orientation === 'vertical' ? 'Layout V' : 'Layout H';
+  }
+
+  if (toggleLanguage) {
+    toggleLanguage.classList.toggle('on', state.currentLanguage === 'en');
+    if (langLabel) langLabel.textContent = state.currentLanguage === 'cn' ? 'Chinese' : 'English';
+  }
+
+  // 同步主题（用开关表示暗色/亮色）
+  if (state.isDarkTheme) {
+    document.documentElement.classList.remove('light-theme');
+  } else {
+    document.documentElement.classList.add('light-theme');
+  }
+  if (toggleTheme) {
+    toggleTheme.classList.toggle('on', state.isDarkTheme);
+  }
+
+  // 同步阅读进度保存设置
+  if (toggleSaveProgress) {
+    toggleSaveProgress.classList.toggle('on', state.saveReadingProgress);
+  }
+
+  // 同步搜索框
+  if (searchInput) {
+    searchInput.value = state.searchQuery || '';
+  }
+
+  // 同步点击行为选择器
+  if (clickActionSel) {
+    clickActionSel.value = state.clickAction || 'swap';
+  }
+}
+
+// 初始同步UI
+syncStateToUI();
+
+      // 从内联 JSON 加载章节数据
+const pairs = [["    Lost consciousness in the midst of a thunderstorm, and when I came to, I was looking up at a huge mountain.", ""], ["    [So soft~~...... What a magnificent peak this is!]", ""], ["    \"I'm glad you're okay.\"", ""], ["    \"Hmm? Aren't you looking pretty lively too, Master? There's another mountain over here.\"", ""], ["    \"Get out here.\"", ""], ["    \"Kuse-kun! You're awake!\"", ""], ["    A voice came from beyond the mountain. Wait, the mountain—it's coming closer!", ""], ["    \"Oh, you revived me, Masha. By the way, what time is it—\"", ""], ["    At that moment, a bright light flashed beside him, forcing Masachika to squint. When the light faded, he looked over and saw the remnants of a giant monster and Alya lying on the ground.", ""], ["    \"So that's how it is—Alya took care of it for me.\"", ""], ["    Masachika's whole body relaxed as he read the message indicating he'd gained a massive amount of experience points and leveled up twelve times in one go.", ""], ["    \"Alya-chan!\"", ""], ["    \"Eek!\"", ""], ["    \"Ah, sorry, sorry~\"", ""], ["    Just as he was relaxing, Maria stood up, causing Masachika, who had been resting his head on her lap, to smack his head directly onto the ground. Maria immediately clasped her hands together toward Masachika and ran toward Alya.", ""], ["    \"...Well, I still can't beat my little sister. Even though I'm still on the brink of death.\" (os: That might not be true after Volume 5.)", ""], ["    It seemed Maria's resurrection skill didn't restore HP to full; Masachika's HP was still in the red. But Alya was in the same condition, so Masachika honestly reached for a potion—but his body rejected it.", ""], ["    \"Hmm?\"", ""], ["    [oioi Master, have you forgotten the side effect of that item just now?]", ""], ["    \"Ah, right, no potion-type items for an hour... So even dying once doesn't break that effect.\"", ""], ["    Reluctantly, Masachika ate a fruit with a tiny HP-restoring effect and got to his feet. Then he looked around, confirmed there were no enemies nearby, and headed toward Alya. At that moment, he ran into Ayano, who had appeared out of nowhere.", ""], ["    \"I'm glad you're okay.\"", ""], ["    \"Oh, Ayano... Ah, you too. Thanks to you, we managed to break through. Thank you.\"", ""], ["    \"No need for thanks.\"", ""], ["    As he spoke, the tip of Ayano's cloak swished back and forth rapidly, making Masachika chuckle. Suddenly, he became curious about what it would feel like to pet her like a big dog, but he knew he had to consider the TPO (time, place, occasion).", ""], ["    \"So that's how it is—Alya took care of it for me.\"", ""], ["    \"Alya, you worked hard. Looks like you finished it off for me.\"", ""], ["    Masachika said this to Alya, who was sitting up and receiving treatment from Maria.", ""], ["    \"Kuse-kun! You're awake!\"", ""], ["    \"Kuse-kun, I'm glad you're okay, but... what was that self-destruct attack! Acting on your own like that.\"", ""], ["    \"What should I do then?\"", ""], ["    \"Ugh, well, I'm sorry for acting unilaterally. But that was the only way.\"", ""], ["    \"Kuse-kun? Speaking of which, I'm pretty angry too.\"", ""], ["    Then, sensing that the lecturing atmosphere had temporarily subsided, Masachika seized the opportunity to ask in a serious tone.", ""], ["    \"M-Masha?\"", ""], ["    [oioi Master, have you forgotten the side effect of that item just now?]", ""], ["    That's right, Masachika and his companions had Maria's unique skill. A mysterious skill called \"The Virgin's Miracle,\" which has the effect of [high probability of getting lost but guaranteed to reach the destination]. It shone brightly in these two areas. Thanks to it, they were able to choose the right path and advance smoothly; if there had been a designer for this area, they'd probably be crying.", ""], ["    \"Me too.\"", ""], ["    And so, four people... no, five people moved forward again. However, above the fortress ahead, which was their target, hung dark clouds that foretold a tough battle.", ""], ["    \"Ayano, you too?\"", ""], ["    Three pairs of disapproving eyes turned on Masachika, who became the target of everyone's criticism and flinched.", ""], ["    \"Yare yare, give up, Master. It's impossible to persuade a woman at a time like this.\"", ""], ["    \"What should I do then?\"", ""], ["    \"Apologize.\"", ""], ["    \"What a helpful suggestion.\"", ""], ["    After that, Masachika literally spent more than thirty minutes apologizing.", ""], ["    The reason? For some reason, the road from this area to the next base was extremely long, and Masachika kept enduring scolding from the three women while walking along the mountain path.", ""], ["    (Why is it always a deserted mountain path at times like these... No enemies appear. No, actually, if you're descending from the middle, it's only natural to take this long. I wish it weren't so realistic right now; let's just cut to the next scene already.)", ""], ["    \"Kuse-kun, are you listening?\"", ""], ["    \"Yes, I'm sorry.\"", ""], ["    As he continued apologizing, thinking the mountain path was finally over... a lush forest appeared before his eyes.", ""], ["    \"So, what do we do next?\"", ""], ["    \"Huh? The next town... or rather, the fortress? Isn't it here yet?\"", ""], ["    Judging from Alya's decisive tone and strong gaze, Masachika nodded, realizing she wasn't wavering.", ""], ["    \"Oh, you revived me, Masha. By the way, what time is it—\"", ""], ["    \"That's probably it.\"", ""], ["    \"Hmm~~? Ah, there seems to be some kind of building deep inside. Is that it?\"", ""], ["    \"Ah, indeed... So, we've finally arrived.\"", ""], ["    \"We can finally breathe a sigh of relief. Ah, once we get to the base, we'll have to repair our gear again.\"", ""], ["    \"Ah~ My cloak is pretty damaged; I really need to fix it... And I've got dragon materials, so maybe I should just make a new one with those.\"", ""], ["    \"Yeah~ I wish I had some cute clothes.\"", ""], ["    \"Cute clothes?\"", ""], ["    Up until now, things had been a little different, but the four of them gazed at the next base and breathed a slight sigh of relief.", ""], ["    Then, sensing that the lecturing atmosphere had temporarily subsided, Masachika seized the opportunity to ask in a serious tone.", ""], ["    \"So, what do we do next?\"", ""], ["    \"What do we do?\"", ""], ["    \"Whether to continue advancing or not.\"", ""], ["    Alya and Maria blinked, puzzled by Masachika's question. Looking at their expressions, Masachika said:", ""], ["    \"To be honest, I think it's okay to turn back now.\"", ""], ["    \"Huh? Why?\"", ""], ["    \"I'm glad you're okay.\"", ""], ["    \"From now on, it's no longer human territory, but a war zone against demons. Who knows what might happen. If we're going to turn back, we should do it here.\"", ""], ["    To be honest, Masachika himself had been taking everything rather lightly up until now.", ""], ["    \"If you think about it that way... we really have no choice but to move forward.\"", ""], ["    Thanks to the help of his unique skill, nothing life-threatening had happened; rather, it was almost enjoyable, immersed in a world like a novel—a kind of immersive game (I don't know how to translate this, but it sounds like something like Sword Art Online). But... the recent battle with the dragon had crossed the line between life and death, pouring cold water on his enthusiasm.", ""], ["    \"We still don't know what this world really is. A dream, a collective hallucination—though I guess the latter's more likely... But the worst-case scenario is that we've been summoned to a real alternate world. And if we all die here and the game ends, we don't know what will happen to us in the original world. It's not impossible to risk returning to town to find a way to leave this world.\"", ""], ["    In response to Masachika's proposal, the Kujo sisters exchanged glances. Then, they both lowered their heads briefly to think, and Alya was the first to raise hers.", ""], ["    \"I think we should move forward.\"", ""], ["    \"The reason?\"", ""], ["    \"Once we stop, I'm afraid we won't be able to move forward.\"", ""], ["    Alya said, looking directly at Masachika.", ""], ["    \"It's just a feeling... but we're riding the momentum. With the determination to move forward only, looking straight ahead. If we change this mindset here and turn back... we'll definitely never leave town again. We'll start making excuses, thinking there's still something we haven't investigated, maybe there's something in the last town... and we'll never be able to rekindle the will to move forward again.\"", ""], ["    Maria nodded at Alya, whose confidence had wavered slightly until the very end, and opened her mouth.", ""], ["    \"Yeah~ I think Alya-chan's right too. Of course, Kuse-kun's right as well. To prevent us from moving forward blindly, to give us a chance to stop and think.\"", ""], ["    \"No, well...\"", ""], ["    Maria smiled gently, seeing through Masachika's true intentions. Then she continued slowly.", ""], ["    \"But in this world, humans and demons are at war, right? So, if we, as the Hero Party, leave the front lines, isn't there a possibility of being counterattacked by demons? We can't guarantee that the town, which is safe now, will remain safe in the future.\"", ""], ["    \"That's also... certainly true.\"", ""], ["    \"Indeed.\"", ""], ["    In a game, a base area that was previously safe couldn't become a battlefield as time passed. But whether that common sense applies in this world is still unknown. Maria's sharp observation surprised both Masachika and Alya. Looking gently at the two, Maria said:", ""], ["    \"And besides, we still have to rescue the president who's been captured in the Demon King's castle.\"", ""], ["    \"...Ah, that's true. Maybe the president also retains memories of the original world, just like us.\"", ""], ["    \"In other words... there's also the possibility that we woke up in the castle, and the president woke up in the Demon King's castle prison.\"", ""], ["    Being locked alone in a cell for unknown reasons, surrounded by bizarre monsters everywhere—most people would lose their spirit within a few days in such a situation. Until now, it's felt entirely like rescuing a captured princess NPC, but thinking about it this way, we should rescue her as soon as possible.", ""], ["    \"When you think about it like this... we really have no choice but to move forward.\"", ""], ["    Masachika nodded, reading Alisa's decisive tone and unwavering gaze.", ""], ["    It seemed Maria's resurrection skill didn't restore HP to full; Masachika's HP was still in the red. But Alisa was in the same condition, so Masachika honestly took out a potion—but his body rejected it.", ""], ["    \"Yeah, then, let's move forward.\"", ""], ["    \"Yep.\"", ""], ["    \"Yep. No problem, four of us... ah, five of us, we can definitely do it.\"", ""], ["    \"That's right, Alya helped me take care of it.\"", ""], ["    [\"Ah, does that include me too? Maria is really kind.\"]", ""], ["    \"Please give us your wholehearted support.\"", ""], ["    And so, four people... no, five people moved forward again. However, above the fortress ahead, which had become their target, hung dark clouds foretelling a tough battle.", ""], ["    [\"But if the fifth area is already like this... what on earth will happen after this...\"]", ""], ["    To avoid dampening his companions' resolve, Masachika kept silent, only muttering inwardly.", ""], ["    \"When you think about it like this... we really have no choice but to move forward.\"", ""], ["    But there was no longer any option but to move forward. So, if something happened, at least he had to protect his companions. No matter how angry Alisa and Maria got, if everyone's lives were threatened again... Masachika would risk his own life, no matter how many times it took. Thus, he firmly resolved.", ""], ["    ...Resolved.", ""], ["    \"Huh? But.\"", ""], ["    \"Huh? What's wrong?\"", ""], ["    \"It's not... it just feels too smooth.\"", ""], ["    The sixth area's forest, with its lush trees and frequent thick fog, easily disorients one's sense of direction. The seventh area, however, is a complex, three-dimensional labyrinth of large and small caves. It's extremely difficult to advance without getting lost, and repeated encounters with enemies gradually lead to disorientation. Eventually, one loses track of both exits and entrances, wandering aimlessly, exhausting body, mind, and supplies, and ultimately losing strength... That's how it was supposed to be designed.", ""], ["    Deep within the seventh area, Masachika asked Maria.", ""], ["    Indeed, contrary to the anxiety after battling the dragon, the sixth area's forest, including the area boss, the giant tree spirit, was surprisingly easy to clear.", ""], ["    No, it was indeed strong. A plant-type monster with no obvious weak points like a heart or brain. Dozens of massive branches swirled and lashed out, and the entire combat area was under attack from below by roots with high physical damage. Pollen causing abnormal states, magical sharp leaves. And endless regenerative power from nutrients absorbed through its roots. Such a high-pressure environment. Masachika's strategy, honed in the battle with the dragon, [Even if it's a bit rough, as long as it deals damage to the opponent, it's fine]. Of course, Maria still applied defensive magic properly. This runaway, top-tier indiscriminate critical hit strategy was tailor-made for the tree spirit, with branches and roots spread over a wide area.", ""], ["    The finishing blow was Masachika's earth-elemental magic, which uprooted part of the ground along with the tree spirit's roots, sending it flying. It struck directly behind a certain part of the tree spirit's back... a cavity resembling a face, unfortunately causing the tree spirit to collapse from the impact. And even more unfortunately, it fell into a puddle created earlier by Masachika's water-elemental magic (of course, cast haphazardly)... unable to see or speak, thus failing to meet the conditions for root-based recovery, and then it was finished off with a flurry of attacks.", ""], ["    \"When you think about it like this... we really have no choice but to move forward.\"", ""], ["    But that was only possible due to sheer luck; the cave in the seventh area should have brought another tough battle... or so he thought, but so far, nothing particularly unusual had happened.", ""], ["    The three turned accusatory glances toward him, and Masachika, becoming the target of all criticism, flinched.", ""], ["    \"Huh? Master, don't you look pretty energetic too? There's another mountain ahead.\"", ""], ["    \"No, if you calm down and think about it, it shouldn't have been this easy, right?\"", ""], ["    \"Well, indeed.\"", ""], ["    Alisa nodded with a complicated expression in response to Masachika's words.", ""], ["    The sixth area's forest, with its lush trees and frequent thick fog, easily disorients one's sense of direction. The seventh area, however, is a complex, three-dimensional labyrinth of large and small caves. It's extremely difficult to advance without getting lost, and repeated encounters with enemies gradually lead to disorientation. Eventually, one loses track of both exits and entrances, wandering aimlessly, exhausting body, mind, and supplies, and ultimately losing strength... That's how it was supposed to be designed.", ""], ["    \"Thanks to Maria, we're not getting lost at all... no, actually, we probably are getting lost.\"", ""], ["    \"Hehe~ Thank you for the compliment~\"", ""], ["    The three turned accusatory glances toward him, and Masachika, becoming the target of all criticism, flinched.", ""], ["    \"This isn't a compliment.\"", ""], ["    That's right, Masachika and his group have Maria's unique skill. A mysterious skill called \"The Virgin's Miracle,\" with the effect of [High probability of getting lost, but guaranteed to reach the destination]. It shone brightly in these two areas. Thanks to it, they were able to choose the right path and advance smoothly; if there had been a designer in this area, they'd probably be crying.", ""], ["    \"That said... when you think about it, that dragon in the fifth area was really unusually strong.\"", ""], ["    \"...Hmm\"", ""], ["    \"Indeed.\"", ""], ["    All three wore expressions of unresolved unease. Thinking about things without answers was pointless, so they continued deeper into the cave. Following Maria's intuition, they advanced smoothly. Then, thinking they were almost at the BOSS's door... suddenly a vast space appeared. And sunlight streamed down from above.", ""], ["    \"Oh...\"", ""], ["    \"Beautiful.\"", ""], ["    Unlike the dark, damp cave, this was a well-ventilated circular room. Was it because the upper part was completely open? Grass was even growing on the central floor. Suddenly, a much larger space after being stuck in the gloomy cave. But...", ""], ["    \"Don't let your guard down.\"", ""], ["    \"Yeah, I know... this is the BOSS room, right?\"", ""], ["    \"Hmm... I don't know where it came from.\"", ""], ["    At Alisa's warning, Maria cautiously scanned the surroundings, applying defensive and supportive magic to everyone.", ""], ["    After making these pre-battle preparations... yet, nothing had appeared.", ""], ["    Above? Or to the sides? Or below? Or could it be invisible, right in front of you? They cautiously peered around like this... but nothing appeared.", ""], ["    \"...Could it be that it won't appear unless you approach the center?\"", ""], ["    \"...Possibly.\"", ""], ["    Eight or nine times out of ten, Yuki was right. The seventh-area BOSS, who suddenly appeared in the fifth area with absurd strength, leaving behind a psychological trauma of desperately fleeing. To meet again here. That's probably how it was set up. Perhaps if riding a mount, the mount would go berserk the moment the dragon appeared, automatically initiating an escape.", ""], ["    Alisa nodded in agreement, and the four slowly began moving toward the center. Maintaining the highest level of vigilance, they advanced step by step... Alisa, leading the way, stepped on the grass, and after taking a few more steps, Yuki, floating nearby, spoke up.", ""], ["    [\"Ah... Master, could it be that we've already cleared it?\"]", ""], ["    \"What? What do you mean?\"", ""], ["    Frowning, Yuki looked toward the ground and waved. After telling Alisa and the others, she looked over there, where scattered red scales, familiar from somewhere, lay.", ""], ["    \"Huh? What's this?\"", ""], ["    Looking up at Yuki, Yuki nodded and looked around, saying,", ""], ["    [\"It's just a guess. The BOSS that appeared here is the dragon we defeated earlier.\"]", ""], ["    \"...\"", ""], ["    A few seconds of contemplation. Then Masachika quickly connected several pieces of information.", ""], ["    The recommended mount available for purchase in the town before the fifth area. The fifth-area BOSS's unusually high strength, yielding many experience points. And the forest straight ahead after defeating the dragon.", ""], ["    [\"That area was designed to be escaped to by riding a mount into the forest.\"]", ""], ["    \"You're right—\" (os: I'll give you a Hyper Mega Inferno, burn the forest down, won't you explode?)", ""], ["    It made perfect sense. Frankly, it had been a bit too easy from the sixth area until now. And that was only natural, since they had already taken down the seventh-area BOSS, likely the strongest after the final BOSS, the Demon King, right in the middle.", ""], ["    Alisa answered concisely, and the door opened, revealing a man dressed in secretive black clothing sizing them up. Perhaps confirming that they were indeed the heroes, he lowered a rope ladder.", ""], ["    \"Hmm?\"", ""], ["    Chances were, Yuki was right. The seventh-area BOSS, which had suddenly appeared in the fifth area with absurdly high strength, leaving behind a deep psychological trauma from their desperate escape—meeting it again here was clearly intentional. Perhaps, if they had been riding a mount, the mount itself would have gone berserk as soon as the dragon appeared, automatically initiating an involuntary escape.", ""], ["    [\"Isn't this just defeating the BOSS from the plot's kill scene?\"]", ""], ["    \"It's actually problematic that we managed to defeat it.\"", ""], ["    Hearing this, Masachika also realized that this enemy was originally meant to be unbeatable.", ""], ["    Their victory was achieved thanks to a unique skill that boosted experience points tenfold, and the reward for completely clearing a mini-game. Even Masachika's own suicidal attack could only push it to the brink of frenzy. Without Maria's unique skill, Masachika would likely have perished then and there; and without Alisa's unique skill and Ayano's mysterious weapon, finishing it off would have been nearly impossible.", ""], ["    (\"This victory was entirely due to cheating... under normal circumstances, it would have been impossible to defeat.\")", ""], ["    After coming to terms with this reality, Masachika called out, startling the three who instinctively drew closer, frightened.", ""], ["    \"Um, Kuse-kun? What's going on?\"", ""], ["    \"Do you know what the BOSS really is?\"", ""], ["    \"No, not exactly.\"", ""], ["    At that moment, Masachika glanced at the red scales on the ground and shared his thoughts with the three.", ""], ["    \"I see... so that's how it is...\"", ""], ["    \"When you put it that way, a lot of things start to make sense.\"", ""], ["    \"I totally get it now.\"", ""], ["    To the three who kept nodding repeatedly, Masachika offered a weary smile.", ""], ["    \"Well, that's about it... I guess we've cleared this area.\"", ""], ["    \"...I feel kind of disappointed, though.\"", ""], ["    \"What can you do? We already beat it earlier.\"", ""], ["    Just moments ago they were still on guard, harboring lingering doubts, but now the four pressed deeper. Soon they reached the cave directly ahead, and after walking for a while, a metal door suddenly appeared—not set into the wall, but rather suspended high up near the ceiling, just large enough for one person to squeeze through. Maria tapped the door gently with her staff, and finally, a voice came from the other side.", ""], ["    \"Who's there?\"", ""], ["    \"We're the heroes, here to slay the Demon King.\"", ""], ["    Alisa answered succinctly, and the door swung open, revealing a man dressed in secretive black clothing, sizing them up. Perhaps confirming that they were indeed the heroes, he lowered a rope ladder.", ""], ["    \"You've been waiting long, haven't you? This is the secret base of the Demon King's intelligence unit.\"", ""], ["    As soon as everyone climbed onto the rope ladder, the man greeted them.", ""], ["    \"...\"", ""], ["    This was the fortress before the seventh area, the final stronghold before the Demon King's castle. A subterranean base built into the side of the castle, seemingly used to spy on the movements of the Demon Army.", ""], ["    \"Though our equipment and supplies are limited, please allow us to assist you to the best of our ability.\"", ""], ["    It made perfect sense. Frankly, it had been a bit too easy from the sixth area until now. And that was only natural, since they had already taken down the seventh-area BOSS, likely the strongest after the final BOSS, the Demon King, right in the middle.", ""], ["    Indeed, right now Masachika and his party were being carried by Ayano, speeding through the wilderness surrounding the Demon King's castle. With Ayano's advanced stealth skills, they could avoid detection by the undead. The box-like object trailing behind Ayano in a floating state ensured that no matter how she moved, no sound was made. As long as those inside remained silent, the undead wouldn't notice... or so it seemed.", ""], ["    \"Ah, thank you very much.\"", ""], ["    Indeed, this secret base lacked a forge, suggesting there were no crafting-class characters here to begin with. This had been warned about in the previous fortress, so it wasn't a major issue. Or rather, avoiding the battle with the dragon had spared them from such concerns. Had they fought that dragon in the seventh area, their gear and supplies would have been severely depleted, making it impossible to continue their assault on the Demon King's castle.", ""], ["    (\"Thinking about it this way, hunting that dragon in the fifth area might have been the optimal solution? That's how we were able to craft gear from its materials.\")", ""], ["    As he pondered this, the guide-like man pointed upward.", ""], ["    \"Want to take a look at the Demon King's castle?\"", ""], ["    \"Huh? Can we really see it so easily?\"", ""], ["    \"Of course.\"", ""], ["    Everyone nodded in agreement and followed the man up to a loft-like space.", ""], ["    Indeed, this secret base lacked a forge, suggesting there were no crafting-class characters here to begin with. This had been warned about in the previous fortress, so it wasn't a major issue. Or rather, avoiding the battle with the dragon had spared them from such concerns. Had they fought that dragon in the seventh area, their gear and supplies would have been severely depleted, making it impossible to continue their assault on the Demon King's castle.", ""], ["    \"Here you go. Just look through that tube up there, and you'll see the Demon King's castle.\"", ""], ["    Following his instructions, they climbed a ladder and approached a periscope-like device extending from the ceiling. And indeed, they saw what appeared to be the Demon King's castle.", ""], ["    A towering, ominous spire in a dark, grim style—a sinister city. Above it swirled eerie, hair-raising black clouds. Sunlight was completely obscured by these strange clouds, leaving only the red glow of torches and the purple light emanating from skulls scattered throughout the castle.", ""], ["    \"The·Demon King's castle.\"", ""], ["    Taking turns, everyone confirmed the appearance of the castle and then held a strategy meeting. They decided to rest well and launch their assault on the Demon King's castle tomorrow morning. After informing the guide of their plan, he nodded.", ""], ["    \"I think that's fine. Tomorrow morning, the Demon King's defenses will be at their weakest, and this is still a secret base unknown to the Demon Army. Launching our attack from here will catch them completely off guard.\"", ""], ["    \"Ah... is that so...?\"", ""], ["    \"Really?\"", ""], ["    Wasn't that a classic plot device? He inwardly scoffed at this thought, but wisely kept quiet, knowing that voicing it would only make it come true.", ""], ["    \"And besides, the undead are also slower in the morning.\"", ""], ["    The guide said this matter-of-factly. At these words, which none of them could possibly miss, the voices of the three overlapped, each a beat behind the others.", ""], ["    \"Hmm?\"", ""], ["    \"Huh?\"", ""], ["    \"Undead?\"", ""], ["    They exchanged glances, and Masachika, as their representative, asked:", ""], ["    \"...Are there really undead?\"", ""], ["    \"Yes, of course.\"", ""], ["    \"Of course?\"", ""], ["    [\"Is this how heroes fight?\"]", ""], ["    \"The area around the Demon King's castle is littered with the corpses of both humans and demons, saturated with the powerful magic of high-level demons. Any living creature that approaches will be pulled up from underground.\"", ""], ["    \"From underground...\"", ""], ["    The minds of the three conjured images of being chased by hordes of zombies and skeletons. And immediately, they concluded, \"No way!!\"", ""], ["    Images related to monsters, with a few exceptions, tended to be rather crude. But the undead were truly unbearable. Because in this world, even creatures related to humans still retained some semblance of humanity. Once they became undead, it felt more like cosplay than anything else. Even if that weren't the case, being chased by moving skeletons was terrifying—absolutely terrifying.", ""], ["    \"The Demon Army focuses its attention on aerial surveillance, leaving most ground surveillance to the undead... It's impossible to avoid them. It's only because we have stealth skills that we can even slightly deceive the undead.\"", ""], ["    \"...Huh?\"", ""], ["    This was good news—for Masachika... no, for all three of them.", ""], ["    As soon as everyone climbed onto the rope ladder, the man greeted them.", ""], ["    \"Are stealth skills effective against the undead?\"", ""], ["    \"Yes, absolutely. The undead spend all day hidden underground, sensing living beings by detecting sound and vibrations in the ground, and then launching attacks... If we can suppress that to the extreme...\"", ""], ["    At these words, Masachika and the Kujo sisters turned their gazes toward Ayano, and at this sudden attention, Ayano's dog ears perked up.", ""], ["    \"...\"", ""], ["    \"I think that's fine. Tomorrow morning, the Demon King's defenses will be at their weakest, and this is still a secret base unknown to the Demon Army. Launching our attack from here will catch them completely off guard.\"", ""], ["    The next morning, Masachika and the Kujo sisters were once again jostled around inside a cardboard box.", ""], ["    Learning from the previous experience, this time they stretched out their arms and legs flat on the bottom of the box from the very beginning, to prevent any pushing or trampling in the crowded space. Even so, when turning corners, they still shifted from side to side, resulting in some degree of physical contact... but still, not a single sound was made. If they made a sound, zombies and skeletons would come to life. All three were acutely aware of this fact, so even if they felt a little uncomfortable, they didn't utter a word. (os: The two young ladies surely didn't want to be discovered by zombies and skeletons either.)", ""], ["    \"...\" Learning from the previous experience, this time they stretched out their arms and legs flat on the bottom of the box from the very beginning, to prevent any pushing or trampling in the crowded space. Even so, when turning corners, they still shifted from side to side, resulting in some degree of physical contact... but still, not a single sound was made. If they made a sound, zombies and skeletons would come to life. All three were acutely aware of this fact, so even if they felt a little uncomfortable, they didn't utter a word. (os: The two young ladies surely didn't want to be discovered by zombies and skeletons either.)", ""], ["    Under such speculation, the three maintained a comical-looking, vertically aligned posture for about twenty minutes. Suddenly, the inside of the cardboard box, which had previously been swaying horizontally, began to sway vertically.", ""], ["    \"!\"", ""], ["    Immediately afterward, a sensation of floating enveloped their entire bodies, akin to the gut-wrenching feeling of one's internal organs momentarily levitating during a rapid descent on a thrill ride. After several repetitions of this, the lid of the box popped open. Soon after, the sides also began to lower, allowing them to glimpse the outside scenery.", ""], ["    \"You must have had a rough ride.\"", ""], ["    \"No, this isn't even a bus, is it?\"", ""], ["    Without thinking twice, they muttered these sarcastic remarks under their breath while glancing around. Behind them loomed a city wall, flanked by fences on either side, and directly ahead... the Demon King's castle, which appeared even more imposing up close.", ""], ["    \"Great job, Ayano! Amazing!\"", ""], ["    \"Thank you so much. Thanks to you, we didn't get surrounded by the undead!\"", ""], ["    \"That's incredible—truly amazing! You've been a huge help!\"", ""], ["    Masachika lent Ayano the grappling hook that miraculously remained intact from their previous battle, and the three of them wholeheartedly praised her. Ayano had bypassed the main gate of the Demon King's castle, scaling the walls instead to make a stunning entry. She had skipped right over the areas teeming with undead, and likely even evaded the guards at the main gate.", ""], ["    \"And besides, the undead are slower in the morning.\"", ""], ["    After receiving this praise, Masachika called out, startling the other three, who instinctively huddled closer in fear.", ""], ["    \"Is this how heroes fight?\"", ""], ["    \"Shut up.\"", ""], ["    \"What can you do? We already beat him once.\"", ""], ["    \"Alright, let's proceed according to plan.\"", ""], ["    Masachika mentally responded to Yuki's unnecessary sniping, glanced toward Alya and Maria, then turned back to Ayano.", ""], ["    \"So, will it work?\"", ""], ["    \"Leave it to me.\"", ""], ["    \"Alright, I'm counting on you.\"", ""], ["    \"Take care.\"", ""], ["    \"Be careful. Treasure your life.\"", ""], ["    \"I understand.\"", ""], ["    With these words, Ayano bowed deeply, then vanished as if dissolving into thin air, disappearing along the castle wall and heading toward the castle interior.", ""], ["    \"(...So that's her unique ability? Still no clearer what exactly it is.)\"", ""], ["    Watching Ayano vanish like smoke, Masachika raised his head.", ""], ["    This was also part of the prearranged plan. From now on, they would go their separate ways from Ayano. It was a mission to rescue the princess (the council president) first—a strategy devised in case the president had been taken hostage by the Demon King, ensuring Ayano would first secure Tōya's safety. Frankly, Masachika didn't hold out much hope for success, but if they could rescue Tōya first, they could retreat without defeating the ultimate Demon King. And even if they couldn't defeat the Demon King, bringing Tōya back would calm down the queen, who was currently in a state of frenzy, potentially enabling them to defeat the Demon King without causing too much damage to the world.", ""], ["    \"...Do they really exist? The undead?\"", ""], ["    \"Is this how heroes fight?\"", ""], ["    \"I said stop being so noisy!\"", ""], ["    Yuki murmured this again in her mind, as Masachika waved to Alya and Maria.", ""], ["    \"Are you ready?\"", ""], ["    \"Hmm.\"", ""], ["    \"Wait, just a moment... Yes, I'm ready.\"", ""], ["    Alya temporarily removed her metallic armor, which easily made noise, then re-equipped it after confirming everything was secure. Masachika nodded in response.", ""], ["    \"Alright, let's proceed according to plan.\"", ""], ["    \"...I feel a bit disappointed, somehow.\"", ""], ["    \"Alright!\"", ""], ["    \"Um, are we really going to do this?\"", ""], ["    \"To ensure Ayano remains undetected, we need to make a big commotion here.\"", ""], ["    \"That's true.\"", ""], ["    While Alya hesitated, Maria quickly cast defensive and supportive magic. But even the glowing magic hidden in the grass was still too conspicuous.", ""], ["    \"Who's there?\"", ""], ["    A shrill voice echoed from somewhere, and they turned to see a bipedal, beetle-like demon patrolling, staring directly at them.", ""], ["    \"We've been spotted. Prepare yourselves.\"", ""], ["    \"Oh, fine, whatever.\"", ""], ["    (\"This victory was entirely due to cheating... there's no way we could've won otherwise.\")", ""], ["    Masachika unfurled a scroll toward the demon, while Alya extended her hand.", ""], ["    \"Try this!\"", ""], ["    [Explosion]", ""], ["    \"No, this isn't even a bus, is it?\"", ""], ["    The next morning, Masachika and the Kujo sisters were once again jostled around inside a cardboard box.", ""], ["    A rock projectile struck the beetle-like demon directly, shattering the outer wall behind it. The three of them rushed through the gaping hole in one swift motion.", ""], ["    \"Ora ora! Charge!\"", ""], ["    Masachika sighed, sipping from a potion bottle, muttering somewhat sluggishly to himself.", ""], ["    \"Please, don't do this.\"", ""], ["    \"Go, go!\"", ""], ["    \"Even Masha's saying this? What on earth are you talking about?\"", ""], ["    Muttering like a delinquent (what Masachika and Masha said earlier sounded like common slang used by delinquents in manga, so I translated it roughly like this), the Sage beat nearby enemies with a blunt weapon (a grimoire), the Holy Maiden enthusiastically wielded her holy staff, and the Hero, sarcastically complaining, reluctantly drew his holy sword.", ""], ["    (\"Is this... the hero party?\")", ""], ["    Yuki murmured, watching the three of them.", ""], ["    Masachika and Yuki exchanged these silent words, and Nonoha shifted her gaze toward the beetle-like demon.", ""], ["    Fifteen minutes after Masachika's group launched their conspicuous surprise attack, the corridors of the Demon King's castle descended into chaotic chaos.", ""], ["    To overwhelm the mere three invaders, countless demons surged forward from both ends of the corridor. Their spells, thrusting spears, slashing swords, claw attacks, hammer blows—they were all repelled by a wall of light. Those blocking the front were sent flying back by the holy sword, and those chasing from behind were beaten back by the grimoire.", ""], ["    Yet, the numerical disparity was still overwhelming. The invaders, advancing with unstoppable momentum, were forced to halt and gradually pushed back—perhaps sensing this opportune moment, a massive demon stepped forward, clearing away the throngs of smaller demons.", ""], ["    \"Gah gah gah, I am Norbe, one of the Demon King's proud Five Sword Generals, the Flame Prison Sword—\"", ""], ["    [Daybreak]", ""], ["    The burst of light halted the self-introduction of what seemed to be a named monster. Like the sun rising from the mountains, it illuminated the world in an instant, bathing the Demon King's castle corridor in pure white, swallowing everything without leaving a single shadow.", ""], ["    \"Cheh, you—\"", ""], ["    Even the seemingly formidable Flame Prison Sword was no exception. When the light faded after a few seconds, the entire massive horde of demons had vanished without a trace.", ""], ["    \"No way... this holy light magic is seriously overpowered.\"", ""], ["    \"It's truly effective against demons!\"", ""], ["    Masachika sighed, sipping from a potion bottle, muttering somewhat sluggishly to himself.", ""], ["    The Hero's inherent holy light magic is special—it consumes not only MP but also SP. However, because it's ineffective against anything other than weak-minded demons, it has rarely seen action until now... but with the rise in skill level, higher-level spells have been unlocked, and powerful area-effect spells have been added, allowing it to shine brightly in this demon-infested Demon King's castle.", ""], ["    \"But it seems my level is nearing its limit... despite taking down so many at once, my level hasn't gone up.\"", ""], ["    \"Yeah... well, taking down this many should at least compensate for skipping the undead zone and the gatekeeper's share.\"", ""], ["    As Masachika said, drawing the enemy's attention so conspicuously wasn't just to make Ayano's task easier; it also served to gain experience from the first half of the eighth area that had been skipped. To prepare for the final showdown with the Demon King, they needed to clear out as many low-level enemies as possible to maximize their level-up. Though they encountered quite a few non-low-level enemies along the way, none of them noticed. After all, if they became aware of the individuality and consciousness of these enemies, they'd start having unnecessary thoughts like, \"These guys have names and lives too...\"—so they deliberately avoided thinking about such things. They were merely moving piles of experience points. Experience points, right?", ""], ["    \"Well... preparing to cut off further attacks. Is everyone ready?\"", ""], ["    \"Yep, yep.\"", ""], ["    \"Got it.\"", ""], ["    \"That panda-like name... wait, a minotaur is a Jersey. Isn't that a dairy cow? Is that really okay?\" (os: A Jersey is the name of a breed of dairy cow.)", ""], ["    \"Alright, then... prepare for impact defense.\"", ""], ["    After issuing this warning, Masachika once again glared at the approaching horde of demons, looking at their feet as he chanted:", ""], ["    [Crash]", ""], ["    At that moment, Masachika experienced a sensation unlike anything he'd ever felt before. Unlike the scattered sparks he'd felt deep within his mind whenever he randomly cast spells, this was a cool, calm sensation emanating from his chest... and it precisely caused the corridor to collapse, sending the pursuing forces plummeting downward.", ""], ["    \"Did it work?\"", ""], ["    \"Yep, yep. This pronunciation's pretty good—very precise.\"", ""], ["    \"Say, aren't you a little too good at Russian, Masachika?\"", ""], ["    Alisa looked at him with a slightly surprised expression, while Masachika struck a smug pose.", ""], ["    \"After all, I'm a genius who was once called a prodigy.\"", ""], ["    (As expected, these guys are also natives of this world.)", ""], ["    \"Hmph, you guys—\"", ""], ["    \"Oh, right, right, right.\"", ""], ["    Watching Alya's self-admiring monologue as she played with her bangs, Alisa suddenly turned her gaze sharply forward. Masachika breathed a sigh of relief and gave Maria, who was looking at him with an unexpectedly gentle expression, a questioning look. Maria silently shook her head slightly and said,", ""], ["    \"Alright, let's go!\"", ""], ["    \"Okay, let's break through in one go.\"", ""], ["    \"Yeah, although I feel like we're fine as long as Martha's defensive magic is up, we still need to watch out for surprise attacks from above and the sides.\"", ""], ["    Then, Masachika, who was bringing up the rear, joined Alisa side by side, and the three of them stepped forward together.", ""], ["    \"Ora ora~~! The hero has arrived!\"", ""], ["    \"Come on in, intruders!\"", ""], ["    \"I told you not to say that.\"", ""], ["    [Crash]", ""], ["    The enemies blocking the way were eliminated with a wide-range magic spell; spells that missed their targets occasionally hit the corridor or damaged the walls, and they kept ascending until they reached the fifth floor.", ""], ["    In front of the three stood a huge, heavy metal door. On either side of this imposing door stood ominous demon statues with arms crossed.", ""], ["    \"This one will definitely move the moment someone touches the door.\"", ""], ["    \"But it seems our level is almost maxed out... Even though we took down so many, our level hasn't gone up.\"", ""], ["    [Which one is it?]", ""], ["    Masachika warned the other two aloud and cast a spell toward the staircase they had come up from.", ""], ["    \"I didn't expect none of them would get hit. I thought at least one of the rearguards would fall.\"", ""], ["    [Crash]", ""], ["    This time it worked—the ceiling collapsed, blocking the staircase and preventing any enemies coming up from entering.", ""], ["    \"Actually, this is probably cheating magic too... After all, generally in games, buildings and such can't be destroyed, right?\"", ""], ["    [That's because letting players freely alter the terrain easily causes bugs.]", ""], ["    \"Exactly. If it were a game, this kind of terrain-destroying magic would be the top priority for modification. No, actually, such a spell wouldn't even be designed in the first place.\"", ""], ["    [Well, only you, Master, can use a spell with such high MP consumption so casually.]", ""], ["    Speaking of which, he suddenly realized something.", ""], ["    This earth-element magic was a spell that broke down structures made of earth and metal, causing them to collapse. Up until now, it had been used just as its name suggested—on walls, ceilings, and floors.", ""], ["    \"...\"", ""], ["    \"Masachika, what's wrong?\"", ""], ["    \"Oh, nothing... Could you stay alert for now?\"", ""], ["    The metal door in front of him. The demon statues standing on either side, clearly about to move. Then, after waiting for the magic's cooldown to finish, he quietly cast the spell at the statue on the right.", ""], ["    [Crash]", ""], ["    The spell was successfully released, and the demon statue crashed down, crumbling into rubble. For a moment, the statue became a pile of debris, trembling slightly... then silence. Experience points acquired.", ""], ["    \"...\"", ""], ["    A courteous greeting, as if welcoming familiar guests. At this sound, Masachika, Maria, and Alya exchanged glances, nodded to each other, and cautiously peeked out from beside the door.", ""], ["    \"...\"", ""], ["    [What are you doing?]", ""], ["    \"Even Martha's saying that? What on earth are you talking about?\"", ""], ["    Confirming that the statue on the left hadn't moved, Masachika released the spell again after the cooldown ended. The demon statue collapsed. Experience points acquired.", ""], ["    \"Alright, now we're free from worries.\"", ""], ["    \"I feel like I've done something really cruel.\"", ""], ["    \"It's just your imagination, just your imagination.\"", ""], ["    Saying this, Masachika prepared himself for the final battle. He replenished his HP and MP with potions, and restored his equipment's durability with alchemical remedies. He organized his items, placing those he might need during combat in easy-to-reach spots.", ""], ["    \"Is everyone ready?\"", ""], ["    To Alya's question, Masachika and Maria nodded. Then, they discussed their actions after entering, and Maria applied defensive and support spells.", ""], ["    Afterwards, Masachika, who was bringing up the rear, also joined Alya side by side, and the three of them stepped forward together.", ""], ["    \"Alright, let's go.\"", ""], ["    \"Okay.\"", ""], ["    \"Okay!\"", ""], ["    Alya placed her hand on the door, and the heavy metal door slowly opened automatically.", ""], ["    Peeking into the gap that opened—Alya suddenly felt an unnatural pull from behind her.", ""], ["    \"Get out of the way—\"", ""], ["    As Masachika said, attracting the enemy's attention so conspicuously wasn't just to make Ayano's task easier; it also served to gain experience from the first half of the eighth area that had been skipped. To prepare for the final showdown with the Demon King, they needed to clear out as many low-level enemies as possible to maximize their level-up. Though they encountered quite a few non-low-level enemies along the way, none of them noticed. After all, if they became aware of the individuality and consciousness of these enemies, they'd start having unnecessary thoughts like, \"These guys have names and lives too...\"—so they deliberately avoided thinking about such things. They were merely moving piles of experience points. Experience points, right?", ""], ["    While shouting, Alya dodged from in front of the door with a sidestep. At the same time, Masachika pushed Maria away and used the reaction force to dodge as well.", ""], ["    Afterwards, Masachika, who was bringing up the rear, also joined Alya side by side, and the three of them stepped forward together.", ""], ["    Hiss.", ""], ["    A sound like this came, and a dark green flash passed before Masachika's eyes. The floor and walls hit by that ray hissed and dissolved.", ""], ["    \"A corrosive attack?\"", ""], ["    If it weren't for Alya's danger sense... As he thought this, suddenly two voices entered Masachika's ears from deep within the door.", ""], ["    \"Huh~? It was dodged. I thought it was a pretty good tactic.\"", ""], ["    \"I didn't expect none of them would get hit. I thought at least one of the rearguards would fall.\"", ""], ["    Voices that didn't seem particularly regretful about the surprise attack, and voices that lacked tension and were calm.", ""], ["    \"Come on in, intruders!\"", ""], ["    Like greeting familiar guests, a polite greeting. At this sound, Masachika, Maria, and Alya exchanged glances, nodded to each other, and cautiously peeked out from beside the door.", ""], ["    What came into view was a space with a throne-like atmosphere. In the middle stood four demons side by side, and further back... on a higher throne sat a blonde girl. Beside her stood a black-haired girl in a short skirt. Both had dark horns growing from the sides of their heads.", ""], ["    Alya placed her hand on the door, and the heavy metal door slowly opened automatically.", ""], ["    \"So it's you guys, after all.\"", ""], ["    Nonoha Miyamae and Sayaka Taniyama. Facing the two who had competed for the presidency in middle school, Masachika gave a wry smile. But the two didn't share that sentiment, simply staring back with unreadable expressions.", ""], ["    Moving forward slowly and returning the gaze without hesitation, Yuki, floating beside them, quietly said,", ""], ["    \"It's not... Nonoha's outfit is really revealing.\"", ""], ["    \"You shouldn't pay attention to that.\"", ""], ["    \"However you look at it, it's definitely that. It's the first time I've seen a tight-fitting suit in real life.\"", ""], ["    As Yuki said, Nonoha's outfit, casually sitting on the throne, was a glossy black tight-fitting suit. More queenly than demonic. A type perfectly suited for whips and candles.", ""], ["    On the other hand, Sayaka, standing beside her, wore a military uniform complete with a saber at her waist and a hat. Although wearing a miniskirt, her posture standing still perfectly matched the image of a deputy commander. A stark contrast to Nonoha beside her.", ""], ["    \"The Demon Lord and his right-hand man, and those four Heavenly Kings... Is that how it feels?\"", ""], ["    Looking at the four demons guarding the throne in front of those two, Masachika murmured softly.", ""], ["    \"Even Martha's saying that? What on earth are you talking about?\"", ""], ["    On the left was a robust minotaur wielding a massive metal hammer. Opposite him, in a word, was a bipedal walking beetle. It had a huge horn on its head and four hands covered in armor, arms crossed. Next to it... its entire body couldn't be seen. Its whole body was covered in thick full-body armor, and both arms were equipped with huge tower shields, so its entire body wasn't visible. And further over was... a goat-headed demon wearing a cloak and holding a staff with a skull at the end. However, it had three heads.", ""], ["    A massive, heavy metal door appeared before the three of them. On either side of this imposing gate stood ominous demonic statues with their arms crossed.", ""], ["    (It seems they're magic users... and apparently, they can cast three spells simultaneously. Could the corrosive beam from earlier have been one of this guy's spells? Or maybe it was Miyamae... Either way.)", ""], ["    Masachika looked at this situation, so different from what he'd imagined, and chuckled sarcastically.", ""], ["    \"Three against six... Doesn't seem like a typical final boss would use an encirclement tactic, does it?\"", ""], ["    Among the four demons, the minotaur was the largest, standing about two and a half meters tall—no bigger than that. In terms of sheer size, there were plenty of demons even larger than this, starting with the cyclops from the fourth zone. Plus, each of them had only one hit point. But... it was clear at a glance that their combat power far exceeded that of any demon encountered so far.", ""], ["    \"...From the left: Ox, Goat, Armor, Helmet.\"", ""], ["    Sayaka interrupted Nonoha's introduction and pushed up her glasses.", ""], ["    She quietly shared her thoughts on the enemy's identities with the other two. As they nodded, the door behind them slammed shut, and Nonoha spoke up.", ""], ["    \"Here we are, heroes! I'm Nonoha, the succubus queen. And this is Sayaka.\"", ""], ["    \"I'm Sayaka.\"", ""], ["    Sayaka interrupted Nonoha's introduction and pushed up her glasses.", ""], ["    \"This is the succubus queen, after all. Oh my, we might get a defeat CG here!\"", ""], ["    \"No, what are you hoping for?\"", ""], ["    Masachika and Yuki silently exchanged these words, and Nonoha then turned her gaze to the beetle-like demon.", ""], ["    \"And standing over there are my personal guards: Fufu, Shari, Mimi, and Jersey.\"", ""], ["    \"Names that sound like pandas... Wait, the minotaur's name is Jersey. Isn't that a dairy cow? Is that really okay?\" (Note: Jersey is the name of a breed of dairy cow.)", ""], ["    \"Of course it's okay. Right?\"", ""], ["    At Nonoha's greeting, the four demons all nodded in unison.", ""], ["    \"These guys are really well-trained.\"", ""], ["    After saying this matter-of-factly, Masachika cleared his throat lightly. He glanced at his two companions and stepped forward to stand in front of Alisa.", ""], ["    \"Excuse me. I'm Masachika, a sage and member of the hero's party. Behind me are Alisa, the hero, and Maria, the saintess.\"", ""], ["    As he introduced them, Masachika carefully observed Nonoha and Sayaka's reactions. But there was no reaction at all.", ""], ["    (As expected, these guys are also natives of this world.)", ""], ["    Thinking this, Masachika coughed again and said,", ""], ["    Masachika sighed, took a sip from his potion bottle, and muttered somewhat dully to himself,", ""], ["    \"So... let's get this over with. Is there still room for negotiation?\"", ""], ["    \"Huh? Negotiation?\"", ""], ["    Looking at Nonoha, who was propping her cheek up with her arm, Masachika continued,", ""], ["    \"If you return Prince Tsuyoshi, we'll obediently go back. We promise not to do anything harmful to you.\"", ""], ["    At Masachika's words, Nonoha raised her eyebrows slightly and smiled.", ""], ["    \"No, do you really think this is negotiation? Do you think you can make any demands in a situation where you're outnumbered like this?\"", ""], ["    Masachika wasn't intimidated by Nonoha's frankness.", ""], ["    \"We can. And the reason is simple: if you don't agree, all that awaits you is destruction.\"", ""], ["    With confidence, he made this bold declaration. To this, Sayaka narrowed her eyes and said,", ""], ["    \"That's blind confidence. Are you sure you can beat all six of us?\"", ""], ["    \"Well, I don't think we'll lose... But even if we do, I'll take this demon castle down with me. I've already damaged quite a few pillars on the way here. If I wanted to, I could destroy this castle anytime. And if I did, how many demons in this castle do you think would survive?\"", ""], ["    This was just bluff. In reality, he had used magic to damage quite a few places, but he had carefully avoided causing any damage to the pillars. Even destroying those damaged parts would take time, and whether he could destroy the entire castle with a full-power area spell was still uncertain. To avoid giving himself away, Masachika continued,", ""], ["    \"Even if we're stopped, the next ones to come after us will be Vice-... Princess Kayasaka. In that case, you have no chance of winning. I guarantee it.\"", ""], ["    This was undeniably true. Indeed, Nonoha and the others were strong. It was obvious. But... nowhere near the absolute strength Masachika felt when facing Kayasaka, the feeling of an invincible being. Even holding Tsuyoshi hostage, it would be impossible to stop the enraged Kayasaka.", ""], ["    \"On the contrary, if you return Prince Tsuyoshi, we'll speak highly of you to Princess Kayasaka. Because you're so strong, even fighting with all your might, you could only bring back Prince Tsuyoshi. Convey to her that even Princess Kayasaka couldn't emerge unscathed from a battle with you. In fact, we came here specifically to appease Princess Kayasaka's anger. If we can achieve that, there's no reason to continue fighting.\"", ""], ["    Saying this, Masachika showed a sincere expression and said,", ""], ["    \"You know it too, right? You can't win anymore. So isn't going back the best outcome? I promise that if you nod here, I'll do my best to negotiate a truce on equal terms.\"", ""], ["    Although it seemed like a very considerate offer, of course such a thing didn't exist. Simply put, once Masachika saw Nonoha as the demon queen, there was no need for them to fulfill the mission of \"defeating the demon queen.\" Even if they were enemies, they couldn't bring themselves to kill someone they knew well. So all they needed to do was complete the mission of bringing Tsuyoshi back, and figure out how to return to their original world separately.", ""], ["    (In fact, if they signed a truce, they might be able to return because they'd no longer be needed as heroes. Plus, now that Ayano has left the battlefield, there's no better choice than to avoid battle here.)", ""], ["    Thinking this, Masachika stared at Nonoha and asked,", ""], ["    \"So, what's your answer?\"", ""], ["    Silence fell between the thrones. A tense silence that lasted for several seconds... Then Nonoha smiled.", ""], ["    \"Sure, I'll do it.\"", ""], ["    In reality, it was a very simple, even disappointing, promise. For a moment, Masachika was taken aback, and Nonoha stood up from her throne, still smiling.", ""], ["    \"After all, if it's just that queen, there's still something I can do... summoning heroes and such was completely unexpected, wasn't it? I already felt something was off when I attacked here.\"", ""], ["    Then Nonoha turned to Masachika and extended her hand, as if reaching out for a handshake from afar.", ""], ["    \"So, I'll do it. Yeah, let's get along, shall we?\"", ""], ["    This was exactly the outcome Masachika had anticipated. It should have been just like this...", ""], ["    \"That's suspicious.\"", ""], ["    This was undeniably true. Indeed, Nonoha and the others were strong. It was obvious. But... nowhere near the absolute strength Masachika felt when facing Kayasaka, the feeling of an invincible being. Even holding Tsuyoshi hostage, it would be impossible to stop the enraged Kayasaka.", ""], ["    \"Exactly.\"", ""], ["    Masachika mentally agreed with Yuki's serious words and quickly began thinking about how to respond.", ""], ["    \"That's blind confidence. Are you sure you can beat all six of us?\"", ""], ["    (It fits our expectations too perfectly; it feels a bit off... Am I being too cautious? Is it because the other party is Miyamae that I'm being overly suspicious? No, either way, we can't afford not to agree here. Showing too much caution here would be a bad move.)", ""], ["    (Oh yeah! The other party is the succubus queen. A demon who seduces men and makes them her captives!? You can't agree to such a \"let's get along\" from someone like that, even if it's a lie.)", ""], ["    After thinking for about two seconds, Masachika also nodded with a smile... just then.", ""], ["    (Hmm?)", ""], ["    At that moment, a flash of insight struck Masachika's mind.", ""], ["    He heard a faint sound of something tightening inside his cloak.", ""], ["    \"Sure, I'll do it.\"", ""], ["    Beyond the hazy white vapor came the triple wail of a burnt-throated goat. At the same time, the HP of the armored demon, whose healing magic had been interrupted, began to drop even faster.", ""], ["    (What's going on? What's tightening?)", ""], ["    [Lightning Strike]", ""], ["    After a moment of thought... it was the item hidden in his companion's pocket, the one that had earned him criticism. He realized it was the sound of the rope of the hanging doll tightening. The item bought from the magic shop, the hanging doll. Its effect was... when hit by dark magic, it would absorb the damage instead, rendering the magic ineffective.", ""], ["    (Am I under attack?)", ""], ["    At this point, Masachika gnashed his teeth at his own carelessness.", ""], ["    (Oh yeah! The other party is the succubus queen. A demon who seduces men and makes them her captives!? You can't agree to such a \"let's get along\" from someone like that, even if it's a lie.)", ""], ["    Scolding himself thus, Masachika forced a smile and said,", ""], ["    \"Let's put getting along aside for now... First, remove the magic cast on me.\"", ""], ["    At that moment, Nonoha's friendly smile vanished. And a few seconds later, she smiled again.", ""], ["    \"Ah~ It's been exposed~ Just a little more and I'd have made it.\"", ""], ["    Then, he threw the small horn-like object he was holding in his left hand onto the ground.", ""], ["    \"...A demon's magic horn?\"", ""], ["    \"Oh, you know your stuff~ That's right, that's right! Holding this lets you conceal the magic you're using~ Though it's only good for one use.\"", ""], ["    \"Ang knows about it. It's sold at magic shops... I just didn't expect demons to use such items.\"", ""], ["    The four demons had remained silent since earlier. Faced with Nonoha's question, they merely nodded; making a sound would reveal their true location.", ""], ["    \"Of course we can use it~ We'll use anything we can. Isn't that common sense in battle?\"", ""], ["    \"Alya! Quickly grab my hand and turn toward the goat!\"", ""], ["    This was all bluff. In reality, the magic had damaged quite a few areas, but he'd also noticed it hadn't harmed the pillars at all. Although damaging those parts would take time, if Masachika used his full-power area magic, whether he could destroy the entire castle was still uncertain. To avoid giving himself away, Masachika continued,", ""], ["    \"Well... I completely agree with that.\"", ""], ["    After Masachika finished speaking, Alya, hidden behind him, immediately began chanting.", ""], ["    [Divine Punishment]", ""], ["    In an instant, between Masachika and Nonoha, a pillar of light silently poured down from directly above the four demons.", ""], ["    Alya's highest-level holy light magic, [Divine Punishment]. A well-known high-powered area spell, but with a very short range and requiring a full minute of standing still to cast, making it almost unusable in combat. Yet, if it hit, it should instantly kill any demon... or so it should have been.", ""], ["    \"Hmm!? \"", ""], ["    In the light, four health bars appeared... but they didn't decrease.", ""], ["    (Someone's blocking it!? No, this magic shouldn't leave no damage at all. Even so.)", ""], ["    At that moment, a flash of insight struck Masachika's mind.", ""], ["    The four demons had remained silent since earlier. Faced with Nonoha's question, they merely nodded; making a sound would reveal their true location.", ""], ["    \"!\"", ""], ["    As soon as Masachika realized this possibility, he pulled a scroll from his cloak pocket. As he opened it, an explosion occurred on the other side of the light pillar, slightly reducing all four HPs... then suddenly disappearing.", ""], ["    (So it's really deep inside!!)", ""], ["    Completely realizing he'd been tricked, Masachika gritted his teeth. But he quickly changed his mood, swiftly accessing his menu to pull out his ultimate weapon.", ""], ["    (Now that we're here, there's nothing I'm willing to hold back! Either way, if I don't take out a few here, I'll lose due to sheer numbers! If that's the case, I'll just have to fool them with this light.)", ""], ["    Then, Nonoha turned toward Masachika, extending her hand as if requesting a handshake from afar.", ""], ["    What she held was a red dragon wristband adorned with a gem. More lifelike than a wand, it was a short staff crafted from materials obtained from defeating a dragon in the fifth zone. Masachika gripped it with his left hand and shouted,", ""], ["    \"Activate.\"", ""], ["    But knowing the reason didn't help. The goat outside the breath's range began bleating. In response, the four demons' HP began to recover. Even so, Masachika couldn't redirect the breath over there.", ""], ["    At that moment, the gem embedded at the staff's tip flashed with a brilliant light, soon erupting into terrifying flames.", ""], ["    It shot toward the depths of the light, and then the pillar of light vanished.", ""], ["    \"!\"", ""], ["    What came into view were the four demons desperately enduring the raging dragon's breath. Perhaps they had erected some kind of barrier, preventing the breath from reaching Sayaka and Nonoha on the stairs.", ""], ["    (Is that the goat's magic...? But if so, it can last long enough to bring several people to the brink of death!)", ""], ["    This short staff is a highly destructive item that recreates dragon's breath by consuming MP, but it has a significant flaw. Once activated, it won't stop until the MP is exhausted.", ""], ["    Because it requires a large amount of MP to activate, even though it's an item only advanced magic classes can use, activating it consumes all remaining MP, leaving magic classes unable to use any further magic (a useless item). However, for Masachika, the slaughter sage whose spells miss ninety percent of the time, this isn't too much of a drawback.", ""], ["    \"Alya! Use this opportunity to heal!\"", ""], ["    While shouting this to the back, Masachika kept an eye on his own MP and HP...", ""], ["    \"Ooooooooohhhhhhhh!\"", ""], ["    Suddenly, the fully armored demon let out a roar. At that moment, Masachika felt fear throughout his entire body.", ""], ["    \"?!\"", ""], ["    And when he realized it... due to this intense sense of danger, he narrowed the range of his breath. Ignoring the other demons, he focused entirely on the fully armored demon.", ""], ["    [oioi what are you doing?]", ""], ["    Yuki let out a shocked voice, but she herself didn't know why things had turned out this way. Still, she had no choice but to act.", ""], ["    Right now, she had to do everything she could to defeat him. If she didn't, she'd be killed by whatever emerged from that armor.", ""], ["    That inexplicable sense of danger and fear paralyzed Masachika's actions.", ""], ["    \"Impossible... could it be... a taunt skill!?\"", ""], ["    Immediately, he thought of a skill essential for tank classes: concentrating the enemy's aggro on oneself.", ""], ["    (Is this really what it feels like to take one!?)", ""], ["    But knowing the reason didn't help. The goat outside the breath's range began bleating. In response, the four demons' HP began to recover. Even so, Masachika couldn't redirect the breath over there.", ""], ["    \"Alya! Quickly grab my hand and turn toward the goat!\"", ""], ["    \"So, what's your answer?\"", ""], ["    He roared with a flash, but what came back was a voice full of helplessness.", ""], ["    \"No! I can't take my eyes off that armor.\"", ""], ["    \"!\"", ""], ["    This was undeniably true. Indeed, Nonoha and the others were strong. You could tell just by looking at them. But... they weren't nearly as strong as the absolute certainty of victory Masachika felt when he first met Kayo. Even holding Tsuyoshi hostage, it would have been impossible to stop the enraged Kayo.", ""], ["    Knowing Alya was in the same state, Masachika could only resolve to crush that armored demon with all his might.", ""], ["    Currently, the damage from the breath outweighed the healing magic of the goat demon, rapidly depleting its HP.", ""], ["    [Lightning Strike]", ""], ["    At that moment, Alya also launched a supporting attack. Immediately following.", ""], ["    [Dejection]", ""], ["    But knowing the reason didn't help. The goat outside the breath's range began bleating. In response, the four demons' HP began to recover. Even so, Masachika couldn't redirect the breath over there.", ""], ["    Nonoha's voice came from the stairs. At the same time, Masachika felt his head grow a bit heavier.", ""], ["    (What's going on? Some kind of debuff? In this situation... a reduction in magical attack power? What a pity. This breath's attack power is fixed, and has nothing to do with my stats! Keep going and I'll finish it off.)", ""], ["    But then.", ""], ["    \"Endure with all your might, Shaliliol\" (os: Sayaka and Nonoha use different names, it's not my problem that the name isn't unified)", ""], ["    Sayaka's voice rang out, and the armored demon's oppressive presence surged. Immediately following.", ""], ["    In perfect coordination, they launched a massive water sphere to knock back the armored demon. On the way, it came into contact with the dragon's breath... and superheated steam exploded outward.", ""], ["    \"Fen William, take out the Sage. Zesirias, take out the Hero. Mira=Mill, provide full support to Shaliliol.\"", ""], ["    The oppressive presence of the demons receiving Sayaka's orders increased one after another. Then, the beetle and minotaur, having recovered 80% of their HP, suddenly charged toward this side. Moreover, the rate at which the armored demon's HP decreased also slowed down significantly compared to before.", ""], ["    (Are they buffing corresponding statuses through commands!? )", ""], ["    This is bad. If this continues, it will devolve into a chaotic battle before we can take out the armored demon.", ""], ["    But knowing the reason didn't help. The goat outside the breath's range began bleating. In response, the four demons' HP began to recover. Even so, Masachika couldn't redirect the breath over there.", ""], ["    (What should I do!? How can I—!? )", ""], ["    (Am I under attack?)", ""], ["    \"Yes, we can. If you ask why, the only thing waiting for you is destruction if you don't agree.\"", ""], ["    Searching for a way to turn the tables instantly, Masachika shouted,", ""], ["    \"Alya! Water!\"", ""], ["    [Water Sphere]", ""], ["    In perfect coordination, they launched a massive water sphere to knock back the armored demon. On the way, it came into contact with the dragon's breath... and superheated steam exploded outward.", ""], ["    \"Mm...!? \"", ""], ["    A heat wave far beyond what sauna steam could offer. Of course, this level couldn't effectively attack the demons. But it was different for the goat demon, who had opened three mouths to chant.", ""], ["    (Am I under attack?)", ""], ["    \"Gyaaaahhhhhh!? \"", ""], ["    From beyond the hazy white steam came the triple wail of a goat demon whose throat was being scorched. At the same time, the rate at which the armored demon's HP was dropping increased, as its recovery magic was interrupted.", ""], ["    (\"Just a little longer.\")", ""], ["    But just then, breaking through the smoke, two demons appeared.", ""], ["    \"!\"", ""], ["    Masachika and Alya saw two melee-specialized demons attacking from both sides. But Masachika and Alya, still bound by the armored demon's taunt skill, couldn't turn their attention there.", ""], ["    \"Castle Collapse.\"", ""], ["    \"Unrivaled Steel Arm.\"", ""], ["    A massive hammer laced with energy and four fists closed in, only to be stopped by a barrier of light—Maria's defensive magic from earlier. But under the relentless assault, cracks began to appear in the barrier.", ""], ["    \"Huff!\"", ""], ["    \"Groan!\"", ""], ["    The barrier shattered, and the armored demon's HP vanished, all at the same moment.", ""], ["    The terrifying sense of entrapment and imminent danger that had gripped their entire bodies dissipated, and Masachika and Alya reflexively turned toward their enemies. Alya used her holy sword to deflect the hammer, while Masachika directed his dragon breath toward the beetle demon.", ""], ["    \"Mm.\"", ""], ["    Facing the onslaught of blazing fire, the beetle demon crossed its four arms to create distance. In this brief opening, Masachika took a quick look at the remaining enemy's condition.", ""], ["    On the floor, still shrouded in white steam, lay the fallen armored demon. The goat demon groaned in agony. And deep within, Nonoha and Sayaka remained unmoved.", ""], ["    At this moment, Masachika's MP was also depleted, and his breath ceased. Almost simultaneously, Maria re-applied her defensive magic.", ""], ["    [Uppermost Level—]", ""], ["    \"deporta\"", ""], ["    But Nonoha's voice came first.", ""], ["    [—Protection]", ""], ["    \"What's wrong?\"", ""], ["    As Maria's anxious voice rang out, Masachika dodged an approaching fist and prepared to ask what had happened, when he noticed a change in his field of vision.", ""], ["    The name and HP bar for Maria, which had been displayed below his own HP bar in the upper right corner, had disappeared. He hastily looked in Maria's direction, and naturally, Maria was still there. This meant...", ""], ["    \"Forced Disbanding of the Party.\"", ""], ["    A completely unfamiliar spell, its effect sounding rather unassuming. But for support-class characters, it was a very troublesome spell.", ""], ["    Maria's healing and support spells, when in a party, could be activated almost automatically simply by designating a target. However, when not in a party, she had to manually locate and target her subjects. Of course, this also meant the possibility of mistakenly strengthening or healing enemies. In close combat, this likelihood was particularly high.", ""], ["    To re-form the party, Alya, as the party leader, would have to take Maria's hand and operate the interface...", ""], ["    (There's no time for that.)", ""], ["    Masachika faced the beetle demon once more, repeatedly jumping backward and sideways to create distance from Alya, solely focused on evading. Although unlike his opponent, he was a back-row class, thanks to his high stats and martial arts experience accumulated in the previous world, evading wasn't too difficult.", ""], ["    \"Shooting Star Assault!\"", ""], ["    \"Mirror Reflection!\"", ""], ["    A clanging sound echoed as the hammer and holy sword locked together. Alya and the minotaur entered a standoff. Maria struggled to manually cast her support spells, while the goat demon, with its burned throat, seemed unable to accurately cast spells, emitting steam from its right side in agony.", ""], ["    \"Mila-Mir, step down and focus on healing.\"", ""], ["    Sayaka issued the command, and the goat demon approached, laying down its staff and entering a meditative posture.", ""], ["    (Are they still watching from above?... If those two aren't seriously joining the battle yet, can we...)", ""], ["    Masachika watched Sayaka, still standing on the upper steps, and Nonoha, lazily resting her chin on her hand on the throne, pondering this. But as if reading his thoughts, both pairs of eyes simultaneously fixed on Masachika.", ""], ["    \"slow\"", ""], ["    Nonoha's voice rang out, and Masachika felt as though weights had been tied to his feet.", ""], ["    \"Fendil, grab him.\"", ""], ["    Then Sayaka's command came again, and the beetle demon suddenly lowered its center of gravity and lunged forward.", ""], ["    \"No, good.\"", ""], ["    Maria's healing and support spells, when in a party, could be activated almost automatically simply by designating a target. However, when not in a party, she had to manually locate and target her subjects. Of course, this also meant the possibility of mistakenly strengthening or healing enemies. In close combat, this likelihood was particularly high.", ""], ["    [Curse Break]", ""], ["    With Maria's voice, a glow enveloped his entire body, and the heaviness in his feet disappeared. But it was still a step too late.", ""], ["    As Maria's anxious voice rang out, Masachika dodged an approaching fist and prepared to ask what had happened, when he noticed a change in his field of vision.", ""], ["    \"Ohh!\"", ""], ["    [\"The master has been subjected to a destructive-level embrace by a man.\"]", ""], ["    \"!\"", ""], ["    Unable to avoid the enemy's attack, which came at terrifying speed, his body was tightly gripped by four wrists. Immediately afterward, taking advantage of the momentum, he was thrown to the floor.", ""], ["    \"Marsha, stay calm—\"", ""], ["    \"Crush him like this.\"", ""], ["    (Are they still watching from above?... If those two aren't seriously joining the battle yet, can we...)", ""], ["    No, it wasn't just that he couldn't see them. He couldn't even concentrate his mind on their presence.", ""], ["    \"!?\"", ""], ["    \"So... how about this move? Successive Wave·Bihao\"", ""], ["    Following Sayaka's command, the four wrists gradually tightened their grip. A posture reminiscent of the mae-zori technique in sumo wrestling. (os: I don't know sumo; if you're interested, look it up yourself.)", ""], ["    (This guy, the insides of his wrists have thorns...! Is that it? The ones rhinoceros beetles use to cling to trees?)", ""], ["    The four wrists, along with the hard, thick thorns protruding from their insides, were relentlessly depleting Masachika's HP.", ""], ["    [\"The master has been subjected to a destructive-level embrace by a man.\"]", ""], ["    \"Is this the time to say that?\"", ""], ["    It was fortunate that two of his arms regained freedom, but no matter how much he struck this demon with his grimoire, it wouldn't work. In this posture, he couldn't exert any force, and the demon's defense was too high. Even if he struggled desperately, he wouldn't be able to reduce even twenty percent of the opponent's HP before his own HP was depleted.", ""], ["    (It's time to prepare for self-destruction...)", ""], ["    [Explosion]", ""], ["    He should be able to loosen the constraints with impact, so he chose an upper-level fire-elemental spell.", ""], ["    But nothing happened. It wasn't because the casting failed and fizzled out.", ""], ["    (Ah, no! My MP is gone.)", ""], ["    The MP depleted by the dragon breath hadn't recovered much at all. He didn't know if he could even manage to cast a lower-level spell with all his might. And even that level of spell wouldn't effectively damage this demon. Hurriedly using MP and HP recovery potions was merely a drop in the bucket.", ""], ["    \"mute\"", ""], ["    \"So, how about this one.\"", ""], ["    A skill name uttered with a serious tone, seemingly enough to excite middle school boys. Instantly sensing something, Alya swung her holy sword to the right, followed by a clash.", ""], ["    \"Forced Disbanding of the Party.\"", ""], ["    She poured poison, drawn from the item box, onto the beetle demon's back. A potent poison brewed from the pollen of the sixth-area boss dryad and several other ingredients. It corroded the beetle demon's shell, dissolving its surface.", ""], ["    But even so, the beetle demon still held onto Masachika's body. There was absolutely no sign of wavering, as if it were a machine created solely to strangle humans.", ""], ["    (Is this also the effect of Sayaka's command...!?)", ""], ["    To the anxious Masachika, Maria, desperately trying to adjust, spoke up.", ""], ["    [Protect—]", ""], ["    \"blindness\"", ""], ["    \"Eh, yah.\"", ""], ["    Unfortunately, Nonoha's magic took effect first. Sudden blindness and a failed chant leading to a rampage left Maria slightly confused.", ""], ["    \"Marsha, stay calm—\"", ""], ["    \"mute\"", ""], ["    \"Use a status-effect recovery spell on yourself.\"", ""], ["    Masachika's cry didn't reach Maria, who had just lost both her sight and hearing.", ""], ["    (Fuck, Miyamae's magic is too troublesome! What should I do, what can I do...?)", ""], ["    Unknowingly, his HP had already dropped by half... Just then, Masachika suddenly.", ""], ["    \"Alya! Use a status-effect recovery spell on Marsha! Then use a recovery spell on me.\"", ""], ["    Nonoha's voice rang out, and Masachika felt as though weights had been tied to his feet.", ""], ["    At Masachika's shout, Alya, who was battling the minotaur, stared in shock at Masachika. To this gaze, Masachika firmly returned his gaze.", ""], ["    (Please, make sure it reaches her!)", ""], ["    \"What kind of middle-schooler's fantasy skill are you activating!? \"", ""], ["    As if to drown out Masachika's inner cries.", ""], ["    \"deporta\"", ""], ["    Nonoha's magic, this time removing Alya from the party. And at this very moment... Alya's unique skill was activated.", ""], ["    The unique skill \"Solitary Princess\" has the effect of \"increasing all stats when there are no teammates.\"", ""], ["    Clang!", ""], ["    The holy sword, which had been engaged in fierce combat just moments ago, suddenly repelled the great hammer. Caught off guard by this unexpected counterattack that forced it to release its grip on the hammer, the minotaur's upper body lost balance and stumbled backward several steps. Seizing this critical opening, Nonoha and Sayaka were about to speak—when Alya's holy sword charged forward first.", ""], ["    \"Perpetual Severance\"", ""], ["    Alya, lightly leaping into the air, swiftly slashed at the empty space where the minotaur's head should have been.", ""], ["    The martial art \"Perpetual Severance,\" despite its high SP cost, is a single attack with relatively low damage.", ""], ["    However, when it accurately strikes the opponent's weak point... there's a high probability of inflicting a status ailment leading to instant death.", ""], ["    \"Gurgh!\"", ""], ["    A deep crimson mark of damage appeared on the minotaur's head. Simultaneously, a terrifying skull symbol appeared next to its HP bar, and more than 70% of its remaining HP vanished instantly.", ""], ["    \"Good job.\"", ""], ["    Masachika called out with delight to Alya, who had achieved the best possible outcome. As if responding to his voice, Alya, having released her lingering spirit, rushed over.", ""], ["    \"Masachika-kun!\"", ""], ["    To save Masachika, Alya thrust her holy sword into the back of the beetle demon.", ""], ["    \"This is it! Stab here!\"", ""], ["    Looking over there, she pointed to the spot where Masachika had previously applied poison—the area where the exoskeleton had peeled away. A faint sound of a katana being drawn from its scabbard reached her ears.", ""], ["    \"Alya! Sayaka is about to...\"", ""], ["    \"Hypnoglyph: Beyond the Boundary\"", ""], ["    \"What kind of middle-schooler's fantasy skill are you activating!? \"", ""], ["    A skill name uttered in a serious tone and manner, seemingly capable of exciting middle school boys. Instantly sensing something, Alya swung her holy sword to the right, followed by the sound of impact.", ""], ["    \"Mila-Mir, step aside and focus on healing.\"", ""], ["    \"Hmm!\"", ""], ["    \"Oh, quite impressive. You're only the second person I've met who can block this move on first sight.\"", ""], ["    \"No... why are you still so enthusiastic about this!?\"", ""], ["    Maria's recovery and support spells, when used in a party setting, can be activated almost automatically simply by designating a target. However, when not in a party, they must be cast by personally identifying the target. Naturally, there's also the possibility of mistakenly applying enhancement or recovery effects to enemies. In other words, this likelihood is extremely high in close combat.", ""], ["    [Well, this is what serious middle-schooler fantasy looks like...]", ""], ["    Sayaka launched a slash toward Alya at a speed nearly indistinguishable from teleportation, then landed lightly. It wasn't the skill itself that surprised Masachika and Yuki, but rather the skill's name and the subsequent dialogue, which sent shivers down their spines. Yet seemingly oblivious to their reactions, Sayaka tucked her katana into her waistband and said,", ""], ["    \"So... how about this move? Kizuna: Biho\"", ""], ["    \"My chest hurts, Sayaka! Why put a dot in the middle of a skill name! Why do it at all!? \"", ""], ["    [Isn't this hurting my sense of shame?]", ""], ["    \"What kind of middle-schooler's fantasy skill are you activating!? \"", ""], ["    \"Hmm, watching someone I know seriously indulging in middle-schooler fantasy is too painful...\"", ""], ["    Gloriously ignoring Masachika's shouts and groans, Sayaka continued to exchange blows with Alya while issuing commands behind her back.", ""], ["    \"Mila-Mir, once you've recovered, attack the saintess.\"", ""], ["    Upon receiving this command, the goat demon, who had been meditating, stood up.", ""], ["    (Oh no, an unknown magical class is returning to the battlefield!)", ""], ["    Before he knew it, he found himself staring at the wall to the left of the throne, hurriedly glanced to the right—and realized he had already passed the throne, now staring at the wall on the right.", ""], ["    Feeling a sense of crisis about this fact... and simultaneously noticing that there was no one left to protect Nonoha.", ""], ["    (Great opportunity!)", ""], ["    Attacking the enemy leader here could destabilize the enemy. Conversely, leaving it unattended at this moment might even hinder Alya and Maria.", ""], ["    Ignoring his own HP, which had dropped below 30%, Masachika took out a scroll and turned it toward Nonoha—our eyes met.", ""], ["    \"What kind of middle-schooler's fantasy skill are you activating!? \"", ""], ["    Nonoha stared directly at him, her eyes unreadable. In that fleeting moment of hesitation, Nonoha began to chant.", ""], ["    (This guy, there are spines on the inside of his wrist...! Is that it? Are those for the stag beetle to grip onto trees?)", ""], ["    [\"—Protection\"]", ""], ["    \"block\" (Translator's note: Jōiku Sasan, originally cognitive rejection was incorrectly transliterated as \"cognitive block,\" resulting in a mispronunciation and another incorrect kana marking, causing me to spend half a day investigating.)", ""], ["    Unintentionally, his vision began to waver.", ""], ["    \"Hmm?\"", ""], ["    Before he knew it, he found himself staring at the wall to the left of the throne, hurriedly glanced to the right—and realized he had already passed the throne, now staring at the wall on the right.", ""], ["    \"What's going on here?\"", ""], ["    Realizing that no matter how many times he tried, he couldn't look at Nonoha directly; no, he could see her figure in his peripheral vision, but as soon as he tried to focus on her, his vision suddenly became blurry and unstable.", ""], ["    (This guy, there are spines on the inside of his wrist...! Is that it? Are those for the stag beetle to grip onto trees?)", ""], ["    (Is this prohibiting targeting Miyamae?)", ""], ["    No, it wasn't just that he couldn't see her. He couldn't even concentrate his thoughts on her presence.", ""], ["    (She should be over there...)", ""], ["    [Hey, master! She's over there!]", ""], ["    (I know, I know, but)", ""], ["    The more he tried to aim at her, the more unstable his vision and thoughts became. His eyes and mind were a complete mess, and he didn't even know what he was doing...", ""], ["    \"Ah!\"", ""], ["    \"Marsha!\"", ""], ["    Maria's cry brought Masachika back to reality. Then, quickly unfurling the scroll toward the goat demon.", ""], ["    The lightning bolt shot straight toward its target...", ""], ["    \"■■■——!\"", ""], ["    The head on the left chanted something, and immediately afterward, the lightning bolt disappeared into thin air. Then, the remaining two heads began chanting, releasing lightning bolts and corrosive rays toward Maria.", ""], ["    [\"Wall\"]", ""], ["    Although Maria defended with a light barrier, it seemed the corrosive ray had the effect of eroding defensive magic, creating a gap in the light barrier. Then, the lightning bolt approached.", ""], ["    \"!\"", ""], ["    Though Maria dodged with a side jump.", ""], ["    \"slip\"", ""], ["    Her legs suddenly gave way, and Marsha collapsed to the ground. Just as the goat demon was about to follow up—five balls thrown by Masachika exploded on the floor and walls, creating a smoke screen that reached the ceiling.", ""], ["    Smoke bombs. Cheap items from the adventurer team starter pack purchased in the initial town. But as Masachika had anticipated, the goat demon, unable to see Maria, interrupted its chanting.", ""], ["    (The steam earlier was also... as long as the line of sight is obscured, it can slightly prevent Miyamae's magic)", ""], ["    Just as he breathed a sigh of relief, Masachika suddenly lost strength and lowered his head.", ""], ["    (Ah, no... my HP is)", ""], ["    Noticing that his HP was down to just 1%.", ""], ["    Buzz.", ""], ["    His vision was turning red, and it surely wasn't just because of the smoke. Right now, around the beetle demon, smoke was clearly flowing—", ""], ["    (Hmm?)", ""], ["    Not missing this strange phenomenon, Masachika frowned.", ""], ["    In the thick smoke. That was the beetle demon's ribcage inhaling. No mistake. Upon closer inspection, the beetle demon's ribcage had a small hole.", ""], ["    (Huh, could this be... a spiracle?)", ""], ["    A spiracle, that's the hole insects use to breathe, closely connected to their internal respiratory organs.", ""], ["    \"!!\"", ""], ["    Thinking this, Masachika quickly raised his hand to operate the item menu. What he took out was a glass bottle. Inside was a specially formulated paralyzing poison, concentrated from acorns held by red monkeys appearing in the fifth zone. He poured it into the small hole right in front of him.", ""], ["    \"Gah.\"", ""], ["    The beetle demon trembled and convulsed, its wrist strength gradually weakening.", ""], ["    Masachika immediately spread his arms wide, freeing himself from the restraint of the thorns. With his remaining HP finally out of danger, he still moved to the beetle demon's back, encircling its ribcage with both hands.", ""], ["    \"Hoo!\"", ""], ["    A back drop performed on the forbidden stone steps.", ""], ["    The paralyzed beetle demon couldn't resist, allowing its head to come into intimate contact with the floor. Its majestic horns sank deeply into the floor. Rising up, Masachika looked down at the beetle demon and said,", ""], ["    \"...Just stay quiet for now.\"", ""], ["    Considering its arm length and horn length, it probably couldn't pull its horns out on its own. Even if it opened its wings, since it was a stag beetle, flying backward was impossible.", ""], ["    Making this judgment, Masachika drank a recovery potion and ran through the smoke.", ""], ["    \"■■■——!\"", ""], ["    Even though the smoke obscured his vision, the goat demon was still firing area-of-effect magic toward Maria. It was thanks to that cry that he could move forward through the smoke, and then—straight at its defenseless back of the head—", ""], ["    \"Eura.\"", ""], ["    Without a second thought, he struck it with the edge of his grimoire.", ""], ["    \"Ugh!?!\"", ""], ["    Caught off guard by the surprise attack, its incantation was disrupted, and the runaway fire magic scorched its body. He interrupted the remaining heads' incantations as well, striking them again with the edge of his grimoire.", ""], ["    \"Gyaaaahhhhhh.\"", ""], ["    The demon staggered, letting out a mournful cry. He delivered one final blow to the last remaining head with his grimoire, then spoke in a voice close to the ground.", ""], ["    \"You're not allowed to move around so freely.\"", ""], ["    Then, raising his grimoire high above his head, he aimed it at the enemy who had caused Maria so much pain.", ""], ["    \"Now, prepare to witness my magic (violence).\"", ""], ["    For the next several tens of seconds, the cries of the goat demon and the dull thuds of blows continued to echo through the smoke.", ""], ["    Not giving the three heads any time to chant, just as Masachika was finishing off the goat demon, the smoke finally cleared, revealing the state of the battlefield.", ""], ["    Nonoha, still seated on her throne, watching coldly as if the whole thing had nothing to do with her. Alya and Sayaka, facing each other with swords drawn in the center of the hall. Maria, hiding behind a pillar near the entrance. The three fallen demons. The struggling beetle demon.", ""], ["    Considering its arm length and horn length, it probably couldn't pull its horns out on its own. Even if it opened its wings, since it was a stag beetle, flying backward was impossible.", ""], ["    [Supreme Healing]", ""], ["    Although he felt he'd escaped most of the danger, Nonoha and Sayaka were still almost unscathed, so he couldn't afford to let his guard down. Suppressing his leisurely mood, Masachika took out an illuminating magical tool from his inventory. In an instant, an orange glow dispelled the darkness, and no walls were visible anywhere. It seemed to be a remarkably spacious area.", ""], ["    The light emitted by Maria enveloped Masachika's body, rapidly restoring his HP. He cast a grateful glance in her direction, preparing to go to Alya's aid—", ""], ["    Girigiri girigiri girigiri girigiri girigiri.", ""], ["    \"!\"", ""], ["    \"The true master of this castle. The Demon Lord Yuki.\"", ""], ["    At that moment, a cry came from afar, sounding like static from an old-fashioned telephone. It was the sound produced by an item Masachika had bought at a magic shop called a Sound Bottle. And the fact that it had sounded meant—", ""], ["    (Ayano has successfully rescued the president!)", ""], ["    Masachika let out a joyful shout in his heart at the unexpected good news, exchanging glances with Alya and Maria.", ""], ["    \"Haaaaaaah!\"", ""], ["    His field of vision was rapidly moving upward, landing on top of rubble, and then rolling along the ground.", ""], ["    Alya immediately launched a powerful attack, holding off Sayaka while swiftly retreating. Then, as soon as the two had created some distance, Masachika sharply looked at the floor in front of the area containing Sayaka and Nonoha.", ""], ["    Not missing this strange phenomenon, Masachika frowned.", ""], ["    \"Master, below!\"", ""], ["    (Farewell... forgive me! You might get hurt a little.)", ""], ["    The shocked voices of the Kujo sisters quickly faded above his head.", ""], ["    Boom boom boom boom boom boom.", ""], ["    While mentally saying goodbye to Sayaka and Nonoha, Masachika chanted his spell.", ""], ["    [Fall—]", ""], ["    \"Master, below!\"", ""], ["    Causing the ground ahead to collapse, the three enemies caught in it fell to the lower level. Then Masachika and his group, forcibly ending the battle, would join up with Ayano and escape... or so it should have been. But.", ""], ["    —Plate", ""], ["    Masachika, mid-chant, was suddenly called by Yuki and reflexively looked down... there was a slight mistake in the Russian pronunciation. As a result,", ""], ["    \"Ah\"", ""], ["    The floor collapsed. The floor right next to Masachika's feet. And it split into several pieces.", ""], ["    \"?Yuki\"", ""], ["    \"Wait\"", ""], ["    \"Kuse-kun!? \"", ""], ["    The shocked voices of the Kujo sisters quickly faded above his head.", ""], ["    \"No way~~~~~!? \"", ""], ["    Under the influence of gravity, Masachika plummeted straight down into the depths below.", ""], ["    His field of vision was rapidly moving upward, landing on top of rubble, and then rolling along the ground.", ""], ["    Masachika immediately spread his arms wide, freeing himself from the restraint of the thorns. With his remaining HP finally out of danger, he still moved to the beetle demon's back, encircling its ribcage with both hands.", ""], ["    \"Ouch ouch ouch ouch.\"", ""], ["    Having landed on a flat surface, Masachika slowly got to his feet.", ""], ["    \"Ugh... my head's spinning... damn it, I just recovered... oi, why did you call me suddenly?\"", ""], ["    Looking resentfully at Yuki, Yuki herself put on a face of complete ignorance and looked away. Then Masachika glanced around with a slightly annoyed expression.", ""], ["    Looking up, he saw the hole he had fallen through. But the hole, which should have been about 1.5 meters in diameter, looked quite small. From this, the ceiling must be very high.", ""], ["    \"...Where am I?\"", ""], ["    Among all the floors of the Demon Lord's castle so far, there hasn't been a place with such a high ceiling. So, is this the basement of the Demon Lord's castle...?", ""], ["    (What should I do? I can't fly... If I use earth magic to raise the ground... Actually, using magic is the same thing. I don't have the confidence to accurately aim for such a small hole. Besides, I've almost used up all my recently restored MP... Are there any useful items? I lent the grappling hook to Ayano, what about the others...?)", ""], ["    After nearly 5 seconds of rapid thinking, first, let's check if there are stairs leading up.", ""], ["    \"You've got to be okay... Alya, Masha.\"", ""], ["    Although he felt he'd escaped most of the danger, Nonoha and Sayaka were still almost unscathed, so he couldn't afford to let his guard down. Suppressing his leisurely mood, Masachika took out an illuminating magical tool from his inventory. In an instant, an orange glow dispelled the darkness, and no walls were visible anywhere. It seemed to be a remarkably spacious area.", ""], ["    (...First, let's find the walls.)", ""], ["    After confirming there was no sign of life around him, Masachika strode forward.", ""], ["    Buzz.", ""], ["    \"Whoa!?!\"", ""], ["    A dark purple magic circle at his feet began to glow.", ""], ["    Just as he thought it was a trap and hastily stepped back, dark purple light began to radiate outward from the edges of the magic circle in all directions. When it passed by Masachika's feet, it raced straight toward the wall, running along the wall until it stopped three meters above the ground—", ""], ["    Boom boom boom boom boom boom.", ""], ["    One after another, flames erupted, illuminating the underground space. Illuminated by the eerie dark purple flames was a cylindrical space. Upon closer inspection, where the flames resided were pillars, and between the pillars were figures very similar to those standing on either side of the gate on the fifth floor... no, even larger and more ominous demon statues.", ""], ["    \"o,oioi... Don't tell me they can all move. I've never heard of the basement of the Demon Lord's castle being a monster's home.\"", ""], ["    Masachika was dumbfounded by the sight of more than twenty statues at first glance. Nevertheless, preparing for the worst-case scenario, he assumed a fighting stance and cautiously watched his surroundings.", ""], ["    \"...\"", ""], ["    Ignoring Masachika's inquiry, Yuki flew away.", ""], ["    But, as if mocking Masachika, the statues remained completely still. Slightly lowering his guard, Masachika once again carefully surveyed his surroundings... and realized.", ""], ["    The towering stone pillars. The eerie yet majestic statues standing between them. This was just like...", ""], ["    In response to Masachika's question, Yuki smiled and landed on the ground.", ""], ["    \"A temple...?\"", ""], ["    To Masachika's whisper, Yuki, who had been silent until just now, responded.", ""], ["    (Have you finally noticed, my lord... no, Sage Masachika?)", ""], ["    \"?Yuki\"", ""], ["    Ignoring Masachika's inquiry, Yuki flew away.", ""], ["    Then, stopping before the largest and most magnificent of the standing statues, she turned around and faced Masachika again. At that moment, the eyes of the statue behind Yuki glowed red and black, and as if echoing this statue, all the statues' eyes also began to glow red and black. Along with this, Yuki's body began to be enveloped in red and black light.", ""], ["    \"This temple is precisely the temple of the evil god worshipped by the demons...\"", ""], ["    Yuki's clear voice wasn't coming from Masachika's mind, but was resounding throughout the entire underground space.", ""], ["    As the voice grew louder, Yuki's body, enveloped in red and black light, also grew larger.", ""], ["    \"That's right, this is the demons' sacred domain. And I am—\"", ""], ["    The red and black light, now human-sized, suddenly intensified, revealing... Yuki, clad in a provocative black gown, with bat wings sprouting from her back and jet-black horns protruding from the sides of her head. With a thud, she spread her wings wide, gently swaying her hair tied in a ponytail as she hovered gracefully above Masachika, solemnly announcing her identity.", ""], ["    \"I am the true master of this castle. The Demon Lord Yuki.\"", ""], ["    \"Wait, you're not Yuki Suoh but the Demon Lord Yuki? Is that really okay?\" (Translator's note: \"Suoh\" sounds similar to \"maou,\" meaning \"Demon Lord.\")", ""], ["    \"And—\"", ""], ["    Completely unfazed by Masachika's deadpan retort, Yuki proudly puffed out her chest and exclaimed with a smile.", ""], ["    Making this assessment, Masachika downed a recovery potion and ran through the smoke.", ""], ["    \"I!am!yuki!sisterrrrrrrrrr——!!\" (os: I have no idea what this reference is.)", ""], ["    The world was turning red; it surely wasn't just because of the smoke. Clearly, smoke was swirling around the beetle-like demons—", ""], ["    Although he felt he had escaped most of the danger, Nonoha and Sayaka were still nearly unscathed, so he couldn't afford to let his guard down. Suppressing his playful mood, Masachika pulled an illumination magical device from his inventory. In an instant, an orange glow dispelled the darkness, revealing no walls in any direction. It seemed to be a remarkably vast space.", ""], ["    \"I see, so this is what you really wanted to do?\"", ""], ["    Saying this with an expressive face, Masachika began to carefully observe Yuki. After observing... he nodded heavily and said,", ""], ["    Yuki's clear voice wasn't coming from Masachika's mind, but was resounding throughout the entire underground space.", ""], ["    \"You're still small in every possible sense.\"", ""], ["    \"Shut up☆\"", ""], ["    To Masachika, who had seriously uttered unnecessary words, Yuki fired a beam of light from the tip of her index finger.", ""], ["    Masachika ducked to avoid it, then angrily retorted,", ""], ["    \"No, after all... aren't seductive gowns generally worn by curvaceous, attractive women? You're already short... or wait, did being sealed once turn you into a little girl?\"", ""], ["    \"So you're saying I can't regain my prime strength? Have you been underestimating me since earlier?\"", ""], ["    \"Not exactly underestimating you... but anyway, if you can fly, take me to Alya.\"", ""], ["    \"You want to use the Demon Lord as a helicopter? Seriously! Show a bit more shock!\"", ""], ["    \"No, after all... you made such remarks that don't fit your character.\"", ""], ["    Actually, this had been bothering him for a while.", ""], ["    Saying this with an expressive face, Masachika began to carefully observe Yuki. After observing... he nodded heavily and said,", ""], ["    Noticing that his HP was down to just one percent.", ""], ["    While Ayano and Kusaki acted completely in line with the natives of this world, Yuki clearly spoke with knowledge of the original world. And didn't she say it from the very beginning? That she was a resident of another world. This suggests that, compared to Ayano and Kusaki, Yuki is much closer to Alisa and Maria... Such a special being couldn't possibly be limited to just assisting fairies.", ""], ["    \"So you're... in a position like a GM, right?\"", ""], ["    In response to Masachika's question, Yuki smiled and landed on the ground.", ""], ["    \"Good... If you want to know the answer, there's only one thing to do... Come and defeat me!\"", ""], ["    \"I'm worried about Alya and Martha, so I'd like to go there first.\"", ""], ["    Even though the smoke obscured their vision, the goat-like demons were still firing area-of-effect magic toward Maria. Thanks to their cries, they were able to advance through the smoke, and then aimed straight for the defenseless back of her head—", ""], ["    \"Shut up—! Since you're a member of the hero's party, you should be prepared to trust your companions.\"", ""], ["    Saying something perfectly reasonable, Yuki firmly pointed at Masachika.", ""], ["    \"This really is the final battle! Bring it on!!\"", ""], ["    And so, in the dungeons beneath the Demon Lord's castle, the mysterious final showdown between the Demon Lord and the Sage began.", ""]];
+const titles = {"a": "Chapter 5", "b": "第5话"};
+
+// 页面标题（由后端渲染时填入，含完整层级：章节名 - 卷名 - 作品名）
+const pageTitle = "第5话 - BD特典 - 不时轻声地以俄语遮羞的邻座艾莉同学(邻座的艾琳同学偶尔会用俄语悄悄撒娇)";
+
+// 所有 DOM 元素已在 COMMON_JS 中声明，此处只定义章节专属状态变量
+// 引用 COMMON_JS 中声明的变量: content, searchInput, toggleSync, togglePrimaryDoc,
+//   toggleOrientation, positionSlider, posInput, clickActionSel, progressFill
+
+// 与状态管理器同步的变量
+let syncMode = false;
+let primaryDocIdx = 0;
+let orientation = "vertical";
+let filteredCount = pairs.length;
+let clickAction = "swap";
+let lastActivePair = null;
+const expandedPairs = {};
+const pairHeights = {};
+let pairObserver = null;
+let tempOverrideIdx = null;
+let tempOverridePrimary = null;
+let isUpdatingPositionFromScroll = false;
+let isDragging = false;
+
+// 移动端拖动检测，防止拖动时触发点击切换
+content.addEventListener("touchstart", () => {
+  isDragging = false;
+});
+
+content.addEventListener("touchmove", () => {
+  isDragging = true;
+});
+
+// 从状态管理器读取所有状态值
+const initialState = stateManager.getAll();
+syncMode = initialState.syncMode;
+primaryDocIdx = initialState.primaryDocIdx;
+// 如果用户未显式切换过方向，则使用章节模板传入的默认方向
+if (initialState.userSetOrientation) {
+  orientation = initialState.orientation;
+} else {
+  orientation = "vertical";
+}
+clickAction = initialState.clickAction;
+lastActivePair = initialState.lastActivePair;
+saveReadingProgress = initialState.saveReadingProgress;
+Object.assign(expandedPairs, initialState.perPairExpanded || {});
+
+// 应用搜索查询
+if (initialState.searchQuery) {
+  searchInput.value = initialState.searchQuery;
+  filter(initialState.searchQuery);
+}
+
+// 渲染内容
+render();
+
+// 更新页面标题
+updatePageTitle();
+
+// 恢复滚动位置
+requestAnimationFrame(() => {
+  if (initialState.panelScrollPercent > 0) {
+    goToPercent(initialState.panelScrollPercent);
+  } else if (initialState.scrollTop > 0) {
+    window.scrollTo(0, initialState.scrollTop);
+  }
+
+  // 高亮最后活跃的行
+  if (lastActivePair !== null) {
+    const p = content.querySelector(
+      `.pair-wrapper[data-pair='${lastActivePair}']`,
+    );
+    if (p) {
+      p.scrollIntoView({ behavior: "auto", block: "center" });
+      p.classList.add("highlight");
+    }
+  }
+});
+
+// ========== 章节页面专用事件处理 ==========
+if (toggleSync) {
+  toggleSync.addEventListener("click", () => {
+    syncMode = !syncMode;
+    stateManager.set("syncMode", syncMode);
+    syncStateToUI();
+    if (syncMode && tempOverrideIdx !== null) {
+      clearTempOverride();
+    }
+    render();
+  });
+}
+
+if (togglePrimaryDoc) {
+  togglePrimaryDoc.addEventListener("click", () => {
+    primaryDocIdx = 1 - primaryDocIdx;
+    stateManager.set("primaryDocIdx", primaryDocIdx);
+    syncStateToUI();
+    updatePageTitle();
+    render();
+  });
+}
+
+if (toggleOrientation) {
+  toggleOrientation.addEventListener("click", () => {
+    const currentIdx = findClosestVisibleIndexToCenter();
+    orientation = orientation === "vertical" ? "horizontal" : "vertical";
+    // 标记用户已显式切换方向，避免打开其它章节时被章节默认覆盖
+    stateManager.set("orientation", orientation);
+    stateManager.set("userSetOrientation", true);
+    Object.keys(pairHeights).forEach((k) => delete pairHeights[k]);
+    syncStateToUI();
+    render();
+
+    requestAnimationFrame(() => {
+      const targetWrapper = content.querySelector(
+        `.pair-wrapper[data-pair='${currentIdx}']`,
+      );
+      if (targetWrapper) {
+        targetWrapper.scrollIntoView({ behavior: "auto", block: "center" });
+      }
+    });
+  });
+}
+
+if (searchInput) {
+  searchInput.addEventListener("input", (e) => {
+    filter(e.target.value);
+    stateManager.set("searchQuery", e.target.value);
+  });
+}
+
+window.addEventListener("scroll", () => {
+  scrollTopBtn.classList.toggle("show", window.scrollY > 300);
+  updateProgress();
+  updatePositionFromCenter();
+  // scrollTop 的保存由 common.js 的 scroll 处理器负责
+  // 此处只需保存 panelScrollPercent（首次加载恢复位置用）
+  if (saveReadingProgress) {
+    if (window._posScrollTimer) clearTimeout(window._posScrollTimer);
+    window._posScrollTimer = setTimeout(() => {
+      const idx = findClosestVisibleIndexToCenter();
+      const pct = indexToPercent(idx);
+      stateManager.set("panelScrollPercent", pct);
+    }, 200);
+  }
+});
+
+// ========== 章节页面专用函数 ==========
+let _recomputeTimer = null;
+function scheduleRecomputeHeights() {
+  if (_recomputeTimer) clearTimeout(_recomputeTimer);
+  _recomputeTimer = setTimeout(() => {
+    Object.keys(pairHeights).forEach((k) => delete pairHeights[k]);
+    const visiblePairs = Array.from(content.querySelectorAll(".pair-wrapper"))
+      .filter((p) => p.style.display !== "none")
+      .map((p) => Number(p.dataset.pair));
+    if (visiblePairs.length) applyEqualHeightsForPairs(visiblePairs);
+  }, 150);
+}
+
+function createPair(pairIdx, textA, textB) {
+  const wrapper = document.createElement("div");
+  wrapper.className = "pair-wrapper";
+  wrapper.dataset.pair = pairIdx;
+
+  const mainBlock = document.createElement("div");
+  mainBlock.className = "block-main";
+  const mainRow = document.createElement("div");
+  mainRow.className = "row";
+  mainRow.tabIndex = 0;
+  mainRow.setAttribute("role", "button");
+  const mainLine = document.createElement("div");
+  mainLine.className = "line";
+  const mainText = document.createElement("span");
+  mainText.className = "text";
+  mainText.textContent = textA + "\n\n";
+  mainLine.appendChild(mainText);
+  mainRow.appendChild(mainLine);
+  mainBlock.appendChild(mainRow);
+
+  const sideBlock = document.createElement("div");
+  sideBlock.className = "block-side";
+  const sideRow = document.createElement("div");
+  sideRow.className = "row";
+  sideRow.tabIndex = 0;
+  sideRow.setAttribute("role", "button");
+  const sideLine = document.createElement("div");
+  sideLine.className = "line";
+  const sideText = document.createElement("span");
+  sideText.className = "text";
+  sideText.textContent = textB + "\n\n";
+  sideLine.appendChild(sideText);
+  sideRow.appendChild(sideLine);
+  sideBlock.appendChild(sideRow);
+
+  wrapper.appendChild(mainBlock);
+  wrapper.appendChild(sideBlock);
+  return wrapper;
+}
+
+function highlight(i, on) {
+  const mainBlock = content.querySelector(`[data-pair='${i}']`);
+  if (mainBlock) mainBlock.classList.toggle("highlight", on);
+}
+
+function render() {
+  content.innerHTML = "";
+  const frag = document.createDocumentFragment();
+  pairs.forEach((p, i) => {
+    const [textA, textB] = [p[0], p[1]];
+    const wrapper = createPair(i, textA, textB);
+
+    const mainBlock = wrapper.querySelector(".block-main");
+    const sideBlock = wrapper.querySelector(".block-side");
+
+    const localPrimary = getPairPrimaryIdx(i);
+    // Use innerHTML to render HTML content (like <img> tags), not just text
+    mainBlock.querySelector(".text").innerHTML =
+      pairs[i][localPrimary] + "\n\n";
+    sideBlock.querySelector(".text").innerHTML =
+      pairs[i][1 - localPrimary] + "\n\n";
+
+    wrapper.classList.toggle("horizontal", orientation === "horizontal");
+    const isExpanded = !!expandedPairs[i];
+    wrapper.classList.toggle("expanded", isExpanded);
+    if (syncMode) {
+      mainBlock.classList.remove("hidden");
+      sideBlock.classList.remove("hidden");
+      sideBlock.setAttribute("aria-hidden", "false");
+    } else {
+      mainBlock.classList.remove("hidden");
+      if (isExpanded) {
+        sideBlock.classList.remove("hidden");
+        sideBlock.setAttribute("aria-hidden", "false");
+      } else {
+        sideBlock.classList.add("hidden");
+        sideBlock.setAttribute("aria-hidden", "true");
+      }
+    }
+    wrapper.classList.toggle("swapped", localPrimary !== primaryDocIdx);
+
+    frag.appendChild(wrapper);
+  });
+  content.appendChild(frag);
+  updateProgress();
+  if (pairObserver) {
+    pairObserver.disconnect();
+    pairObserver = null;
+  }
+  if (typeof IntersectionObserver !== "undefined") {
+    pairObserver = new IntersectionObserver(
+      (entries) => {
+        const toMeasure = [];
+        entries.forEach((en) => {
+          if (en.isIntersecting) toMeasure.push(Number(en.target.dataset.pair));
+        });
+        if (toMeasure.length) applyEqualHeightsForPairs(toMeasure);
+      },
+      { root: null, rootMargin: "500px 0px" },
+    );
+    Array.from(content.querySelectorAll("[data-pair]")).forEach((n) =>
+      pairObserver.observe(n),
+    );
+  }
+  const visiblePairs = Array.from(content.querySelectorAll("[data-pair]"))
+    .filter((p) => p.style.display !== "none")
+    .map((p) => Number(p.dataset.pair));
+  if (visiblePairs.length) applyEqualHeightsForPairs(visiblePairs);
+}
+
+function filter(q) {
+  const s = q.trim().toLowerCase();
+  filteredCount = 0;
+  pairs.forEach((p, i) => {
+    const mainBlock = content.querySelector(`[data-pair='${i}']`);
+    if (!s) {
+      mainBlock.style.display = "block";
+      filteredCount++;
+      return;
+    }
+    const inA = p[0].toLowerCase().includes(s);
+    const inB = p[1].toLowerCase().includes(s);
+    const show = inA || inB;
+    mainBlock.style.display = show ? "block" : "none";
+    if (show) filteredCount++;
+  });
+  updateProgress();
+  updatePositionFromCenter(); // 更新位置滑块以反映过滤后的状态
+  scheduleRecomputeHeights();
+}
+
+function updateProgress() {
+  const visible = Array.from(document.querySelectorAll("[data-pair]")).filter(
+    (p) => p.style.display !== "none",
+  ).length;
+  const progress = visible > 0 ? (visible / filteredCount) * 100 : 0;
+  const progressFill = document.getElementById("progressFill");
+  if (progressFill) progressFill.style.width = progress + "%";
+}
+
+function getPairPrimaryIdx(i) {
+  if (
+    tempOverrideIdx === i &&
+    typeof tempOverridePrimary !== "undefined" &&
+    tempOverridePrimary !== null
+  )
+    return tempOverridePrimary;
+  return primaryDocIdx;
+}
+
+function updatePageTitle() {
+  const docLabels = ["a", "b"];
+  const displayDoc = docLabels[primaryDocIdx];
+  const langSuffix = displayDoc === "b" ? " [EN]" : "";
+  // h2 显示当前主要语言的标题，标签页显示完整层级
+  const displayTitle = titles[displayDoc] || "第5话";
+  const h2 = document.querySelector("h2");
+  if (h2) h2.textContent = displayTitle;
+  // 标签页使用完整页面标题（作品名 - 卷名 - 章节名）+ 语言指示
+  document.title = pageTitle + langSuffix;
+}
+
+function setTempOverride(i, primary) {
+  if (tempOverrideIdx !== null && tempOverrideIdx !== i) {
+    clearTempOverride();
+  }
+  tempOverrideIdx = i;
+  tempOverridePrimary = Number(primary);
+}
+
+function clearTempOverride() {
+  tempOverrideIdx = null;
+  tempOverridePrimary = null;
+}
+
+function renderPair(i) {
+  const wrapper = content.querySelector(`.pair-wrapper[data-pair='${i}']`);
+  if (!wrapper) return;
+  const mainBlock = wrapper.querySelector(".block-main");
+  const sideBlock = wrapper.querySelector(".block-side");
+  const localPrimary = getPairPrimaryIdx(i);
+  mainBlock.querySelector(".text").textContent =
+    pairs[i][localPrimary] + "\n\n";
+  sideBlock.querySelector(".text").textContent =
+    pairs[i][1 - localPrimary] + "\n\n";
+  wrapper.classList.toggle("horizontal", orientation === "horizontal");
+  const isExpanded = !!expandedPairs[i];
+  wrapper.classList.toggle("expanded", isExpanded);
+  if (syncMode) {
+    mainBlock.classList.remove("hidden");
+    sideBlock.classList.remove("hidden");
+    sideBlock.setAttribute("aria-hidden", "false");
+  } else {
+    mainBlock.classList.remove("hidden");
+    if (isExpanded) {
+      sideBlock.classList.remove("hidden");
+      sideBlock.setAttribute("aria-hidden", "false");
+    } else {
+      sideBlock.classList.add("hidden");
+      sideBlock.setAttribute("aria-hidden", "true");
+    }
+  }
+  wrapper.classList.toggle("swapped", localPrimary !== primaryDocIdx);
+  applyEqualHeightsForPairs([i]);
+}
+
+function applyEqualHeightsForPairs(indices) {
+  if (!Array.isArray(indices) || indices.length === 0) return;
+}
+
+function indexToPercent(idx) {
+  if (pairs.length <= 1) return 0;
+  // 当有搜索过滤时，基于可见pairs的数量进行计算
+  const visiblePairs = Array.from(
+    content.querySelectorAll(".pair-wrapper"),
+  ).filter((p) => p.style.display !== "none");
+  if (visiblePairs.length <= 1) return 0;
+  // 找到当前idx在可见pairs中的位置
+  const visibleIndices = visiblePairs
+    .map((p) => Number(p.dataset.pair))
+    .sort((a, b) => a - b);
+  const visibleIndex = visibleIndices.indexOf(idx);
+  if (visibleIndex === -1) return 0;
+  return (visibleIndex / (visibleIndices.length - 1)) * 100;
+}
+
+function percentToIndex(pct) {
+  const visiblePairs = Array.from(
+    content.querySelectorAll(".pair-wrapper"),
+  ).filter((p) => p.style.display !== "none");
+  if (visiblePairs.length === 0) return 0;
+  if (visiblePairs.length === 1) return Number(visiblePairs[0].dataset.pair);
+  // 获取可见pairs的索引数组
+  const visibleIndices = visiblePairs
+    .map((p) => Number(p.dataset.pair))
+    .sort((a, b) => a - b);
+  const v = Math.round((pct / 100) * (visibleIndices.length - 1));
+  const clampedIndex = Math.max(0, Math.min(v, visibleIndices.length - 1));
+  return visibleIndices[clampedIndex];
+}
+
+function findClosestVisibleIndexToCenter() {
+  const centerY = window.scrollY + window.innerHeight / 2;
+  let bestIdx = 0;
+  let bestDist = Infinity;
+  pairs.forEach((p, i) => {
+    const mainBlock = content.querySelector(`[data-pair='${i}']`);
+    if (!mainBlock || mainBlock.style.display === "none") return;
+    const mainRow = mainBlock.querySelector(".row");
+    if (!mainRow) return;
+    const rect = mainRow.getBoundingClientRect();
+    const top = rect.top + window.scrollY;
+    const mainCenter = top + rect.height / 2;
+    const dist = Math.abs(mainCenter - centerY);
+    if (dist < bestDist) {
+      bestDist = dist;
+      bestIdx = i;
+    }
+  });
+  return bestIdx;
+}
+
+function updatePositionFromCenter() {
+  if (!positionSlider) return;
+  if (isUpdatingPositionFromScroll) return;
+  const idx = findClosestVisibleIndexToCenter();
+  const pct = indexToPercent(idx);
+  positionSlider.value = Number(pct).toFixed(1);
+  if (posInput) posInput.value = Number(pct).toFixed(2);
+  // 同步到 stateManager，确保面板打开时 syncStateToUI 读到正确值
+  stateManager.set("panelScrollPercent", pct);
+}
+
+function goToPercent(pct) {
+  const idx = percentToIndex(pct);
+  const target = content.querySelector(`.pair-wrapper[data-pair='${idx}']`);
+  if (!target || target.style.display === "none") {
+    // 如果目标被隐藏，找到最近的可见pair
+    const visiblePairs = Array.from(
+      content.querySelectorAll(".pair-wrapper"),
+    ).filter((p) => p.style.display !== "none");
+    if (visiblePairs.length === 0) return;
+    const closestVisible = visiblePairs.reduce((closest, current) => {
+      const currentIdx = Number(current.dataset.pair);
+      const closestIdx = Number(closest.dataset.pair);
+      return Math.abs(currentIdx - idx) < Math.abs(closestIdx - idx)
+        ? current
+        : closest;
+    });
+    closestVisible.scrollIntoView({ behavior: "auto", block: "center" });
+    lastActivePair = Number(closestVisible.dataset.pair);
+  } else {
+    target.scrollIntoView({ behavior: "auto", block: "center" });
+    lastActivePair = idx;
+  }
+  if (saveReadingProgress) {
+    stateManager.set("lastActivePair", lastActivePair);
+  }
+}
+
+content.addEventListener("click", (e) => {
+  const row = e.target.closest(".row");
+  if (!row) return;
+  const pair = row.closest(".pair-wrapper");
+  if (!pair) return;
+  const idx = Number(pair.dataset.pair);
+  lastActivePair = idx;
+  if (saveReadingProgress) {
+    stateManager.set("lastActivePair", idx);
+  }
+
+  // 延迟执行切换逻辑，以检查是否有选中文本或拖动（避免在选词或拖动时触发）
+  setTimeout(() => {
+    if (isDragging) {
+      // 如果是拖动操作，则不执行切换
+      return;
+    }
+    const selection = window.getSelection();
+    if (selection.toString().trim() !== "") {
+      // 如果有选中文本（例如双击选词），则不执行切换
+      return;
+    }
+
+    if (clickAction === "swap" && !syncMode) {
+      const currPrimary = getPairPrimaryIdx(idx);
+      const newPrimary = 1 - currPrimary;
+      if (tempOverrideIdx === idx) {
+        clearTempOverride();
+      } else {
+        setTempOverride(idx, newPrimary);
+      }
+    } else if (clickAction === "expand") {
+      expandedPairs[idx] = !expandedPairs[idx];
+      stateManager.set("perPairExpanded", expandedPairs);
+    }
+    renderPair(idx);
+  }, 200); // 延迟200ms，以确保双击选词和拖动检测有足够时间
+});
+
+content.addEventListener("pointerover", (e) => {
+  const pair = e.target.closest(".pair-wrapper");
+  if (pair) {
+    highlight(pair.dataset.pair, true);
+  }
+});
+
+content.addEventListener("pointerout", (e) => {
+  const pair = e.target.closest(".pair-wrapper");
+  if (pair) {
+    highlight(pair.dataset.pair, false);
+  }
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "p" || e.key === "P") {
+    if (togglePrimaryDoc) togglePrimaryDoc.click();
+  }
+  if (e.key === "s" || e.key === "S") {
+    if (toggleSync) toggleSync.click();
+  }
+  if (e.key === "o" || e.key === "O") {
+    if (toggleOrientation) toggleOrientation.click();
+  }
+  if (e.key === "ArrowUp") {
+    e.preventDefault();
+    window.scrollBy(0, -100);
+  }
+});
+
+// clickActionSel 已在 COMMON_JS 中声明，此处直接使用
+if (clickActionSel) {
+  clickActionSel.addEventListener("change", (e) => {
+    clickAction = e.target.value;
+    stateManager.set("clickAction", clickAction);
+    clearTempOverride();
+    if (clickAction === "swap") {
+      Object.keys(expandedPairs).forEach((k) => delete expandedPairs[k]);
+    }
+    render();
+  });
+}
+
+const clearSwapsBtn = document.getElementById("clearSwaps");
+if (clearSwapsBtn) {
+  clearSwapsBtn.addEventListener("click", () => {
+    if (tempOverrideIdx !== null) {
+      const idx = tempOverrideIdx;
+      clearTempOverride();
+      renderPair(idx);
+    }
+  });
+}
+
+const clearProgressBtn = document.getElementById("clearProgress");
+if (clearProgressBtn) {
+  clearProgressBtn.addEventListener("click", () => {
+    if (confirm("Clear all reading progress for this document?")) {
+      // 清除文档特定的阅读进度状态
+      stateManager.set("scrollTop", 0);
+      stateManager.set("panelScrollPercent", 0);
+      stateManager.set("lastActivePair", null);
+      // 重新加载页面以应用更改
+      location.reload();
+    }
+  });
+}
+
+if (positionSlider) {
+  positionSlider.addEventListener("input", (e) => {
+    isUpdatingPositionFromScroll = true;
+    const p = parseFloat(e.target.value);
+    if (posInput) posInput.value = p.toFixed(2);
+    goToPercent(p);
+    if (saveReadingProgress) {
+      stateManager.set("panelScrollPercent", p);
+    }
+    setTimeout(() => {
+      isUpdatingPositionFromScroll = false;
+    }, 150);
+  });
+}
+
+// ========== 章节/卷 导航按钮逻辑（如模板提供 URL 占位符则启用）
+const prevChapterBtn = document.getElementById("prevChapterBtn");
+const nextChapterBtn = document.getElementById("nextChapterBtn");
+const prevVolumeBtn = document.getElementById("prevVolumeBtn");
+const nextVolumeBtn = document.getElementById("nextVolumeBtn");
+const indexBtn = document.getElementById("indexBtn");
+
+function setupNavBtn(btn) {
+  if (!btn) return;
+  const href = btn.dataset.href;
+  if (!href || href === "#" || href.indexOf("__") !== -1) {
+    btn.disabled = true;
+    return;
+  }
+  btn.addEventListener("click", () => {
+    window.location.href = href;
+  });
+}
+
+setupNavBtn(prevChapterBtn);
+setupNavBtn(nextChapterBtn);
+setupNavBtn(prevVolumeBtn);
+setupNavBtn(nextVolumeBtn);
+setupNavBtn(indexBtn);
+
+    </script>
+  </body>
+</html>
