@@ -56,9 +56,7 @@ def discover_books(data_root: Path) -> list:
 
 def main():
     parser = argparse.ArgumentParser(description="并行文本查看器 — 批量构建工具")
-    parser.add_argument(
-        "--data-root", type=str, default="data", help="数据根目录（默认 data）"
-    )
+    parser.add_argument("--data-root", type=str, default="data", help="数据根目录（默认 data）")
     parser.add_argument(
         "--output-dir", type=str, default="output", help="输出根目录（默认 output）"
     )
@@ -148,7 +146,8 @@ def main():
 
 def _generate_master_index(output_root: Path, book_ids: list):
     """生成一个汇总索引页面，列出所有已构建的作品"""
-    index_html = """<!doctype html>
+    index_html = (
+        """<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
@@ -171,9 +170,12 @@ def _generate_master_index(output_root: Path, book_ids: list):
 </head>
 <body>
 <h1>📚 轻小说文库</h1>
-<p>本地镜像 · 共 """ + str(len(book_ids)) + """ 部作品</p>
+<p>本地镜像 · 共 """
+        + str(len(book_ids))
+        + """ 部作品</p>
 <ul>
 """
+    )
     for book_id in book_ids:
         # 尝试读取 catalog 获取真实标题
         catalog_title = None
@@ -224,6 +226,7 @@ def _start_server(directory: Path, port: int):
 
         with socketserver.TCPServer(("", port), QuietHandler) as httpd:
             import webbrowser
+
             webbrowser.open(url)
             httpd.serve_forever()
     except KeyboardInterrupt:

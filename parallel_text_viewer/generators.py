@@ -419,18 +419,34 @@ class BookIndexGenerator:
 
         # 读取和解析文本（保留 {IMG:xxx} 原样）
         title, main_lines = parse_md_lines(
-            main_path, ignore_empty=True, base_path=self.working_dir,
+            main_path,
+            ignore_empty=True,
+            base_path=self.working_dir,
         )
 
         if side_path and side_path.exists():
             _, side_lines = parse_md_lines(
-                side_path, ignore_empty=True, base_path=self.working_dir,
+                side_path,
+                ignore_empty=True,
+                base_path=self.working_dir,
             )
         else:
             side_lines = []
 
-        # ── 解析 {IMG:chapterId_seq} 占位符 ──
-        # 从 config 构建图片映射: "118359_001" → 输出目录中的相对路径
+        # 验证和对齐行数
+        main_lines, side_lines = validate_line_counts(
+            main_lines, side_lines, str(main_path), str(side_path)
+        )
+
+        from .renderer import get_state_manager_code
+
+        # 生成行对（先转义文本内容，{IMG:} 占位符不受 html.escape 影响）
+        pairs = [
+            [html_module.escape(a, quote=False), html_module.escape(b, quote=False)]
+            for a, b in zip(main_lines, side_lines)
+        ]
+
+        # ── 解析 {IMG:chapterId_seq} 占位符（在转义之后，确保 <img> 标签不被转义）
         chapter_images = chapter.get("images", {}).get("files", [])
         img_prefix_map: Dict[str, str] = {}
         for ref in chapter_images:
@@ -448,32 +464,23 @@ class BookIndexGenerator:
             try:
                 return img_abs.relative_to(output_path.parent).as_posix()
             except ValueError:
-                return os.path.relpath(str(img_abs), start=str(output_path.parent)).replace("\\", "/")
+                return os.path.relpath(str(img_abs), start=str(output_path.parent)).replace(
+                    "\\", "/"
+                )
 
-        def _resolve_img(line: str) -> str:
+        def _resolve_pair(pair_text: str) -> str:
             def _replacer(m):
                 key = m.group(1)
                 if key in img_prefix_map:
                     return f'<img src="{_img_src(img_prefix_map[key])}" alt="{key}">'
                 return m.group(0)
-            return IMG_PLACEHOLDER_RE.sub(_replacer, line)
 
-        main_lines = [_resolve_img(l) for l in main_lines]
-        side_lines = [_resolve_img(l) for l in side_lines]
+            return IMG_PLACEHOLDER_RE.sub(_replacer, pair_text)
+
+        for pair in pairs:
+            pair[0] = _resolve_pair(pair[0])
+            pair[1] = _resolve_pair(pair[1])
         # ── 占位符解析结束 ──
-
-        # 验证和对齐行数
-        main_lines, side_lines = validate_line_counts(
-            main_lines, side_lines, str(main_path), str(side_path)
-        )
-
-        from .renderer import get_state_manager_code
-
-        # 生成行对
-        pairs = [
-            [html_module.escape(a, quote=False), html_module.escape(b, quote=False)]
-            for a, b in zip(main_lines, side_lines)
-        ]
 
         pairs_json = json.dumps(pairs, ensure_ascii=False)
         doc_id = hashlib.sha1(pairs_json.encode("utf-8")).hexdigest()[:10]
@@ -544,7 +551,7 @@ class BookIndexGenerator:
             work_info["book_id"] = meta.get("book_id", "")
 
             # 尝试从 catalog JSON 获取详细描述
-            if hasattr(self, '_catalog_full'):
+            if hasattr(self, "_catalog_full"):
                 cat = self._catalog_full
                 if cat and cat.get("title") == work_info["title"]:
                     if cat.get("author"):
@@ -633,7 +640,9 @@ class BookPageGenerator:
 
         # 从 catalog 获取素材
         book_title = meta.get("title", "") or (works[0]["title"] if works else "未知作品")
-        author = self.catalog.get("author", "") or (meta.get("authors", [""])[0] if meta.get("authors") else "")
+        author = self.catalog.get("author", "") or (
+            meta.get("authors", [""])[0] if meta.get("authors") else ""
+        )
         description = self.catalog.get("description", "") or ""
         cover_url = self.catalog.get("cover_url", "") or self.catalog.get("cover", "")
         publisher = self.catalog.get("publisher", "") or ""
@@ -652,6 +661,7 @@ class BookPageGenerator:
                 if src_cover.exists():
                     dst_cover.parent.mkdir(parents=True, exist_ok=True)
                     import shutil
+
                     shutil.copy2(src_cover, dst_cover)
                     logger.info(f"  ✓ 封面图已复制: {dst_cover}")
             # 计算从书页到封面的相对 URL
@@ -709,13 +719,17 @@ class BookPageGenerator:
                 for chapter in volume.get("chapters", []):
                     # TOC 中的章节链接用相对路径
                     ch_title = chapter.get("title", "未知")
-                    safe_title = "".join(c for c in ch_title if c.isalnum() or c in (" ", "-", "_")).rstrip()
+                    safe_title = "".join(
+                        c for c in ch_title if c.isalnum() or c in (" ", "-", "_")
+                    ).rstrip()
                     url = f"volumes/vol_{volume.get('id', '001')}/{safe_title}.html"
-                    vol_info["chapters"].append({
-                        "title": ch_title,
-                        "url": url,
-                        "disabled": chapter.get("disabled", False),
-                    })
+                    vol_info["chapters"].append(
+                        {
+                            "title": ch_title,
+                            "url": url,
+                            "disabled": chapter.get("disabled", False),
+                        }
+                    )
                 work_info["volumes"][vol_id] = vol_info
             index_data.append(work_info)
 
@@ -730,6 +744,8 @@ class BookPageGenerator:
                 for ch in vol.get("chapters", []):
                     if not ch.get("disabled", False):
                         ch_title = ch.get("title", "未知")
-                        safe = "".join(c for c in ch_title if c.isalnum() or c in (" ", "-", "_")).rstrip()
+                        safe = "".join(
+                            c for c in ch_title if c.isalnum() or c in (" ", "-", "_")
+                        ).rstrip()
                         return f"volumes/vol_{vol.get('id', '001')}/{safe}.html"
         return "toc.html"

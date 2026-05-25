@@ -416,7 +416,9 @@ def validate_line_counts(
     if len(filtered_main) != len(filtered_side):
         m_id = main_identifier or "<main>"
         s_id = side_identifier or "<side>"
-        print(f"Warning: line count mismatch ({m_id}: {len(filtered_main)} vs {s_id}: {len(filtered_side)})")
+        print(
+            f"Warning: line count mismatch ({m_id}: {len(filtered_main)} vs {s_id}: {len(filtered_side)})"
+        )
         if len(filtered_main) < len(filtered_side):
             main_lines += [""] * (len(filtered_side) - len(filtered_main))
         else:
@@ -527,7 +529,11 @@ class StandardConfigGenerator(ConfigGenerator):
             if catalog_data.get("title"):
                 config.meta.title = catalog_data["title"]
             if catalog_data.get("author"):
-                config.meta.authors = [catalog_data["author"]] if isinstance(catalog_data["author"], str) else catalog_data["author"]
+                config.meta.authors = (
+                    [catalog_data["author"]]
+                    if isinstance(catalog_data["author"], str)
+                    else catalog_data["author"]
+                )
 
         structure_type = self._detect_structure_type(working_dir)
         config.meta.structure.type = structure_type
@@ -644,8 +650,7 @@ class StandardConfigGenerator(ConfigGenerator):
 
                 if main_rel or side_rel:
                     chapter = self._add_chapter(
-                        volume, ch_id, ch_title=ch_title,
-                        main_file=main_rel, side_file=side_rel
+                        volume, ch_id, ch_title=ch_title, main_file=main_rel, side_file=side_rel
                     )
                     # 发现该章节的插图
                     self._discover_chapter_images(chapter, images_root, vol_dir.name, ch_id)
@@ -673,9 +678,7 @@ class StandardConfigGenerator(ConfigGenerator):
                     rel = str(img_file.relative_to(data_root))
                 except ValueError:
                     rel = str(img_file.as_posix())
-                chapter.images.files.append(
-                    ImageReference(filename=rel)
-                )
+                chapter.images.files.append(ImageReference(filename=rel))
 
     def _scan_standard_structure(
         self, working_dir: Path, catalog_data: Optional[Dict] = None

@@ -129,6 +129,11 @@ function scheduleRecomputeHeights() {
   }, 150);
 }
 
+// 判断文本对是否为图片行（含 `<img` 标签）
+function _isImgRow(text) {
+  return typeof text === "string" && text.indexOf("<img") !== -1;
+}
+
 function createPair(pairIdx, textA, textB) {
   const wrapper = document.createElement("div");
   wrapper.className = "pair-wrapper";
@@ -144,7 +149,7 @@ function createPair(pairIdx, textA, textB) {
   mainLine.className = "line";
   const mainText = document.createElement("span");
   mainText.className = "text";
-  mainText.textContent = textA + "\n\n";
+  mainText.innerHTML = textA + "\n\n";
   mainLine.appendChild(mainText);
   mainRow.appendChild(mainLine);
   mainBlock.appendChild(mainRow);
@@ -159,7 +164,7 @@ function createPair(pairIdx, textA, textB) {
   sideLine.className = "line";
   const sideText = document.createElement("span");
   sideText.className = "text";
-  sideText.textContent = textB + "\n\n";
+  sideText.innerHTML = textB + "\n\n";
   sideLine.appendChild(sideText);
   sideRow.appendChild(sideLine);
   sideBlock.appendChild(sideRow);
@@ -179,36 +184,46 @@ function render() {
   const frag = document.createDocumentFragment();
   pairs.forEach((p, i) => {
     const [textA, textB] = [p[0], p[1]];
+    const isImg = _isImgRow(textA) || _isImgRow(textB);
     const wrapper = createPair(i, textA, textB);
 
     const mainBlock = wrapper.querySelector(".block-main");
     const sideBlock = wrapper.querySelector(".block-side");
 
-    const localPrimary = getPairPrimaryIdx(i);
-    // Use innerHTML to render HTML content (like <img> tags), not just text
-    mainBlock.querySelector(".text").innerHTML =
-      pairs[i][localPrimary] + "\n\n";
-    sideBlock.querySelector(".text").innerHTML =
-      pairs[i][1 - localPrimary] + "\n\n";
-
-    wrapper.classList.toggle("horizontal", orientation === "horizontal");
-    const isExpanded = !!expandedPairs[i];
-    wrapper.classList.toggle("expanded", isExpanded);
-    if (syncMode) {
+    if (isImg) {
+      // 图片行：双栏均显示图片，抑制所有切换逻辑
+      mainBlock.querySelector(".text").innerHTML = textA + "\n\n";
+      sideBlock.querySelector(".text").innerHTML = textB + "\n\n";
       mainBlock.classList.remove("hidden");
       sideBlock.classList.remove("hidden");
       sideBlock.setAttribute("aria-hidden", "false");
     } else {
-      mainBlock.classList.remove("hidden");
-      if (isExpanded) {
+      const localPrimary = getPairPrimaryIdx(i);
+      mainBlock.querySelector(".text").innerHTML =
+        pairs[i][localPrimary] + "\n\n";
+      sideBlock.querySelector(".text").innerHTML =
+        pairs[i][1 - localPrimary] + "\n\n";
+
+      const isExpanded = !!expandedPairs[i];
+      wrapper.classList.toggle("expanded", isExpanded);
+      if (syncMode) {
+        mainBlock.classList.remove("hidden");
         sideBlock.classList.remove("hidden");
         sideBlock.setAttribute("aria-hidden", "false");
       } else {
-        sideBlock.classList.add("hidden");
-        sideBlock.setAttribute("aria-hidden", "true");
+        mainBlock.classList.remove("hidden");
+        if (isExpanded) {
+          sideBlock.classList.remove("hidden");
+          sideBlock.setAttribute("aria-hidden", "false");
+        } else {
+          sideBlock.classList.add("hidden");
+          sideBlock.setAttribute("aria-hidden", "true");
+        }
       }
+      wrapper.classList.toggle("swapped", localPrimary !== primaryDocIdx);
     }
-    wrapper.classList.toggle("swapped", localPrimary !== primaryDocIdx);
+
+    wrapper.classList.toggle("horizontal", orientation === "horizontal");
 
     frag.appendChild(wrapper);
   });
@@ -309,28 +324,41 @@ function renderPair(i) {
   if (!wrapper) return;
   const mainBlock = wrapper.querySelector(".block-main");
   const sideBlock = wrapper.querySelector(".block-side");
-  const localPrimary = getPairPrimaryIdx(i);
-  mainBlock.querySelector(".text").innerHTML = pairs[i][localPrimary] + "\n\n";
-  sideBlock.querySelector(".text").innerHTML =
-    pairs[i][1 - localPrimary] + "\n\n";
-  wrapper.classList.toggle("horizontal", orientation === "horizontal");
-  const isExpanded = !!expandedPairs[i];
-  wrapper.classList.toggle("expanded", isExpanded);
-  if (syncMode) {
+  const [textA, textB] = [pairs[i][0], pairs[i][1]];
+  const isImg = _isImgRow(textA) || _isImgRow(textB);
+
+  if (isImg) {
+    // 图片行：始终显示双栏
+    mainBlock.querySelector(".text").innerHTML = textA + "\n\n";
+    sideBlock.querySelector(".text").innerHTML = textB + "\n\n";
     mainBlock.classList.remove("hidden");
     sideBlock.classList.remove("hidden");
     sideBlock.setAttribute("aria-hidden", "false");
   } else {
-    mainBlock.classList.remove("hidden");
-    if (isExpanded) {
+    const localPrimary = getPairPrimaryIdx(i);
+    mainBlock.querySelector(".text").innerHTML =
+      pairs[i][localPrimary] + "\n\n";
+    sideBlock.querySelector(".text").innerHTML =
+      pairs[i][1 - localPrimary] + "\n\n";
+    const isExpanded = !!expandedPairs[i];
+    wrapper.classList.toggle("expanded", isExpanded);
+    if (syncMode) {
+      mainBlock.classList.remove("hidden");
       sideBlock.classList.remove("hidden");
       sideBlock.setAttribute("aria-hidden", "false");
     } else {
-      sideBlock.classList.add("hidden");
-      sideBlock.setAttribute("aria-hidden", "true");
+      mainBlock.classList.remove("hidden");
+      if (isExpanded) {
+        sideBlock.classList.remove("hidden");
+        sideBlock.setAttribute("aria-hidden", "false");
+      } else {
+        sideBlock.classList.add("hidden");
+        sideBlock.setAttribute("aria-hidden", "true");
+      }
     }
+    wrapper.classList.toggle("swapped", localPrimary !== primaryDocIdx);
   }
-  wrapper.classList.toggle("swapped", localPrimary !== primaryDocIdx);
+  wrapper.classList.toggle("horizontal", orientation === "horizontal");
   applyEqualHeightsForPairs([i]);
 }
 
@@ -437,6 +465,11 @@ content.addEventListener("click", (e) => {
   lastActivePair = idx;
   if (saveReadingProgress) {
     stateManager.set("lastActivePair", idx);
+  }
+
+  // 图片行：不执行切换
+  if (_isImgRow(pairs[idx][0]) || _isImgRow(pairs[idx][1])) {
+    return;
   }
 
   // 检查是否有选中文本或拖动（避免在选词或拖动时触发）

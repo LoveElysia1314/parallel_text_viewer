@@ -140,7 +140,9 @@ class TemplateRenderer:
 
         return html_out
 
-    def render_index(self, index_data: List[Dict[str, Any]], catalog_title: str = "书目目录") -> str:
+    def render_index(
+        self, index_data: List[Dict[str, Any]], catalog_title: str = "书目目录"
+    ) -> str:
         """渲染索引模板（书目目录）
 
         Args:
@@ -157,16 +159,14 @@ class TemplateRenderer:
         total_works = len(index_data)
         total_volumes = sum(len(w.get("volumes", {})) for w in index_data)
         total_chapters = sum(
-            len(v.get("chapters", []))
-            for w in index_data
-            for v in w.get("volumes", {}).values()
+            len(v.get("chapters", [])) for w in index_data for v in w.get("volumes", {}).values()
         )
 
         html_out = self._assemble_index_html(state_manager_code)
         html_out = html_out.replace("__TITLE__", html_module.escape(catalog_title))
         html_out = html_out.replace(
             "__DESCRIPTION__",
-            f"{html_module.escape(catalog_title)} — 共 {total_works} 部作品 · {total_volumes} 卷 · {total_chapters} 章"
+            f"{html_module.escape(catalog_title)} — 共 {total_works} 部作品 · {total_volumes} 卷 · {total_chapters} 章",
         )
         html_out = html_out.replace("__INDEX_DATA__", index_data_json)
 
@@ -223,7 +223,7 @@ class TemplateRenderer:
             html_out = html_out.replace(
                 "__COVER_URL__",
                 "data:image/svg+xml,"
-                "<svg xmlns='http://www.w3.org/2000/svg' width='300' height='400'><rect fill='%23111827' width='300' height='400'/><text x='150' y='200' text-anchor='middle' fill='%2394a3b8' font-size='14'>暂无封面</text></svg>"
+                "<svg xmlns='http://www.w3.org/2000/svg' width='300' height='400'><rect fill='%23111827' width='300' height='400'/><text x='150' y='200' text-anchor='middle' fill='%2394a3b8' font-size='14'>暂无封面</text></svg>",
             )
 
         html_out = html_out.replace("__PUBLISHER__", html_module.escape(publisher or "未分类"))

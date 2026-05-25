@@ -175,10 +175,11 @@ def generate_master_index(deploy_dir: Path, book_ids: List[str], data_root: Path
 
         author_html = f'<span class="author">{author}</span>' if author else ""
         desc_html = f'<p class="desc">{description}</p>' if description else ""
-        counts_html = f'<span class="counts">{vol_count} 卷 · {ch_count} 章</span>' if vol_count else ""
+        counts_html = (
+            f'<span class="counts">{vol_count} 卷 · {ch_count} 章</span>' if vol_count else ""
+        )
 
-        entries.append(
-            f"""  <li>
+        entries.append(f"""  <li>
     <a href="{book_id}/index.html">
       <span class="book-title">{title}</span>
       <span class="book-id">#{book_id}</span>
@@ -186,8 +187,7 @@ def generate_master_index(deploy_dir: Path, book_ids: List[str], data_root: Path
       {counts_html}
     </a>
     {desc_html}
-  </li>"""
-        )
+  </li>""")
 
     index_html = f"""<!doctype html>
 <html lang="zh-CN">
@@ -329,9 +329,7 @@ def main():
     )
     parser.add_argument("--data-root", default="data", help="数据根目录（默认 data）")
     parser.add_argument("--deploy-dir", default="deploy", help="部署目录（默认 deploy）")
-    parser.add_argument(
-        "--books", type=str, nargs="+", help="要构建的 book_id（默认自动发现所有）"
-    )
+    parser.add_argument("--books", type=str, nargs="+", help="要构建的 book_id（默认自动发现所有）")
     parser.add_argument("--no-images", action="store_true", help="跳过图片复制")
     parser.add_argument(
         "--output-package",
@@ -340,7 +338,9 @@ def main():
     )
     parser.add_argument("--push", action="store_true", help="打包后推送到服务器")
     parser.add_argument(
-        "--host", default="elysia@ssh.loveelysia.org", help="SSH 主机（默认 elysia@ssh.loveelysia.org）"
+        "--host",
+        default="elysia@ssh.loveelysia.org",
+        help="SSH 主机（默认 elysia@ssh.loveelysia.org）",
     )
     parser.add_argument(
         "--remote-path",
@@ -401,7 +401,9 @@ def main():
 
     # 打包
     archive_name = f"{deploy_dir.name}.tar.gz"
-    output_package = Path(args.output_package) if args.output_package else (project_root / archive_name)
+    output_package = (
+        Path(args.output_package) if args.output_package else (project_root / archive_name)
+    )
     create_deploy_package(deploy_dir, output_package)
 
     # 推送到服务器
