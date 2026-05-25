@@ -18,20 +18,14 @@ const content = document.getElementById('content');
 
 // 章节页面专属控件（在索引页面中为 null，所有引用处需判空）
 const toggleSync = document.getElementById('toggleSync');
-const togglePrimaryDoc = document.getElementById('togglePrimaryDoc');
-const toggleOrientation = document.getElementById('toggleOrientation');
 const positionSlider = document.getElementById('positionSlider');
 const posInput = document.getElementById('posInput');
 const clickActionSel = document.getElementById('clickAction');
 const progressFill = document.getElementById('progressFill');
 
-// 索引页面专属控件
-const toggleLanguage = document.getElementById('toggleLanguage');
-const langLabel = document.getElementById('langLabel');
-
-// 标签元素（用于同步开关状态）
-const primaryLabel = document.getElementById('primaryLabel');
-const layoutLabel = document.getElementById('layoutLabel');
+// 分段控件（共有，两种页面都用）
+const langMode = document.getElementById('langMode');
+const layoutMode = document.getElementById('layoutMode');
 
 // ========== 公共变量和初始化 ==========
 let isDarkTheme = true;
@@ -144,14 +138,78 @@ if (posInput) {
   });
 }
 
-if (ctrlToggle) {
-  ctrlToggle.addEventListener('click', (e) => {
-    e.stopPropagation();
-    ctrlPanelOpen = !ctrlPanelOpen;
-    stateManager.set('ctrlPanelOpen', ctrlPanelOpen);
+// ========== 分段控件事件处理 ==========
+if (langMode) {
+  langMode.addEventListener('click', (e) => {
+    const btn = e.target.closest('.ctrl-seg-btn');
+    if (!btn) return;
+    const mode = btn.dataset.mode;
+    if (mode === 'cn') {
+      if (typeof syncMode !== 'undefined') {
+        syncMode = false;
+        primaryDocIdx = 0;
+        stateManager.set('syncMode', false);
+        stateManager.set('primaryDocIdx', 0);
+        stateManager.set('currentLanguage', 'cn');
+        if (typeof clearTempOverride === 'function') clearTempOverride();
+        if (typeof updatePageTitle === 'function') updatePageTitle();
+        if (typeof render === 'function') render();
+      } else {
+        currentLanguage = 'cn';
+        stateManager.set('currentLanguage', 'cn');
+        if (typeof syncIndexToUI === 'function') syncIndexToUI();
+        if (typeof renderIndex === 'function') renderIndex();
+      }
+    } else if (mode === 'dual') {
+      syncMode = true;
+      primaryDocIdx = 0;
+      stateManager.set('syncMode', true);
+      stateManager.set('primaryDocIdx', 0);
+      if (tempOverrideIdx !== null) clearTempOverride();
+      stateManager.set('currentLanguage', 'cn');
+      if (typeof updatePageTitle === 'function') updatePageTitle();
+      if (typeof render === 'function') render();
+    } else if (mode === 'en') {
+      if (typeof syncMode !== 'undefined') {
+        syncMode = false;
+        primaryDocIdx = 1;
+        stateManager.set('syncMode', false);
+        stateManager.set('primaryDocIdx', 1);
+        if (typeof clearTempOverride === 'function') clearTempOverride();
+        if (typeof updatePageTitle === 'function') updatePageTitle();
+        if (typeof render === 'function') render();
+      } else {
+        currentLanguage = 'en';
+        stateManager.set('currentLanguage', 'en');
+        if (typeof syncIndexToUI === 'function') syncIndexToUI();
+        if (typeof renderIndex === 'function') renderIndex();
+      }
+    }
     syncStateToUI();
   });
 }
+
+if (layoutMode) {
+  layoutMode.addEventListener('click', (e) => {
+    const btn = e.target.closest('.ctrl-seg-btn');
+    if (!btn) return;
+    const layout = btn.dataset.layout;
+    if (layout === orientation) return;
+    const currentIdx = typeof findClosestVisibleIndexToCenter === 'function' ? findClosestVisibleIndexToCenter() : 0;
+    orientation = layout;
+    stateManager.set('orientation', orientation);
+    stateManager.set('userSetOrientation', true);
+    Object.keys(pairHeights).forEach((k) => delete pairHeights[k]);
+    syncStateToUI();
+    if (typeof render === 'function') render();
+    requestAnimationFrame(() => {
+      const targetWrapper = content ? content.querySelector(`.pair-wrapper[data-pair='${currentIdx}']`) : null;
+      if (targetWrapper) targetWrapper.scrollIntoView({ behavior: 'auto', block: 'center' });
+    });
+  });
+}
+
+if (ctrlToggle) {
 
 // 点击面板外自动关闭
 document.addEventListener('click', (e) => {
@@ -239,24 +297,33 @@ function syncStateToUI() {
     if (posInput) posInput.value = parseFloat(state.panelScrollPercent).toFixed(2);
   }
 
+  // 同步分段控件
+  if (langMode) {
+    const langBtns = langMode.querySelectorAll('.ctrl-seg-btn');
+    langBtns.forEach(btn => {
+      const mode = btn.dataset.mode;
+      let isActive = false;
+      if (mode === 'cn') {
+        isActive = state.currentLanguage === 'cn' && !state.syncMode;
+      } else if (mode === 'dual') {
+        isActive = !!state.syncMode;
+      } else if (mode === 'en') {
+        isActive = state.currentLanguage === 'en' || (!state.syncMode && state.primaryDocIdx === 1);
+      }
+      btn.classList.toggle('active', isActive);
+    });
+  }
+
+  if (layoutMode) {
+    const layoutBtns = layoutMode.querySelectorAll('.ctrl-seg-btn');
+    layoutBtns.forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.layout === state.orientation);
+    });
+  }
+
   // 同步开关滑块（使用 .on class）
   if (toggleSync) {
     toggleSync.classList.toggle('on', state.syncMode);
-  }
-
-  if (togglePrimaryDoc) {
-    togglePrimaryDoc.classList.toggle('on', state.primaryDocIdx === 0);
-    if (primaryLabel) primaryLabel.textContent = state.primaryDocIdx === 0 ? 'Primary A' : 'Primary B';
-  }
-
-  if (toggleOrientation) {
-    toggleOrientation.classList.toggle('on', state.orientation === 'vertical');
-    if (layoutLabel) layoutLabel.textContent = state.orientation === 'vertical' ? 'Layout V' : 'Layout H';
-  }
-
-  if (toggleLanguage) {
-    toggleLanguage.classList.toggle('on', state.currentLanguage === 'en');
-    if (langLabel) langLabel.textContent = state.currentLanguage === 'cn' ? 'Chinese' : 'English';
   }
 
   // 同步主题（用开关表示暗色/亮色）

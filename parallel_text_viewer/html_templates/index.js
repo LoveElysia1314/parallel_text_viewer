@@ -16,16 +16,6 @@ let isSearchActive = false; // 搜索激活时临时展开所有层级
   volumesCollapsed = saved.volumesCollapsed || {};
 })();
 
-// ── 事件绑定：语言切换 ──
-if (toggleLanguage) {
-  toggleLanguage.addEventListener("click", () => {
-    currentLanguage = currentLanguage === "cn" ? "en" : "cn";
-    stateManager.set("currentLanguage", currentLanguage);
-    syncIndexToUI();
-    renderIndex();
-  });
-}
-
 // ── 事件绑定：搜索过滤 ──
 if (searchInput) {
   searchInput.addEventListener("input", (e) => {
@@ -308,14 +298,8 @@ function applySearchFilter() {
 
 // ── 同步 UI 控件状态 ──
 function syncIndexToUI() {
-  if (toggleLanguage) {
-    toggleLanguage.textContent =
-      currentLanguage === "cn" ? "Chinese" : "English";
-    toggleLanguage.setAttribute(
-      "aria-pressed",
-      (currentLanguage === "en").toString(),
-    );
-  }
+  // 语言分段控件由 common.js 的 syncStateToUI 管理
+  // 主题由 common.js 的 syncStateToUI 管理
 }
 
 // ── 更新页脚信息 ──

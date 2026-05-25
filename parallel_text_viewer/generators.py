@@ -7,13 +7,17 @@ HTML 生成器
 import html as html_module
 import json
 import os
+import re
 import hashlib
+import logging
 from pathlib import Path
 from typing import Dict, List, Any, Optional
 
 from .core import parse_lines, parse_md_lines, validate_line_counts
 from .renderer import TemplateRenderer
 from .utils import ensure_dir
+
+logger = logging.getLogger(__name__)
 
 # ═══════════════════════════════════════════════════════════
 # GeneratorFactory
@@ -336,7 +340,7 @@ class BookIndexGenerator:
             "work_title": work_title,
             "volume_title": volume_title,
             "chapter_title": chapter_title,
-            "index_url": "../index.html",
+            "index_url": "../toc.html",
         }
         nav_info["prev_chapter_url"] = "#"
         nav_info["next_chapter_url"] = "#"
@@ -413,20 +417,56 @@ class BookIndexGenerator:
         if not main_path.exists():
             return
 
-        # 读取和解析文本
-        title, main_lines = parse_md_lines(main_path, ignore_empty=True, base_path=self.working_dir)
+        # 读取和解析文本（保留 {IMG:xxx} 原样）
+        title, main_lines = parse_md_lines(
+            main_path, ignore_empty=True, base_path=self.working_dir,
+        )
 
         if side_path and side_path.exists():
-            _, side_lines = parse_md_lines(side_path, ignore_empty=True, base_path=self.working_dir)
+            _, side_lines = parse_md_lines(
+                side_path, ignore_empty=True, base_path=self.working_dir,
+            )
         else:
             side_lines = []
+
+        # ── 解析 {IMG:chapterId_seq} 占位符 ──
+        # 从 config 构建图片映射: "118359_001" → 输出目录中的相对路径
+        chapter_images = chapter.get("images", {}).get("files", [])
+        img_prefix_map: Dict[str, str] = {}
+        for ref in chapter_images:
+            fn = ref.get("filename", "") if isinstance(ref, dict) else getattr(ref, "filename", "")
+            if fn:
+                m = re.search(r"(\d+_\d{3})_", fn)
+                if m:
+                    img_prefix_map[m.group(1)] = fn
+
+        IMG_PLACEHOLDER_RE = re.compile(r"\{IMG:(\d+_\d{3})\}")
+
+        def _img_src(rel_path_str: str) -> str:
+            """计算图片从章节 HTML 到输出目录的相对路径"""
+            img_abs = (output_dir / rel_path_str).resolve()
+            try:
+                return img_abs.relative_to(output_path.parent).as_posix()
+            except ValueError:
+                return os.path.relpath(str(img_abs), start=str(output_path.parent)).replace("\\", "/")
+
+        def _resolve_img(line: str) -> str:
+            def _replacer(m):
+                key = m.group(1)
+                if key in img_prefix_map:
+                    return f'<img src="{_img_src(img_prefix_map[key])}" alt="{key}">'
+                return m.group(0)
+            return IMG_PLACEHOLDER_RE.sub(_replacer, line)
+
+        main_lines = [_resolve_img(l) for l in main_lines]
+        side_lines = [_resolve_img(l) for l in side_lines]
+        # ── 占位符解析结束 ──
 
         # 验证和对齐行数
         main_lines, side_lines = validate_line_counts(
             main_lines, side_lines, str(main_path), str(side_path)
         )
 
-        # 替换图片占位符
         from .renderer import get_state_manager_code
 
         # 生成行对
@@ -537,3 +577,159 @@ class BookIndexGenerator:
         html_content = self.renderer.render_index(index_data, catalog_title=catalog_title)
         index_path = output_dir / "index.html"
         index_path.write_text(html_content, encoding="utf-8")
+
+
+class BookPageGenerator:
+    """书页生成器 — 作品首页（封面、简介、操作按钮）"""
+
+    def __init__(
+        self,
+        config_file: Path,
+        catalog_data: Optional[Dict[str, Any]] = None,
+        data_root: Optional[Path] = None,
+    ):
+        """
+        初始化书页生成器。
+
+        Args:
+            config_file: config.json 路径
+            catalog_data: catalog JSON 数据（可选，用于获取作者/简介/封面等）
+            data_root: 数据根目录（用于复制封面等素材）
+        """
+        self.config_file = config_file
+        self.config = self._load_config()
+        self.renderer = TemplateRenderer()
+        self.catalog = catalog_data or {}
+        self.data_root = Path(data_root) if data_root else None
+
+        meta = self.config.get("meta", {})
+        self.working_dir = Path(meta.get("working_dir", "."))
+        if not self.working_dir.is_absolute():
+            self.working_dir = self.config_file.parent / self.working_dir
+        self.working_dir = self.working_dir.resolve()
+
+    def _load_config(self) -> Dict[str, Any]:
+        if not self.config_file.exists():
+            raise FileNotFoundError(f"Config file not found: {self.config_file}")
+        with open(self.config_file, "r", encoding="utf-8") as f:
+            return json.load(f)
+
+    def generate(self, output_dir: Path) -> None:
+        """生成书页（index.html）+ 书目（toc.html）"""
+        output_dir = Path(output_dir)
+        ensure_dir(output_dir)
+
+        meta = self.config.get("meta", {})
+        book_id = meta.get("book_id", "")
+
+        # 收集作品统计
+        works = self.config.get("works", [])
+        vol_count = 0
+        chapter_count = 0
+        for work in works:
+            for vol in work.get("volumes", []):
+                vol_count += 1
+                chapter_count += len(vol.get("chapters", []))
+
+        # 从 catalog 获取素材
+        book_title = meta.get("title", "") or (works[0]["title"] if works else "未知作品")
+        author = self.catalog.get("author", "") or (meta.get("authors", [""])[0] if meta.get("authors") else "")
+        description = self.catalog.get("description", "") or ""
+        cover_url = self.catalog.get("cover_url", "") or self.catalog.get("cover", "")
+        publisher = self.catalog.get("publisher", "") or ""
+        status = self.catalog.get("status", "") or ""
+        word_count = self.catalog.get("word_count", "") or ""
+        tags = self.catalog.get("tags", None) or []
+        anime_adapted = self.catalog.get("anime_adapted", False) or False
+
+        # ── 封面图 ──
+        cover_relative = ""
+        if cover_url:
+            # 从源数据复制封面到输出
+            if self.data_root:
+                src_cover = self.data_root / cover_url
+                dst_cover = output_dir / cover_url
+                if src_cover.exists():
+                    dst_cover.parent.mkdir(parents=True, exist_ok=True)
+                    import shutil
+                    shutil.copy2(src_cover, dst_cover)
+                    logger.info(f"  ✓ 封面图已复制: {dst_cover}")
+            # 计算从书页到封面的相对 URL
+            img_abs = (output_dir / cover_url).resolve()
+            try:
+                cover_relative = img_abs.relative_to(output_dir).as_posix()
+            except ValueError:
+                cover_relative = cover_url.replace("\\", "/")
+
+        # 生成书目 TOC
+        self._generate_toc(output_dir, book_title, works)
+
+        # 从书目反向获取第一个章节 URL（用于「开始阅读」）
+        first_chapter_url = self._find_first_chapter(output_dir, works)
+
+        # 生成书页
+        html = self.renderer.render_book_page(
+            book_title=book_title,
+            author=author,
+            description=description,
+            cover_url=cover_relative,
+            publisher=publisher,
+            status=status,
+            word_count=word_count,
+            tags=tags if tags else None,
+            vol_count=vol_count,
+            chapter_count=chapter_count,
+            anime_adapted=anime_adapted,
+            toc_url="toc.html",
+            library_url="../index.html",
+        )
+        (output_dir / "index.html").write_text(html, encoding="utf-8")
+        logger.info(f"  ✓ 书页生成: {output_dir / 'index.html'}")
+
+    def _generate_toc(self, output_dir: Path, book_title: str, works: List[Dict]) -> None:
+        """生成书目页（toc.html）"""
+        index_data = []
+        meta = self.config.get("meta", {})
+
+        for work in works:
+            work_info = {"title": work.get("title", "未知"), "volumes": {}}
+            # 补充作品信息
+            if self.catalog:
+                if self.catalog.get("author"):
+                    work_info["author"] = self.catalog["author"]
+                if self.catalog.get("description"):
+                    work_info["description"] = self.catalog["description"]
+                if self.catalog.get("cover"):
+                    work_info["cover"] = self.catalog["cover"]
+            work_info["book_id"] = meta.get("book_id", "")
+
+            for volume in work.get("volumes", []):
+                vol_id = volume.get("id", "vol_001")
+                vol_info = {"title": volume.get("title", vol_id), "chapters": []}
+                for chapter in volume.get("chapters", []):
+                    # TOC 中的章节链接用相对路径
+                    ch_title = chapter.get("title", "未知")
+                    safe_title = "".join(c for c in ch_title if c.isalnum() or c in (" ", "-", "_")).rstrip()
+                    url = f"volumes/vol_{volume.get('id', '001')}/{safe_title}.html"
+                    vol_info["chapters"].append({
+                        "title": ch_title,
+                        "url": url,
+                        "disabled": chapter.get("disabled", False),
+                    })
+                work_info["volumes"][vol_id] = vol_info
+            index_data.append(work_info)
+
+        html = self.renderer.render_index(index_data, catalog_title=book_title)
+        (output_dir / "toc.html").write_text(html, encoding="utf-8")
+        logger.info(f"  ✓ 书目生成: {output_dir / 'toc.html'}")
+
+    def _find_first_chapter(self, output_dir: Path, works: List[Dict]) -> str:
+        """找到第一个可读章节的 URL"""
+        for work in works:
+            for vol in work.get("volumes", []):
+                for ch in vol.get("chapters", []):
+                    if not ch.get("disabled", False):
+                        ch_title = ch.get("title", "未知")
+                        safe = "".join(c for c in ch_title if c.isalnum() or c in (" ", "-", "_")).rstrip()
+                        return f"volumes/vol_{vol.get('id', '001')}/{safe}.html"
+        return "toc.html"

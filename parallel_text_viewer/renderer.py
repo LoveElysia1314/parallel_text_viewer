@@ -171,3 +171,82 @@ class TemplateRenderer:
         html_out = html_out.replace("__INDEX_DATA__", index_data_json)
 
         return html_out
+
+    def _assemble_book_page_html(self) -> str:
+        """组装书页 HTML"""
+        common_css = self._read_file("common.css")
+        book_css = self._read_file("book_page.css")
+        book_html = self._read_file("book_page.html")
+        html = book_html
+        html = html.replace("<!--COMMON_CSS-->", common_css)
+        html = html.replace("<!--BOOK_PAGE_CSS-->", book_css)
+        return html
+
+    def render_book_page(
+        self,
+        book_title: str,
+        author: str = "",
+        description: str = "",
+        cover_url: str = "",
+        publisher: str = "",
+        status: str = "",
+        word_count: str = "",
+        tags: Optional[List[str]] = None,
+        vol_count: int = 0,
+        chapter_count: int = 0,
+        anime_adapted: bool = False,
+        toc_url: str = "toc.html",
+        library_url: str = "../index.html",
+    ) -> str:
+        """渲染书页（作品首页，含封面、简介、操作按钮）"""
+        doc_id = hashlib.sha1(book_title.encode("utf-8")).hexdigest()[:10]
+        state_code = get_state_manager_code(doc_id)
+
+        html_out = self._assemble_book_page_html()
+        html_out = html_out.replace("__STATE_MANAGER_CODE__", state_code)
+        html_out = html_out.replace("__BOOK_TITLE__", html_module.escape(book_title))
+
+        if author:
+            html_out = html_out.replace("__AUTHOR__", html_module.escape(author))
+        else:
+            html_out = html_out.replace("__AUTHOR__", "未知作者")
+
+        if description:
+            html_out = html_out.replace("__DESCRIPTION__", html_module.escape(description))
+        else:
+            html_out = html_out.replace("__DESCRIPTION__", "暂无简介")
+
+        if cover_url:
+            html_out = html_out.replace("__COVER_URL__", cover_url)
+        else:
+            # 无封面时用占位图
+            html_out = html_out.replace(
+                "__COVER_URL__",
+                "data:image/svg+xml,"
+                "<svg xmlns='http://www.w3.org/2000/svg' width='300' height='400'><rect fill='%23111827' width='300' height='400'/><text x='150' y='200' text-anchor='middle' fill='%2394a3b8' font-size='14'>暂无封面</text></svg>"
+            )
+
+        html_out = html_out.replace("__PUBLISHER__", html_module.escape(publisher or "未分类"))
+        html_out = html_out.replace("__STATUS__", html_module.escape(status or "未知"))
+        html_out = html_out.replace("__WORD_COUNT__", word_count or "-")
+        html_out = html_out.replace("__VOL_COUNT__", str(vol_count))
+        html_out = html_out.replace("__CHAPTER_COUNT__", str(chapter_count))
+
+        html_out = html_out.replace("__LIBRARY_URL__", library_url)
+        html_out = html_out.replace("__TOC_URL__", toc_url)
+
+        # 动画化标签
+        anime_tag = ""
+        if anime_adapted:
+            anime_tag = '<span class="bp-anime-badge">🎬 已动画化</span>'
+        html_out = html_out.replace("__ANIME_TAG__", anime_tag)
+
+        # Tags
+        tags_html = ""
+        if tags:
+            tags_html = "".join(
+                f'<span class="bp-tag">{html_module.escape(t)}</span>' for t in tags
+            )
+        html_out = html_out.replace("__TAGS_HTML__", tags_html)
+
+        return html_out

@@ -107,10 +107,13 @@ def main():
         try:
             from parallel_text_viewer.core import build_from_data, BuildOptions
 
+            # 每部作品构建到独立子目录
+            book_output = output_root / book_id
+
             result = build_from_data(
                 BuildOptions(
                     data_root=data_root,
-                    output_dir=output_root,
+                    output_dir=book_output,
                     book_id=book_id,
                     validate_config=not args.no_validate,
                     copy_images=not args.no_images,
@@ -120,7 +123,7 @@ def main():
             )
 
             if result.success:
-                logger.info(f"  ✓ 作品 {book_id} 构建成功 → {result.output_dir}")
+                logger.info(f"  ✓ 作品 {book_id} 构建成功 → {book_output}")
             else:
                 logger.error(f"  ✗ 作品 {book_id} 构建失败")
                 for error in result.errors:

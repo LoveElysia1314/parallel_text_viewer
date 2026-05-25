@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>__BOOK_TITLE__</title>
+    <style>
+      <!--COMMON_CSS-->
+      <!--BOOK_PAGE_CSS-->
+    </style>
+  </head>
+  <body>
+    <div class="book-page">
+      <div class="bp-backdrop"></div>
+
+      <div class="bp-header">
+        <a href="__LIBRARY_URL__" class="bp-back-link">← 文库首页</a>
+        <span class="bp-breadcrumb">__BOOK_TITLE__</span>
+      </div>
+
+      <div class="bp-hero">
+        <div class="bp-cover-wrap">
+          <div class="bp-cover">
+            <img src="__COVER_URL__" alt="__BOOK_TITLE__" id="bpCoverImg" />
+          </div>
+        </div>
+
+        <div class="bp-info">
+          <h1 class="bp-title">__BOOK_TITLE__</h1>
+
+          <div class="bp-meta-row">
+            <span class="bp-author">✎ __AUTHOR__</span>
+            <span class="bp-publisher">__PUBLISHER__</span>
+            <span class="bp-status">__STATUS__</span>
+          </div>
+
+          <div class="bp-stats">
+            <span>__VOL_COUNT__ 卷</span>
+            <span>·</span>
+            <span>__CHAPTER_COUNT__ 章</span>
+            <span>·</span>
+            <span>__WORD_COUNT__ 字</span>
+            __ANIME_TAG__
+          </div>
+
+          <div class="bp-tags" id="bpTags">__TAGS_HTML__</div>
+
+          <p class="bp-desc">__DESCRIPTION__</p>
+
+          <div class="bp-actions">
+            <a href="__TOC_URL__" class="bp-btn bp-btn-primary">📖 开始阅读</a>
+            <a href="__TOC_URL__" class="bp-btn bp-btn-secondary"
+              >📑 书目目录</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer" style="margin-top: 0; padding-bottom: 24px">
+      由 Parallel Text Viewer 生成
+    </div>
+
+    <button class="scroll-top-btn" id="scrollTopBtn">↑</button>
+
+    <script>
+      __STATE_MANAGER_CODE__;
+
+      // 公共 DOM
+      const ctrlToggle = null;
+      const ctrlPanel = null;
+      const scrollTopBtn = document.getElementById("scrollTopBtn");
+      const content = document.getElementById("content");
+      const searchInput = null;
+      const fontSlider = null;
+      const fontInput = null;
+      const spaceSlider = null;
+      const spaceInput = null;
+      const widthSlider = null;
+      const widthInput = null;
+      const toggleTheme = null;
+      const toggleSaveProgress = null;
+      const toggleSync = null;
+      const primaryLabel = null;
+      const layoutLabel = null;
+      const positionSlider = null;
+      const posInput = null;
+      const clickActionSel = null;
+      const progressFill = null;
+      const togglePrimaryDoc = null;
+      const toggleOrientation = null;
+      const toggleLanguage = null;
+      const langLabel = null;
+      const langMode = null;
+      const layoutMode = null;
+
+      let isDarkTheme = true;
+      let saveReadingProgress = true;
+      let scrollSaveTimer = null;
+
+      stateManager.init();
+      const __gs = stateManager.getAll();
+      isDarkTheme = __gs.isDarkTheme;
+
+      if (__gs.isDarkTheme) {
+        document.documentElement.classList.remove("light-theme");
+      } else {
+        document.documentElement.classList.add("light-theme");
+      }
+
+      // 点击封面放大
+      const coverImg = document.getElementById("bpCoverImg");
+      if (coverImg) {
+        coverImg.addEventListener("click", () => {
+          coverImg.classList.toggle("bp-cover-expanded");
+        });
+      }
+
+      if (scrollTopBtn) {
+        scrollTopBtn.addEventListener("click", () =>
+          window.scrollTo({ top: 0, behavior: "smooth" }),
+        );
+      }
+      window.addEventListener("scroll", () => {
+        if (scrollTopBtn)
+          scrollTopBtn.classList.toggle("show", window.scrollY > 300);
+      });
+    </script>
+  </body>
+</html>

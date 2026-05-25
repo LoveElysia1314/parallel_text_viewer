@@ -93,38 +93,6 @@ if (toggleSync) {
   });
 }
 
-if (togglePrimaryDoc) {
-  togglePrimaryDoc.addEventListener("click", () => {
-    primaryDocIdx = 1 - primaryDocIdx;
-    stateManager.set("primaryDocIdx", primaryDocIdx);
-    syncStateToUI();
-    updatePageTitle();
-    render();
-  });
-}
-
-if (toggleOrientation) {
-  toggleOrientation.addEventListener("click", () => {
-    const currentIdx = findClosestVisibleIndexToCenter();
-    orientation = orientation === "vertical" ? "horizontal" : "vertical";
-    // 标记用户已显式切换方向，避免打开其它章节时被章节默认覆盖
-    stateManager.set("orientation", orientation);
-    stateManager.set("userSetOrientation", true);
-    Object.keys(pairHeights).forEach((k) => delete pairHeights[k]);
-    syncStateToUI();
-    render();
-
-    requestAnimationFrame(() => {
-      const targetWrapper = content.querySelector(
-        `.pair-wrapper[data-pair='${currentIdx}']`,
-      );
-      if (targetWrapper) {
-        targetWrapper.scrollIntoView({ behavior: "auto", block: "center" });
-      }
-    });
-  });
-}
-
 if (searchInput) {
   searchInput.addEventListener("input", (e) => {
     filter(e.target.value);
@@ -342,9 +310,8 @@ function renderPair(i) {
   const mainBlock = wrapper.querySelector(".block-main");
   const sideBlock = wrapper.querySelector(".block-side");
   const localPrimary = getPairPrimaryIdx(i);
-  mainBlock.querySelector(".text").textContent =
-    pairs[i][localPrimary] + "\n\n";
-  sideBlock.querySelector(".text").textContent =
+  mainBlock.querySelector(".text").innerHTML = pairs[i][localPrimary] + "\n\n";
+  sideBlock.querySelector(".text").innerHTML =
     pairs[i][1 - localPrimary] + "\n\n";
   wrapper.classList.toggle("horizontal", orientation === "horizontal");
   const isExpanded = !!expandedPairs[i];
@@ -472,32 +439,28 @@ content.addEventListener("click", (e) => {
     stateManager.set("lastActivePair", idx);
   }
 
-  // 延迟执行切换逻辑，以检查是否有选中文本或拖动（避免在选词或拖动时触发）
-  setTimeout(() => {
-    if (isDragging) {
-      // 如果是拖动操作，则不执行切换
-      return;
-    }
-    const selection = window.getSelection();
-    if (selection.toString().trim() !== "") {
-      // 如果有选中文本（例如双击选词），则不执行切换
-      return;
-    }
+  // 检查是否有选中文本或拖动（避免在选词或拖动时触发）
+  if (isDragging) {
+    return;
+  }
+  const selection = window.getSelection();
+  if (selection.toString().trim() !== "") {
+    return;
+  }
 
-    if (clickAction === "swap" && !syncMode) {
+  if (clickAction === "swap" && !syncMode) {
+    if (tempOverrideIdx === idx) {
+      clearTempOverride();
+    } else {
       const currPrimary = getPairPrimaryIdx(idx);
       const newPrimary = 1 - currPrimary;
-      if (tempOverrideIdx === idx) {
-        clearTempOverride();
-      } else {
-        setTempOverride(idx, newPrimary);
-      }
-    } else if (clickAction === "expand") {
-      expandedPairs[idx] = !expandedPairs[idx];
-      stateManager.set("perPairExpanded", expandedPairs);
+      setTempOverride(idx, newPrimary);
     }
-    renderPair(idx);
-  }, 200); // 延迟200ms，以确保双击选词和拖动检测有足够时间
+  } else if (clickAction === "expand") {
+    expandedPairs[idx] = !expandedPairs[idx];
+    stateManager.set("perPairExpanded", expandedPairs);
+  }
+  renderPair(idx);
 });
 
 content.addEventListener("pointerover", (e) => {
@@ -516,13 +479,24 @@ content.addEventListener("pointerout", (e) => {
 
 document.addEventListener("keydown", (e) => {
   if (e.key === "p" || e.key === "P") {
-    if (togglePrimaryDoc) togglePrimaryDoc.click();
+    if (langMode) {
+      // 循环切换: cn → dual → en → cn
+      const btns = Array.from(langMode.querySelectorAll(".ctrl-seg-btn"));
+      const activeIdx = btns.findIndex((b) => b.classList.contains("active"));
+      const nextIdx = (activeIdx + 1) % btns.length;
+      btns[nextIdx].click();
+    }
+  }
+  if (e.key === "o" || e.key === "O") {
+    if (layoutMode) {
+      const btns = Array.from(layoutMode.querySelectorAll(".ctrl-seg-btn"));
+      const activeIdx = btns.findIndex((b) => b.classList.contains("active"));
+      const nextIdx = (activeIdx + 1) % btns.length;
+      btns[nextIdx].click();
+    }
   }
   if (e.key === "s" || e.key === "S") {
     if (toggleSync) toggleSync.click();
-  }
-  if (e.key === "o" || e.key === "O") {
-    if (toggleOrientation) toggleOrientation.click();
   }
   if (e.key === "ArrowUp") {
     e.preventDefault();

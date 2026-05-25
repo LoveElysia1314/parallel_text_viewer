@@ -220,7 +220,7 @@ def generate_master_index(deploy_dir: Path, book_ids: List[str], data_root: Path
 {''.join(entries)}
 </ul>
 <div style="text-align:center;color:#94a3b8;font-size:13px;margin-top:48px">
-  由 Parallel Text Viewer · deploy.py 部署
+  由 Parallel Text Viewer 构建输出
 </div>
 </body>
 </html>"""

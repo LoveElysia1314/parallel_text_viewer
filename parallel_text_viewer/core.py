@@ -379,6 +379,10 @@ def parse_lines(path: Path, ignore_empty: bool = True) -> List[str]:
 def parse_md_lines(
     path: Path, ignore_empty: bool = True, base_path: Optional[Path] = None
 ) -> Tuple[Optional[str], List[str]]:
+    """
+    解析 Markdown 文件。
+    图片以 {IMG:chapterId_seq} 占位符形式存在，由后续步骤统一解析。
+    """
     s = path.read_text(encoding="utf-8")
     lines = s.splitlines()
 
@@ -391,14 +395,7 @@ def parse_md_lines(
 
     processed_lines = []
     for line in lines:
-
-        def replace_image(match):
-            alt_text = match.group(1)
-            img_path = match.group(2).strip()
-            img_basename = Path(img_path).name
-            return f'<img src="{img_basename}" alt="{alt_text}">'
-
-        line = re.sub(r"!\[([^\]]*)\]\(([^)]+)\)", replace_image, line)
+        # 保留原始文本，包括 {IMG:xxx} 占位符
         processed_lines.append(line)
 
     if ignore_empty:
@@ -952,6 +949,7 @@ class BuildExecutor:
 
     def _step_generate_html(self, result: BuildResult) -> bool:
         try:
+            # 1. 生成书目 + 章节
             self.dispatcher.dispatch(
                 {
                     "mode": "book_index",
@@ -959,6 +957,26 @@ class BuildExecutor:
                     "output_dir": str(self.options.output_dir),
                 }
             )
+
+            # 2. 生成书页（如果 catalog 存在）
+            try:
+                from .generators import BookPageGenerator
+
+                catalog_path = self.options.data_root / "catalogs" / f"{self.options.book_id}.json"
+                catalog_data = None
+                if catalog_path.exists():
+                    with open(catalog_path, "r", encoding="utf-8") as f:
+                        catalog_data = json.load(f)
+
+                book_gen = BookPageGenerator(
+                    result.config_file,
+                    catalog_data=catalog_data,
+                    data_root=self.options.data_root,
+                )
+                book_gen.generate(self.options.output_dir)
+            except Exception as e:
+                logger.warning(f"书页生成跳过（非必要）: {e}")
+
             return True
         except Exception as e:
             msg = f"生成 HTML 时出错: {e}"
