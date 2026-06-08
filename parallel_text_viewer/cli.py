@@ -1,16 +1,17 @@
 """
 命令行界面 - 参数解析与命令分发
-
-合并自: cli/parser.py, cli/dispatcher.py
 """
 
 import argparse
 import sys
 import json
+import logging
 from pathlib import Path
 from typing import Dict, Any
 
 from .generators import GeneratorFactory
+
+logger = logging.getLogger(__name__)
 
 # ═══════════════════════════════════════════════════════════
 # ArgumentParser
@@ -128,7 +129,7 @@ class CommandDispatcher:
             else:
                 self._show_help()
         except Exception as e:
-            print(f"Error: {e}", file=sys.stderr)
+            logger.error(f"命令执行失败: {e}")
             sys.exit(1)
 
     def _handle_book_index(self, config: Dict[str, Any]) -> None:
@@ -176,10 +177,10 @@ class CommandDispatcher:
         output_structure = config.get("output_structure", "by_volume")
         self._add_output_structure_to_config(output_path, output_structure)
 
-        print(f"[OK] Generated config v2.0: {output_path}")
+        logger.info(f"配置已生成: {output_path}")
         total_vols = sum(len(w.volumes) for w in config_obj.works)
         total_chs = sum(len(v.chapters) for w in config_obj.works for v in w.volumes)
-        print(f"  {config_obj.meta.title}: {total_vols} vols, {total_chs} chapters")
+        logger.info(f"  {config_obj.meta.title}: {total_vols} 卷, {total_chs} 章")
 
     def _handle_validate_config(self, config: Dict[str, Any]) -> None:
         """处理 validate-config 命令 - 验证 Config v2.0"""
@@ -192,14 +193,14 @@ class CommandDispatcher:
 
         is_valid, errors = ConfigLoader.validate(config_obj, config["working_dir"])
 
-        print(f"Validating config: {config['config_file']}")
-        print(f"Book ID: {config_obj.meta.book_id}")
-        print(f"Title: {config_obj.meta.title}")
-        print(f"Works: {len(config_obj.works)}")
+        logger.info(f"验证配置: {config['config_file']}")
+        logger.info(f"  Book ID: {config_obj.meta.book_id}")
+        logger.info(f"  Title: {config_obj.meta.title}")
+        logger.info(f"  Works: {len(config_obj.works)}")
 
         for work in config_obj.works:
             total_chapters = sum(len(v.chapters) for v in work.volumes)
-            print(f"  - {work.title}: {len(work.volumes)} volumes, {total_chapters} chapters")
+            logger.info(f"    - {work.title}: {len(work.volumes)} 卷, {total_chapters} 章")
 
         if is_valid:
             print("\n[OK] Config is valid!")

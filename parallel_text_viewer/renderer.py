@@ -3,7 +3,6 @@
 
 负责渲染 HTML 模板，支持变量替换。
 模板内容从 html_templates/ 目录的独立文件中读取。
-合并自: templates/renderer.py, templates/state_manager.py
 """
 
 import html as html_module

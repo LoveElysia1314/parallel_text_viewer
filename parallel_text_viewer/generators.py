@@ -1,7 +1,5 @@
 """
-HTML 生成器
-
-合并自: single_file.py, book_index.py, factory.py
+HTML 生成器：单文件、书籍索引、书页、工厂
 """
 
 import html as html_module
@@ -322,16 +320,14 @@ class BookIndexGenerator:
 
         work_idx = None
         volume_idx = None
-        chapter_idx = None
         for w_idx, w in enumerate(self.config.get("works", [])):
             if w["title"] == work_title:
                 work_idx = w_idx
                 for v_idx, v in enumerate(w.get("volumes", [])):
                     if v["title"] == volume_title:
                         volume_idx = v_idx
-                        for c_idx, c in enumerate(v.get("chapters", [])):
-                            if c["title"] == chapter_title:
-                                chapter_idx = c_idx
+                        for _c_idx, _c in enumerate(v.get("chapters", [])):
+                            if _c["title"] == chapter_title:
                                 break
                         break
                 break
@@ -421,14 +417,12 @@ class BookIndexGenerator:
         title, main_lines = parse_md_lines(
             main_path,
             ignore_empty=True,
-            base_path=self.working_dir,
         )
 
         if side_path and side_path.exists():
             _, side_lines = parse_md_lines(
                 side_path,
                 ignore_empty=True,
-                base_path=self.working_dir,
             )
         else:
             side_lines = []
@@ -674,9 +668,6 @@ class BookPageGenerator:
         # 生成书目 TOC
         self._generate_toc(output_dir, book_title, works)
 
-        # 从书目反向获取第一个章节 URL（用于「开始阅读」）
-        first_chapter_url = self._find_first_chapter(output_dir, works)
-
         # 生成书页
         html = self.renderer.render_book_page(
             book_title=book_title,
@@ -737,15 +728,4 @@ class BookPageGenerator:
         (output_dir / "toc.html").write_text(html, encoding="utf-8")
         logger.info(f"  ✓ 书目生成: {output_dir / 'toc.html'}")
 
-    def _find_first_chapter(self, output_dir: Path, works: List[Dict]) -> str:
-        """找到第一个可读章节的 URL"""
-        for work in works:
-            for vol in work.get("volumes", []):
-                for ch in vol.get("chapters", []):
-                    if not ch.get("disabled", False):
-                        ch_title = ch.get("title", "未知")
-                        safe = "".join(
-                            c for c in ch_title if c.isalnum() or c in (" ", "-", "_")
-                        ).rstrip()
-                        return f"volumes/vol_{vol.get('id', '001')}/{safe}.html"
-        return "toc.html"
+
