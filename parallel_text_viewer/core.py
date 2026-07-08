@@ -333,6 +333,9 @@ def parse_md_lines(
     """
     解析 Markdown 文件。
     图片以 {IMG:chapterId_seq} 占位符形式存在，由后续步骤统一解析。
+
+    注意：标题行（以 # 开头）仅做为元数据返回，不会被从行列表中移除。
+    这确保双语文件之间的行对齐不受标题行有无的影响。
     """
     s = path.read_text(encoding="utf-8")
     lines = s.splitlines()
@@ -342,7 +345,6 @@ def parse_md_lines(
         title_match = re.match(r"^#\s*(.+)", lines[0].strip())
         if title_match:
             title = title_match.group(1).strip()
-        lines = lines[1:]
 
     processed_lines = []
     for line in lines:
