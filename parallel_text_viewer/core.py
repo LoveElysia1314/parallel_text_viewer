@@ -1,7 +1,5 @@
 """
 核心模块：数据模型、配置、文本处理、路径解析、构建 API、配置生成器
-
-合并自: core/*.py, config/generator.py
 """
 
 import json
@@ -60,13 +58,6 @@ class Chapter:
     ignore_empty: bool = True
     orientation: str = "vertical"
     images: ChapterImages = field(default_factory=ChapterImages)
-
-    def should_auto_derive_files(self) -> bool:
-        return (
-            self.main_file is None
-            and self.side_file is None
-            and (self.files is None or (self.files.main is None and self.files.side is None))
-        )
 
 
 @dataclass
@@ -207,7 +198,7 @@ class ConfigLoader:
         version = data.get("version", "1.0")
         if version == "2.0":
             return ConfigV2.from_dict(data)
-        return ConfigLoader._migrate_v1_to_v2(data, path.parent)
+        return ConfigLoader._migrate_v1_to_v2(data)
 
     @staticmethod
     def save(config: ConfigV2, path: Path) -> None:
@@ -216,7 +207,7 @@ class ConfigLoader:
             json.dump(asdict(config), f, ensure_ascii=False, indent=2)
 
     @staticmethod
-    def _migrate_v1_to_v2(data_v1: Dict[str, Any], config_dir: Path) -> ConfigV2:
+    def _migrate_v1_to_v2(data_v1: Dict[str, Any]) -> ConfigV2:
         title = data_v1.get("title", "")
         book_id = data_v1.get("novel_id", "")
         config_v2 = ConfigV2(meta=MetaConfig(book_id=book_id, title=title, working_dir="."))
@@ -319,47 +310,7 @@ class PathResolver:
             return structure.volume_pattern.format(int(volume_id))
         return volume_id
 
-    def resolve_chapter_images(
-        self, chapter_id: str, image_root: Path, strategy: str, params: ImageAssociationParams
-    ) -> List[Path]:
-        if not image_root.exists():
-            return []
-        cache_key = (chapter_id, str(image_root), strategy)
-        if cache_key in self._cache:
-            return self._cache[cache_key]
-        images = []
-        if strategy == "directory":
-            chapter_dir = image_root / chapter_id
-            if chapter_dir.is_dir():
-                images = sorted(chapter_dir.glob("*"))
-        elif strategy == "filename":
-            pattern = (params.filename_pattern or "{chapter_id}_*.jpg").replace(
-                "{chapter_id}", chapter_id
-            )
-            images = sorted(image_root.glob(pattern))
-        elif strategy == "custom":
-            rel_path = params.mappings.get(chapter_id)
-            if rel_path:
-                path = image_root / rel_path
-                if path.is_file():
-                    images = [path]
-                elif path.is_dir():
-                    images = sorted(path.glob("*"))
-                else:
-                    parent = image_root / Path(rel_path).parent
-                    if parent.exists():
-                        images = sorted(parent.glob(Path(rel_path).name))
-        self._cache[cache_key] = images
-        return images
 
-    def compute_relative_path(self, from_file: Path, to_file: Path) -> str:
-        try:
-            return to_file.relative_to(from_file.parent).as_posix()
-        except ValueError:
-            return to_file.as_posix()
-
-    def clear_cache(self):
-        self._cache.clear()
 
 
 # ═══════════════════════════════════════════════════════════════
@@ -377,11 +328,14 @@ def parse_lines(path: Path, ignore_empty: bool = True) -> List[str]:
 
 
 def parse_md_lines(
-    path: Path, ignore_empty: bool = True, base_path: Optional[Path] = None
+    path: Path, ignore_empty: bool = True
 ) -> Tuple[Optional[str], List[str]]:
     """
     解析 Markdown 文件。
     图片以 {IMG:chapterId_seq} 占位符形式存在，由后续步骤统一解析。
+
+    注意：标题行（以 # 开头）仅做为元数据返回，不会被从行列表中移除。
+    这确保双语文件之间的行对齐不受标题行有无的影响。
     """
     s = path.read_text(encoding="utf-8")
     lines = s.splitlines()
@@ -391,7 +345,6 @@ def parse_md_lines(
         title_match = re.match(r"^#\s*(.+)", lines[0].strip())
         if title_match:
             title = title_match.group(1).strip()
-        lines = lines[1:]
 
     processed_lines = []
     for line in lines:
@@ -416,8 +369,8 @@ def validate_line_counts(
     if len(filtered_main) != len(filtered_side):
         m_id = main_identifier or "<main>"
         s_id = side_identifier or "<side>"
-        print(
-            f"Warning: line count mismatch ({m_id}: {len(filtered_main)} vs {s_id}: {len(filtered_side)})"
+        logger.warning(
+            f"行数不匹配 ({m_id}: {len(filtered_main)} vs {s_id}: {len(filtered_side)})"
         )
         if len(filtered_main) < len(filtered_side):
             main_lines += [""] * (len(filtered_side) - len(filtered_main))
@@ -826,8 +779,6 @@ class BuildResult:
 class PatternPathResolver:
     """Pattern 路径解析器"""
 
-    PLACEHOLDER_PATTERN = r"\{([^}]+)\}"
-
     def __init__(self, base_dir: Path, book_id: str):
         self.base_dir = Path(base_dir)
         self.book_id = book_id
@@ -1003,7 +954,7 @@ class BuildExecutor:
                 overwrite=False,
             )
             result.images_copied, result.images_failed = copied, failed
-            logger.info(f"[OK] 图片复制完成: {copied} 张成功, {failed} 张失败")
+            logger.info("图片复制完成")
             return True
         except Exception as e:
             msg = f"复制图片时出错: {e}"

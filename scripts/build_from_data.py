@@ -93,9 +93,6 @@ def main():
 
         # 输出结果
         if result.success:
-            if not skip_images and result.images_copied > 0:
-                logger.info(f"图片: {result.images_copied} 张成功, {result.images_failed} 张失败")
-
             # 启动本地服务器
             if args.serve or args.open:
                 _start_local_server(output_path, args.serve_port, args.open)

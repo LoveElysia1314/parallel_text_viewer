@@ -252,8 +252,8 @@ function _positionPanel() {
   const vw = window.innerWidth;
   const vh = window.innerHeight;
 
-  // 默认在控件上方弹出，右对齐
-  let top = toggleRect.top - panelRect.height - gap;
+  // 默认在控件下方弹出，右对齐
+  let top = toggleRect.bottom + gap;
   let left = toggleRect.right - panelRect.width;
 
   // 水平防溢出：太靠左则左对齐控件
@@ -264,12 +264,12 @@ function _positionPanel() {
     left = vw - panelRect.width - 8;
   }
 
-  // 垂直防溢出：上方空间不够则在控件下方弹出
-  if (top < 8) {
-    top = toggleRect.bottom + gap;
-  }
+  // 垂直防溢出：下方空间不够则在控件上方弹出
   if (top + panelRect.height > vh - 8) {
-    top = vh - panelRect.height - 8;
+    top = toggleRect.top - panelRect.height - gap;
+  }
+  if (top < 8) {
+    top = 8;
   }
 
   ctrlPanel.style.left = Math.round(left) + "px";

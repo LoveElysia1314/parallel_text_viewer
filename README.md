@@ -1,207 +1,192 @@
 # Parallel Text Viewer
 
-一个用于将两份逐行对应文本生成为离线查看 HTML 的工具。支持中英双语对比、Markdown 格式、图片嵌入和响应式布局。
+将逐行对应的双语文本生成为离线可浏览的 HTML 站点。支持中英对照、插图嵌入、响应式布局与多卷管理。
 
 **版本**: 0.7.0 | **许可证**: MIT | **Python**: ≥3.7
 
-## 主要功能
+---
 
-- ✅ **双语对比**：将配对的文本（中文/英文或任意两种语言）并排显示
-- ✅ **灵活布局**：支持垂直/水平并排、可选行级同步滚动
-- ✅ **Markdown 支持**：自动解析标题、图片链接，转换为 HTML
-- ✅ **图片处理**：自动识别和复制图片，支持两种策略（目录级或显式映射）
-- ✅ **行对齐**：自动检测并填充不同行数的文本
-- ✅ **离线浏览**：生成完全独立的 HTML，无外部依赖
-- ✅ **多卷支持**：支持组织成多卷多章节的书籍结构
-- ✅ **CLI + API**：提供命令行和 Python 编程接口
-- ✅ **高层 API**：`build_from_data()` 函数提供端到端构建
+## 简介
+
+Parallel Text Viewer 是一款静态站点生成工具，专为**双语平行文本**设计。它读取对齐好的双语文本文件（如中文—英文），生成可直接在浏览器中离线阅读的 HTML 页面，支持垂直/水平并排、行级同步滚动、阅读设置持久化等功能。
+
+> 本项目是阅读器/展示层，不负责爬取、翻译、对齐。数据由 [BilingualRanobeReader](https://github.com/LoveElysia1314/BilingualRanobeReader) 管线生产。
+
+---
+
+## 功能
+
+| 功能         | 说明                                        |
+| ------------ | ------------------------------------------- |
+| 双语对照     | 将配对的文本并排显示，支持中文/英文语言切换 |
+| 灵活布局     | 纵向/横向并排、同步滚动、单行交换           |
+| Markdown     | 自动解析标题、图片链接                      |
+| 图片嵌入     | 自动识别并复制插图，支持占位符替换          |
+| 行对齐       | 自动检测并补齐不同行数的文本                |
+| 离线浏览     | 完全独立的 HTML 页面，无需外部依赖          |
+| 多卷管理     | 支持多卷多章节的书籍层级结构                |
+| 书页（首页） | 封面、作者、简介、标签、阅读入口            |
+| 状态持久化   | 阅读进度、字体、主题等设置自动保存          |
+| CLI & API    | 命令行工具与 Python 编程接口                |
+
+---
 
 ## 快速开始
 
 ### 安装
 
 ```bash
-# 从源码安装
 git clone https://github.com/LoveElysia1314/parallel-text-viewer.git
 cd parallel-text-viewer
 pip install -e .
 ```
 
-### 最简单的使用方式（推荐）
+### 一键构建
 
 ```bash
-python scripts/build_from_data.py [data_path] [output_dir] [book_id]
-```
-
-示例：
-```bash
-# 使用默认参数
+# 使用默认参数（data/ → output/，book_id=2930）
 python scripts/build_from_data.py
 
-# 自定义数据源和输出位置
-python scripts/build_from_data.py data output 2930
+# 自定义输入输出
+python scripts/build_from_data.py ./data ./output 2930
 ```
 
-打开 `output/index.html` 即可在浏览器中查看生成的书籍。
+构建完成后打开 `output/index.html` 即可查看。
 
-## 数据结构
+### 批量构建
 
-组织源文件如下：
+```bash
+# 构建 data/ 下所有作品
+python scripts/build_all.py
+
+# 仅构建指定作品
+python scripts/build_all.py --books 2930 2580
+
+# 跳过图片复制
+python scripts/build_all.py --no-images
+
+# 构建完成后启动预览服务器
+python scripts/build_all.py --serve
+```
+
+### 本地预览
+
+```bash
+# 为构建产物启动 HTTP 服务
+python scripts/serve.py --port 8080 --open
+```
+
+---
+
+## 数据源结构
+
+项目读取按以下结构组织的文本数据：
 
 ```
 data/
-└── chapters/
-    └── 2930/                    # book_id
-        ├── vol_001/             # 卷
-        │   ├── cn/              # 中文文本文件 (.md 或 .txt)
-        │   │   ├── 118227.md
-        │   │   ├── 118228.md
-        │   │   └── ...
-        │   ├── en/              # 英文文本文件
-        │   │   ├── 118227.md
-        │   │   ├── 118228.md
-        │   │   └── ...
-        │   └── images/          # 该卷的图片（可选）
-        │       └── *.jpg
-        ├── vol_002/
-        └── ...
-
-images/                         # 全局图片库（可选）
-└── 2930/
-    ├── vol_001/
-    │   └── *.jpg
-    └── ...
+├── catalogs/
+│   └── {book_id}.json           ← 书目元数据（标题、作者、卷章列表）
+├── chapters/
+│   └── {book_id}/
+│       └── vol_{XXX}/
+│           └── repaired/        ← 对齐后的双语文本
+│               ├── {id}.target.md    # 译文（如中文）
+│               └── {id}.source.md    # 原文（如英文）
+└── images/
+    └── {book_id}/
+        └── vol_{XXX}/
+            └── {chapter_id}/
+                └── {id}_{seq}_{name}.jpg
 ```
 
-**文件格式**：
-- **纯文本**（`.txt`）：逐行读取，自动去空行
-- **Markdown**（`.md`）：支持标题 `# Title`、图片 `![alt](url)`
+详细数据格式说明见 [`docs/DATA_STRUCTURE_SPEC.md`](docs/DATA_STRUCTURE_SPEC.md)。
 
-示例 Markdown 文件：
+---
 
-```markdown
-# 第1话 标题
+## Python API
 
-这是第一行正文。
+### 高层接口（推荐）
 
-![插图-1](../../../../images/2930/vol_001/image_1.jpg)
+```python
+from parallel_text_viewer import build_from_data, BuildOptions
 
-这是带图片的一行。
+result = build_from_data(BuildOptions(
+    data_root="data",
+    output_dir="output",
+    book_id="2930",
+))
+
+if result.success:
+    print(f"✓ 构建成功！输出: {result.output_dir}")
+    print(f"  已复制 {result.images_copied} 张图片")
 ```
+
+### 低层接口
+
+```python
+from parallel_text_viewer import SingleFileGenerator, BookIndexGenerator
+
+# 生成单章 HTML
+gen = SingleFileGenerator(
+    main_file="data/chapter_cn.md",
+    side_file="data/chapter_en.md",
+    title="Chapter 1",
+)
+gen.generate("output/chapter.html")
+
+# 从配置文件生成完整书籍
+gen = BookIndexGenerator(config_file="output/config.json")
+gen.generate(output_dir="output/")
+```
+
+---
 
 ## 项目结构
 
 ```
 parallel_text_viewer/
-├── __init__.py              # 公开 API 导出
+├── __init__.py              # 公开 API
 ├── __main__.py              # CLI 入口
-├── cli.py                   # 参数解析 + 命令分发
-├── core.py                  # 数据模型、文本处理、路径解析、构建 API、配置生成器
-├── generators.py            # HTML 生成器（单文件、书籍索引、工厂）
-├── renderer.py              # 模板渲染引擎 + 状态管理器
-├── utils.py                 # 工具函数（文件、图片、路径）
-└── html_templates/          # HTML 模板文件
-    ├── common.css, common.js
-    ├── chapter.css, chapter.html, chapter.js
-    ├── index.css, index.html, index.js
+├── cli.py                   # 参数解析与命令分发
+├── core.py                  # 数据模型、配置、文本处理、构建 API
+├── generators.py            # HTML 生成器（单文件、书籍索引、书页）
+├── renderer.py              # 模板渲染引擎
+├── utils.py                 # 文件/图片/路径工具函数
+└── html_templates/          # 前端模板（CSS、JS、HTML）
+    ├── chapter.html / .css / .js
+    ├── index.html / .css / .js
+    ├── book_page.html / .css
+    ├── common.css / common.js
     └── state_manager.js
 ```
 
-## 使用示例
+---
 
-### 方式 1：一键构建（推荐）
+## 部署
 
-```bash
-python scripts/build_from_data.py data output 2930
-```
-
-自动完成 5 个步骤：
-1. 发现工作目录
-2. 生成配置文件
-3. 验证配置
-4. 生成 HTML
-5. 复制图片
-
-### 方式 2：Python 高层 API
-
-```python
-from parallel_text_viewer.core import build_from_data, BuildOptions
-
-# 基本使用
-result = build_from_data(BuildOptions(
-    data_root="data",
-    output_dir="output",
-    book_id="2930"
-))
-
-if result.success:
-    print(f"✓ 构建成功！输出位置: {result.output_dir}")
-    print(f"  已复制 {result.images_copied} 张图片")
-else:
-    for error in result.errors:
-        print(f"✗ {error}")
-```
-
-### 方式 3：CLI 分步执行
+### 构建并部署到服务器
 
 ```bash
-# 步骤 1: 生成配置文件
-python -m parallel_text_viewer gen-config \
-  --book-id 2930 \
-  --title "书籍标题" \
-  --working-dir ./data/chapters/2930 \
-  -o output/config.json
+# 打包所有作品为 deploy.tar.gz
+python scripts/deploy.py
 
-# 步骤 2: 验证配置
-python -m parallel_text_viewer validate-config output/config.json
-
-# 步骤 3: 生成 HTML
-python -m parallel_text_viewer book_index \
-  --index output/config.json \
-  -d output/
+# 打包并推送到远程服务器
+python scripts/deploy.py --push
 ```
 
-### 方式 4：Python 低层 API
+详细部署方案见 [`docs/DEPLOY.md`](docs/DEPLOY.md)。
 
-**单文件生成**：
+---
 
-```python
-from parallel_text_viewer import SingleFileGenerator
+## 许可
 
-gen = SingleFileGenerator(
-    main_file="data/chapter_cn.md",
-    side_file="data/chapter_en.md",
-    title="My Book",
-    orientation="vertical"
-)
-gen.generate(output_dir="output/")
-```
-
-**书籍索引生成**：
-
-```python
-from parallel_text_viewer import BookIndexGenerator
-
-gen = BookIndexGenerator(config_file="output/config.json")
-gen.generate(output_dir="output/")
-```
-
-**工厂模式**：
-
-```python
-from parallel_text_viewer import GeneratorFactory
-
-factory = GeneratorFactory()
-
-single = factory.create_single_file_generator(
-    main_file="main.md",
-    side_file="side.md"
-)
+MIT License © 2025 Elysia
 
 book = factory.create_book_index_generator(
-    config_file="config.json"
+config_file="config.json"
 )
-```
+
+````
 
 ## 配置文件（Config v2.0）
 
@@ -239,7 +224,7 @@ book = factory.create_book_index_generator(
     }
   ]
 }
-```
+````
 
 ## 输出说明
 
@@ -306,6 +291,7 @@ gen.generate(output_dir=Path("output"))
 **Q: 图片为什么不显示？**
 
 A: 确保：
+
 - 图片文件在 `data/images/` 或对应卷的 `images/` 目录
 - `output/images/` 包含图片副本
 - 检查浏览器控制台查看 404 错误
@@ -320,7 +306,8 @@ A: 修改 `parallel_text_viewer/html_templates/` 中的模板文件，重新生�
 
 **Q: 支持哪些格式？**
 
-A: 
+A:
+
 - 输入：`.md`（Markdown）、`.txt`（纯文本）
 - 图片：`.jpg`、`.png`、`.gif` 等常见格式
 
@@ -337,12 +324,14 @@ MIT License © 2025 Elysia - 详见 [LICENSE](LICENSE)
 ## 更新日志
 
 ### v0.7.0 (2026-05-04)
+
 - ✅ 架构扁平化：6 个子包合并为 6 个顶层模块
 - ✅ 删除 600+ 行过时代码和遗留文档
 - ✅ 35 个测试全部通过
 - ✅ 保留完整的 API 兼容性
 
 ### v0.6.0 (2025-12-04)
+
 - ✅ 首个稳定发布版本
 - ✅ Config v2.0 配置格式
 - ✅ 改进的图片路径处理（仅保留文件名）

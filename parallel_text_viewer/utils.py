@@ -2,14 +2,12 @@
 工具函数
 
 提供文件、图片、路径处理的实用函数。
-合并自：file_utils.py, image_utils.py, path_utils.py
 """
 
-import os
 import shutil
 import logging
 from pathlib import Path
-from typing import Tuple, List, Iterable, Optional, Dict, Any
+from typing import Tuple, List, Iterable, Optional, Dict
 
 logger = logging.getLogger(__name__)
 
@@ -22,24 +20,7 @@ def ensure_dir(path: Path) -> None:
     path.mkdir(parents=True, exist_ok=True)
 
 
-def read_file_safe(file_path: Path, encoding: str = "utf-8") -> Optional[str]:
-    """安全地读取文件内容"""
-    try:
-        return file_path.read_text(encoding=encoding)
-    except (FileNotFoundError, PermissionError, UnicodeDecodeError) as e:
-        logger.warning("Failed to read %s: %s", file_path, e)
-        return None
-
-
 # ── path_utils ──────────────────────────────────────────────
-
-
-def resolve_path(base_path: Path, relative_path: str) -> Path:
-    """解析相对路径为绝对路径"""
-    path = Path(relative_path)
-    if path.is_absolute():
-        return path
-    return base_path / path
 
 
 def find_working_directory(
@@ -92,37 +73,6 @@ def find_working_directory(
 # ── image_utils ─────────────────────────────────────────────
 
 
-def compute_relative_image_path(html_output_path: Path, image_abs_path: Path) -> str:
-    """
-    计算从 HTML 文件到图片文件的相对路径。
-    """
-    try:
-        html_dir = html_output_path.parent
-        rel = os.path.relpath(str(image_abs_path), start=str(html_dir))
-        return rel.replace("\\", "/")
-    except (ValueError, TypeError):
-        return image_abs_path.as_posix()
-
-
-def resolve_image_path(base_dir: Path, image_ref: str, base_image_path: str = None) -> Path:
-    """
-    解析配置中的图片路径。
-
-    支持：相对路径、绝对路径、URL（返回原样）
-    """
-    if image_ref.startswith(("http://", "https://")):
-        return image_ref
-
-    if Path(image_ref).is_absolute():
-        return Path(image_ref)
-
-    if base_image_path:
-        base_img_path = base_dir / base_image_path
-        return (base_img_path / image_ref).resolve()
-    else:
-        return (base_dir / image_ref).resolve()
-
-
 def copy_files(
     sources: Iterable[Path],
     data_root: Path,
@@ -154,6 +104,7 @@ def copy_files(
 
     copied = 0
     failed = 0
+    skipped = 0
 
     for source_path in sources:
         source_path = Path(source_path)
@@ -177,18 +128,27 @@ def copy_files(
                 dest_path.parent.mkdir(parents=True, exist_ok=True)
 
             if dest_path.exists() and not overwrite:
-                logger.debug(f"跳过已存在的文件: {dest_path}")
+                skipped += 1
                 continue
 
             if not dry_run:
                 shutil.copy2(source_path, dest_path)
 
-            logger.debug(f"复制: {source_path} -> {dest_path}")
             copied += 1
 
         except Exception as e:
             logger.error(f"复制失败 {source_path}: {e}")
             failed += 1
+
+    parts = []
+    if copied:
+        parts.append(f"{copied} 张已复制")
+    if skipped:
+        parts.append(f"{skipped} 张已跳过（已存在）")
+    if failed:
+        parts.append(f"{failed} 张失败")
+    if parts:
+        logger.info(f"文件复制: {', '.join(parts)}")
 
     return copied, failed
 
@@ -236,6 +196,8 @@ def copy_images_from_config(
         return 0, 0
 
     images_to_copy: Dict[str, Path] = {}
+    missing_images: List[str] = []
+    missing_recursive: List[str] = []
 
     try:
         works = config.get("works", [])
@@ -260,12 +222,17 @@ def copy_images_from_config(
                                 if matches:
                                     images_to_copy[img_filename] = matches[0]
                                 else:
-                                    logger.debug(f"图片未找到 (递归): {img_filename}")
+                                    missing_recursive.append(img_filename)
                             else:
-                                logger.debug(f"图片未找到: {img_filename}")
+                                missing_images.append(img_filename)
     except Exception as e:
         logger.error(f"解析配置文件失败: {e}")
         return 0, 0
+
+    if missing_images:
+        logger.info(f"图片未找到（未启用递归搜索）: {len(missing_images)} 张")
+    if missing_recursive:
+        logger.info(f"图片未找到（递归搜索后仍无结果）: {len(missing_recursive)} 张")
 
     logger.info(f"发现 {len(images_to_copy)} 张图片")
     if not images_to_copy:
