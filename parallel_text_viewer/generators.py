@@ -12,11 +12,28 @@ from pathlib import Path
 from typing import Dict, List, Any, Optional
 from urllib.parse import urlsplit
 
-from .core import parse_lines, parse_md_lines, validate_line_counts
+from .core import parse_aligned_md_lines, parse_lines, parse_md_lines, validate_line_counts
 from .renderer import TemplateRenderer
 from .utils import ensure_dir
 
 logger = logging.getLogger(__name__)
+
+
+def _safe_chapter_component(value: str) -> str:
+    return "".join(c for c in value if c.isalnum() or c in (" ", "-", "_")).rstrip()
+
+
+def _chapter_filename(volume: Dict[str, Any], chapter: Dict[str, Any]) -> str:
+    title_component = _safe_chapter_component(chapter.get("title", ""))
+    siblings = volume.get("chapters", [])
+    has_collision = sum(
+        _safe_chapter_component(item.get("title", "")) == title_component
+        for item in siblings
+    ) > 1
+    if has_collision:
+        id_component = _safe_chapter_component(str(chapter.get("id", "")))
+        title_component = f"{title_component}--{id_component}"
+    return f"{title_component or 'chapter'}.html"
 
 # ═══════════════════════════════════════════════════════════
 # GeneratorFactory
@@ -255,10 +272,10 @@ class BookIndexGenerator:
     def _collect_chapter_paths(self, output_dir: Path) -> Dict[tuple, Path]:
         """收集所有章节的路径映射"""
         chapter_paths = {}
-        for work in self.config.get("works", []):
-            for volume in work.get("volumes", []):
-                for chapter in volume.get("chapters", []):
-                    chapter_key = (work["title"], volume["title"], chapter["title"])
+        for work_idx, work in enumerate(self.config.get("works", [])):
+            for volume_idx, volume in enumerate(work.get("volumes", [])):
+                for chapter_idx, chapter in enumerate(volume.get("chapters", [])):
+                    chapter_key = (work_idx, volume_idx, chapter_idx)
                     chapter_path = self._get_chapter_output_path(work, volume, chapter)
                     chapter_paths[chapter_key] = chapter_path
         return chapter_paths
@@ -268,28 +285,25 @@ class BookIndexGenerator:
         work_title = work["title"]
         volume_title = volume["title"]
         volume_id = volume.get("id", "vol_001")
-        chapter_title = chapter["title"]
-        safe_chapter_title = "".join(
-            c for c in chapter_title if c.isalnum() or c in (" ", "-", "_")
-        ).rstrip()
+        chapter_filename = _chapter_filename(volume, chapter)
 
         if self.output_structure == "flat":
-            return Path(f"{safe_chapter_title}.html")
+            return Path(chapter_filename)
         elif self.output_structure == "by_work":
             safe_work = self._safe_filename(work_title)
-            return Path("works") / safe_work / f"vol_{volume_id}" / f"{safe_chapter_title}.html"
+            return Path("works") / safe_work / f"vol_{volume_id}" / chapter_filename
         elif self.output_structure == "by_volume":
-            return Path("volumes") / f"vol_{volume_id}" / f"{safe_chapter_title}.html"
+            return Path("volumes") / f"vol_{volume_id}" / chapter_filename
         elif self.output_structure == "custom":
             template = self.structure_config.get("path_template", "{work}/{volume}/{chapter}.html")
             path_str = template.format(
                 work=self._safe_filename(work_title),
                 volume=f"vol_{volume_id}",
-                chapter=safe_chapter_title,
+                chapter=Path(chapter_filename).stem,
             )
             return Path(path_str)
         else:
-            return Path(f"{safe_chapter_title}.html")
+            return Path(chapter_filename)
 
     def _safe_filename(self, name: str) -> str:
         """生成安全的文件名"""
@@ -319,16 +333,16 @@ class BookIndexGenerator:
         volume_title = volume["title"]
         chapter_title = chapter["title"]
 
-        work_idx = None
-        volume_idx = None
+        work_idx = volume_idx = chapter_idx = None
         for w_idx, w in enumerate(self.config.get("works", [])):
-            if w["title"] == work_title:
+            if w is work:
                 work_idx = w_idx
                 for v_idx, v in enumerate(w.get("volumes", [])):
-                    if v["title"] == volume_title:
+                    if v is volume:
                         volume_idx = v_idx
-                        for _c_idx, _c in enumerate(v.get("chapters", [])):
-                            if _c["title"] == chapter_title:
+                        for c_idx, candidate in enumerate(v.get("chapters", [])):
+                            if candidate is chapter:
+                                chapter_idx = c_idx
                                 break
                         break
                 break
@@ -345,31 +359,23 @@ class BookIndexGenerator:
         nav_info["next_volume_url"] = "#"
 
         # Find prev/next chapter
-        if work_idx is not None:
+        if work_idx is not None and volume_idx is not None and chapter_idx is not None:
             all_volumes = self.config.get("works", [])[work_idx].get("volumes", [])
             flat_chapters = []
             for v_idx, v in enumerate(all_volumes):
-                for c_idx, c in enumerate(v.get("chapters", [])):
-                    flat_chapters.append((v_idx, c_idx, c["title"]))
+                for c_idx, _ in enumerate(v.get("chapters", [])):
+                    flat_chapters.append((v_idx, c_idx))
 
-            for i, (v_idx, c_idx, title) in enumerate(flat_chapters):
-                if title == chapter_title:
+            for i, (v_idx, c_idx) in enumerate(flat_chapters):
+                if (v_idx, c_idx) == (volume_idx, chapter_idx):
                     if i > 0:
-                        prev_v, prev_c, _ = flat_chapters[i - 1]
-                        prev_key = (
-                            work_title,
-                            all_volumes[prev_v]["title"],
-                            all_volumes[prev_v]["chapters"][prev_c]["title"],
-                        )
+                        prev_v, prev_c = flat_chapters[i - 1]
+                        prev_key = (work_idx, prev_v, prev_c)
                         if prev_key in chapter_paths:
                             nav_info["prev_chapter_url"] = str(chapter_paths[prev_key])
                     if i < len(flat_chapters) - 1:
-                        next_v, next_c, _ = flat_chapters[i + 1]
-                        next_key = (
-                            work_title,
-                            all_volumes[next_v]["title"],
-                            all_volumes[next_v]["chapters"][next_c]["title"],
-                        )
+                        next_v, next_c = flat_chapters[i + 1]
+                        next_key = (work_idx, next_v, next_c)
                         if next_key in chapter_paths:
                             nav_info["next_chapter_url"] = str(chapter_paths[next_key])
                     break
@@ -378,19 +384,17 @@ class BookIndexGenerator:
         if volume_idx is not None:
             all_volumes = self.config.get("works", [])[work_idx].get("volumes", [])
             for v_idx, v in enumerate(all_volumes):
-                if v["title"] == volume_title:
+                if v is volume:
                     if v_idx > 0:
                         prev_vol = all_volumes[v_idx - 1]
                         if prev_vol.get("chapters"):
-                            last_ch = prev_vol["chapters"][-1]
-                            key = (work_title, prev_vol["title"], last_ch["title"])
+                            key = (work_idx, v_idx - 1, len(prev_vol["chapters"]) - 1)
                             if key in chapter_paths:
                                 nav_info["prev_volume_url"] = str(chapter_paths[key])
                     if v_idx < len(all_volumes) - 1:
                         next_vol = all_volumes[v_idx + 1]
                         if next_vol.get("chapters"):
-                            first_ch = next_vol["chapters"][0]
-                            key = (work_title, next_vol["title"], first_ch["title"])
+                            key = (work_idx, v_idx + 1, 0)
                             if key in chapter_paths:
                                 nav_info["next_volume_url"] = str(chapter_paths[key])
                     break
@@ -415,22 +419,20 @@ class BookIndexGenerator:
             return
 
         # 读取和解析文本（保留 {IMG:xxx} 原样）
-        title, main_lines = parse_md_lines(
-            main_path,
-            ignore_empty=True,
-        )
+        title, main_lines = parse_aligned_md_lines(main_path)
 
         if side_path and side_path.exists():
-            _, side_lines = parse_md_lines(
-                side_path,
-                ignore_empty=True,
-            )
+            _, side_lines = parse_aligned_md_lines(side_path)
         else:
             side_lines = []
 
         # 验证和对齐行数
         main_lines, side_lines = validate_line_counts(
-            main_lines, side_lines, str(main_path), str(side_path)
+            main_lines,
+            side_lines,
+            str(main_path),
+            str(side_path),
+            compare_nonempty=False,
         )
 
         from .renderer import get_state_manager_code
@@ -722,10 +724,8 @@ class BookPageGenerator:
                 for chapter in volume.get("chapters", []):
                     # TOC 中的章节链接用相对路径
                     ch_title = chapter.get("title", "未知")
-                    safe_title = "".join(
-                        c for c in ch_title if c.isalnum() or c in (" ", "-", "_")
-                    ).rstrip()
-                    url = f"volumes/vol_{volume.get('id', '001')}/{safe_title}.html"
+                    filename = _chapter_filename(volume, chapter)
+                    url = f"volumes/vol_{volume.get('id', '001')}/{filename}"
                     vol_info["chapters"].append(
                         {
                             "title": ch_title,

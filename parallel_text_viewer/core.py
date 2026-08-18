@@ -358,14 +358,34 @@ def parse_md_lines(
     return title, processed_lines
 
 
+def parse_aligned_md_lines(path: Path) -> Tuple[Optional[str], List[str]]:
+    """Parse repaired Markdown while preserving intentionally empty alignment slots.
+
+    The pipeline serializes one logical row every two physical lines; odd-indexed
+    lines are Markdown paragraph separators. An empty logical row represents the
+    vacant side of an N:1 or 1:N alignment and must not be discarded.
+    """
+    title, physical_lines = parse_md_lines(path, ignore_empty=False)
+    has_serialized_rows = len(physical_lines) % 2 == 1 and all(
+        not line.strip() for line in physical_lines[1::2]
+    )
+    logical_lines = (
+        physical_lines[::2]
+        if has_serialized_rows
+        else [line for line in physical_lines if line.strip()]
+    )
+    return title, ["    " + line.lstrip() if line.strip() else "" for line in logical_lines]
+
+
 def validate_line_counts(
     main_lines: List[str],
     side_lines: List[str],
     main_identifier: Optional[str] = None,
     side_identifier: Optional[str] = None,
+    compare_nonempty: bool = True,
 ) -> Tuple[List[str], List[str]]:
-    filtered_main = [l for l in main_lines if l.strip()]
-    filtered_side = [l for l in side_lines if l.strip()]
+    filtered_main = [l for l in main_lines if l.strip()] if compare_nonempty else main_lines
+    filtered_side = [l for l in side_lines if l.strip()] if compare_nonempty else side_lines
 
     if len(filtered_main) != len(filtered_side):
         m_id = main_identifier or "<main>"
