@@ -210,6 +210,63 @@ class TestBuildFromDataIntegration:
         assert result.output_dir == output_dir
         assert result.config_file == output_dir / "config.json"
         assert result.config_file.exists()
+        chapter_pages = list((output_dir / "volumes" / "vol_001").glob("*.html"))
+        assert len(chapter_pages) == 1
+        assert "../../toc.html" in chapter_pages[0].read_text(encoding="utf-8")
+
+    def test_build_from_data_resolves_legacy_cover_path(self, tmp_path):
+        """迁移到来源前缀后，旧 catalog 封面路径仍能解析。"""
+        data_root = tmp_path / "data"
+        repaired_dir = (
+            data_root / "chapters" / "wenku8_2930" / "vol_001" / "repaired"
+        )
+        repaired_dir.mkdir(parents=True)
+        (repaired_dir / "118359.source.md").write_text("Source", encoding="utf-8")
+        (repaired_dir / "118359.target.md").write_text("Target", encoding="utf-8")
+
+        cover = data_root / "images" / "wenku8_2930" / "cover.jpg"
+        cover.parent.mkdir(parents=True)
+        cover.write_bytes(b"cover")
+
+        catalog_dir = data_root / "catalogs"
+        catalog_dir.mkdir()
+        (catalog_dir / "wenku8_2930.json").write_text(
+            json.dumps(
+                {
+                    "title": "Test Book",
+                    "cover_url": "images/2930/cover.jpg",
+                    "volumes": [
+                        {
+                            "volume_name": "Volume 1",
+                            "chapters": [
+                                {
+                                    "chapter_name": "Chapter 1",
+                                    "url": "https://example.com/118359.htm",
+                                }
+                            ],
+                        }
+                    ],
+                }
+            ),
+            encoding="utf-8",
+        )
+
+        output_dir = tmp_path / "output"
+        result = build_from_data(
+            BuildOptions(
+                data_root=data_root,
+                output_dir=output_dir,
+                book_id="wenku8_2930",
+                copy_images=True,
+            )
+        )
+
+        assert result.success
+        deployed_cover = output_dir / "images" / "wenku8_2930" / "cover.jpg"
+        assert deployed_cover.read_bytes() == b"cover"
+        assert "images/wenku8_2930/cover.jpg" in (
+            output_dir / "index.html"
+        ).read_text(encoding="utf-8")
 
     def test_build_from_data_with_images(self, tmp_path):
         """测试包含图片的构建"""

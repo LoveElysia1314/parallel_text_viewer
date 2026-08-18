@@ -10,6 +10,7 @@ import hashlib
 import logging
 from pathlib import Path
 from typing import Dict, List, Any, Optional
+from urllib.parse import urlsplit
 
 from .core import parse_lines, parse_md_lines, validate_line_counts
 from .renderer import TemplateRenderer
@@ -336,7 +337,7 @@ class BookIndexGenerator:
             "work_title": work_title,
             "volume_title": volume_title,
             "chapter_title": chapter_title,
-            "index_url": "../toc.html",
+            "index_url": "toc.html",
         }
         nav_info["prev_chapter_url"] = "#"
         nav_info["next_chapter_url"] = "#"
@@ -481,7 +482,13 @@ class BookIndexGenerator:
         state_manager_code = get_state_manager_code(doc_id)
 
         # 修正导航URL - 使相对路径正确
-        for key in ["prev_chapter_url", "next_chapter_url", "prev_volume_url", "next_volume_url"]:
+        for key in [
+            "index_url",
+            "prev_chapter_url",
+            "next_chapter_url",
+            "prev_volume_url",
+            "next_volume_url",
+        ]:
             url = nav_info.get(key, "#")
             if url != "#" and not url.startswith("http"):
                 try:
@@ -648,22 +655,27 @@ class BookPageGenerator:
         # ── 封面图 ──
         cover_relative = ""
         if cover_url:
-            # 从源数据复制封面到输出
-            if self.data_root:
-                src_cover = self.data_root / cover_url
-                dst_cover = output_dir / cover_url
-                if src_cover.exists():
+            parsed_cover = urlsplit(cover_url)
+            if parsed_cover.scheme in {"http", "https"} or cover_url.startswith("//"):
+                cover_relative = cover_url
+            elif self.data_root:
+                normalized_cover = Path(cover_url.replace("\\", "/"))
+                canonical_cover = Path("images") / book_id / normalized_cover.name
+                candidates = [
+                    (self.data_root / normalized_cover, normalized_cover),
+                    (self.data_root / canonical_cover, canonical_cover),
+                ]
+                for src_cover, destination in candidates:
+                    if not src_cover.is_file():
+                        continue
+                    dst_cover = output_dir / destination
                     dst_cover.parent.mkdir(parents=True, exist_ok=True)
                     import shutil
 
                     shutil.copy2(src_cover, dst_cover)
+                    cover_relative = destination.as_posix()
                     logger.info(f"  ✓ 封面图已复制: {dst_cover}")
-            # 计算从书页到封面的相对 URL
-            img_abs = (output_dir / cover_url).resolve()
-            try:
-                cover_relative = img_abs.relative_to(output_dir).as_posix()
-            except ValueError:
-                cover_relative = cover_url.replace("\\", "/")
+                    break
 
         # 生成书目 TOC
         self._generate_toc(output_dir, book_title, works)

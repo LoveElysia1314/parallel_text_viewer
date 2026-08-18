@@ -5,6 +5,7 @@
 import json
 import re
 import logging
+from urllib.parse import urlsplit
 from dataclasses import dataclass, field, asdict
 from pathlib import Path
 from typing import Optional, List, Tuple, Dict, Any
@@ -524,6 +525,31 @@ class StandardConfigGenerator(ConfigGenerator):
             return "flat"
         return "standard"
 
+    @staticmethod
+    def _chapter_id_from_url(url: str) -> Optional[str]:
+        """Extract the final path component used as a chapter identifier."""
+        if not url:
+            return None
+        chapter_id = Path(urlsplit(url).path).name
+        chapter_id = re.sub(r"\.html?$", "", chapter_id, flags=re.IGNORECASE)
+        return chapter_id or None
+
+    @staticmethod
+    def _chapter_id_from_filename(path: Path, role: str) -> Optional[str]:
+        suffix = f".{role}.md"
+        if not path.name.endswith(suffix):
+            return None
+        chapter_id = path.name[: -len(suffix)]
+        return None if chapter_id.endswith(".report") else chapter_id
+
+    @staticmethod
+    def _natural_sort_key(value: str) -> List[Tuple[int, Any]]:
+        return [
+            (0, int(part)) if part.isdigit() else (1, part.casefold())
+            for part in re.split(r"(\d+)", value)
+            if part
+        ]
+
     def _scan_repaired_structure(
         self, working_dir: Path, catalog_data: Optional[Dict] = None
     ) -> None:
@@ -552,10 +578,10 @@ class StandardConfigGenerator(ConfigGenerator):
                 vol_idx_padded = str(vol_idx + 1).zfill(3)
                 catalog_map[vol_idx_padded] = {}
                 for ch_info in vol_info.get("chapters", []):
-                    url = ch_info.get("url", "")
-                    ch_id_match = re.search(r"/(\d+)\.htm", url)
-                    if ch_id_match:
-                        ch_id = ch_id_match.group(1)
+                    ch_id = ch_info.get("chapter_id") or self._chapter_id_from_url(
+                        ch_info.get("url", "")
+                    )
+                    if ch_id:
                         catalog_map[vol_idx_padded][ch_id] = {
                             "name": ch_info.get("chapter_name", ""),
                             "vol_name": vol_info.get("volume_name", f"Volume {vol_idx + 1}"),
@@ -581,15 +607,18 @@ class StandardConfigGenerator(ConfigGenerator):
             target_files = {}
             source_files = {}
             for f in repaired_dir.glob("*.target.md"):
-                ch_match = re.match(r"(\d+)", f.stem)  # stem = "107321.target"
-                if ch_match:
-                    target_files[ch_match.group(1)] = f
+                ch_id = self._chapter_id_from_filename(f, "target")
+                if ch_id:
+                    target_files[ch_id] = f
             for f in repaired_dir.glob("*.source.md"):
-                ch_match = re.match(r"(\d+)", f.stem)
-                if ch_match:
-                    source_files[ch_match.group(1)] = f
+                ch_id = self._chapter_id_from_filename(f, "source")
+                if ch_id:
+                    source_files[ch_id] = f
 
-            all_ids = sorted(set(target_files.keys()) | set(source_files.keys()), key=int)
+            all_ids = sorted(
+                set(target_files.keys()) | set(source_files.keys()),
+                key=self._natural_sort_key,
+            )
             for ch_id in all_ids:
                 target_file = target_files.get(ch_id)
                 source_file = source_files.get(ch_id)
@@ -652,10 +681,10 @@ class StandardConfigGenerator(ConfigGenerator):
                 vol_idx_padded = str(vol_idx + 1).zfill(3)
                 catalog_map[vol_idx_padded] = {}
                 for ch_info in vol_info.get("chapters", []):
-                    url = ch_info.get("url", "")
-                    ch_id_match = re.search(r"/(\d+)\.htm", url)
-                    if ch_id_match:
-                        ch_id = ch_id_match.group(1)
+                    ch_id = ch_info.get("chapter_id") or self._chapter_id_from_url(
+                        ch_info.get("url", "")
+                    )
+                    if ch_id:
                         catalog_map[vol_idx_padded][ch_id] = {
                             "name": ch_info.get("chapter_name", ""),
                             "vol_name": vol_info.get("volume_name", f"Volume {vol_idx + 1}"),
@@ -674,11 +703,11 @@ class StandardConfigGenerator(ConfigGenerator):
             main_lang = self.options.languages.get("main", "cn")
             main_dir = lang_dirs.get(main_lang)
             if main_dir:
-                for main_file in sorted(main_dir.glob("*.md")):
-                    ch_match = re.match(r"(\d+)", main_file.stem)
-                    if not ch_match:
-                        continue
-                    ch_id = ch_match.group(1)
+                for main_file in sorted(
+                    main_dir.glob("*.md"),
+                    key=lambda path: self._natural_sort_key(path.stem),
+                ):
+                    ch_id = main_file.stem
                     ch_title = main_file.stem
                     if vol_id in catalog_map and ch_id in catalog_map[vol_id]:
                         ch_title = catalog_map[vol_id][ch_id].get("name", ch_title)

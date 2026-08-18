@@ -180,6 +180,60 @@ class TestStandardConfigGenerator:
             loaded_config = ConfigLoader.load_file(output_file)
             assert loaded_config.meta.book_id == "test"
 
+    def test_generate_repaired_structure_with_prefixed_chapter_ids(self):
+        """非纯数字章节 ID 应保留，并能从不同站点 URL 映射标题。"""
+        with tempfile.TemporaryDirectory() as tmpdir:
+            data_root = Path(tmpdir) / "data"
+            working_dir = data_root / "chapters" / "lnovel_1372"
+            repaired_dir = working_dir / "vol_001" / "repaired"
+            repaired_dir.mkdir(parents=True)
+            (repaired_dir / "chapters-58494.source.md").write_text(
+                "Source", encoding="utf-8"
+            )
+            (repaired_dir / "chapters-58494.target.md").write_text(
+                "Target", encoding="utf-8"
+            )
+            (repaired_dir / "chapters-58494.report.source.md").write_text(
+                "Report source", encoding="utf-8"
+            )
+            (repaired_dir / "chapters-58494.report.target.md").write_text(
+                "Report target", encoding="utf-8"
+            )
+            catalogs_dir = data_root / "catalogs"
+            catalogs_dir.mkdir()
+            (catalogs_dir / "lnovel_1372.json").write_text(
+                json.dumps(
+                    {
+                        "title": "Test Book",
+                        "volumes": [
+                            {
+                                "volume_name": "第一卷",
+                                "chapters": [
+                                    {
+                                        "chapter_name": "序章",
+                                        "url": "https://lnovel.org/chapters-58494",
+                                    }
+                                ],
+                            }
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+
+            config = StandardConfigGenerator().generate(
+                GeneratorOptions(
+                    book_id="lnovel_1372",
+                    title="Fallback",
+                    working_dir=str(working_dir),
+                )
+            )
+
+            chapter = config.works[0].volumes[0].chapters[0]
+            assert len(config.works[0].volumes[0].chapters) == 1
+            assert chapter.id == "chapters-58494"
+            assert chapter.title == "序章"
+
 
 if __name__ == "__main__":
     pytest.main([__file__, "-v"])
