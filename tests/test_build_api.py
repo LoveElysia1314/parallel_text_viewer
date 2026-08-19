@@ -13,7 +13,22 @@ from parallel_text_viewer.core import (
     BuildResult,
     PatternPathResolver,
     build_from_data,
+    parse_aligned_md_lines,
 )
+
+
+def test_parse_aligned_md_lines_preserves_merge_slots(tmp_path):
+    source = tmp_path / "chapter.source.md"
+    target = tmp_path / "chapter.target.md"
+    source.write_text("Source A\n\nSource B\n\nSource C", encoding="utf-8")
+    target.write_text("Target AB\n\n\n\nTarget C", encoding="utf-8")
+
+    _, source_lines = parse_aligned_md_lines(source)
+    _, target_lines = parse_aligned_md_lines(target)
+
+    assert source_lines == ["    Source A", "    Source B", "    Source C"]
+    assert target_lines == ["    Target AB", "", "    Target C"]
+    assert len(source_lines) == len(target_lines)
 
 
 class TestPatternPathResolver:
@@ -121,9 +136,43 @@ class TestBuildOptions:
         assert options.copy_images is True
         assert options.preserve_image_structure is True
         assert options.search_recursive_images is False
+        assert options.working_dir is None
+        assert options.asset_data_root is None
         assert options.main_pattern is None
         assert options.side_pattern is None
         assert options.image_pattern is None
+
+    def test_external_working_dir_can_share_catalog_and_images(self, tmp_path):
+        assets = tmp_path / "assets"
+        working = tmp_path / "staging" / "chapters" / "book"
+        paired = working / "vol_001" / "paired"
+        paired.mkdir(parents=True)
+        (paired / "one.source.md").write_text("A", encoding="utf-8")
+        (paired / "one.target.md").write_text("B", encoding="utf-8")
+        catalog = assets / "catalogs" / "book.json"
+        catalog.parent.mkdir(parents=True)
+        catalog.write_text(
+            json.dumps(
+                {"title": "Book", "volumes": [{"volume_name": "Volume", "chapters": [{"chapter_name": "One", "url": "one"}]}]}
+            ),
+            encoding="utf-8",
+        )
+
+        output = tmp_path / "output"
+        result = build_from_data(
+            BuildOptions(
+                data_root=assets,
+                asset_data_root=assets,
+                working_dir=working,
+                output_dir=output,
+                book_id="book",
+                copy_images=False,
+            )
+        )
+
+        assert result.success
+        assert result.working_dir == working.resolve()
+        assert (output / "volumes" / "vol_001" / "One.html").is_file()
 
 
 class TestBuildResult:
@@ -210,6 +259,109 @@ class TestBuildFromDataIntegration:
         assert result.output_dir == output_dir
         assert result.config_file == output_dir / "config.json"
         assert result.config_file.exists()
+        chapter_pages = list((output_dir / "volumes" / "vol_001").glob("*.html"))
+        assert len(chapter_pages) == 1
+        assert "../../toc.html" in chapter_pages[0].read_text(encoding="utf-8")
+
+    def test_build_from_data_resolves_legacy_cover_path(self, tmp_path):
+        """迁移到来源前缀后，旧 catalog 封面路径仍能解析。"""
+        data_root = tmp_path / "data"
+        paired_dir = data_root / "chapters" / "wenku8_2930" / "vol_001" / "paired"
+        paired_dir.mkdir(parents=True)
+        (paired_dir / "118359.source.md").write_text("Source", encoding="utf-8")
+        (paired_dir / "118359.target.md").write_text("Target", encoding="utf-8")
+
+        cover = data_root / "images" / "wenku8_2930" / "cover.jpg"
+        cover.parent.mkdir(parents=True)
+        cover.write_bytes(b"cover")
+
+        catalog_dir = data_root / "catalogs"
+        catalog_dir.mkdir()
+        (catalog_dir / "wenku8_2930.json").write_text(
+            json.dumps(
+                {
+                    "title": "Test Book",
+                    "cover_url": "images/2930/cover.jpg",
+                    "volumes": [
+                        {
+                            "volume_name": "Volume 1",
+                            "chapters": [
+                                {
+                                    "chapter_name": "Chapter 1",
+                                    "url": "https://example.com/118359.htm",
+                                }
+                            ],
+                        }
+                    ],
+                }
+            ),
+            encoding="utf-8",
+        )
+
+        output_dir = tmp_path / "output"
+        result = build_from_data(
+            BuildOptions(
+                data_root=data_root,
+                output_dir=output_dir,
+                book_id="wenku8_2930",
+                copy_images=True,
+            )
+        )
+
+        assert result.success
+        deployed_cover = output_dir / "images" / "wenku8_2930" / "cover.jpg"
+        assert deployed_cover.read_bytes() == b"cover"
+        assert "images/wenku8_2930/cover.jpg" in (
+            output_dir / "index.html"
+        ).read_text(encoding="utf-8")
+
+    def test_build_from_data_disambiguates_duplicate_chapter_titles(self, tmp_path):
+        data_root = tmp_path / "data"
+        paired_dir = data_root / "chapters" / "book" / "vol_001" / "paired"
+        paired_dir.mkdir(parents=True)
+        for chapter_id in ("one", "two"):
+            (paired_dir / f"{chapter_id}.source.md").write_text(
+                f"Source {chapter_id}", encoding="utf-8"
+            )
+            (paired_dir / f"{chapter_id}.target.md").write_text(
+                f"Target {chapter_id}", encoding="utf-8"
+            )
+
+        catalog_dir = data_root / "catalogs"
+        catalog_dir.mkdir()
+        (catalog_dir / "book.json").write_text(
+            json.dumps(
+                {
+                    "title": "Test Book",
+                    "volumes": [
+                        {
+                            "volume_name": "Volume 1",
+                            "chapters": [
+                                {"chapter_name": "Same", "url": "https://example.com/one"},
+                                {"chapter_name": "Same", "url": "https://example.com/two"},
+                            ],
+                        }
+                    ],
+                }
+            ),
+            encoding="utf-8",
+        )
+
+        output_dir = tmp_path / "output"
+        result = build_from_data(
+            BuildOptions(data_root=data_root, output_dir=output_dir, book_id="book")
+        )
+
+        assert result.success
+        first_page = output_dir / "volumes" / "vol_001" / "Same--one.html"
+        second_page = output_dir / "volumes" / "vol_001" / "Same--two.html"
+        assert first_page.exists()
+        assert second_page.exists()
+        assert "Same--two.html" in first_page.read_text(encoding="utf-8")
+        assert "Same--one.html" in second_page.read_text(encoding="utf-8")
+        toc = (output_dir / "toc.html").read_text(encoding="utf-8")
+        assert "Same--one.html" in toc
+        assert "Same--two.html" in toc
 
     def test_build_from_data_with_images(self, tmp_path):
         """测试包含图片的构建"""

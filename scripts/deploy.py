@@ -66,15 +66,13 @@ def discover_books(data_root: Path) -> List[str]:
     catalogs_dir = data_root / "catalogs"
     if catalogs_dir.exists():
         for f in catalogs_dir.glob("*.json"):
-            book_id = f.stem
-            if book_id.isdigit():
-                books.add(book_id)
+            books.add(f.stem)
 
     # chapters/*
     chapters_dir = data_root / "chapters"
     if chapters_dir.exists():
         for d in chapters_dir.iterdir():
-            if d.is_dir() and d.name.isdigit():
+            if d.is_dir():
                 books.add(d.name)
 
     # novel_*
@@ -82,7 +80,7 @@ def discover_books(data_root: Path) -> List[str]:
         if d.is_dir() and d.name.startswith("novel_") and d.name[5:].isdigit():
             books.add(d.name[5:])
 
-    return sorted(books, key=int)
+    return sorted(books)
 
 
 def load_catalog(data_root: Path, book_id: str) -> Optional[dict]:

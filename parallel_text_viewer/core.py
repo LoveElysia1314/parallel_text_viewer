@@ -5,6 +5,7 @@
 import json
 import re
 import logging
+from urllib.parse import urlsplit
 from dataclasses import dataclass, field, asdict
 from pathlib import Path
 from typing import Optional, List, Tuple, Dict, Any
@@ -14,7 +15,7 @@ logger = logging.getLogger(__name__)
 
 
 # ═══════════════════════════════════════════════════════════════
-# 数据模型 (config_v2.py)
+# 数据模型
 # ═══════════════════════════════════════════════════════════════
 
 
@@ -134,11 +135,9 @@ class MetaConfig:
 
 
 @dataclass
-class ConfigV2:
-    """Config v2.0 完整结构"""
+class ViewerConfig:
+    """当前阅读器配置。"""
 
-    schema: str = "https://parallel-text-viewer.io/schema/config-2.0.json"
-    version: str = "2.0"
     meta: MetaConfig = field(default_factory=lambda: MetaConfig(book_id=""))
     works: List[Work] = field(default_factory=list)
 
@@ -146,7 +145,7 @@ class ConfigV2:
         return asdict(self)
 
     @staticmethod
-    def from_dict(data: Dict[str, Any]) -> "ConfigV2":
+    def from_dict(data: Dict[str, Any]) -> "ViewerConfig":
         meta_data = data.get("meta", {})
         meta = MetaConfig(
             book_id=meta_data.get("book_id", ""),
@@ -182,69 +181,33 @@ class ConfigV2:
                 Work(id=work_data.get("id"), title=work_data.get("title", ""), volumes=volumes)
             )
 
-        return ConfigV2(version=data.get("version", "2.0"), meta=meta, works=works)
+        return ViewerConfig(meta=meta, works=works)
 
 
 class ConfigLoader:
-    """Config 加载器，支持 v1 和 v2 格式"""
+    """加载当前配置；不迁移已淘汰的旧格式。"""
 
     @staticmethod
-    def load_file(path: Path) -> ConfigV2:
+    def load_file(path: Path) -> ViewerConfig:
         path = Path(path)
         if not path.exists():
             raise FileNotFoundError(f"Config file not found: {path}")
         with open(path, "r", encoding="utf-8") as f:
             data = json.load(f)
-        version = data.get("version", "1.0")
-        if version == "2.0":
-            return ConfigV2.from_dict(data)
-        return ConfigLoader._migrate_v1_to_v2(data)
+        if not isinstance(data.get("meta"), dict) or not isinstance(
+            data.get("works"), list
+        ):
+            raise ValueError("配置格式已过时，请重新生成")
+        return ViewerConfig.from_dict(data)
 
     @staticmethod
-    def save(config: ConfigV2, path: Path) -> None:
+    def save(config: ViewerConfig, path: Path) -> None:
         path.parent.mkdir(parents=True, exist_ok=True)
         with open(path, "w", encoding="utf-8") as f:
             json.dump(asdict(config), f, ensure_ascii=False, indent=2)
 
     @staticmethod
-    def _migrate_v1_to_v2(data_v1: Dict[str, Any]) -> ConfigV2:
-        title = data_v1.get("title", "")
-        book_id = data_v1.get("novel_id", "")
-        config_v2 = ConfigV2(meta=MetaConfig(book_id=book_id, title=title, working_dir="."))
-        if "base_image_path" in data_v1:
-            config_v2.meta.images.base_path = data_v1["base_image_path"].rstrip("/")
-        work = Work(title=title, volumes=[])
-        for vol_data in data_v1.get("volumes", []):
-            volume = Volume(
-                id=vol_data.get("id", vol_data.get("volume_name", "")),
-                title=vol_data.get("volume_name", ""),
-                chapters=[],
-            )
-            for ch_data in vol_data.get("chapters", []):
-                chapter = Chapter(
-                    id=ch_data.get("id", ch_data.get("chapter_name", "")),
-                    title=ch_data.get("chapter_name", ch_data.get("title", "")),
-                    main_file=ch_data.get("main_file"),
-                    side_file=ch_data.get("side_file"),
-                    disabled=ch_data.get("disabled", False),
-                )
-                if "images" in ch_data:
-                    chapter.images.files = [
-                        ImageReference(
-                            filename=img.get("filename", ""),
-                            title=img.get("title"),
-                            position=img.get("position", "inline"),
-                            line=img.get("line"),
-                        )
-                        for img in ch_data.get("images", [])
-                    ]
-                volume.chapters.append(chapter)
-            work.volumes.append(volume)
-        config_v2.works = [work]
-        return config_v2
-
-    @staticmethod
-    def validate(config: ConfigV2, working_dir: Path = None) -> Tuple[bool, List[str]]:
+    def validate(config: ViewerConfig, working_dir: Path = None) -> Tuple[bool, List[str]]:
         errors = []
         working_dir = Path(working_dir) if working_dir else Path.cwd()
         if not config.meta.book_id:
@@ -357,14 +320,34 @@ def parse_md_lines(
     return title, processed_lines
 
 
+def parse_aligned_md_lines(path: Path) -> Tuple[Optional[str], List[str]]:
+    """Parse paired Markdown while preserving intentionally empty alignment slots.
+
+    The pipeline serializes one logical row every two physical lines; odd-indexed
+    lines are Markdown paragraph separators. An empty logical row represents the
+    vacant side of an N:1 or 1:N alignment and must not be discarded.
+    """
+    title, physical_lines = parse_md_lines(path, ignore_empty=False)
+    has_serialized_rows = len(physical_lines) % 2 == 1 and all(
+        not line.strip() for line in physical_lines[1::2]
+    )
+    logical_lines = (
+        physical_lines[::2]
+        if has_serialized_rows
+        else [line for line in physical_lines if line.strip()]
+    )
+    return title, ["    " + line.lstrip() if line.strip() else "" for line in logical_lines]
+
+
 def validate_line_counts(
     main_lines: List[str],
     side_lines: List[str],
     main_identifier: Optional[str] = None,
     side_identifier: Optional[str] = None,
+    compare_nonempty: bool = True,
 ) -> Tuple[List[str], List[str]]:
-    filtered_main = [l for l in main_lines if l.strip()]
-    filtered_side = [l for l in side_lines if l.strip()]
+    filtered_main = [l for l in main_lines if l.strip()] if compare_nonempty else main_lines
+    filtered_side = [l for l in side_lines if l.strip()] if compare_nonempty else side_lines
 
     if len(filtered_main) != len(filtered_side):
         m_id = main_identifier or "<main>"
@@ -396,6 +379,7 @@ class GeneratorOptions:
     image_strategy: str = "directory"
     reference_style: str = "placeholder"
     languages: Dict[str, str] = None
+    data_root: str = ""
 
     def __post_init__(self):
         if self.languages is None:
@@ -407,13 +391,13 @@ class ConfigGenerator(ABC):
 
     def __init__(self):
         self.options: Optional[GeneratorOptions] = None
-        self.config: Optional[ConfigV2] = None
+        self.config: Optional[ViewerConfig] = None
 
     @abstractmethod
-    def generate(self, options: GeneratorOptions) -> ConfigV2:
+    def generate(self, options: GeneratorOptions) -> ViewerConfig:
         pass
 
-    def _create_base_config(self, options: GeneratorOptions) -> ConfigV2:
+    def _create_base_config(self, options: GeneratorOptions) -> ViewerConfig:
         self.options = options
         meta = MetaConfig(
             book_id=options.book_id,
@@ -431,7 +415,7 @@ class ConfigGenerator(ABC):
                 type="standard", volume_pattern=options.volume_pattern, languages=options.languages
             ),
         )
-        config = ConfigV2(meta=meta, works=[])
+        config = ViewerConfig(meta=meta, works=[])
         self.config = config
         return config
 
@@ -472,7 +456,7 @@ class ConfigGenerator(ABC):
 class StandardConfigGenerator(ConfigGenerator):
     """标准配置生成器 - 扫描文件系统"""
 
-    def generate(self, options: GeneratorOptions) -> ConfigV2:
+    def generate(self, options: GeneratorOptions) -> ViewerConfig:
         config = self._create_base_config(options)
         working_dir = Path(options.working_dir)
         catalog_data = self._load_catalog(options.book_id, working_dir)
@@ -492,15 +476,19 @@ class StandardConfigGenerator(ConfigGenerator):
         config.meta.structure.type = structure_type
         if structure_type == "standard":
             self._scan_standard_structure(working_dir, catalog_data)
-        elif structure_type == "repaired":
-            self._scan_repaired_structure(working_dir, catalog_data)
+        elif structure_type == "paired":
+            self._scan_paired_structure(working_dir, catalog_data)
         elif structure_type == "flat":
             self._scan_flat_structure(working_dir, catalog_data)
         return config
 
     def _load_catalog(self, book_id: str, working_dir: Path) -> Optional[Dict[str, Any]]:
         try:
-            data_root = working_dir.parent.parent
+            data_root = (
+                Path(self.options.data_root)
+                if self.options.data_root
+                else working_dir.parent.parent
+            )
             catalog_file = data_root / "catalogs" / f"{book_id}.json"
             if not catalog_file.exists():
                 return None
@@ -517,22 +505,47 @@ class StandardConfigGenerator(ConfigGenerator):
                 lang_names = [d.name for d in lang_dirs if d.is_dir()]
                 if any(name in ["cn", "en", "zh", "en-US"] for name in lang_names):
                     return "standard"
-                if "repaired" in lang_names:
-                    return "repaired"
+                if "paired" in lang_names:
+                    return "paired"
         flat_files = list(working_dir.glob("ch_*_*.md"))
         if flat_files:
             return "flat"
         return "standard"
 
-    def _scan_repaired_structure(
+    @staticmethod
+    def _chapter_id_from_url(url: str) -> Optional[str]:
+        """Extract the final path component used as a chapter identifier."""
+        if not url:
+            return None
+        chapter_id = Path(urlsplit(url).path).name
+        chapter_id = re.sub(r"\.html?$", "", chapter_id, flags=re.IGNORECASE)
+        return chapter_id or None
+
+    @staticmethod
+    def _chapter_id_from_filename(path: Path, role: str) -> Optional[str]:
+        suffix = f".{role}.md"
+        if not path.name.endswith(suffix):
+            return None
+        chapter_id = path.name[: -len(suffix)]
+        return None if chapter_id.endswith(".report") else chapter_id
+
+    @staticmethod
+    def _natural_sort_key(value: str) -> List[Tuple[int, Any]]:
+        return [
+            (0, int(part)) if part.isdigit() else (1, part.casefold())
+            for part in re.split(r"(\d+)", value)
+            if part
+        ]
+
+    def _scan_paired_structure(
         self, working_dir: Path, catalog_data: Optional[Dict] = None
     ) -> None:
-        """扫描 repaired 结构：vol_XXX/repaired/*.{target,source}.md
+        """扫描临时逐行制品：vol_XXX/paired/*.{target,source}.md
 
         管线产出两种文件：
           - *.target.md = 中文（译文）
           - *.source.md = 英文（原文）
-        只使用 repaired/ 目录（raw/ 是对齐前文本，不用于生成阅读器）
+        该目录可以是构建过程生成并在完成后删除的临时输入。
         """
         work = self._add_work()
         if catalog_data and catalog_data.get("title"):
@@ -552,10 +565,10 @@ class StandardConfigGenerator(ConfigGenerator):
                 vol_idx_padded = str(vol_idx + 1).zfill(3)
                 catalog_map[vol_idx_padded] = {}
                 for ch_info in vol_info.get("chapters", []):
-                    url = ch_info.get("url", "")
-                    ch_id_match = re.search(r"/(\d+)\.htm", url)
-                    if ch_id_match:
-                        ch_id = ch_id_match.group(1)
+                    ch_id = ch_info.get("chapter_id") or self._chapter_id_from_url(
+                        ch_info.get("url", "")
+                    )
+                    if ch_id:
                         catalog_map[vol_idx_padded][ch_id] = {
                             "name": ch_info.get("chapter_name", ""),
                             "vol_name": vol_info.get("volume_name", f"Volume {vol_idx + 1}"),
@@ -571,25 +584,26 @@ class StandardConfigGenerator(ConfigGenerator):
                     vol_title = first_val["vol_name"]
             volume = self._add_volume(work, vol_id, vol_title=vol_title)
 
-            # 只使用 repaired/ 目录
-            repaired_dir = vol_dir / "repaired"
-            if not repaired_dir.is_dir():
-                # 无 repaired/ 目录的卷跳过（raw/ 是对齐前文本，不使用）
+            paired_dir = vol_dir / "paired"
+            if not paired_dir.is_dir():
                 continue
 
             # 收集所有配对文件
             target_files = {}
             source_files = {}
-            for f in repaired_dir.glob("*.target.md"):
-                ch_match = re.match(r"(\d+)", f.stem)  # stem = "107321.target"
-                if ch_match:
-                    target_files[ch_match.group(1)] = f
-            for f in repaired_dir.glob("*.source.md"):
-                ch_match = re.match(r"(\d+)", f.stem)
-                if ch_match:
-                    source_files[ch_match.group(1)] = f
+            for f in paired_dir.glob("*.target.md"):
+                ch_id = self._chapter_id_from_filename(f, "target")
+                if ch_id:
+                    target_files[ch_id] = f
+            for f in paired_dir.glob("*.source.md"):
+                ch_id = self._chapter_id_from_filename(f, "source")
+                if ch_id:
+                    source_files[ch_id] = f
 
-            all_ids = sorted(set(target_files.keys()) | set(source_files.keys()), key=int)
+            all_ids = sorted(
+                set(target_files.keys()) | set(source_files.keys()),
+                key=self._natural_sort_key,
+            )
             for ch_id in all_ids:
                 target_file = target_files.get(ch_id)
                 source_file = source_files.get(ch_id)
@@ -610,7 +624,11 @@ class StandardConfigGenerator(ConfigGenerator):
 
     def _resolve_images_root(self, working_dir: Path) -> Path:
         """从 working_dir 推断图片根目录 data/images/{book_id}/"""
-        data_root = working_dir.parent.parent
+        data_root = (
+            Path(self.options.data_root)
+            if self.options.data_root
+            else working_dir.parent.parent
+        )
         return data_root / "images" / self.options.book_id
 
     def _discover_chapter_images(
@@ -652,10 +670,10 @@ class StandardConfigGenerator(ConfigGenerator):
                 vol_idx_padded = str(vol_idx + 1).zfill(3)
                 catalog_map[vol_idx_padded] = {}
                 for ch_info in vol_info.get("chapters", []):
-                    url = ch_info.get("url", "")
-                    ch_id_match = re.search(r"/(\d+)\.htm", url)
-                    if ch_id_match:
-                        ch_id = ch_id_match.group(1)
+                    ch_id = ch_info.get("chapter_id") or self._chapter_id_from_url(
+                        ch_info.get("url", "")
+                    )
+                    if ch_id:
                         catalog_map[vol_idx_padded][ch_id] = {
                             "name": ch_info.get("chapter_name", ""),
                             "vol_name": vol_info.get("volume_name", f"Volume {vol_idx + 1}"),
@@ -674,11 +692,11 @@ class StandardConfigGenerator(ConfigGenerator):
             main_lang = self.options.languages.get("main", "cn")
             main_dir = lang_dirs.get(main_lang)
             if main_dir:
-                for main_file in sorted(main_dir.glob("*.md")):
-                    ch_match = re.match(r"(\d+)", main_file.stem)
-                    if not ch_match:
-                        continue
-                    ch_id = ch_match.group(1)
+                for main_file in sorted(
+                    main_dir.glob("*.md"),
+                    key=lambda path: self._natural_sort_key(path.stem),
+                ):
+                    ch_id = main_file.stem
                     ch_title = main_file.stem
                     if vol_id in catalog_map and ch_id in catalog_map[vol_id]:
                         ch_title = catalog_map[vol_id][ch_id].get("name", ch_title)
@@ -701,7 +719,6 @@ class StandardConfigGenerator(ConfigGenerator):
         if catalog_data and catalog_data.get("title"):
             work.title = catalog_data["title"]
         volume = self._add_volume(work, "001", vol_title="Volume 001")
-        images_root = self._resolve_images_root(working_dir)
         images_root = self._resolve_images_root(working_dir)
         ch_pattern = re.compile(r"ch_(\d+)_")
         ch_files = {}
@@ -751,12 +768,18 @@ class BuildOptions:
     copy_images: bool = True
     preserve_image_structure: bool = True
     search_recursive_images: bool = False
+    working_dir: Optional[Path] = None
+    asset_data_root: Optional[Path] = None
 
     def __post_init__(self):
         if isinstance(self.data_root, str):
             self.data_root = Path(self.data_root)
         if isinstance(self.output_dir, str):
             self.output_dir = Path(self.output_dir)
+        if isinstance(self.working_dir, str):
+            self.working_dir = Path(self.working_dir)
+        if isinstance(self.asset_data_root, str):
+            self.asset_data_root = Path(self.asset_data_root)
 
 
 @dataclass
@@ -807,7 +830,7 @@ class BuildExecutor:
         from .cli import CommandDispatcher
 
         self.dispatcher = CommandDispatcher()
-        self.config: Optional[ConfigV2] = None
+        self.config: Optional[ViewerConfig] = None
         self.working_dir: Optional[Path] = None
 
     def execute(self) -> BuildResult:
@@ -834,6 +857,14 @@ class BuildExecutor:
         from .utils import find_working_directory
 
         try:
+            if self.options.working_dir is not None:
+                working_dir = self.options.working_dir.resolve()
+                if not working_dir.is_dir():
+                    result.errors.append(f"工作目录不存在: {working_dir}")
+                    return False
+                self.working_dir = working_dir
+                result.working_dir = working_dir
+                return True
             if not self.options.data_root.exists():
                 msg = f"数据根目录不存在: {self.options.data_root}"
                 logger.error(msg)
@@ -868,6 +899,9 @@ class BuildExecutor:
                 "book_id": self.options.book_id,
                 "title": self.options.title or f"Book {self.options.book_id}",
                 "working_dir": str(working_dir_abs),
+                "data_root": str(
+                    (self.options.asset_data_root or self.options.data_root).resolve()
+                ),
                 "volume_pattern": "vol_{:03d}",
                 "image_strategy": "directory",
                 "output_structure": "by_volume",
@@ -916,7 +950,8 @@ class BuildExecutor:
             try:
                 from .generators import BookPageGenerator
 
-                catalog_path = self.options.data_root / "catalogs" / f"{self.options.book_id}.json"
+                asset_root = self.options.asset_data_root or self.options.data_root
+                catalog_path = asset_root / "catalogs" / f"{self.options.book_id}.json"
                 catalog_data = None
                 if catalog_path.exists():
                     with open(catalog_path, "r", encoding="utf-8") as f:
@@ -925,7 +960,7 @@ class BuildExecutor:
                 book_gen = BookPageGenerator(
                     result.config_file,
                     catalog_data=catalog_data,
-                    data_root=self.options.data_root,
+                    data_root=asset_root,
                 )
                 book_gen.generate(self.options.output_dir)
             except Exception as e:
@@ -947,7 +982,7 @@ class BuildExecutor:
         try:
             copied, failed = copy_images_from_config(
                 result.config_file,
-                self.options.data_root,
+                self.options.asset_data_root or self.options.data_root,
                 self.options.output_dir,
                 preserve_structure=self.options.preserve_image_structure,
                 search_recursive=self.options.search_recursive_images,

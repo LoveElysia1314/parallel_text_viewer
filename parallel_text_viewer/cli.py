@@ -40,7 +40,7 @@ Examples:
 
         # gen-config 命令
         gen_config_parser = subparsers.add_parser(
-            "gen-config", help="Generate Config v2.0 from file system"
+            "gen-config", help="Generate viewer config from file system"
         )
         gen_config_parser.add_argument("--book-id", required=True, help="Book ID")
         gen_config_parser.add_argument("--title", required=True, help="Book title")
@@ -61,7 +61,7 @@ Examples:
         )
 
         # validate-config 命令
-        validate_parser = subparsers.add_parser("validate-config", help="Validate Config v2.0 file")
+        validate_parser = subparsers.add_parser("validate-config", help="Validate viewer config")
         validate_parser.add_argument("config_file", type=Path, help="Config file to validate")
         validate_parser.add_argument(
             "--working-dir",
@@ -159,7 +159,7 @@ class CommandDispatcher:
             json.dump(config, f, ensure_ascii=False, indent=2)
 
     def _handle_gen_config(self, config: Dict[str, Any]) -> None:
-        """处理 gen-config 命令 - 从文件系统生成 Config v2.0"""
+        """处理 gen-config 命令 - 从文件系统生成阅读器配置"""
         from .core import StandardConfigGenerator, GeneratorOptions
 
         options = GeneratorOptions(
@@ -168,6 +168,7 @@ class CommandDispatcher:
             working_dir=str(config["working_dir"]),
             volume_pattern=config["volume_pattern"],
             image_strategy=config["image_strategy"],
+            data_root=str(config.get("data_root", "")),
         )
 
         gen = StandardConfigGenerator()
@@ -183,7 +184,7 @@ class CommandDispatcher:
         logger.info(f"  {config_obj.meta.title}: {total_vols} 卷, {total_chs} 章")
 
     def _handle_validate_config(self, config: Dict[str, Any]) -> None:
-        """处理 validate-config 命令 - 验证 Config v2.0"""
+        """处理 validate-config 命令 - 验证阅读器配置"""
         from .core import ConfigLoader
 
         if not config["config_file"].exists():
