@@ -164,7 +164,7 @@ def copy_images_from_config(
     dry_run: bool = False,
 ) -> Tuple[int, int]:
     """
-    根据 ConfigV2 配置文件复制图片到输出目录
+    根据当前阅读器配置复制图片到输出目录
 
     Args:
         config_path: 配置文件路径

@@ -136,9 +136,43 @@ class TestBuildOptions:
         assert options.copy_images is True
         assert options.preserve_image_structure is True
         assert options.search_recursive_images is False
+        assert options.working_dir is None
+        assert options.asset_data_root is None
         assert options.main_pattern is None
         assert options.side_pattern is None
         assert options.image_pattern is None
+
+    def test_external_working_dir_can_share_catalog_and_images(self, tmp_path):
+        assets = tmp_path / "assets"
+        working = tmp_path / "staging" / "chapters" / "book"
+        paired = working / "vol_001" / "paired"
+        paired.mkdir(parents=True)
+        (paired / "one.source.md").write_text("A", encoding="utf-8")
+        (paired / "one.target.md").write_text("B", encoding="utf-8")
+        catalog = assets / "catalogs" / "book.json"
+        catalog.parent.mkdir(parents=True)
+        catalog.write_text(
+            json.dumps(
+                {"title": "Book", "volumes": [{"volume_name": "Volume", "chapters": [{"chapter_name": "One", "url": "one"}]}]}
+            ),
+            encoding="utf-8",
+        )
+
+        output = tmp_path / "output"
+        result = build_from_data(
+            BuildOptions(
+                data_root=assets,
+                asset_data_root=assets,
+                working_dir=working,
+                output_dir=output,
+                book_id="book",
+                copy_images=False,
+            )
+        )
+
+        assert result.success
+        assert result.working_dir == working.resolve()
+        assert (output / "volumes" / "vol_001" / "One.html").is_file()
 
 
 class TestBuildResult:
@@ -232,12 +266,10 @@ class TestBuildFromDataIntegration:
     def test_build_from_data_resolves_legacy_cover_path(self, tmp_path):
         """迁移到来源前缀后，旧 catalog 封面路径仍能解析。"""
         data_root = tmp_path / "data"
-        repaired_dir = (
-            data_root / "chapters" / "wenku8_2930" / "vol_001" / "repaired"
-        )
-        repaired_dir.mkdir(parents=True)
-        (repaired_dir / "118359.source.md").write_text("Source", encoding="utf-8")
-        (repaired_dir / "118359.target.md").write_text("Target", encoding="utf-8")
+        paired_dir = data_root / "chapters" / "wenku8_2930" / "vol_001" / "paired"
+        paired_dir.mkdir(parents=True)
+        (paired_dir / "118359.source.md").write_text("Source", encoding="utf-8")
+        (paired_dir / "118359.target.md").write_text("Target", encoding="utf-8")
 
         cover = data_root / "images" / "wenku8_2930" / "cover.jpg"
         cover.parent.mkdir(parents=True)
@@ -285,13 +317,13 @@ class TestBuildFromDataIntegration:
 
     def test_build_from_data_disambiguates_duplicate_chapter_titles(self, tmp_path):
         data_root = tmp_path / "data"
-        repaired_dir = data_root / "chapters" / "book" / "vol_001" / "repaired"
-        repaired_dir.mkdir(parents=True)
+        paired_dir = data_root / "chapters" / "book" / "vol_001" / "paired"
+        paired_dir.mkdir(parents=True)
         for chapter_id in ("one", "two"):
-            (repaired_dir / f"{chapter_id}.source.md").write_text(
+            (paired_dir / f"{chapter_id}.source.md").write_text(
                 f"Source {chapter_id}", encoding="utf-8"
             )
-            (repaired_dir / f"{chapter_id}.target.md").write_text(
+            (paired_dir / f"{chapter_id}.target.md").write_text(
                 f"Target {chapter_id}", encoding="utf-8"
             )
 

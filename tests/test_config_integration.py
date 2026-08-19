@@ -1,7 +1,5 @@
 """
-Config v2.0 和 ConfigGenerator 集成测试
-
-测试 Phase 1-4 的完整功能
+ViewerConfig 与 ConfigGenerator 集成测试
 """
 
 import tempfile
@@ -12,7 +10,7 @@ from typing import Dict, Any
 import pytest
 
 from parallel_text_viewer.core import (
-    ConfigV2,
+    ViewerConfig,
     ConfigLoader,
     PathResolver,
     MetaConfig,
@@ -24,19 +22,18 @@ from parallel_text_viewer.core import (
 )
 
 
-class TestConfigV2DataModels:
-    """测试 Config v2.0 数据模型（Phase 1）"""
+class TestViewerConfigDataModels:
+    """测试当前阅读器配置模型。"""
 
-    def test_create_config_v2(self):
-        """测试创建 Config v2.0"""
-        config = ConfigV2(meta=MetaConfig(book_id="test"))
-        assert config.version == "2.0"
+    def test_create_config(self):
+        """测试创建阅读器配置。"""
+        config = ViewerConfig(meta=MetaConfig(book_id="test"))
         assert config.meta is not None
         assert len(config.works) == 0
 
     def test_add_work_volume_chapter(self):
         """测试添加作品、卷、章节"""
-        config = ConfigV2(meta=MetaConfig(book_id="test"))
+        config = ViewerConfig(meta=MetaConfig(book_id="test"))
 
         work = Work(title="My Book", volumes=[])
         volume = Volume(id="001", title="Volume 1", chapters=[])
@@ -52,11 +49,11 @@ class TestConfigV2DataModels:
 
 
 class TestConfigLoader:
-    """测试 ConfigLoader（Phase 1）"""
+    """测试 ConfigLoader。"""
 
     def test_config_to_dict_and_back(self):
         """测试 config 序列化和反序列化"""
-        config = ConfigV2(meta=MetaConfig(book_id="test_book", title="Test Book"))
+        config = ViewerConfig(meta=MetaConfig(book_id="test_book", title="Test Book"))
 
         work = Work(title="Test Work", volumes=[])
         volume = Volume(id="001", title="Vol 1", chapters=[])
@@ -70,7 +67,7 @@ class TestConfigLoader:
         data = config.to_dict()
 
         # 反序列化
-        config2 = ConfigV2.from_dict(data)
+        config2 = ViewerConfig.from_dict(data)
 
         assert config2.meta.book_id == "test_book"
         assert len(config2.works) == 1
@@ -79,7 +76,7 @@ class TestConfigLoader:
     def test_save_and_load_config(self):
         """测试保存和加载 config 文件"""
         with tempfile.TemporaryDirectory() as tmpdir:
-            config = ConfigV2(meta=MetaConfig(book_id="test_book", title="Test Book"))
+            config = ViewerConfig(meta=MetaConfig(book_id="test_book", title="Test Book"))
 
             config_file = Path(tmpdir) / "config.json"
             ConfigLoader.save(config, config_file)
@@ -91,7 +88,7 @@ class TestConfigLoader:
 
 
 class TestPathResolver:
-    """测试 PathResolver（Phase 1）"""
+    """测试 PathResolver。"""
 
     def test_path_resolver_basic(self):
         """测试基础路径解析"""
@@ -103,7 +100,7 @@ class TestPathResolver:
             (vol_dir / "001.md").write_text("# Chapter 1")
 
             # 创建 config
-            config = ConfigV2(meta=MetaConfig(book_id="test", working_dir=str(tmppath)))
+            config = ViewerConfig(meta=MetaConfig(book_id="test", working_dir=str(tmppath)))
             config.meta.structure.type = "standard"
 
             work = Work(title="Book", volumes=[])
@@ -125,7 +122,7 @@ class TestPathResolver:
 
 
 class TestStandardConfigGenerator:
-    """测试标准 ConfigGenerator（Phase 3）"""
+    """测试标准 ConfigGenerator。"""
 
     def test_generate_from_standard_structure(self):
         """测试从标准结构生成 config"""
@@ -180,23 +177,23 @@ class TestStandardConfigGenerator:
             loaded_config = ConfigLoader.load_file(output_file)
             assert loaded_config.meta.book_id == "test"
 
-    def test_generate_repaired_structure_with_prefixed_chapter_ids(self):
+    def test_generate_paired_structure_with_prefixed_chapter_ids(self):
         """非纯数字章节 ID 应保留，并能从不同站点 URL 映射标题。"""
         with tempfile.TemporaryDirectory() as tmpdir:
             data_root = Path(tmpdir) / "data"
             working_dir = data_root / "chapters" / "lnovel_1372"
-            repaired_dir = working_dir / "vol_001" / "repaired"
-            repaired_dir.mkdir(parents=True)
-            (repaired_dir / "chapters-58494.source.md").write_text(
+            paired_dir = working_dir / "vol_001" / "paired"
+            paired_dir.mkdir(parents=True)
+            (paired_dir / "chapters-58494.source.md").write_text(
                 "Source", encoding="utf-8"
             )
-            (repaired_dir / "chapters-58494.target.md").write_text(
+            (paired_dir / "chapters-58494.target.md").write_text(
                 "Target", encoding="utf-8"
             )
-            (repaired_dir / "chapters-58494.report.source.md").write_text(
+            (paired_dir / "chapters-58494.report.source.md").write_text(
                 "Report source", encoding="utf-8"
             )
-            (repaired_dir / "chapters-58494.report.target.md").write_text(
+            (paired_dir / "chapters-58494.report.target.md").write_text(
                 "Report target", encoding="utf-8"
             )
             catalogs_dir = data_root / "catalogs"
